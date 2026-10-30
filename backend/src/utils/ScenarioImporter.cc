@@ -215,7 +215,8 @@ private:
         // difference afterwards -- the handlers do not report what they made.
         const bool creates_claims = (type == debate_event::CREATE_DEBATE ||
                                      type == debate_event::ADD_CHILD_CLAIM ||
-                                     type == debate_event::SUBMIT_CHALLENGE_CLAIM);
+                                     type == debate_event::SUBMIT_CHALLENGE_CLAIM ||
+                                     (type == debate_event::CONCEDE_CHALLENGE && !action.claim_text().empty()));
         std::set<int> claims_before;
         if (creates_claims && debate_id_ > 0) {
             claims_before = ClaimIdsInDebate(debate_id_);
@@ -401,6 +402,16 @@ private:
                 }
                 break;
             case debate_event::CONCEDE_CHALLENGE:
+                // What the conceder said, if anything: the concession box.
+                if (!action.claim_text().empty()) {
+                    debate_event::AddChildClaim* box = event.mutable_concede_challenge()->mutable_statement();
+                    box->set_claim(action.claim_text());
+                    box->set_description(action.claim_description());
+                    box->set_basis(action.basis());
+                    box->set_source_url(action.source_url());
+                    box->set_source_excerpt(action.source_excerpt());
+                    box->set_source_image_url(action.source_image_url());
+                }
                 // A voice's concession names the challenge by its ends: the
                 // challenge (link_from_claim_id) and the claim it attacks
                 // (link_to_claim_id). The voice is who gives that claim up.
@@ -479,7 +490,9 @@ private:
                 break;
             case debate_event::CONCEDE_CHALLENGE:
                 std::cout << "  conceded challenge"
-                          << (action.voice().empty() ? std::string() : " (by " + action.voice() + ")") << std::endl;
+                          << (action.voice().empty() ? std::string() : " (by " + action.voice() + ")")
+                          << (action.claim_text().empty() ? std::string() : ": \"" + action.claim_text() + "\"")
+                          << std::endl;
                 break;
             default:
                 break;

@@ -371,20 +371,13 @@ steps {
 steps {
   action {
     username: "guest"
-    event_type: "ADD_CHILD_CLAIM"
+    event_type: "CONCEDE_CHALLENGE"
     claim_text: "A disallowed mod was in his game on about six streams, put there by a developer without his knowledge."
     claim_description: "May 2021, after five months of denial: Dream concedes the moderators' challenge. He said the developer had copied the boosted drop rates from his challenge-video servers into a mod he used while streaming, and that the moderators were 'mostly right'. The moderators told Vice the run's validity was 'no longer under contention'."
     voice: "Dream"
     basis: "EVIDENTIAL"
     source_url: "https://web.archive.org/web/20210530135206/https://pastebin.com/raw/7nfjLwi3"
     source_excerpt: "After considering this, I ended up finding out that I HAD actually been using a disallowed modification during ~6 of my live streams on Twitch."
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "CONCEDE_CHALLENGE"
-    voice: "Dream"
     link_to_claim_id: 2
     link_from_claim_id: 3
   }

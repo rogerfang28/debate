@@ -2445,6 +2445,11 @@ ui::Component FullDebatePageGenerator::GenerateMapSection(const rendering_info::
     graphComp.set_id("debateGraph");
     graphComp.set_type(ui::ComponentType::GRAPH);
 
+    // Concession boxes: what someone said in giving way. Drawn as their own
+    // kind, linked to the challenge by a CONCEDES pill.
+    const std::set<int> concessionBoxes(fullDebateInfo.concession_claim_ids().begin(),
+                                        fullDebateInfo.concession_claim_ids().end());
+
     // Add nodes
     for (int claimId : claimIds) {
         const rendering_info::FullDebateTreeNode* node = nodeById.at(claimId);
@@ -2471,6 +2476,8 @@ ui::Component FullDebatePageGenerator::GenerateMapSection(const rendering_info::
         // an orange border in the map renderer.
         if (challengingClaimIds.count(claimId) > 0) {
             gNode->set_type("challenge");
+        } else if (concessionBoxes.count(claimId) > 0) {
+            gNode->set_type("concession");
         }
     }
 
@@ -2577,7 +2584,7 @@ ui::Component FullDebatePageGenerator::GenerateMapSection(const rendering_info::
             // Metadata is still keyed by the STORED endpoints, which have not
             // moved -- only the direction we draw them in has.
             const EdgeMeta meta = metaFor(entry.first, childId);
-            gEdge->set_basis(meta.basis);
+            gEdge->set_basis(concessionBoxes.count(childId) > 0 ? "CONCEDES" : meta.basis);
             gEdge->set_relation_id(meta.relationId);
         }
     }

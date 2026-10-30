@@ -92,20 +92,27 @@ void DebatePageResponseGenerator::BuildDebatePageResponse(
     for (int id : held) out->add_viewer_held_claim_ids(id);
 
     // Every concession, anyone's: a public move, shown to every reader. The
-    // challenge given way to is in the payload as challenge_relation_id.
+    // payload names the challenge given way to, and the concession box if
+    // the conceder said anything.
     out->clear_conceded_relation_ids();
     out->clear_conceder_ids();
+    out->clear_concession_claim_ids();
+    auto numberAfter = [](const std::string& payload, const std::string& key) {
+        const std::string needle = "\"" + key + "\":";
+        const size_t at = payload.find(needle);
+        int value = 0;
+        for (size_t i = at == std::string::npos ? payload.size() : at + needle.size();
+             i < payload.size() && std::isdigit(static_cast<unsigned char>(payload[i])); ++i) {
+            value = value * 10 + (payload[i] - '0');
+        }
+        return value;
+    };
     for (const debate::Move& m : moves) {
         if (m.type() != debate::CONCEDE) continue;
-        const std::string needle = "\"challenge_relation_id\":";
-        const size_t at = m.payload().find(needle);
-        if (at == std::string::npos) continue;
-        int relationId = 0;
-        for (size_t i = at + needle.size(); i < m.payload().size() && std::isdigit(static_cast<unsigned char>(m.payload()[i])); ++i) {
-            relationId = relationId * 10 + (m.payload()[i] - '0');
-        }
+        const int relationId = numberAfter(m.payload(), "challenge_relation_id");
         if (relationId <= 0) continue;
         out->add_conceded_relation_ids(relationId);
         out->add_conceder_ids(m.actor_id());
+        out->add_concession_claim_ids(numberAfter(m.payload(), "concession_claim_id"));
     }
 }

@@ -239,6 +239,65 @@ static ui::Component BuildPeopleField(const std::string& idPrefix, const std::st
 // Builds the "Selected Claim" info panel: sentence, status, creator,
 // description, and contextual action buttons (Support + Delete for the
 // viewer's own claims, Challenge for others').
+// Concede: the selected claim is a challenge, and the viewer holds the claim
+// it challenges -- or entered it in someone else's voice, and concedes for
+// them. The challenge's relation id, or -1.
+static int ConcedableLinkId(int claimId, const rendering_info::FullDebateViewInfo& fullDebateInfo,
+                            const debate::Collection& collectionProto, int viewerUserId,
+                            const std::string& viewerUsername) {
+    for (const auto& link : fullDebateInfo.full_debate_tree().links()) {
+        if (!link.is_challenge() || link.from_claim_id() != claimId) continue;
+        auto challengedIt = collectionProto.claims_by_id().find(link.to_claim_id());
+        if (challengedIt == collectionProto.claims_by_id().end() || viewerUserId <= 0) return -1;
+        const debate::Claim& challenged = challengedIt->second;
+        const bool enteredForVoice = challenged.voice_id() > 0 && challenged.voice_id() != viewerUserId &&
+                                     challenged.creator_id() == viewerUserId;
+        const bool holds = StepViewMapClaimStatusForUser(challenged, viewerUserId, viewerUsername) ==
+                           debate::ClaimStatus::TRUE_CLAIM;
+        return holds || enteredForVoice ? link.link_id() : -1;
+    }
+    return -1;
+}
+
+// The concede form: what the conceder says in giving way, and where, all
+// optional. Words make a concession box under the challenge; none concedes
+// without one.
+static ui::Component BuildConcedeModal(int linkId, const std::string& givingUp, const std::string& conceder) {
+    ui::Component overlay = ComponentGenerator::createContainer(
+        "concedeModalOverlay", "fixed inset-0 flex items-center justify-center", "bg-black/50", "", "", "", "", "z-50");
+    ui::Component content = ComponentGenerator::createContainer(
+        "concedeModalContent", "", "bg-gray-800", "p-8", "", "border-2 border-gray-700", "rounded-lg", "w-full max-w-2xl");
+    auto text = [&](const std::string& id, const std::string& words, const std::string& size,
+                    const std::string& color, const std::string& weight, const std::string& spacing) {
+        ComponentGenerator::addChild(&content, ComponentGenerator::createText(id, words, size, color, weight, spacing));
+    };
+    auto input = [&](const std::string& id, const std::string& placeholder, const std::string& name,
+                     const std::string& spacing) {
+        ComponentGenerator::addChild(&content, ComponentGenerator::createInput(
+            id, placeholder, name, "bg-gray-700", "text-white", "border-gray-600", "p-3", "rounded", "w-full " + spacing));
+    };
+    text("concedeModalTitle", "Concede", "text-2xl", "text-white", "font-bold", "mb-2");
+    text("concedeModalGivingUp", conceder + " gives up: “" + givingUp + "”", "text-sm", "text-gray-300", "", "mb-6");
+    text("concedeSentenceLabel", "What was said in conceding (optional)", "text-sm", "text-white", "font-semibold", "mb-2");
+    input("concedeSentenceInput", "e.g. The moderators were right: a disallowed mod was in my game.", "concedeSentence", "mb-2");
+    input("concedeDescriptionInput", "Context: when, and anything it leaves out (optional)", "concedeDescription", "mb-6");
+    text("concedeSourceLabel", "Source (optional): where it was said", "text-sm", "text-white", "font-semibold", "mb-2");
+    input("concedeSourceUrlInput", "Link", "concedeSourceUrl", "mb-2");
+    input("concedeSourceImageInput", "Image link: a screenshot of it (optional)", "concedeSourceImage", "mb-2");
+    input("concedeSourceExcerptInput", "The words on the page, as written", "concedeSourceExcerpt", "mb-6");
+    text("concedeHint", "With words, they appear as a Concession box under the challenge, open to replies like any claim.",
+         "text-xs", "text-gray-400", "", "mb-4");
+    ui::Component actions = ComponentGenerator::createContainer("concedeModalActions", "flex gap-3 justify-end", "", "", "", "", "", "");
+    ComponentGenerator::addChild(&actions, ComponentGenerator::createButton(
+        "closeConcedeButton", "Cancel", "", "bg-gray-600", "hover:bg-gray-700", "text-white", "px-6 py-2", "rounded", "transition-colors"));
+    ComponentGenerator::addChild(&actions, ComponentGenerator::createButton(
+        "submitConcedeButton_" + std::to_string(linkId), "Concede", "", "bg-blue-600", "hover:bg-blue-700", "text-white",
+        "px-6 py-2", "rounded", "transition-colors"));
+    ComponentGenerator::addChild(&content, actions);
+    ComponentGenerator::addChild(&overlay, content);
+    return overlay;
+}
+
 static ui::Component BuildSelectedClaimPanel(
     int claimId,
     const rendering_info::FullDebateViewInfo& fullDebateInfo,
@@ -368,24 +427,32 @@ static ui::Component BuildSelectedClaimPanel(
         ComponentGenerator::addChild(&panel, BuildPeopleField("selectedClaim", "Creator", "Created by:",
                                                               {person(claim.creator_id())}));
     }
-    // Concessions touching this claim: given up by its author, or a challenge
-    // its target's author gave way to. A move, not a status -- it says what
-    // someone did, the same for every reader.
+    // Concessions touching this claim: the concession box itself, the claim
+    // given up, or the challenge given way to. A move, not a status -- it
+    // says what someone did, the same for every reader.
     for (int i = 0; i < fullDebateInfo.conceded_relation_ids_size() && i < fullDebateInfo.conceder_ids_size(); ++i) {
         auto relIt = collectionProto.links_by_id().find(fullDebateInfo.conceded_relation_ids(i));
         if (relIt == collectionProto.links_by_id().end()) continue;
         const debate::Relationship& rel = relIt->second;
         const int conceded = rel.to_case() == debate::Relationship::kToClaimId ? rel.to_claim_id() : 0;
+        const int box = i < fullDebateInfo.concession_claim_ids_size() ? fullDebateInfo.concession_claim_ids(i) : 0;
         const bool isChallenge =
             std::find(rel.from_claim_ids().begin(), rel.from_claim_ids().end(), claimId) != rel.from_claim_ids().end();
-        if (conceded <= 0 || (conceded != claimId && !isChallenge)) continue;
+        if (conceded <= 0 || (conceded != claimId && !isChallenge && box != claimId)) continue;
         const std::string who = person(fullDebateInfo.conceder_ids(i)).first;
         std::string challengers;
         for (int from : rel.from_claim_ids()) challengers += (challengers.empty() ? "#" : ", #") + std::to_string(from);
-        addField("Conceded" + std::to_string(i), "Conceded:",
-                 isChallenge ? who + " accepted this challenge and gave up #" + std::to_string(conceded) + "."
-                             : who + " gave this up, accepting the challenge " + challengers + ".",
-                 false, std::string(), "var(--warn)");
+        const std::string inBox = box > 0 && box != claimId ? " See the concession, #" + std::to_string(box) + "." : "";
+        if (box == claimId) {
+            addField("Concession" + std::to_string(i), "Concession:",
+                     who + " concedes the challenge " + challengers + ", giving up #" + std::to_string(conceded) + ".",
+                     false, std::string(), "var(--warn)");
+        } else {
+            addField("Conceded" + std::to_string(i), "Conceded:",
+                     (isChallenge ? who + " accepted this challenge and gave up #" + std::to_string(conceded) + "."
+                                  : who + " gave this up, accepting the challenge " + challengers + ".") + inBox,
+                     false, std::string(), "var(--warn)");
+        }
     }
     addField(
         "Description",
@@ -464,20 +531,8 @@ static ui::Component BuildSelectedClaimPanel(
         std::find(fullDebateInfo.viewer_held_claim_ids().begin(), fullDebateInfo.viewer_held_claim_ids().end(),
                   claimId) != fullDebateInfo.viewer_held_claim_ids().end();
 
-    // Concede: the selected claim is a challenge, and the viewer holds the
-    // claim it challenges.
-    int concedeChallengeLinkId = -1;
-    for (const auto& link : fullDebateInfo.full_debate_tree().links()) {
-        if (link.is_challenge() && link.from_claim_id() == claimId) {
-            auto challengedIt = collectionProto.claims_by_id().find(link.to_claim_id());
-            if (challengedIt != collectionProto.claims_by_id().end() && viewerUserId > 0 &&
-                StepViewMapClaimStatusForUser(challengedIt->second, viewerUserId, viewerUsername) ==
-                    debate::ClaimStatus::TRUE_CLAIM) {
-                concedeChallengeLinkId = link.link_id();
-            }
-            break;
-        }
-    }
+    const int concedeChallengeLinkId =
+        ConcedableLinkId(claimId, fullDebateInfo, collectionProto, viewerUserId, viewerUsername);
 
     if (viewerHolds) {
         // "Support", not "Add Child": a child claim is evidence offered FOR its
@@ -1749,6 +1804,20 @@ ui::Page StepView::GenerateStepViewPage(
 	// they're rendered on.
 	rendering_info::DebatePageRenderingInfo debatePageInfo = FullDebatePageInfoParser::ParseFromUser(viewerUser, collectionProto);
 	container = FullDebatePageGenerator::AddAppropriateOverlays(debatePageInfo, viewerUser, container);
+	if (viewerUser.engagement().debating_info().current_debate_action().action_type() ==
+	    user_engagement::DebatingInfo_CurrentDebateAction::CONCEDING_CHALLENGE) {
+		const int linkId = ConcedableLinkId(currentClaimId, fullDebateInfo, collectionProto,
+		                                    fullDebateInfo.viewer_user_id(), fullDebateInfo.viewer_username());
+		for (const auto& link : fullDebateInfo.full_debate_tree().links()) {
+			if (linkId <= 0 || link.link_id() != linkId) continue;
+			auto it = collectionProto.claims_by_id().find(link.to_claim_id());
+			if (it == collectionProto.claims_by_id().end()) break;
+			const std::string conceder = it->second.voice_id() > 0 && it->second.voice_id() != fullDebateInfo.viewer_user_id()
+				? userDb.getUsername(it->second.voice_id()) : std::string("You");
+			ComponentGenerator::addChild(&container, BuildConcedeModal(linkId, it->second.sentence(), conceder));
+			break;
+		}
+	}
 
 	ui::Component* root = page.add_components();
 	root->CopyFrom(container);

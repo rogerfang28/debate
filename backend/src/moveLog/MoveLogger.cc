@@ -348,6 +348,9 @@ void logForEvent(const debate_event::DebateEvent& event,
                 append(databaseWrapper, pre.debateId, conceder, "CONCEDE", true, pre.challengedClaimId,
                        "{\"challenge_relation_id\":" + std::to_string(pre.challengeRelationId) +
                        ",\"challenging_claim_id\":" + std::to_string(pre.challengingClaimId) +
+                       (pre.concessionClaimId > 0
+                            ? ",\"concession_claim_id\":" + std::to_string(pre.concessionClaimId)
+                            : std::string()) +
                        undercut + "}");
             }
             break;

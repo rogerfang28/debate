@@ -351,11 +351,28 @@ debate_event::DebateEvent DebatePageEventParser::ParseDebatePageEvent(
         event.set_type(debate_event::UNENDORSE_CLAIM);
         event.mutable_unendorse_claim()->set_claim_id(std::stoi(claimId));
     }
+    // Concede opens the form; its submit concedes, with the conceder's words
+    // (a concession box) when they wrote any.
     else if (componentId.find("concedeChallengeButton_") == 0 && eventType == "onClick"){
-        std::string challengeLinkId = componentId.substr(strlen("concedeChallengeButton_"));
+        Log::debug("  OPEN_CONCEDE_CHALLENGE for user: " + std::to_string(user_id));
+        event.set_type(debate_event::OPEN_CONCEDE_CHALLENGE);
+    }
+    else if (componentId.find("submitConcedeButton_") == 0 && eventType == "onClick"){
+        std::string challengeLinkId = componentId.substr(strlen("submitConcedeButton_"));
         Log::debug("  CONCEDE_CHALLENGE for user: " + std::to_string(user_id) + " challenge_link_id: " + challengeLinkId);
         event.set_type(debate_event::CONCEDE_CHALLENGE);
         event.mutable_concede_challenge()->set_challenge_link_id(std::stoi(challengeLinkId));
+        debate_event::AddChildClaim* box = event.mutable_concede_challenge()->mutable_statement();
+        for (const auto& comp : message.page_data().components()) {
+            if (comp.id() == "concedeSentenceInput") box->set_claim(comp.value());
+            else if (comp.id() == "concedeDescriptionInput") box->set_description(comp.value());
+            else if (comp.id() == "concedeSourceUrlInput") box->set_source_url(comp.value());
+            else if (comp.id() == "concedeSourceExcerptInput") box->set_source_excerpt(comp.value());
+            else if (comp.id() == "concedeSourceImageInput") box->set_source_image_url(comp.value());
+        }
+    }
+    else if (componentId == "closeConcedeButton" && eventType == "onClick"){
+        event.set_type(debate_event::CLOSE_ADD_CHILD_CLAIM);
     }
 
     else if (componentId == "goToChallengedClaimButton" && eventType == "onClick") {

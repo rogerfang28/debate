@@ -97,6 +97,7 @@ bool isViewerBlockedEvent(debate_event::EventType type) {
         case debate_event::ADD_LINK_TO_BE_CHALLENGED:
         case debate_event::SUBMIT_CHALLENGE_CLAIM:
         case debate_event::CONCEDE_CHALLENGE:
+        case debate_event::OPEN_CONCEDE_CHALLENGE:
         case debate_event::ENDORSE_CLAIM:
         case debate_event::UNENDORSE_CLAIM:
         case debate_event::CANCEL_CHALLENGE_CLAIM:
@@ -369,6 +370,17 @@ void DebateModerator::apply(debate_event::DebateEvent& event) {
     // that claim names, so no one concedes for an account that speaks for
     // itself. Anything else is refused rather than conceded as the reader.
     int concederId = 0;
+    // Conceding a claim you entered in someone else's voice concedes for that
+    // voice: the claim is theirs to give up, not yours.
+    if (event.type() == debate_event::CONCEDE_CHALLENGE && event.concede_challenge().voice().empty()) {
+        const debate::Relationship::Link link =
+            debateWrapper.getLinkById(event.concede_challenge().challenge_link_id()).link();
+        const debate::Claim target = link.link_type() == debate::LinkType::CHALLENGE
+            ? debateWrapper.getClaimById(link.connect_to()) : debate::Claim();
+        if (target.voice_id() > 0 && target.voice_id() != user_id && target.creator_id() == user_id) {
+            event.mutable_concede_challenge()->set_voice(dbWrapper.users.getUsername(target.voice_id()));
+        }
+    }
     if (event.type() == debate_event::CONCEDE_CHALLENGE && !event.concede_challenge().voice().empty()) {
         const std::string& raw = event.concede_challenge().voice();
         const size_t first = raw.find_first_not_of(" \t\r\n");
@@ -385,6 +397,41 @@ void DebateModerator::apply(debate_event::DebateEvent& event) {
             Log::warn("[DebateModerator] Concession for voice '" + raw + "' refused from user " +
                       std::to_string(user_id) + ": the conceded claim is not one they entered in that voice.");
             event.set_type(debate_event::NONE);
+        }
+    }
+
+    // The concession's words, if it has any: a box under the challenge,
+    // added as an ordinary claim -- logged, and open to challenge, since a
+    // concession is often partial -- before the concession that points at it.
+    int concessionClaimId = 0;
+    if (event.type() == debate_event::CONCEDE_CHALLENGE &&
+        event.concede_challenge().statement().claim().find_first_not_of(" \t\r\n") != std::string::npos) {
+        const debate::Relationship::Link link =
+            debateWrapper.getLinkById(event.concede_challenge().challenge_link_id()).link();
+        const int challengeClaimId = link.link_type() == debate::LinkType::CHALLENGE ? link.connect_from() : 0;
+        if (challengeClaimId > 0) {
+            const std::vector<int> before = debateWrapper.findLinksUnder(challengeClaimId);
+
+            debate_event::DebateEvent select;
+            *select.mutable_user() = event.user();
+            select.set_type(debate_event::SELECT_CLAIM);
+            select.mutable_select_claim()->set_claim_id(challengeClaimId);
+            apply(select);
+
+            debate_event::DebateEvent add;
+            *add.mutable_user() = event.user();
+            add.set_type(debate_event::ADD_CHILD_CLAIM);
+            *add.mutable_add_child_claim() = event.concede_challenge().statement();
+            add.mutable_add_child_claim()->clear_extra_claims();
+            add.mutable_add_child_claim()->clear_extra_descriptions();
+            add.mutable_add_child_claim()->set_voice(event.concede_challenge().voice());
+            apply(add);
+
+            for (int linkId : debateWrapper.findLinksUnder(challengeClaimId)) {
+                if (std::find(before.begin(), before.end(), linkId) != before.end()) continue;
+                const debate::Relationship::Link added = debateWrapper.getLinkById(linkId).link();
+                if (added.connect_from() == challengeClaimId) concessionClaimId = added.connect_to();
+            }
         }
     }
 
@@ -413,6 +460,7 @@ void DebateModerator::apply(debate_event::DebateEvent& event) {
     // knows what a move is.
     MoveLogger::PreState movePre = MoveLogger::capture(event, user_id, debateWrapper);
     movePre.concederId = concederId;
+    movePre.concessionClaimId = concessionClaimId;
 
     handleDebateEvent(user_id, event);
     if (!leavesDebatesUnchanged(event.type())) {
@@ -854,11 +902,22 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
             Log::info("[DebateModerator] Event Type: UNENDORSE_CLAIM");
             EndorseHandler::Unendorse(user_id, event.unendorse_claim().claim_id(), debateWrapper);
             break;
+        case debate_event::OPEN_CONCEDE_CHALLENGE:
+            Log::info("[DebateModerator] Event Type: OPEN_CONCEDE_CHALLENGE");
+            {
+                user::User u = debateWrapper.getUserProtobuf(user_id);
+                u.mutable_engagement()->mutable_debating_info()->mutable_current_debate_action()->set_action_type(
+                    user_engagement::DebatingInfo_CurrentDebateAction::CONCEDING_CHALLENGE);
+                debateWrapper.updateUserProtobuf(user_id, u);
+            }
+            break;
         case debate_event::CONCEDE_CHALLENGE:
             Log::info("[DebateModerator] Event Type: CONCEDE_CHALLENGE");
             {
                 int challengeLinkId = event.concede_challenge().challenge_link_id();
                 ChallengeHandler::ConcedeChallenge(user_id, challengeLinkId, debateWrapper);
+                // The concede form, if it was open, has done its job.
+                AddClaimHandler::CloseAddChildClaim(user_id, debateWrapper);
             }
             break;
         case debate_event::CANCEL_CHALLENGE_CLAIM:

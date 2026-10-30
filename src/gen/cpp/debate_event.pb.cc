@@ -924,35 +924,6 @@ struct ConnectFromClaimDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ConnectFromClaimDefaultTypeInternal _ConnectFromClaim_default_instance_;
 
-inline constexpr ConcedeChallenge::Impl_::Impl_(
-    ::_pbi::ConstantInitialized) noexcept
-      : _cached_size_{0},
-        voice_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        challenge_id_{0},
-        challenge_link_id_{0} {}
-
-template <typename>
-PROTOBUF_CONSTEXPR ConcedeChallenge::ConcedeChallenge(::_pbi::ConstantInitialized)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(ConcedeChallenge_class_data_.base()),
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(),
-#endif  // PROTOBUF_CUSTOM_VTABLE
-      _impl_(::_pbi::ConstantInitialized()) {
-}
-struct ConcedeChallengeDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR ConcedeChallengeDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~ConcedeChallengeDefaultTypeInternal() {}
-  union {
-    ConcedeChallenge _instance;
-  };
-};
-
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ConcedeChallengeDefaultTypeInternal _ConcedeChallenge_default_instance_;
-
 inline constexpr AskChat::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -1135,6 +1106,36 @@ struct MoveUserToTimestampDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 MoveUserToTimestampDefaultTypeInternal _MoveUserToTimestamp_default_instance_;
+
+inline constexpr ConcedeChallenge::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        voice_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        statement_{nullptr},
+        challenge_id_{0},
+        challenge_link_id_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR ConcedeChallenge::ConcedeChallenge(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(ConcedeChallenge_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct ConcedeChallengeDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR ConcedeChallengeDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~ConcedeChallengeDefaultTypeInternal() {}
+  union {
+    ConcedeChallenge _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ConcedeChallengeDefaultTypeInternal _ConcedeChallenge_default_instance_;
 
 inline constexpr DebateEvent::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
@@ -1369,13 +1370,15 @@ const ::uint32_t
         0,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::debate_event::ConcedeChallenge, _impl_._has_bits_),
-        6, // hasbit index offset
+        7, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::debate_event::ConcedeChallenge, _impl_.challenge_id_),
         PROTOBUF_FIELD_OFFSET(::debate_event::ConcedeChallenge, _impl_.challenge_link_id_),
         PROTOBUF_FIELD_OFFSET(::debate_event::ConcedeChallenge, _impl_.voice_),
-        1,
+        PROTOBUF_FIELD_OFFSET(::debate_event::ConcedeChallenge, _impl_.statement_),
         2,
+        3,
         0,
+        1,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::debate_event::DeleteChallenge, _impl_._has_bits_),
         4, // hasbit index offset
@@ -1563,19 +1566,19 @@ static const ::_pbi::MigrationSchema
         {183, sizeof(::debate_event::AskChat)},
         {190, sizeof(::debate_event::GoToChallenge)},
         {195, sizeof(::debate_event::ConcedeChallenge)},
-        {204, sizeof(::debate_event::DeleteChallenge)},
-        {209, sizeof(::debate_event::LeaveDebate)},
-        {214, sizeof(::debate_event::MoveUserToTimestamp)},
-        {221, sizeof(::debate_event::StartTutorial)},
-        {226, sizeof(::debate_event::HomeTab)},
-        {231, sizeof(::debate_event::ExploreSearch)},
-        {236, sizeof(::debate_event::ExploreOption)},
-        {241, sizeof(::debate_event::OpenDebateClaim)},
-        {248, sizeof(::debate_event::OpenProfile)},
-        {253, sizeof(::debate_event::RenameAccount)},
-        {258, sizeof(::debate_event::ImportDebate)},
-        {263, sizeof(::debate_event::UserAuthInfo)},
-        {272, sizeof(::debate_event::DebateEvent)},
+        {206, sizeof(::debate_event::DeleteChallenge)},
+        {211, sizeof(::debate_event::LeaveDebate)},
+        {216, sizeof(::debate_event::MoveUserToTimestamp)},
+        {223, sizeof(::debate_event::StartTutorial)},
+        {228, sizeof(::debate_event::HomeTab)},
+        {233, sizeof(::debate_event::ExploreSearch)},
+        {238, sizeof(::debate_event::ExploreOption)},
+        {243, sizeof(::debate_event::OpenDebateClaim)},
+        {250, sizeof(::debate_event::OpenProfile)},
+        {255, sizeof(::debate_event::RenameAccount)},
+        {260, sizeof(::debate_event::ImportDebate)},
+        {265, sizeof(::debate_event::UserAuthInfo)},
+        {274, sizeof(::debate_event::DebateEvent)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::debate_event::_CreateDebate_default_instance_._instance,
@@ -1681,153 +1684,155 @@ const char descriptor_table_protodef_debate_5fevent_2eproto[] ABSL_ATTRIBUTE_SEC
     "Chat\022\032\n\010question\030\001 \001(\tR\010question\022!\n\014quic"
     "k_prompt\030\002 \001(\tR\013quickPrompt\"2\n\rGoToChall"
     "enge\022!\n\014challenge_id\030\001 \001(\005R\013challengeId\""
-    "w\n\020ConcedeChallenge\022!\n\014challenge_id\030\001 \001("
-    "\005R\013challengeId\022*\n\021challenge_link_id\030\002 \001("
-    "\005R\017challengeLinkId\022\024\n\005voice\030\003 \001(\tR\005voice"
-    "\"4\n\017DeleteChallenge\022!\n\014challenge_id\030\001 \001("
-    "\005R\013challengeId\"*\n\013LeaveDebate\022\033\n\tdebate_"
-    "id\030\001 \001(\005R\010debateId\"j\n\023MoveUserToTimestam"
-    "p\022\031\n\010claim_id\030\001 \001(\005R\007claimId\0228\n\ttimestam"
-    "p\030\002 \001(\0132\032.google.protobuf.TimestampR\ttim"
-    "estamp\"\'\n\rStartTutorial\022\026\n\006script\030\001 \001(\tR"
-    "\006script\"\033\n\007HomeTab\022\020\n\003tab\030\001 \001(\tR\003tab\"%\n\r"
-    "ExploreSearch\022\024\n\005query\030\001 \001(\tR\005query\"%\n\rE"
-    "xploreOption\022\024\n\005value\030\001 \001(\tR\005value\"I\n\017Op"
-    "enDebateClaim\022\033\n\tdebate_id\030\001 \001(\005R\010debate"
-    "Id\022\031\n\010claim_id\030\002 \001(\005R\007claimId\"&\n\013OpenPro"
-    "file\022\027\n\007user_id\030\001 \001(\005R\006userId\"2\n\rRenameA"
-    "ccount\022!\n\014new_username\030\001 \001(\tR\013newUsernam"
-    "e\"\"\n\014ImportDebate\022\022\n\004text\030\001 \001(\tR\004text\"e\n"
-    "\014UserAuthInfo\022\032\n\010username\030\001 \001(\tR\010usernam"
-    "e\022\027\n\007user_id\030\002 \001(\005R\006userId\022 \n\014is_logged_"
-    "in\030\003 \001(\010R\nisLoggedIn\"\274\027\n\013DebateEvent\022.\n\004"
-    "user\030\001 \001(\0132\032.debate_event.UserAuthInfoR\004"
-    "user\022;\n\013occurred_at\030\003 \001(\0132\032.google.proto"
-    "buf.TimestampR\noccurredAt\022+\n\004type\030\004 \001(\0162"
-    "\027.debate_event.EventTypeR\004type\022A\n\rcreate"
-    "_debate\030\n \001(\0132\032.debate_event.CreateDebat"
-    "eH\000R\014createDebate\022A\n\rdelete_debate\030\014 \001(\013"
-    "2\032.debate_event.DeleteDebateH\000R\014deleteDe"
-    "bate\022>\n\014enter_debate\030\r \001(\0132\031.debate_even"
-    "t.EnterDebateH\000R\013enterDebate\022E\n\017add_chil"
-    "d_claim\030\020 \001(\0132\033.debate_event.AddChildCla"
-    "imH\000R\raddChildClaim\0229\n\013go_to_claim\030\024 \001(\013"
-    "2\027.debate_event.GoToClaimH\000R\tgoToClaim\022N"
-    "\n\022delete_child_claim\030\027 \001(\0132\036.debate_even"
-    "t.DeleteChildClaimH\000R\020deleteChildClaim\022m"
-    "\n\035submit_edit_claim_description\030\031 \001(\0132(."
-    "debate_event.SubmitEditClaimDescriptionH"
-    "\000R\032submitEditClaimDescription\022K\n\021submit_"
-    "edit_claim\030\034 \001(\0132\035.debate_event.SubmitEd"
-    "itClaimH\000R\017submitEditClaim\022N\n\022connect_fr"
-    "om_claim\030\036 \001(\0132\036.debate_event.ConnectFro"
-    "mClaimH\000R\020connectFromClaim\022H\n\020connect_to"
-    "_claim\030\037 \001(\0132\034.debate_event.ConnectToCla"
-    "imH\000R\016connectToClaim\022W\n\025submit_connect_c"
-    "laims\030  \001(\0132!.debate_event.SubmitConnect"
-    "ClaimsH\000R\023submitConnectClaims\022;\n\013delete_"
-    "link\030\" \001(\0132\030.debate_event.DeleteLinkH\000R\n"
-    "deleteLink\022;\n\013join_debate\030# \001(\0132\030.debate"
-    "_event.JoinDebateH\000R\njoinDebate\022+\n\005login"
-    "\030$ \001(\0132\023.debate_event.LoginH\000R\005login\022b\n\032"
-    "add_claim_to_be_challenged\030& \001(\0132$.debat"
-    "e_event.AddClaimToBeChallengedH\000R\026addCla"
-    "imToBeChallenged\022_\n\031add_link_to_be_chall"
-    "enged\030\' \001(\0132#.debate_event.AddLinkToBeCh"
-    "allengedH\000R\025addLinkToBeChallenged\022Z\n\026sub"
-    "mit_challenge_claim\030( \001(\0132\".debate_event"
-    ".SubmitChallengeClaimH\000R\024submitChallenge"
-    "Claim\022E\n\017go_to_challenge\030) \001(\0132\033.debate_"
-    "event.GoToChallengeH\000R\rgoToChallenge\022M\n\021"
-    "concede_challenge\030* \001(\0132\036.debate_event.C"
-    "oncedeChallengeH\000R\020concedeChallenge\022k\n\035r"
-    "emove_claim_to_be_challenged\030. \001(\0132\'.deb"
-    "ate_event.RemoveClaimToBeChallengedH\000R\031r"
-    "emoveClaimToBeChallenged\022h\n\034remove_link_"
-    "to_be_challenged\030/ \001(\0132&.debate_event.Re"
-    "moveLinkToBeChallengedH\000R\030removeLinkToBe"
-    "Challenged\022J\n\020delete_challenge\0300 \001(\0132\035.d"
-    "ebate_event.DeleteChallengeH\000R\017deleteCha"
-    "llenge\022>\n\014leave_debate\0301 \001(\0132\031.debate_ev"
-    "ent.LeaveDebateH\000R\013leaveDebate\022X\n\026move_u"
-    "ser_to_timestamp\0302 \001(\0132!.debate_event.Mo"
-    "veUserToTimestampH\000R\023moveUserToTimestamp"
-    "\022>\n\014select_claim\0303 \001(\0132\031.debate_event.Se"
-    "lectClaimH\000R\013selectClaim\0222\n\010ask_chat\030: \001"
-    "(\0132\025.debate_event.AskChatH\000R\007askChat\022G\n\017"
-    "generate_debate\0305 \001(\0132\034.debate_event.Gen"
-    "erateDebateH\000R\016generateDebate\022D\n\016start_t"
-    "utorial\0306 \001(\0132\033.debate_event.StartTutori"
-    "alH\000R\rstartTutorial\022;\n\013select_link\0307 \001(\013"
-    "2\030.debate_event.SelectLinkH\000R\nselectLink"
-    "\022A\n\rendorse_claim\0308 \001(\0132\032.debate_event.E"
-    "ndorseClaimH\000R\014endorseClaim\022G\n\017unendorse"
-    "_claim\0309 \001(\0132\034.debate_event.UnendorseCla"
-    "imH\000R\016unendorseClaim\0222\n\010home_tab\030; \001(\0132\025"
-    ".debate_event.HomeTabH\000R\007homeTab\022D\n\016expl"
-    "ore_search\030< \001(\0132\033.debate_event.ExploreS"
-    "earchH\000R\rexploreSearch\022D\n\016explore_option"
-    "\030= \001(\0132\033.debate_event.ExploreOptionH\000R\re"
-    "xploreOption\022K\n\021open_debate_claim\030> \001(\0132"
-    "\035.debate_event.OpenDebateClaimH\000R\017openDe"
-    "bateClaim\022>\n\014open_profile\030\? \001(\0132\031.debate"
-    "_event.OpenProfileH\000R\013openProfile\022D\n\016ren"
-    "ame_account\030@ \001(\0132\033.debate_event.RenameA"
-    "ccountH\000R\rrenameAccount\022A\n\rimport_debate"
-    "\030A \001(\0132\032.debate_event.ImportDebateH\000R\014im"
-    "portDebateB\t\n\007payloadJ\004\0104\0205*\217\020\n\tEventTyp"
-    "e\022\032\n\026EVENT_KIND_UNSPECIFIED\020\000\022\010\n\004NONE\020\001\022"
-    "\021\n\rCREATE_DEBATE\020\002\022\021\n\rCLEAR_DEBATES\020\003\022\021\n"
-    "\rDELETE_DEBATE\020\004\022\020\n\014ENTER_DEBATE\020\005\022\013\n\007GO"
-    "_HOME\020\006\022\020\n\014GO_TO_PARENT\020\007\022\030\n\024OPEN_ADD_CH"
-    "ILD_CLAIM\020\010\022\023\n\017ADD_CHILD_CLAIM\020\t\022\034\n\030DELE"
-    "TE_CURRENT_STATEMENT\020\n\022\020\n\014REPORT_CLAIM\020\013"
-    "\022\017\n\013GO_TO_CLAIM\020\014\022\031\n\025CLOSE_ADD_CHILD_CLA"
-    "IM\020\r\022\026\n\022CLOSE_REPORT_CLAIM\020\016\022\032\n\026SUBMIT_A"
-    "DD_CHILD_CLAIM\020\017\022\026\n\022DELETE_CHILD_CLAIM\020\020"
-    "\022 \n\034START_EDIT_CLAIM_DESCRIPTION\020\021\022!\n\035SU"
-    "BMIT_EDIT_CLAIM_DESCRIPTION\020\022\022!\n\035CANCEL_"
-    "EDIT_CLAIM_DESCRIPTION\020\023\022\024\n\020START_EDIT_C"
-    "LAIM\020\024\022\025\n\021SUBMIT_EDIT_CLAIM\020\025\022\025\n\021CANCEL_"
-    "EDIT_CLAIM\020\026\022\026\n\022CONNECT_FROM_CLAIM\020\027\022\024\n\020"
-    "CONNECT_TO_CLAIM\020\030\022\031\n\025SUBMIT_CONNECT_CLA"
-    "IMS\020\031\022\031\n\025CANCEL_CONNECT_CLAIMS\020\032\022\017\n\013DELE"
-    "TE_LINK\020\033\022\017\n\013JOIN_DEBATE\020\034\022\t\n\005LOGIN\020\035\022\n\n"
-    "\006LOGOUT\020\036\022\031\n\025START_CHALLENGE_CLAIM\020\037\022\036\n\032"
-    "ADD_CLAIM_TO_BE_CHALLENGED\020 \022\035\n\031ADD_LINK"
-    "_TO_BE_CHALLENGED\020!\022\032\n\026SUBMIT_CHALLENGE_"
-    "CLAIM\020\"\022\023\n\017GO_TO_CHALLENGE\020#\022\025\n\021CONCEDE_"
-    "CHALLENGE\020$\022\032\n\026CANCEL_CHALLENGE_CLAIM\020%\022"
-    "\026\n\022OPEN_ADD_CHALLENGE\020&\022\027\n\023CLOSE_ADD_CHA"
-    "LLENGE\020\'\022!\n\035REMOVE_CLAIM_TO_BE_CHALLENGE"
-    "D\020(\022 \n\034REMOVE_LINK_TO_BE_CHALLENGED\020)\022\024\n"
-    "\020DELETE_CHALLENGE\020*\022!\n\035GO_TO_CHALLENGED_"
-    "PARENT_CLAIM\020+\022\020\n\014LEAVE_DEBATE\020,\022\"\n\036GO_T"
-    "O_HISTORY_OF_CURRENT_CLAIM\020-\022\032\n\026MOVE_USE"
-    "R_TO_TIMESTAMP\020.\022\030\n\024MOVE_USER_TO_PRESENT"
-    "\020/\022\037\n\033START_MODIFICATION_OF_CLAIM\0200\022 \n\034S"
-    "UBMIT_MODIFICATION_OF_CLAIM\0201\022 \n\034CANCEL_"
-    "MODIFICATION_OF_CLAIM\0202\022\022\n\016GO_TO_OVERVIE"
-    "W\0203\022\032\n\026GO_TO_FULL_DEBATE_VIEW\0204\022\020\n\014SELEC"
-    "T_CLAIM\0205\022\023\n\017GENERATE_DEBATE\020:\022\025\n\021DISMIS"
-    "S_AI_NOTICE\020<\022\022\n\016CANCEL_AI_WORK\020=\022\022\n\016STA"
-    "RT_TUTORIAL\020>\022\021\n\rTUTORIAL_NEXT\020\?\022\021\n\rTUTO"
-    "RIAL_EXIT\020@\022\017\n\013SELECT_LINK\020A\022\021\n\rENDORSE_"
-    "CLAIM\020B\022\023\n\017UNENDORSE_CLAIM\020C\022\014\n\010ASK_CHAT"
-    "\020D\022\016\n\nCLEAR_CHAT\020E\022\017\n\013GO_TO_BRIEF\020F\022\022\n\016G"
-    "ENERATE_BRIEF\020G\022\030\n\024OPEN_CLAIM_IN_DEBATE\020"
-    "H\022\020\n\014OPEN_SIGN_IN\020I\022\021\n\rCLOSE_SIGN_IN\020J\022\025"
-    "\n\021OPEN_DEBATE_BRIEF\020K\022\022\n\016GO_TO_HOME_TAB\020"
-    "L\022\022\n\016EXPLORE_SEARCH\020M\022\022\n\016EXPLORE_FILTER\020"
-    "N\022\020\n\014EXPLORE_SORT\020O\022\025\n\021OPEN_DEBATE_CLAIM"
-    "\020P\022\026\n\022OPEN_CREATE_DEBATE\020Q\022\027\n\023CLOSE_CREA"
-    "TE_DEBATE\020R\022\020\n\014OPEN_PROFILE\020S\022\021\n\rPROFILE"
-    "_PANEL\020T\022\022\n\016RENAME_ACCOUNT\020U\022\022\n\016DELETE_A"
-    "CCOUNT\020V\022\017\n\013IMPORT_OPEN\020W\022\022\n\016IMPORT_PREV"
-    "IEW\020X\022\022\n\016IMPORT_PUBLISH\020Y\022\020\n\014IMPORT_CLOS"
-    "E\020Z\022\021\n\rACTIVITY_OPEN\020[\022\022\n\016ACTIVITY_CLOSE"
-    "\020\\\022\023\n\017ACTIVITY_FILTER\020]\"\004\0106\0206\"\004\0107\0207\"\004\0108\020"
-    "8\"\004\0109\0209\"\004\010;\020;b\006proto3"
+    "\262\001\n\020ConcedeChallenge\022!\n\014challenge_id\030\001 \001"
+    "(\005R\013challengeId\022*\n\021challenge_link_id\030\002 \001"
+    "(\005R\017challengeLinkId\022\024\n\005voice\030\003 \001(\tR\005voic"
+    "e\0229\n\tstatement\030\004 \001(\0132\033.debate_event.AddC"
+    "hildClaimR\tstatement\"4\n\017DeleteChallenge\022"
+    "!\n\014challenge_id\030\001 \001(\005R\013challengeId\"*\n\013Le"
+    "aveDebate\022\033\n\tdebate_id\030\001 \001(\005R\010debateId\"j"
+    "\n\023MoveUserToTimestamp\022\031\n\010claim_id\030\001 \001(\005R"
+    "\007claimId\0228\n\ttimestamp\030\002 \001(\0132\032.google.pro"
+    "tobuf.TimestampR\ttimestamp\"\'\n\rStartTutor"
+    "ial\022\026\n\006script\030\001 \001(\tR\006script\"\033\n\007HomeTab\022\020"
+    "\n\003tab\030\001 \001(\tR\003tab\"%\n\rExploreSearch\022\024\n\005que"
+    "ry\030\001 \001(\tR\005query\"%\n\rExploreOption\022\024\n\005valu"
+    "e\030\001 \001(\tR\005value\"I\n\017OpenDebateClaim\022\033\n\tdeb"
+    "ate_id\030\001 \001(\005R\010debateId\022\031\n\010claim_id\030\002 \001(\005"
+    "R\007claimId\"&\n\013OpenProfile\022\027\n\007user_id\030\001 \001("
+    "\005R\006userId\"2\n\rRenameAccount\022!\n\014new_userna"
+    "me\030\001 \001(\tR\013newUsername\"\"\n\014ImportDebate\022\022\n"
+    "\004text\030\001 \001(\tR\004text\"e\n\014UserAuthInfo\022\032\n\010use"
+    "rname\030\001 \001(\tR\010username\022\027\n\007user_id\030\002 \001(\005R\006"
+    "userId\022 \n\014is_logged_in\030\003 \001(\010R\nisLoggedIn"
+    "\"\274\027\n\013DebateEvent\022.\n\004user\030\001 \001(\0132\032.debate_"
+    "event.UserAuthInfoR\004user\022;\n\013occurred_at\030"
+    "\003 \001(\0132\032.google.protobuf.TimestampR\noccur"
+    "redAt\022+\n\004type\030\004 \001(\0162\027.debate_event.Event"
+    "TypeR\004type\022A\n\rcreate_debate\030\n \001(\0132\032.deba"
+    "te_event.CreateDebateH\000R\014createDebate\022A\n"
+    "\rdelete_debate\030\014 \001(\0132\032.debate_event.Dele"
+    "teDebateH\000R\014deleteDebate\022>\n\014enter_debate"
+    "\030\r \001(\0132\031.debate_event.EnterDebateH\000R\013ent"
+    "erDebate\022E\n\017add_child_claim\030\020 \001(\0132\033.deba"
+    "te_event.AddChildClaimH\000R\raddChildClaim\022"
+    "9\n\013go_to_claim\030\024 \001(\0132\027.debate_event.GoTo"
+    "ClaimH\000R\tgoToClaim\022N\n\022delete_child_claim"
+    "\030\027 \001(\0132\036.debate_event.DeleteChildClaimH\000"
+    "R\020deleteChildClaim\022m\n\035submit_edit_claim_"
+    "description\030\031 \001(\0132(.debate_event.SubmitE"
+    "ditClaimDescriptionH\000R\032submitEditClaimDe"
+    "scription\022K\n\021submit_edit_claim\030\034 \001(\0132\035.d"
+    "ebate_event.SubmitEditClaimH\000R\017submitEdi"
+    "tClaim\022N\n\022connect_from_claim\030\036 \001(\0132\036.deb"
+    "ate_event.ConnectFromClaimH\000R\020connectFro"
+    "mClaim\022H\n\020connect_to_claim\030\037 \001(\0132\034.debat"
+    "e_event.ConnectToClaimH\000R\016connectToClaim"
+    "\022W\n\025submit_connect_claims\030  \001(\0132!.debate"
+    "_event.SubmitConnectClaimsH\000R\023submitConn"
+    "ectClaims\022;\n\013delete_link\030\" \001(\0132\030.debate_"
+    "event.DeleteLinkH\000R\ndeleteLink\022;\n\013join_d"
+    "ebate\030# \001(\0132\030.debate_event.JoinDebateH\000R"
+    "\njoinDebate\022+\n\005login\030$ \001(\0132\023.debate_even"
+    "t.LoginH\000R\005login\022b\n\032add_claim_to_be_chal"
+    "lenged\030& \001(\0132$.debate_event.AddClaimToBe"
+    "ChallengedH\000R\026addClaimToBeChallenged\022_\n\031"
+    "add_link_to_be_challenged\030\' \001(\0132#.debate"
+    "_event.AddLinkToBeChallengedH\000R\025addLinkT"
+    "oBeChallenged\022Z\n\026submit_challenge_claim\030"
+    "( \001(\0132\".debate_event.SubmitChallengeClai"
+    "mH\000R\024submitChallengeClaim\022E\n\017go_to_chall"
+    "enge\030) \001(\0132\033.debate_event.GoToChallengeH"
+    "\000R\rgoToChallenge\022M\n\021concede_challenge\030* "
+    "\001(\0132\036.debate_event.ConcedeChallengeH\000R\020c"
+    "oncedeChallenge\022k\n\035remove_claim_to_be_ch"
+    "allenged\030. \001(\0132\'.debate_event.RemoveClai"
+    "mToBeChallengedH\000R\031removeClaimToBeChalle"
+    "nged\022h\n\034remove_link_to_be_challenged\030/ \001"
+    "(\0132&.debate_event.RemoveLinkToBeChalleng"
+    "edH\000R\030removeLinkToBeChallenged\022J\n\020delete"
+    "_challenge\0300 \001(\0132\035.debate_event.DeleteCh"
+    "allengeH\000R\017deleteChallenge\022>\n\014leave_deba"
+    "te\0301 \001(\0132\031.debate_event.LeaveDebateH\000R\013l"
+    "eaveDebate\022X\n\026move_user_to_timestamp\0302 \001"
+    "(\0132!.debate_event.MoveUserToTimestampH\000R"
+    "\023moveUserToTimestamp\022>\n\014select_claim\0303 \001"
+    "(\0132\031.debate_event.SelectClaimH\000R\013selectC"
+    "laim\0222\n\010ask_chat\030: \001(\0132\025.debate_event.As"
+    "kChatH\000R\007askChat\022G\n\017generate_debate\0305 \001("
+    "\0132\034.debate_event.GenerateDebateH\000R\016gener"
+    "ateDebate\022D\n\016start_tutorial\0306 \001(\0132\033.deba"
+    "te_event.StartTutorialH\000R\rstartTutorial\022"
+    ";\n\013select_link\0307 \001(\0132\030.debate_event.Sele"
+    "ctLinkH\000R\nselectLink\022A\n\rendorse_claim\0308 "
+    "\001(\0132\032.debate_event.EndorseClaimH\000R\014endor"
+    "seClaim\022G\n\017unendorse_claim\0309 \001(\0132\034.debat"
+    "e_event.UnendorseClaimH\000R\016unendorseClaim"
+    "\0222\n\010home_tab\030; \001(\0132\025.debate_event.HomeTa"
+    "bH\000R\007homeTab\022D\n\016explore_search\030< \001(\0132\033.d"
+    "ebate_event.ExploreSearchH\000R\rexploreSear"
+    "ch\022D\n\016explore_option\030= \001(\0132\033.debate_even"
+    "t.ExploreOptionH\000R\rexploreOption\022K\n\021open"
+    "_debate_claim\030> \001(\0132\035.debate_event.OpenD"
+    "ebateClaimH\000R\017openDebateClaim\022>\n\014open_pr"
+    "ofile\030\? \001(\0132\031.debate_event.OpenProfileH\000"
+    "R\013openProfile\022D\n\016rename_account\030@ \001(\0132\033."
+    "debate_event.RenameAccountH\000R\rrenameAcco"
+    "unt\022A\n\rimport_debate\030A \001(\0132\032.debate_even"
+    "t.ImportDebateH\000R\014importDebateB\t\n\007payloa"
+    "dJ\004\0104\0205*\253\020\n\tEventType\022\032\n\026EVENT_KIND_UNSP"
+    "ECIFIED\020\000\022\010\n\004NONE\020\001\022\021\n\rCREATE_DEBATE\020\002\022\021"
+    "\n\rCLEAR_DEBATES\020\003\022\021\n\rDELETE_DEBATE\020\004\022\020\n\014"
+    "ENTER_DEBATE\020\005\022\013\n\007GO_HOME\020\006\022\020\n\014GO_TO_PAR"
+    "ENT\020\007\022\030\n\024OPEN_ADD_CHILD_CLAIM\020\010\022\023\n\017ADD_C"
+    "HILD_CLAIM\020\t\022\034\n\030DELETE_CURRENT_STATEMENT"
+    "\020\n\022\020\n\014REPORT_CLAIM\020\013\022\017\n\013GO_TO_CLAIM\020\014\022\031\n"
+    "\025CLOSE_ADD_CHILD_CLAIM\020\r\022\026\n\022CLOSE_REPORT"
+    "_CLAIM\020\016\022\032\n\026SUBMIT_ADD_CHILD_CLAIM\020\017\022\026\n\022"
+    "DELETE_CHILD_CLAIM\020\020\022 \n\034START_EDIT_CLAIM"
+    "_DESCRIPTION\020\021\022!\n\035SUBMIT_EDIT_CLAIM_DESC"
+    "RIPTION\020\022\022!\n\035CANCEL_EDIT_CLAIM_DESCRIPTI"
+    "ON\020\023\022\024\n\020START_EDIT_CLAIM\020\024\022\025\n\021SUBMIT_EDI"
+    "T_CLAIM\020\025\022\025\n\021CANCEL_EDIT_CLAIM\020\026\022\026\n\022CONN"
+    "ECT_FROM_CLAIM\020\027\022\024\n\020CONNECT_TO_CLAIM\020\030\022\031"
+    "\n\025SUBMIT_CONNECT_CLAIMS\020\031\022\031\n\025CANCEL_CONN"
+    "ECT_CLAIMS\020\032\022\017\n\013DELETE_LINK\020\033\022\017\n\013JOIN_DE"
+    "BATE\020\034\022\t\n\005LOGIN\020\035\022\n\n\006LOGOUT\020\036\022\031\n\025START_C"
+    "HALLENGE_CLAIM\020\037\022\036\n\032ADD_CLAIM_TO_BE_CHAL"
+    "LENGED\020 \022\035\n\031ADD_LINK_TO_BE_CHALLENGED\020!\022"
+    "\032\n\026SUBMIT_CHALLENGE_CLAIM\020\"\022\023\n\017GO_TO_CHA"
+    "LLENGE\020#\022\025\n\021CONCEDE_CHALLENGE\020$\022\032\n\026CANCE"
+    "L_CHALLENGE_CLAIM\020%\022\026\n\022OPEN_ADD_CHALLENG"
+    "E\020&\022\027\n\023CLOSE_ADD_CHALLENGE\020\'\022!\n\035REMOVE_C"
+    "LAIM_TO_BE_CHALLENGED\020(\022 \n\034REMOVE_LINK_T"
+    "O_BE_CHALLENGED\020)\022\024\n\020DELETE_CHALLENGE\020*\022"
+    "!\n\035GO_TO_CHALLENGED_PARENT_CLAIM\020+\022\020\n\014LE"
+    "AVE_DEBATE\020,\022\"\n\036GO_TO_HISTORY_OF_CURRENT"
+    "_CLAIM\020-\022\032\n\026MOVE_USER_TO_TIMESTAMP\020.\022\030\n\024"
+    "MOVE_USER_TO_PRESENT\020/\022\037\n\033START_MODIFICA"
+    "TION_OF_CLAIM\0200\022 \n\034SUBMIT_MODIFICATION_O"
+    "F_CLAIM\0201\022 \n\034CANCEL_MODIFICATION_OF_CLAI"
+    "M\0202\022\022\n\016GO_TO_OVERVIEW\0203\022\032\n\026GO_TO_FULL_DE"
+    "BATE_VIEW\0204\022\020\n\014SELECT_CLAIM\0205\022\023\n\017GENERAT"
+    "E_DEBATE\020:\022\025\n\021DISMISS_AI_NOTICE\020<\022\022\n\016CAN"
+    "CEL_AI_WORK\020=\022\022\n\016START_TUTORIAL\020>\022\021\n\rTUT"
+    "ORIAL_NEXT\020\?\022\021\n\rTUTORIAL_EXIT\020@\022\017\n\013SELEC"
+    "T_LINK\020A\022\021\n\rENDORSE_CLAIM\020B\022\023\n\017UNENDORSE"
+    "_CLAIM\020C\022\014\n\010ASK_CHAT\020D\022\016\n\nCLEAR_CHAT\020E\022\017"
+    "\n\013GO_TO_BRIEF\020F\022\022\n\016GENERATE_BRIEF\020G\022\030\n\024O"
+    "PEN_CLAIM_IN_DEBATE\020H\022\020\n\014OPEN_SIGN_IN\020I\022"
+    "\021\n\rCLOSE_SIGN_IN\020J\022\025\n\021OPEN_DEBATE_BRIEF\020"
+    "K\022\022\n\016GO_TO_HOME_TAB\020L\022\022\n\016EXPLORE_SEARCH\020"
+    "M\022\022\n\016EXPLORE_FILTER\020N\022\020\n\014EXPLORE_SORT\020O\022"
+    "\025\n\021OPEN_DEBATE_CLAIM\020P\022\026\n\022OPEN_CREATE_DE"
+    "BATE\020Q\022\027\n\023CLOSE_CREATE_DEBATE\020R\022\020\n\014OPEN_"
+    "PROFILE\020S\022\021\n\rPROFILE_PANEL\020T\022\022\n\016RENAME_A"
+    "CCOUNT\020U\022\022\n\016DELETE_ACCOUNT\020V\022\017\n\013IMPORT_O"
+    "PEN\020W\022\022\n\016IMPORT_PREVIEW\020X\022\022\n\016IMPORT_PUBL"
+    "ISH\020Y\022\020\n\014IMPORT_CLOSE\020Z\022\021\n\rACTIVITY_OPEN"
+    "\020[\022\022\n\016ACTIVITY_CLOSE\020\\\022\023\n\017ACTIVITY_FILTE"
+    "R\020]\022\032\n\026OPEN_CONCEDE_CHALLENGE\020^\"\004\0106\0206\"\004\010"
+    "7\0207\"\004\0108\0208\"\004\0109\0209\"\004\010;\020;b\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_debate_5fevent_2eproto_deps[1] = {
@@ -1837,7 +1842,7 @@ static ::absl::once_flag descriptor_table_debate_5fevent_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_debate_5fevent_2eproto = {
     false,
     false,
-    8221,
+    8309,
     descriptor_table_protodef_debate_5fevent_2eproto,
     "debate_event.proto",
     &descriptor_table_debate_5fevent_2eproto_once,
@@ -1856,7 +1861,7 @@ const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL EventType_descriptor(
   return file_level_enum_descriptors_debate_5fevent_2eproto[0];
 }
 PROTOBUF_CONSTINIT const uint32_t EventType_internal_data_[] = {
-    3538944u, 64u, 4294967248u, 255u, };
+    3538944u, 64u, 4294967248u, 511u, };
 // ===================================================================
 
 class CreateDebate::_Internal {
@@ -10127,6 +10132,10 @@ ConcedeChallenge::ConcedeChallenge(
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.statement_ = (CheckHasBit(cached_has_bits, 0x00000002U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.statement_)
+                : nullptr;
   ::memcpy(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, challenge_id_),
            reinterpret_cast<const char*>(&from._impl_) +
@@ -10146,10 +10155,10 @@ PROTOBUF_NDEBUG_INLINE ConcedeChallenge::Impl_::Impl_(
 inline void ConcedeChallenge::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
   ::memset(reinterpret_cast<char*>(&_impl_) +
-               offsetof(Impl_, challenge_id_),
+               offsetof(Impl_, statement_),
            0,
            offsetof(Impl_, challenge_link_id_) -
-               offsetof(Impl_, challenge_id_) +
+               offsetof(Impl_, statement_) +
                sizeof(Impl_::challenge_link_id_));
 }
 ConcedeChallenge::~ConcedeChallenge() {
@@ -10164,6 +10173,7 @@ inline void ConcedeChallenge::SharedDtor(MessageLite& self) {
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(this_.GetArena() == nullptr);
   this_._impl_.voice_.Destroy();
+  delete this_._impl_.statement_;
   this_._impl_.~Impl_();
 }
 
@@ -10210,18 +10220,18 @@ ConcedeChallenge::GetClassData() const {
   return ConcedeChallenge_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 3, 0, 43, 2>
+const ::_pbi::TcParseTable<2, 4, 1, 43, 2>
 ConcedeChallenge::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_._has_bits_),
     0, // no _extensions_
-    3, 24,  // max_field_number, fast_idx_mask
+    4, 24,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967288,  // skipmap
+    4294967280,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    3,  // num_field_entries
-    0,  // num_aux_entries
-    offsetof(decltype(_table_), field_names),  // no aux_entries
+    4,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
     ConcedeChallenge_class_data_.base(),
     nullptr,  // post_loop_handler
     ::_pbi::TcParser::GenericFallback,  // fallback
@@ -10229,14 +10239,17 @@ ConcedeChallenge::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::ConcedeChallenge>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    {::_pbi::TcParser::MiniParse, {}},
+    // .debate_event.AddChildClaim statement = 4 [json_name = "statement"];
+    {::_pbi::TcParser::FastMtS1,
+     {34, 1, 0,
+      PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.statement_)}},
     // int32 challenge_id = 1 [json_name = "challengeId"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(ConcedeChallenge, _impl_.challenge_id_), 1>(),
-     {8, 1, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(ConcedeChallenge, _impl_.challenge_id_), 2>(),
+     {8, 2, 0,
       PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.challenge_id_)}},
     // int32 challenge_link_id = 2 [json_name = "challengeLinkId"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(ConcedeChallenge, _impl_.challenge_link_id_), 2>(),
-     {16, 2, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(ConcedeChallenge, _impl_.challenge_link_id_), 3>(),
+     {16, 3, 0,
       PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.challenge_link_id_)}},
     // string voice = 3 [json_name = "voice"];
     {::_pbi::TcParser::FastUS1,
@@ -10246,13 +10259,17 @@ ConcedeChallenge::_table_ = {
     65535, 65535
   }}, {{
     // int32 challenge_id = 1 [json_name = "challengeId"];
-    {PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.challenge_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.challenge_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // int32 challenge_link_id = 2 [json_name = "challengeLinkId"];
-    {PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.challenge_link_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.challenge_link_id_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // string voice = 3 [json_name = "voice"];
     {PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.voice_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // .debate_event.AddChildClaim statement = 4 [json_name = "statement"];
+    {PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.statement_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
   }},
-  // no aux_entries
+  {{
+      {::_pbi::TcParser::GetTable<::debate_event::AddChildClaim>()},
+  }},
   {{
     "\35\0\0\5\0\0\0\0"
     "debate_event.ConcedeChallenge"
@@ -10267,10 +10284,16 @@ PROTOBUF_NOINLINE void ConcedeChallenge::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-    _impl_.voice_.ClearNonDefaultToEmpty();
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _impl_.voice_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(_impl_.statement_ != nullptr);
+      _impl_.statement_->Clear();
+    }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00000006U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000cU)) {
     ::memset(&_impl_.challenge_id_, 0, static_cast<::size_t>(
         reinterpret_cast<char*>(&_impl_.challenge_link_id_) -
         reinterpret_cast<char*>(&_impl_.challenge_id_)) + sizeof(_impl_.challenge_link_id_));
@@ -10299,7 +10322,7 @@ PROTOBUF_NOINLINE void ConcedeChallenge::Clear() {
 
   cached_has_bits = this_._impl_._has_bits_[0];
   // int32 challenge_id = 1 [json_name = "challengeId"];
-  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
     if (this_._internal_challenge_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
@@ -10308,7 +10331,7 @@ PROTOBUF_NOINLINE void ConcedeChallenge::Clear() {
   }
 
   // int32 challenge_link_id = 2 [json_name = "challengeLinkId"];
-  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
     if (this_._internal_challenge_link_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<2>(
@@ -10324,6 +10347,13 @@ PROTOBUF_NOINLINE void ConcedeChallenge::Clear() {
           _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "debate_event.ConcedeChallenge.voice");
       target = stream->WriteStringMaybeAliased(3, _s, target);
     }
+  }
+
+  // .debate_event.AddChildClaim statement = 4 [json_name = "statement"];
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        4, *this_._impl_.statement_, this_._impl_.statement_->GetCachedSize(), target,
+        stream);
   }
 
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
@@ -10351,7 +10381,7 @@ PROTOBUF_NOINLINE void ConcedeChallenge::Clear() {
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
     // string voice = 3 [json_name = "voice"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_voice().empty()) {
@@ -10359,15 +10389,20 @@ PROTOBUF_NOINLINE void ConcedeChallenge::Clear() {
                                         this_._internal_voice());
       }
     }
-    // int32 challenge_id = 1 [json_name = "challengeId"];
+    // .debate_event.AddChildClaim statement = 4 [json_name = "statement"];
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.statement_);
+    }
+    // int32 challenge_id = 1 [json_name = "challengeId"];
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (this_._internal_challenge_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_challenge_id());
       }
     }
     // int32 challenge_link_id = 2 [json_name = "challengeLinkId"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (this_._internal_challenge_link_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_challenge_link_id());
@@ -10386,13 +10421,14 @@ void ConcedeChallenge::MergeImpl(::google::protobuf::MessageLite& to_msg,
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     from.CheckHasBitConsistency();
   }
+  ::google::protobuf::Arena* arena = _this->GetArena();
   // @@protoc_insertion_point(class_specific_merge_from_start:debate_event.ConcedeChallenge)
   ABSL_DCHECK_NE(&from, _this);
   ::uint32_t cached_has_bits = 0;
   (void)cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!from._internal_voice().empty()) {
         _this->_internal_set_voice(from._internal_voice());
@@ -10403,11 +10439,19 @@ void ConcedeChallenge::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(from._impl_.statement_ != nullptr);
+      if (_this->_impl_.statement_ == nullptr) {
+        _this->_impl_.statement_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.statement_);
+      } else {
+        _this->_impl_.statement_->MergeFrom(*from._impl_.statement_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (from._internal_challenge_id() != 0) {
         _this->_impl_.challenge_id_ = from._impl_.challenge_id_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (from._internal_challenge_link_id() != 0) {
         _this->_impl_.challenge_link_id_ = from._impl_.challenge_link_id_;
       }
@@ -10436,9 +10480,9 @@ void ConcedeChallenge::InternalSwap(ConcedeChallenge* PROTOBUF_RESTRICT PROTOBUF
   ::google::protobuf::internal::memswap<
       PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.challenge_link_id_)
       + sizeof(ConcedeChallenge::_impl_.challenge_link_id_)
-      - PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.challenge_id_)>(
-          reinterpret_cast<char*>(&_impl_.challenge_id_),
-          reinterpret_cast<char*>(&other->_impl_.challenge_id_));
+      - PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.statement_)>(
+          reinterpret_cast<char*>(&_impl_.statement_),
+          reinterpret_cast<char*>(&other->_impl_.statement_));
 }
 
 ::google::protobuf::Metadata ConcedeChallenge::GetMetadata() const {

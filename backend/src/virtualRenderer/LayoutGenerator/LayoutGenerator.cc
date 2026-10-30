@@ -255,6 +255,7 @@ ui::Page GeneratePage(const moderator_to_vr::ModeratorToVRMessage& info, VRUserD
             }
             *fullDebateInfo.mutable_conceded_relation_ids() = info.user().engagement().debating_info().conceded_relation_ids();
             *fullDebateInfo.mutable_conceder_ids() = info.user().engagement().debating_info().conceder_ids();
+            *fullDebateInfo.mutable_concession_claim_ids() = info.user().engagement().debating_info().concession_claim_ids();
             if (info.user().current_scope().has_full_debate() &&
                 info.user().current_scope().full_debate().top_view()) {
                 if (info.user().current_scope().full_debate().brief_view()) {

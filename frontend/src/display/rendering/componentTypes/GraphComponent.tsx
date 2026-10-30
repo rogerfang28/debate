@@ -12,7 +12,7 @@ import {
   JUNCTION_CHAR_WIDTH,
   JUNCTION_PADDING_X,
 } from "./graphLayout";
-import { focusOf, navigationFor, placeConnectionCards, lineKey } from "./connectionCards";
+import { focusOf, navigationFor, placeConnectionCards, lineKey, CONCEDES_LABEL } from "./connectionCards";
 import type { CardTarget } from "./connectionCards";
 
 interface DebateGraphProps extends BaseComponentProps {
@@ -53,11 +53,12 @@ function statusColorOf(node: GraphNode): string {
 }
 
 // A node's border when nothing is highlighting it: a challenge is orange
-// whatever its status, the main claim wears the accent until it is settled,
-// and anything else shows its status.
+// whatever its status, a concession yellow, the main claim wears the accent
+// until it is settled, and anything else shows its status.
 function restingStroke(node: GraphNode): string {
   const colors = STATUS_COLORS[node.status || ""] || DEFAULT_NODE_COLOR;
   if (node.type === "challenge") return "var(--challenge)";
+  if (node.type === "concession") return "var(--warn)";
   if (node.isRoot && (node.status || "UNDETERMINED") === "UNDETERMINED") return ROOT_STROKE;
   return colors.stroke;
 }
@@ -991,9 +992,12 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
               what makes arrowheads unnecessary: rows carry the direction. */}
           {relationGroups.map((group) => {
             const isChallenge = isChallengeEdge(group.type);
+            // A concession's link wears the concession's colour.
             const color = isChallenge
               ? EDGE_COLORS.challenges
-              : isSupportEdge(group.type)
+              : group.label === CONCEDES_LABEL
+                ? "var(--warn)"
+                : isSupportEdge(group.type)
                 ? EDGE_COLORS.PARENT_CHILD
                 : EDGE_COLORS.NORMAL;
             // The selected claim's connections light up: the accent, or a
@@ -1078,9 +1082,12 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
           {/* ── Pills (relation nodes) ─────────────────────────────── */}
           {relationGroups.map((group) => {
             const isChallenge = isChallengeEdge(group.type);
+            // A concession's link wears the concession's colour.
             const color = isChallenge
               ? EDGE_COLORS.challenges
-              : isSupportEdge(group.type)
+              : group.label === CONCEDES_LABEL
+                ? "var(--warn)"
+                : isSupportEdge(group.type)
                 ? EDGE_COLORS.PARENT_CHILD
                 : EDGE_COLORS.NORMAL;
             // ═══ EXPERIMENT: SEMANTIC ZOOM ─ basis labels vanish on the map ═══
@@ -1349,10 +1356,10 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                     </text>
                   </g>
                 )}
-                {/* Conceded: a tag straddling the top edge, so a claim its
-                    own author gave up reads as settled at any zoom. */}
-                {concededBy[node.id] && (() => {
-                  const label = `Conceded by ${concededBy[node.id]}`;
+                {/* Conceded, or the concession itself: a tag straddling the
+                    top edge, so either reads at any zoom. */}
+                {(concededBy[node.id] || node.type === "concession") && (() => {
+                  const label = concededBy[node.id] ? `Conceded by ${concededBy[node.id]}` : "Concession";
                   const tagW = label.length * 4.6 + 14;
                   return (
                     <g style={{ pointerEvents: "none" }} transform={`translate(0, ${-h / 2})`}>

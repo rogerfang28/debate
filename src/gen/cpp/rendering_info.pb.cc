@@ -548,6 +548,8 @@ inline constexpr FullDebateViewInfo::Impl_::Impl_(
         _conceded_relation_ids_cached_byte_size_{0},
         conceder_ids_{},
         _conceder_ids_cached_byte_size_{0},
+        concession_claim_ids_{},
+        _concession_claim_ids_cached_byte_size_{0},
         viewer_username_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
@@ -616,7 +618,7 @@ const ::uint32_t
         7,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_._has_bits_),
-        12, // hasbit index offset
+        13, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.viewer_user_id_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.viewer_username_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.steps_),
@@ -626,15 +628,17 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.viewer_held_claim_ids_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.conceded_relation_ids_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.conceder_ids_),
-        7,
-        4,
-        0,
-        5,
-        6,
+        PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.concession_claim_ids_),
         8,
+        5,
+        0,
+        6,
+        7,
+        9,
         1,
         2,
         3,
+        4,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::rendering_info::PerUserClaimStatuses_UserClaimView_ClaimStatusesEntry_DoNotUse, _impl_._has_bits_),
         5, // hasbit index offset
@@ -850,21 +854,21 @@ static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
         {0, sizeof(::rendering_info::DebatePageRenderingInfo)},
         {31, sizeof(::rendering_info::FullDebateViewInfo)},
-        {52, sizeof(::rendering_info::PerUserClaimStatuses_UserClaimView_ClaimStatusesEntry_DoNotUse)},
-        {59, sizeof(::rendering_info::PerUserClaimStatuses_UserClaimView)},
-        {66, sizeof(::rendering_info::PerUserClaimStatuses)},
-        {71, sizeof(::rendering_info::FullDebateTree)},
-        {80, sizeof(::rendering_info::FullDebateTreeNode)},
-        {99, sizeof(::rendering_info::FullDebateTreeLink)},
-        {120, sizeof(::rendering_info::Steps)},
-        {129, sizeof(::rendering_info::HomePageRenderingInfo)},
-        {150, sizeof(::rendering_info::HomeDebateTopicRenderInfo)},
-        {195, sizeof(::rendering_info::ClaimRenderInfo)},
-        {208, sizeof(::rendering_info::UserStatus)},
-        {215, sizeof(::rendering_info::LinkRenderInfo)},
-        {228, sizeof(::rendering_info::ChallengeRenderInfo)},
-        {241, sizeof(::rendering_info::ConnectingRenderInfo)},
-        {252, sizeof(::rendering_info::ChallengingRenderInfo)},
+        {54, sizeof(::rendering_info::PerUserClaimStatuses_UserClaimView_ClaimStatusesEntry_DoNotUse)},
+        {61, sizeof(::rendering_info::PerUserClaimStatuses_UserClaimView)},
+        {68, sizeof(::rendering_info::PerUserClaimStatuses)},
+        {73, sizeof(::rendering_info::FullDebateTree)},
+        {82, sizeof(::rendering_info::FullDebateTreeNode)},
+        {101, sizeof(::rendering_info::FullDebateTreeLink)},
+        {122, sizeof(::rendering_info::Steps)},
+        {131, sizeof(::rendering_info::HomePageRenderingInfo)},
+        {152, sizeof(::rendering_info::HomeDebateTopicRenderInfo)},
+        {197, sizeof(::rendering_info::ClaimRenderInfo)},
+        {210, sizeof(::rendering_info::UserStatus)},
+        {217, sizeof(::rendering_info::LinkRenderInfo)},
+        {230, sizeof(::rendering_info::ChallengeRenderInfo)},
+        {243, sizeof(::rendering_info::ConnectingRenderInfo)},
+        {254, sizeof(::rendering_info::ChallengingRenderInfo)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::rendering_info::_DebatePageRenderingInfo_default_instance_._instance,
@@ -911,7 +915,7 @@ const char descriptor_table_protodef_rendering_5finfo_2eproto[] ABSL_ATTRIBUTE_S
     "endering_info.ConnectingRenderInfoR\016conn"
     "ectingInfo\022P\n\020challenging_info\030\016 \001(\0132%.r"
     "endering_info.ChallengingRenderInfoR\017cha"
-    "llengingInfo\"\355\003\n\022FullDebateViewInfo\022$\n\016v"
+    "llengingInfo\"\237\004\n\022FullDebateViewInfo\022$\n\016v"
     "iewer_user_id\030\001 \001(\005R\014viewerUserId\022\'\n\017vie"
     "wer_username\030\002 \001(\tR\016viewerUsername\022+\n\005st"
     "eps\030\003 \003(\0132\025.rendering_info.StepsR\005steps\022"
@@ -923,108 +927,110 @@ const char descriptor_table_protodef_rendering_5finfo_2eproto[] ABSL_ATTRIBUTE_S
     "entClaimId\0221\n\025viewer_held_claim_ids\030\007 \003("
     "\005R\022viewerHeldClaimIds\0222\n\025conceded_relati"
     "on_ids\030\010 \003(\005R\023concededRelationIds\022!\n\014con"
-    "ceder_ids\030\t \003(\005R\013concederIds\"\323\002\n\024PerUser"
-    "ClaimStatuses\022H\n\005users\030\001 \003(\01322.rendering"
-    "_info.PerUserClaimStatuses.UserClaimView"
-    "R\005users\032\360\001\n\rUserClaimView\022\032\n\010username\030\001 "
-    "\001(\tR\010username\022l\n\016claim_statuses\030\002 \003(\0132E."
-    "rendering_info.PerUserClaimStatuses.User"
-    "ClaimView.ClaimStatusesEntryR\rclaimStatu"
-    "ses\032U\n\022ClaimStatusesEntry\022\020\n\003key\030\001 \001(\005R\003"
-    "key\022)\n\005value\030\002 \001(\0162\023.debate.ClaimStatusR"
-    "\005value:\0028\001\"\250\001\n\016FullDebateTree\022\"\n\rroot_cl"
-    "aim_id\030\001 \001(\005R\013rootClaimId\0228\n\005nodes\030\002 \003(\013"
-    "2\".rendering_info.FullDebateTreeNodeR\005no"
-    "des\0228\n\005links\030\003 \003(\0132\".rendering_info.Full"
-    "DebateTreeLinkR\005links\"\305\002\n\022FullDebateTree"
-    "Node\022\031\n\010claim_id\030\001 \001(\005R\007claimId\022\032\n\010sente"
-    "nce\030\002 \001(\tR\010sentence\022\035\n\ncreator_id\030\003 \001(\005R"
-    "\tcreatorId\022+\n\006status\030\004 \001(\0162\023.debate.Clai"
-    "mStatusR\006status\022\?\n\ruser_statuses\030\005 \003(\0132\032"
-    ".rendering_info.UserStatusR\014userStatuses"
-    "\022(\n\020parent_claim_ids\030\006 \003(\005R\016parentClaimI"
-    "ds\022&\n\017child_claim_ids\030\007 \003(\005R\rchildClaimI"
-    "ds\022\031\n\010voice_id\030\010 \001(\005R\007voiceId\"\341\002\n\022FullDe"
-    "bateTreeLink\022\"\n\rfrom_claim_id\030\001 \001(\005R\013fro"
-    "mClaimId\022\036\n\013to_claim_id\030\002 \001(\005R\ttoClaimId"
-    "\022C\n\tlink_type\030\003 \001(\0162&.rendering_info.Ful"
-    "lDebateTreeLinkTypeR\010linkType\022!\n\014is_chal"
-    "lenge\030\004 \001(\010R\013isChallenge\022\027\n\007link_id\030\005 \001("
-    "\005R\006linkId\022!\n\014challenge_id\030\006 \001(\005R\013challen"
-    "geId\022\036\n\nconnection\030\007 \001(\tR\nconnection\022\035\n\n"
-    "creator_id\030\010 \001(\005R\tcreatorId\022$\n\016to_relati"
-    "on_id\030\t \001(\005R\014toRelationId\"c\n\005Steps\022\031\n\010cl"
-    "aim_id\030\001 \001(\005R\007claimId\022\030\n\007summary\030\002 \001(\tR\007"
-    "summary\022%\n\016leaf_paragraph\030\003 \001(\tR\rleafPar"
-    "agraph\"\200\004\n\025HomePageRenderingInfo\022$\n\016view"
-    "er_user_id\030\001 \001(\005R\014viewerUserId\022\'\n\017viewer"
-    "_username\030\002 \001(\tR\016viewerUsername\022V\n\021avail"
-    "able_debates\030\003 \003(\0132).rendering_info.Home"
-    "DebateTopicRenderInfoR\020availableDebates\022"
-    ":\n\032can_create_or_join_debates\030\004 \001(\010R\026can"
-    "CreateOrJoinDebates\0223\n\006ai_job\030\005 \001(\0132\034.us"
-    "er_engagement.AiJobStatusR\005aiJob\0226\n\thome"
-    "_view\030\006 \001(\0132\031.user_engagement.HomeViewR\010"
-    "homeView\0222\n\007profile\030\007 \001(\0132\030.moderator_to"
-    "_vr.ProfileR\007profile\022&\n\017viewer_is_admin\030"
-    "\010 \001(\010R\rviewerIsAdmin\022;\n\010activity\030\t \001(\0132\037"
-    ".moderator_to_vr.ActivityReportR\010activit"
-    "y\"\327\006\n\031HomeDebateTopicRenderInfo\022/\n\024debat"
-    "e_root_claim_id\030\001 \001(\005R\021debateRootClaimId"
-    "\022\024\n\005topic\030\002 \001(\tR\005topic\022\035\n\ncreator_id\030\003 \001"
-    "(\005R\tcreatorId\022!\n\014is_challenge\030\004 \001(\010R\013isC"
-    "hallenge\0222\n\025claim_its_challenging\030\005 \001(\tR"
-    "\023claimItsChallenging\022\033\n\troot_text\030\006 \001(\tR"
-    "\010rootText\022\037\n\013root_holder\030\007 \001(\tR\nrootHold"
-    "er\022\036\n\nunresolved\030\010 \001(\010R\nunresolved\022\035\n\nhi"
-    "nge_text\030\t \001(\tR\thingeText\022\037\n\013claim_count"
-    "\030\n \001(\005R\nclaimCount\022!\n\014stance_count\030\013 \001(\005"
-    "R\013stanceCount\0220\n\024open_challenge_count\030\014 "
-    "\001(\005R\022openChallengeCount\022\032\n\010involved\030\r \003("
-    "\tR\010involved\022\"\n\rlast_moved_at\030\016 \001(\003R\013last"
-    "MovedAt\022!\n\014people_count\030\017 \001(\005R\013peopleCou"
-    "nt\0221\n\005owing\030\020 \003(\0132\033.moderator_to_vr.Owin"
-    "gPartyR\005owing\022@\n\016owed_to_viewer\030\021 \003(\0132\032."
-    "moderator_to_vr.OwedReplyR\014owedToViewer\022"
-    "(\n\020viewer_is_member\030\022 \001(\010R\016viewerIsMembe"
-    "r\022>\n\014recent_moves\030\023 \003(\0132\033.moderator_to_v"
-    "r.RecentMoveR\013recentMoves\022!\n\014search_matc"
-    "h\030\024 \001(\010R\013searchMatch\022%\n\016matched_claims\030\025"
-    " \003(\tR\rmatchedClaims\"\312\001\n\017ClaimRenderInfo\022"
-    "\016\n\002id\030\001 \001(\005R\002id\022\032\n\010sentence\030\002 \001(\tR\010sente"
-    "nce\022\035\n\ncreator_id\030\003 \001(\005R\tcreatorId\022+\n\006st"
-    "atus\030\004 \001(\0162\023.debate.ClaimStatusR\006status\022"
-    "\?\n\ruser_statuses\030\005 \003(\0132\032.rendering_info."
-    "UserStatusR\014userStatuses\"U\n\nUserStatus\022\032"
-    "\n\010username\030\001 \001(\tR\010username\022+\n\006status\030\002 \001"
-    "(\0162\023.debate.ClaimStatusR\006status\"\241\001\n\016Link"
-    "RenderInfo\022\016\n\002id\030\001 \001(\005R\002id\022!\n\014connect_fr"
-    "om\030\002 \001(\005R\013connectFrom\022\035\n\nconnect_to\030\003 \001("
-    "\005R\tconnectTo\022\036\n\nconnection\030\004 \001(\tR\nconnec"
-    "tion\022\035\n\ncreator_id\030\005 \001(\005R\tcreatorId\"\256\001\n\023"
-    "ChallengeRenderInfo\022\016\n\002id\030\001 \001(\005R\002id\022\032\n\010s"
-    "entence\030\002 \001(\tR\010sentence\022 \n\013description\030\003"
-    " \001(\tR\013description\022\035\n\ncreator_id\030\004 \001(\005R\tc"
-    "reatorId\022*\n\021challenge_link_id\030\005 \001(\005R\017cha"
-    "llengeLinkId\"\254\001\n\024ConnectingRenderInfo\022\"\n"
-    "\rfrom_claim_id\030\001 \001(\005R\013fromClaimId\022\036\n\013to_"
-    "claim_id\030\002 \001(\005R\ttoClaimId\022\036\n\nconnecting\030"
-    "\003 \001(\010R\nconnecting\0220\n\024opened_connect_moda"
-    "l\030\004 \001(\010R\022openedConnectModal\"\205\001\n\025Challeng"
-    "ingRenderInfo\022\033\n\tclaim_ids\030\001 \003(\005R\010claimI"
-    "ds\022\031\n\010link_ids\030\002 \003(\005R\007linkIds\0224\n\026opened_"
-    "challenge_modal\030\003 \001(\010R\024openedChallengeMo"
-    "dal*\207\001\n\026FullDebateTreeLinkType\022*\n&FULL_D"
-    "EBATE_TREE_LINK_TYPE_UNSPECIFIED\020\000\022!\n\035FU"
-    "LL_DEBATE_TREE_PARENT_CHILD\020\001\022\036\n\032FULL_DE"
-    "BATE_TREE_CHALLENGE\020\002*J\n\tScopeType\022\032\n\026SC"
-    "OPE_TYPE_UNSPECIFIED\020\000\022\020\n\014SINGLE_CLAIM\020\001"
-    "\022\017\n\013FULL_DEBATE\020\002*\317\001\n\020DebateActionType\022\033"
-    "\n\027ACTION_TYPE_UNSPECIFIED\020\000\022\021\n\rVIEWING_C"
-    "LAIM\020\001\022\026\n\022ADDING_CHILD_CLAIM\020\002\022\025\n\021CONNEC"
-    "TING_CLAIMS\020\003\022\025\n\021CHALLENGING_CLAIM\020\004\022\035\n\031"
-    "EDITING_CLAIM_DESCRIPTION\020\005\022\021\n\rEDITING_C"
-    "LAIM\020\006\022\023\n\017REPORTING_CLAIM\020\007b\006proto3"
+    "ceder_ids\030\t \003(\005R\013concederIds\0220\n\024concessi"
+    "on_claim_ids\030\n \003(\005R\022concessionClaimIds\"\323"
+    "\002\n\024PerUserClaimStatuses\022H\n\005users\030\001 \003(\01322"
+    ".rendering_info.PerUserClaimStatuses.Use"
+    "rClaimViewR\005users\032\360\001\n\rUserClaimView\022\032\n\010u"
+    "sername\030\001 \001(\tR\010username\022l\n\016claim_statuse"
+    "s\030\002 \003(\0132E.rendering_info.PerUserClaimSta"
+    "tuses.UserClaimView.ClaimStatusesEntryR\r"
+    "claimStatuses\032U\n\022ClaimStatusesEntry\022\020\n\003k"
+    "ey\030\001 \001(\005R\003key\022)\n\005value\030\002 \001(\0162\023.debate.Cl"
+    "aimStatusR\005value:\0028\001\"\250\001\n\016FullDebateTree\022"
+    "\"\n\rroot_claim_id\030\001 \001(\005R\013rootClaimId\0228\n\005n"
+    "odes\030\002 \003(\0132\".rendering_info.FullDebateTr"
+    "eeNodeR\005nodes\0228\n\005links\030\003 \003(\0132\".rendering"
+    "_info.FullDebateTreeLinkR\005links\"\305\002\n\022Full"
+    "DebateTreeNode\022\031\n\010claim_id\030\001 \001(\005R\007claimI"
+    "d\022\032\n\010sentence\030\002 \001(\tR\010sentence\022\035\n\ncreator"
+    "_id\030\003 \001(\005R\tcreatorId\022+\n\006status\030\004 \001(\0162\023.d"
+    "ebate.ClaimStatusR\006status\022\?\n\ruser_status"
+    "es\030\005 \003(\0132\032.rendering_info.UserStatusR\014us"
+    "erStatuses\022(\n\020parent_claim_ids\030\006 \003(\005R\016pa"
+    "rentClaimIds\022&\n\017child_claim_ids\030\007 \003(\005R\rc"
+    "hildClaimIds\022\031\n\010voice_id\030\010 \001(\005R\007voiceId\""
+    "\341\002\n\022FullDebateTreeLink\022\"\n\rfrom_claim_id\030"
+    "\001 \001(\005R\013fromClaimId\022\036\n\013to_claim_id\030\002 \001(\005R"
+    "\ttoClaimId\022C\n\tlink_type\030\003 \001(\0162&.renderin"
+    "g_info.FullDebateTreeLinkTypeR\010linkType\022"
+    "!\n\014is_challenge\030\004 \001(\010R\013isChallenge\022\027\n\007li"
+    "nk_id\030\005 \001(\005R\006linkId\022!\n\014challenge_id\030\006 \001("
+    "\005R\013challengeId\022\036\n\nconnection\030\007 \001(\tR\nconn"
+    "ection\022\035\n\ncreator_id\030\010 \001(\005R\tcreatorId\022$\n"
+    "\016to_relation_id\030\t \001(\005R\014toRelationId\"c\n\005S"
+    "teps\022\031\n\010claim_id\030\001 \001(\005R\007claimId\022\030\n\007summa"
+    "ry\030\002 \001(\tR\007summary\022%\n\016leaf_paragraph\030\003 \001("
+    "\tR\rleafParagraph\"\200\004\n\025HomePageRenderingIn"
+    "fo\022$\n\016viewer_user_id\030\001 \001(\005R\014viewerUserId"
+    "\022\'\n\017viewer_username\030\002 \001(\tR\016viewerUsernam"
+    "e\022V\n\021available_debates\030\003 \003(\0132).rendering"
+    "_info.HomeDebateTopicRenderInfoR\020availab"
+    "leDebates\022:\n\032can_create_or_join_debates\030"
+    "\004 \001(\010R\026canCreateOrJoinDebates\0223\n\006ai_job\030"
+    "\005 \001(\0132\034.user_engagement.AiJobStatusR\005aiJ"
+    "ob\0226\n\thome_view\030\006 \001(\0132\031.user_engagement."
+    "HomeViewR\010homeView\0222\n\007profile\030\007 \001(\0132\030.mo"
+    "derator_to_vr.ProfileR\007profile\022&\n\017viewer"
+    "_is_admin\030\010 \001(\010R\rviewerIsAdmin\022;\n\010activi"
+    "ty\030\t \001(\0132\037.moderator_to_vr.ActivityRepor"
+    "tR\010activity\"\327\006\n\031HomeDebateTopicRenderInf"
+    "o\022/\n\024debate_root_claim_id\030\001 \001(\005R\021debateR"
+    "ootClaimId\022\024\n\005topic\030\002 \001(\tR\005topic\022\035\n\ncrea"
+    "tor_id\030\003 \001(\005R\tcreatorId\022!\n\014is_challenge\030"
+    "\004 \001(\010R\013isChallenge\0222\n\025claim_its_challeng"
+    "ing\030\005 \001(\tR\023claimItsChallenging\022\033\n\troot_t"
+    "ext\030\006 \001(\tR\010rootText\022\037\n\013root_holder\030\007 \001(\t"
+    "R\nrootHolder\022\036\n\nunresolved\030\010 \001(\010R\nunreso"
+    "lved\022\035\n\nhinge_text\030\t \001(\tR\thingeText\022\037\n\013c"
+    "laim_count\030\n \001(\005R\nclaimCount\022!\n\014stance_c"
+    "ount\030\013 \001(\005R\013stanceCount\0220\n\024open_challeng"
+    "e_count\030\014 \001(\005R\022openChallengeCount\022\032\n\010inv"
+    "olved\030\r \003(\tR\010involved\022\"\n\rlast_moved_at\030\016"
+    " \001(\003R\013lastMovedAt\022!\n\014people_count\030\017 \001(\005R"
+    "\013peopleCount\0221\n\005owing\030\020 \003(\0132\033.moderator_"
+    "to_vr.OwingPartyR\005owing\022@\n\016owed_to_viewe"
+    "r\030\021 \003(\0132\032.moderator_to_vr.OwedReplyR\014owe"
+    "dToViewer\022(\n\020viewer_is_member\030\022 \001(\010R\016vie"
+    "werIsMember\022>\n\014recent_moves\030\023 \003(\0132\033.mode"
+    "rator_to_vr.RecentMoveR\013recentMoves\022!\n\014s"
+    "earch_match\030\024 \001(\010R\013searchMatch\022%\n\016matche"
+    "d_claims\030\025 \003(\tR\rmatchedClaims\"\312\001\n\017ClaimR"
+    "enderInfo\022\016\n\002id\030\001 \001(\005R\002id\022\032\n\010sentence\030\002 "
+    "\001(\tR\010sentence\022\035\n\ncreator_id\030\003 \001(\005R\tcreat"
+    "orId\022+\n\006status\030\004 \001(\0162\023.debate.ClaimStatu"
+    "sR\006status\022\?\n\ruser_statuses\030\005 \003(\0132\032.rende"
+    "ring_info.UserStatusR\014userStatuses\"U\n\nUs"
+    "erStatus\022\032\n\010username\030\001 \001(\tR\010username\022+\n\006"
+    "status\030\002 \001(\0162\023.debate.ClaimStatusR\006statu"
+    "s\"\241\001\n\016LinkRenderInfo\022\016\n\002id\030\001 \001(\005R\002id\022!\n\014"
+    "connect_from\030\002 \001(\005R\013connectFrom\022\035\n\nconne"
+    "ct_to\030\003 \001(\005R\tconnectTo\022\036\n\nconnection\030\004 \001"
+    "(\tR\nconnection\022\035\n\ncreator_id\030\005 \001(\005R\tcrea"
+    "torId\"\256\001\n\023ChallengeRenderInfo\022\016\n\002id\030\001 \001("
+    "\005R\002id\022\032\n\010sentence\030\002 \001(\tR\010sentence\022 \n\013des"
+    "cription\030\003 \001(\tR\013description\022\035\n\ncreator_i"
+    "d\030\004 \001(\005R\tcreatorId\022*\n\021challenge_link_id\030"
+    "\005 \001(\005R\017challengeLinkId\"\254\001\n\024ConnectingRen"
+    "derInfo\022\"\n\rfrom_claim_id\030\001 \001(\005R\013fromClai"
+    "mId\022\036\n\013to_claim_id\030\002 \001(\005R\ttoClaimId\022\036\n\nc"
+    "onnecting\030\003 \001(\010R\nconnecting\0220\n\024opened_co"
+    "nnect_modal\030\004 \001(\010R\022openedConnectModal\"\205\001"
+    "\n\025ChallengingRenderInfo\022\033\n\tclaim_ids\030\001 \003"
+    "(\005R\010claimIds\022\031\n\010link_ids\030\002 \003(\005R\007linkIds\022"
+    "4\n\026opened_challenge_modal\030\003 \001(\010R\024openedC"
+    "hallengeModal*\207\001\n\026FullDebateTreeLinkType"
+    "\022*\n&FULL_DEBATE_TREE_LINK_TYPE_UNSPECIFI"
+    "ED\020\000\022!\n\035FULL_DEBATE_TREE_PARENT_CHILD\020\001\022"
+    "\036\n\032FULL_DEBATE_TREE_CHALLENGE\020\002*J\n\tScope"
+    "Type\022\032\n\026SCOPE_TYPE_UNSPECIFIED\020\000\022\020\n\014SING"
+    "LE_CLAIM\020\001\022\017\n\013FULL_DEBATE\020\002*\317\001\n\020DebateAc"
+    "tionType\022\033\n\027ACTION_TYPE_UNSPECIFIED\020\000\022\021\n"
+    "\rVIEWING_CLAIM\020\001\022\026\n\022ADDING_CHILD_CLAIM\020\002"
+    "\022\025\n\021CONNECTING_CLAIMS\020\003\022\025\n\021CHALLENGING_C"
+    "LAIM\020\004\022\035\n\031EDITING_CLAIM_DESCRIPTION\020\005\022\021\n"
+    "\rEDITING_CLAIM\020\006\022\023\n\017REPORTING_CLAIM\020\007b\006p"
+    "roto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_rendering_5finfo_2eproto_deps[3] = {
@@ -1036,7 +1042,7 @@ static ::absl::once_flag descriptor_table_rendering_5finfo_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_rendering_5finfo_2eproto = {
     false,
     false,
-    5515,
+    5565,
     descriptor_table_protodef_rendering_5finfo_2eproto,
     "rendering_info.proto",
     &descriptor_table_rendering_5finfo_2eproto_once,
@@ -1852,6 +1858,8 @@ PROTOBUF_NDEBUG_INLINE FullDebateViewInfo::Impl_::Impl_(
         _conceded_relation_ids_cached_byte_size_{0},
         conceder_ids_{visibility, arena, from.conceder_ids_},
         _conceder_ids_cached_byte_size_{0},
+        concession_claim_ids_{visibility, arena, from.concession_claim_ids_},
+        _concession_claim_ids_cached_byte_size_{0},
         viewer_username_(arena, from.viewer_username_) {}
 
 FullDebateViewInfo::FullDebateViewInfo(
@@ -1868,10 +1876,10 @@ FullDebateViewInfo::FullDebateViewInfo(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   ::uint32_t cached_has_bits = _impl_._has_bits_[0];
-  _impl_.full_debate_tree_ = (CheckHasBit(cached_has_bits, 0x00000020U))
+  _impl_.full_debate_tree_ = (CheckHasBit(cached_has_bits, 0x00000040U))
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.full_debate_tree_)
                 : nullptr;
-  _impl_.per_user_statuses_ = (CheckHasBit(cached_has_bits, 0x00000040U))
+  _impl_.per_user_statuses_ = (CheckHasBit(cached_has_bits, 0x00000080U))
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.per_user_statuses_)
                 : nullptr;
   ::memcpy(reinterpret_cast<char*>(&_impl_) +
@@ -1895,6 +1903,8 @@ PROTOBUF_NDEBUG_INLINE FullDebateViewInfo::Impl_::Impl_(
         _conceded_relation_ids_cached_byte_size_{0},
         conceder_ids_{visibility, arena},
         _conceder_ids_cached_byte_size_{0},
+        concession_claim_ids_{visibility, arena},
+        _concession_claim_ids_cached_byte_size_{0},
         viewer_username_(arena) {}
 
 inline void FullDebateViewInfo::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
@@ -1946,6 +1956,10 @@ constexpr auto FullDebateViewInfo::InternalNewImpl_() {
           decltype(FullDebateViewInfo::_impl_.conceder_ids_)::
               InternalGetArenaOffset(
                   ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.concession_claim_ids_) +
+          decltype(FullDebateViewInfo::_impl_.concession_claim_ids_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
   });
   if (arena_bits.has_value()) {
     return ::google::protobuf::internal::MessageCreator::CopyInit(
@@ -1990,16 +2004,16 @@ FullDebateViewInfo::GetClassData() const {
   return FullDebateViewInfo_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 9, 3, 65, 2>
+const ::_pbi::TcParseTable<4, 10, 3, 65, 2>
 FullDebateViewInfo::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_._has_bits_),
     0, // no _extensions_
-    9, 120,  // max_field_number, fast_idx_mask
+    10, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294966784,  // skipmap
+    4294966272,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    9,  // num_field_entries
+    10,  // num_field_entries
     3,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     FullDebateViewInfo_class_data_.base(),
@@ -2011,12 +2025,12 @@ FullDebateViewInfo::_table_ = {
   }, {{
     {::_pbi::TcParser::MiniParse, {}},
     // int32 viewer_user_id = 1 [json_name = "viewerUserId"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateViewInfo, _impl_.viewer_user_id_), 7>(),
-     {8, 7, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateViewInfo, _impl_.viewer_user_id_), 8>(),
+     {8, 8, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_user_id_)}},
     // string viewer_username = 2 [json_name = "viewerUsername"];
     {::_pbi::TcParser::FastUS1,
-     {18, 4, 0,
+     {18, 5, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_username_)}},
     // repeated .rendering_info.Steps steps = 3 [json_name = "steps"];
     {::_pbi::TcParser::FastMtR1,
@@ -2024,15 +2038,15 @@ FullDebateViewInfo::_table_ = {
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.steps_)}},
     // .rendering_info.FullDebateTree full_debate_tree = 4 [json_name = "fullDebateTree"];
     {::_pbi::TcParser::FastMtS1,
-     {34, 5, 1,
+     {34, 6, 1,
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.full_debate_tree_)}},
     // .rendering_info.PerUserClaimStatuses per_user_statuses = 5 [json_name = "perUserStatuses"];
     {::_pbi::TcParser::FastMtS1,
-     {42, 6, 2,
+     {42, 7, 2,
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.per_user_statuses_)}},
     // int32 viewer_current_claim_id = 6 [json_name = "viewerCurrentClaimId"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateViewInfo, _impl_.viewer_current_claim_id_), 8>(),
-     {48, 8, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateViewInfo, _impl_.viewer_current_claim_id_), 9>(),
+     {48, 9, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_current_claim_id_)}},
     // repeated int32 viewer_held_claim_ids = 7 [json_name = "viewerHeldClaimIds"];
     {::_pbi::TcParser::FastV32P1,
@@ -2046,7 +2060,10 @@ FullDebateViewInfo::_table_ = {
     {::_pbi::TcParser::FastV32P1,
      {74, 3, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.conceder_ids_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // repeated int32 concession_claim_ids = 10 [json_name = "concessionClaimIds"];
+    {::_pbi::TcParser::FastV32P1,
+     {82, 4, 0,
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.concession_claim_ids_)}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
@@ -2056,23 +2073,25 @@ FullDebateViewInfo::_table_ = {
     65535, 65535
   }}, {{
     // int32 viewer_user_id = 1 [json_name = "viewerUserId"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_user_id_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_user_id_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // string viewer_username = 2 [json_name = "viewerUsername"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_username_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_username_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // repeated .rendering_info.Steps steps = 3 [json_name = "steps"];
     {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.steps_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
     // .rendering_info.FullDebateTree full_debate_tree = 4 [json_name = "fullDebateTree"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.full_debate_tree_), _Internal::kHasBitsOffset + 5, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.full_debate_tree_), _Internal::kHasBitsOffset + 6, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // .rendering_info.PerUserClaimStatuses per_user_statuses = 5 [json_name = "perUserStatuses"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.per_user_statuses_), _Internal::kHasBitsOffset + 6, 2, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.per_user_statuses_), _Internal::kHasBitsOffset + 7, 2, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // int32 viewer_current_claim_id = 6 [json_name = "viewerCurrentClaimId"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_current_claim_id_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_current_claim_id_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // repeated int32 viewer_held_claim_ids = 7 [json_name = "viewerHeldClaimIds"];
     {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_held_claim_ids_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
     // repeated int32 conceded_relation_ids = 8 [json_name = "concededRelationIds"];
     {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.conceded_relation_ids_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
     // repeated int32 conceder_ids = 9 [json_name = "concederIds"];
     {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.conceder_ids_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
+    // repeated int32 concession_claim_ids = 10 [json_name = "concessionClaimIds"];
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.concession_claim_ids_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::rendering_info::Steps>()},
@@ -2093,7 +2112,7 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000007fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
       _impl_.steps_.Clear();
     }
@@ -2106,20 +2125,26 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000008U)) {
       _impl_.conceder_ids_.Clear();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      _impl_.viewer_username_.ClearNonDefaultToEmpty();
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000010U)) {
+      _impl_.concession_claim_ids_.Clear();
     }
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      _impl_.viewer_username_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       ABSL_DCHECK(_impl_.full_debate_tree_ != nullptr);
       _impl_.full_debate_tree_->Clear();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       ABSL_DCHECK(_impl_.per_user_statuses_ != nullptr);
       _impl_.per_user_statuses_->Clear();
     }
   }
-  _impl_.viewer_user_id_ = 0;
-  _impl_.viewer_current_claim_id_ = 0;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
+    ::memset(&_impl_.viewer_user_id_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.viewer_current_claim_id_) -
+        reinterpret_cast<char*>(&_impl_.viewer_user_id_)) + sizeof(_impl_.viewer_current_claim_id_));
+  }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -2144,7 +2169,7 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
 
   cached_has_bits = this_._impl_._has_bits_[0];
   // int32 viewer_user_id = 1 [json_name = "viewerUserId"];
-  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
     if (this_._internal_viewer_user_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
@@ -2153,7 +2178,7 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
   }
 
   // string viewer_username = 2 [json_name = "viewerUsername"];
-  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
     if (!this_._internal_viewer_username().empty()) {
       const ::std::string& _s = this_._internal_viewer_username();
       ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -2176,21 +2201,21 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
   }
 
   // .rendering_info.FullDebateTree full_debate_tree = 4 [json_name = "fullDebateTree"];
-  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         4, *this_._impl_.full_debate_tree_, this_._impl_.full_debate_tree_->GetCachedSize(), target,
         stream);
   }
 
   // .rendering_info.PerUserClaimStatuses per_user_statuses = 5 [json_name = "perUserStatuses"];
-  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         5, *this_._impl_.per_user_statuses_, this_._impl_.per_user_statuses_->GetCachedSize(), target,
         stream);
   }
 
   // int32 viewer_current_claim_id = 6 [json_name = "viewerCurrentClaimId"];
-  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
     if (this_._internal_viewer_current_claim_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<6>(
@@ -2227,6 +2252,17 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
       if (byte_size > 0) {
         target = stream->WriteInt32Packed(
             9, this_._internal_conceder_ids(), byte_size, target);
+      }
+    }
+  }
+
+  // repeated int32 concession_claim_ids = 10 [json_name = "concessionClaimIds"];
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000010U)) {
+    {
+      int byte_size = this_._impl_._concession_claim_ids_cached_byte_size_.Get();
+      if (byte_size > 0) {
+        target = stream->WriteInt32Packed(
+            10, this_._internal_concession_claim_ids(), byte_size, target);
       }
     }
   }
@@ -2285,34 +2321,41 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
               this_._internal_conceder_ids(), 1,
               this_._impl_._conceder_ids_cached_byte_size_);
     }
+    // repeated int32 concession_claim_ids = 10 [json_name = "concessionClaimIds"];
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000010U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
+              this_._internal_concession_claim_ids(), 1,
+              this_._impl_._concession_claim_ids_cached_byte_size_);
+    }
     // string viewer_username = 2 [json_name = "viewerUsername"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (!this_._internal_viewer_username().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_viewer_username());
       }
     }
     // .rendering_info.FullDebateTree full_debate_tree = 4 [json_name = "fullDebateTree"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.full_debate_tree_);
     }
     // .rendering_info.PerUserClaimStatuses per_user_statuses = 5 [json_name = "perUserStatuses"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.per_user_statuses_);
     }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
     // int32 viewer_user_id = 1 [json_name = "viewerUserId"];
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (this_._internal_viewer_user_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_viewer_user_id());
       }
     }
-  }
-   {
     // int32 viewer_current_claim_id = 6 [json_name = "viewerCurrentClaimId"];
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       if (this_._internal_viewer_current_claim_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_viewer_current_claim_id());
@@ -2353,7 +2396,10 @@ void FullDebateViewInfo::MergeImpl(::google::protobuf::MessageLite& to_msg,
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000008U)) {
       _this->_internal_mutable_conceder_ids()->MergeFrom(from._internal_conceder_ids());
     }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000010U)) {
+      _this->_internal_mutable_concession_claim_ids()->MergeFrom(from._internal_concession_claim_ids());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (!from._internal_viewer_username().empty()) {
         _this->_internal_set_viewer_username(from._internal_viewer_username());
       } else {
@@ -2362,7 +2408,7 @@ void FullDebateViewInfo::MergeImpl(::google::protobuf::MessageLite& to_msg,
         }
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       ABSL_DCHECK(from._impl_.full_debate_tree_ != nullptr);
       if (_this->_impl_.full_debate_tree_ == nullptr) {
         _this->_impl_.full_debate_tree_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.full_debate_tree_);
@@ -2370,7 +2416,7 @@ void FullDebateViewInfo::MergeImpl(::google::protobuf::MessageLite& to_msg,
         _this->_impl_.full_debate_tree_->MergeFrom(*from._impl_.full_debate_tree_);
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       ABSL_DCHECK(from._impl_.per_user_statuses_ != nullptr);
       if (_this->_impl_.per_user_statuses_ == nullptr) {
         _this->_impl_.per_user_statuses_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.per_user_statuses_);
@@ -2378,15 +2424,17 @@ void FullDebateViewInfo::MergeImpl(::google::protobuf::MessageLite& to_msg,
         _this->_impl_.per_user_statuses_->MergeFrom(*from._impl_.per_user_statuses_);
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (from._internal_viewer_user_id() != 0) {
         _this->_impl_.viewer_user_id_ = from._impl_.viewer_user_id_;
       }
     }
-  }
-  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
-    if (from._internal_viewer_current_claim_id() != 0) {
-      _this->_impl_.viewer_current_claim_id_ = from._impl_.viewer_current_claim_id_;
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      if (from._internal_viewer_current_claim_id() != 0) {
+        _this->_impl_.viewer_current_claim_id_ = from._impl_.viewer_current_claim_id_;
+      }
     }
   }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
@@ -2412,6 +2460,7 @@ void FullDebateViewInfo::InternalSwap(FullDebateViewInfo* PROTOBUF_RESTRICT PROT
   _impl_.viewer_held_claim_ids_.InternalSwap(&other->_impl_.viewer_held_claim_ids_);
   _impl_.conceded_relation_ids_.InternalSwap(&other->_impl_.conceded_relation_ids_);
   _impl_.conceder_ids_.InternalSwap(&other->_impl_.conceder_ids_);
+  _impl_.concession_claim_ids_.InternalSwap(&other->_impl_.concession_claim_ids_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.viewer_username_, &other->_impl_.viewer_username_, arena);
   ::google::protobuf::internal::memswap<
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_current_claim_id_)

@@ -224,6 +224,12 @@ message ConcedeChallenge {
     // claim ("Dream", in 2021, giving up the run he had defended). Only the
     // user who entered that claim in that voice may concede for it.
     string voice = 3;
+    // What the conceder said in giving way, if anything: its words and
+    // source. When `claim` is set, a concession box is added under the
+    // challenge (in `voice`, when given) and the concession points at it;
+    // blank concedes without a box. Only the claim fields are read: voice
+    // comes from above, and the box always goes under the challenge.
+    AddChildClaim statement = 4;
 }
 
 message DeleteChallenge {
@@ -376,6 +382,9 @@ enum EventType {
     ACTIVITY_OPEN = 91;
     ACTIVITY_CLOSE = 92;
     ACTIVITY_FILTER = 93;
+    // The Concede button: opens the form for what the conceder says in
+    // giving way (optional). Its submit is CONCEDE_CHALLENGE.
+    OPEN_CONCEDE_CHALLENGE = 94;
     // Summaries and the AI challenger, replaced by the chat.
     reserved 54, 55, 56, 57, 59;
 

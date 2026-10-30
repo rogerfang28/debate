@@ -321,6 +321,7 @@ enum EventType : int {
   ACTIVITY_OPEN = 91,
   ACTIVITY_CLOSE = 92,
   ACTIVITY_FILTER = 93,
+  OPEN_CONCEDE_CHALLENGE = 94,
   EventType_INT_MIN_SENTINEL_DO_NOT_USE_ =
       ::std::numeric_limits<::int32_t>::min(),
   EventType_INT_MAX_SENTINEL_DO_NOT_USE_ =
@@ -331,11 +332,11 @@ extern const uint32_t EventType_internal_data_[];
 inline constexpr EventType EventType_MIN =
     static_cast<EventType>(0);
 inline constexpr EventType EventType_MAX =
-    static_cast<EventType>(93);
+    static_cast<EventType>(94);
 inline bool EventType_IsValid(int value) {
   return ::google::protobuf::internal::ValidateEnum(value, EventType_internal_data_);
 }
-inline constexpr int EventType_ARRAYSIZE = 93 + 1;
+inline constexpr int EventType_ARRAYSIZE = 94 + 1;
 const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL EventType_descriptor();
 template <typename T>
 const ::std::string& EventType_Name(T value) {
@@ -346,7 +347,7 @@ const ::std::string& EventType_Name(T value) {
 }
 template <>
 inline const ::std::string& EventType_Name(EventType value) {
-  return ::google::protobuf::internal::NameOfDenseEnum<EventType_descriptor, 0, 93>(
+  return ::google::protobuf::internal::NameOfDenseEnum<EventType_descriptor, 0, 94>(
       static_cast<int>(value));
 }
 inline bool EventType_Parse(
@@ -7044,225 +7045,6 @@ class ConnectFromClaim final : public ::google::protobuf::Message
 extern const ::google::protobuf::internal::ClassDataFull ConnectFromClaim_class_data_;
 // -------------------------------------------------------------------
 
-class ConcedeChallenge final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:debate_event.ConcedeChallenge) */ {
- public:
-  inline ConcedeChallenge() : ConcedeChallenge(nullptr) {}
-  ~ConcedeChallenge() PROTOBUF_FINAL;
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(ConcedeChallenge* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
-    SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(ConcedeChallenge));
-  }
-#endif
-
-  template <typename = void>
-  explicit PROTOBUF_CONSTEXPR ConcedeChallenge(::google::protobuf::internal::ConstantInitialized);
-
-  inline ConcedeChallenge(const ConcedeChallenge& from) : ConcedeChallenge(nullptr, from) {}
-  inline ConcedeChallenge(ConcedeChallenge&& from) noexcept
-      : ConcedeChallenge(nullptr, ::std::move(from)) {}
-  inline ConcedeChallenge& operator=(const ConcedeChallenge& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline ConcedeChallenge& operator=(ConcedeChallenge&& from) noexcept {
-    if (this == &from) return *this;
-    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
-  }
-  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
-  }
-
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
-    return GetDescriptor();
-  }
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  static const ConcedeChallenge& default_instance() {
-    return *reinterpret_cast<const ConcedeChallenge*>(
-        &_ConcedeChallenge_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages = 27;
-  friend void swap(ConcedeChallenge& a, ConcedeChallenge& b) { a.Swap(&b); }
-  inline void Swap(ConcedeChallenge* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(ConcedeChallenge* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetArena() == other->GetArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  ConcedeChallenge* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<ConcedeChallenge>(arena);
-  }
-  using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const ConcedeChallenge& from);
-  using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const ConcedeChallenge& from) { ConcedeChallenge::MergeImpl(*this, from); }
-
-  private:
-  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
-                        const ::google::protobuf::MessageLite& from_msg);
-
-  public:
-  bool IsInitialized() const {
-    return true;
-  }
-  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
-  #if defined(PROTOBUF_CUSTOM_VTABLE)
-  private:
-  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
-  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
-
-  public:
-  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-    return _InternalSerialize(*this, target, stream);
-  }
-  #else   // PROTOBUF_CUSTOM_VTABLE
-  ::size_t ByteSizeLong() const final;
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
-  #endif  // PROTOBUF_CUSTOM_VTABLE
-  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static void SharedDtor(MessageLite& self);
-  void InternalSwap(ConcedeChallenge* PROTOBUF_NONNULL other);
- private:
-  template <typename T>
-  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "debate_event.ConcedeChallenge"; }
-
-  explicit ConcedeChallenge(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  ConcedeChallenge(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ConcedeChallenge& from);
-  ConcedeChallenge(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ConcedeChallenge&& from) noexcept
-      : ConcedeChallenge(arena) {
-    *this = ::std::move(from);
-  }
-  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
-  static void* PROTOBUF_NONNULL PlacementNew_(
-      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static constexpr auto InternalNewImpl_();
-
- public:
-  static constexpr auto InternalGenerateClassData_();
-
-  ::google::protobuf::Metadata GetMetadata() const;
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-  enum : int {
-    kVoiceFieldNumber = 3,
-    kChallengeIdFieldNumber = 1,
-    kChallengeLinkIdFieldNumber = 2,
-  };
-  // string voice = 3 [json_name = "voice"];
-  void clear_voice() ;
-  const ::std::string& voice() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_voice(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_voice();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_voice();
-  void set_allocated_voice(::std::string* PROTOBUF_NULLABLE value);
-
-  private:
-  const ::std::string& _internal_voice() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_voice(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_voice();
-
-  public:
-  // int32 challenge_id = 1 [json_name = "challengeId"];
-  void clear_challenge_id() ;
-  ::int32_t challenge_id() const;
-  void set_challenge_id(::int32_t value);
-
-  private:
-  ::int32_t _internal_challenge_id() const;
-  void _internal_set_challenge_id(::int32_t value);
-
-  public:
-  // int32 challenge_link_id = 2 [json_name = "challengeLinkId"];
-  void clear_challenge_link_id() ;
-  ::int32_t challenge_link_id() const;
-  void set_challenge_link_id(::int32_t value);
-
-  private:
-  ::int32_t _internal_challenge_link_id() const;
-  void _internal_set_challenge_link_id(::int32_t value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:debate_event.ConcedeChallenge)
- private:
-  class _Internal;
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<2, 3,
-                                   0, 43,
-                                   2>
-      _table_;
-
-  friend class ::google::protobuf::MessageLite;
-  friend class ::google::protobuf::Arena;
-  template <typename T>
-  friend class ::google::protobuf::Arena::InternalHelper;
-  using InternalArenaConstructable_ = void;
-  using DestructorSkippable_ = void;
-  struct Impl_ {
-    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const ConcedeChallenge& from_msg);
-    ::google::protobuf::internal::HasBits<1> _has_bits_;
-    ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::internal::ArenaStringPtr voice_;
-    ::int32_t challenge_id_;
-    ::int32_t challenge_link_id_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_debate_5fevent_2eproto;
-};
-
-extern const ::google::protobuf::internal::ClassDataFull ConcedeChallenge_class_data_;
-// -------------------------------------------------------------------
-
 class AskChat final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:debate_event.AskChat) */ {
  public:
@@ -8636,6 +8418,242 @@ class MoveUserToTimestamp final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull MoveUserToTimestamp_class_data_;
+// -------------------------------------------------------------------
+
+class ConcedeChallenge final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:debate_event.ConcedeChallenge) */ {
+ public:
+  inline ConcedeChallenge() : ConcedeChallenge(nullptr) {}
+  ~ConcedeChallenge() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(ConcedeChallenge* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(ConcedeChallenge));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR ConcedeChallenge(::google::protobuf::internal::ConstantInitialized);
+
+  inline ConcedeChallenge(const ConcedeChallenge& from) : ConcedeChallenge(nullptr, from) {}
+  inline ConcedeChallenge(ConcedeChallenge&& from) noexcept
+      : ConcedeChallenge(nullptr, ::std::move(from)) {}
+  inline ConcedeChallenge& operator=(const ConcedeChallenge& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ConcedeChallenge& operator=(ConcedeChallenge&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ConcedeChallenge& default_instance() {
+    return *reinterpret_cast<const ConcedeChallenge*>(
+        &_ConcedeChallenge_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 27;
+  friend void swap(ConcedeChallenge& a, ConcedeChallenge& b) { a.Swap(&b); }
+  inline void Swap(ConcedeChallenge* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ConcedeChallenge* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ConcedeChallenge* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<ConcedeChallenge>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const ConcedeChallenge& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const ConcedeChallenge& from) { ConcedeChallenge::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(ConcedeChallenge* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "debate_event.ConcedeChallenge"; }
+
+  explicit ConcedeChallenge(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  ConcedeChallenge(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ConcedeChallenge& from);
+  ConcedeChallenge(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ConcedeChallenge&& from) noexcept
+      : ConcedeChallenge(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kVoiceFieldNumber = 3,
+    kStatementFieldNumber = 4,
+    kChallengeIdFieldNumber = 1,
+    kChallengeLinkIdFieldNumber = 2,
+  };
+  // string voice = 3 [json_name = "voice"];
+  void clear_voice() ;
+  const ::std::string& voice() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_voice(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_voice();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_voice();
+  void set_allocated_voice(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_voice() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_voice(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_voice();
+
+  public:
+  // .debate_event.AddChildClaim statement = 4 [json_name = "statement"];
+  bool has_statement() const;
+  void clear_statement() ;
+  const ::debate_event::AddChildClaim& statement() const;
+  [[nodiscard]] ::debate_event::AddChildClaim* PROTOBUF_NULLABLE release_statement();
+  ::debate_event::AddChildClaim* PROTOBUF_NONNULL mutable_statement();
+  void set_allocated_statement(::debate_event::AddChildClaim* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_statement(::debate_event::AddChildClaim* PROTOBUF_NULLABLE value);
+  ::debate_event::AddChildClaim* PROTOBUF_NULLABLE unsafe_arena_release_statement();
+
+  private:
+  const ::debate_event::AddChildClaim& _internal_statement() const;
+  ::debate_event::AddChildClaim* PROTOBUF_NONNULL _internal_mutable_statement();
+
+  public:
+  // int32 challenge_id = 1 [json_name = "challengeId"];
+  void clear_challenge_id() ;
+  ::int32_t challenge_id() const;
+  void set_challenge_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_challenge_id() const;
+  void _internal_set_challenge_id(::int32_t value);
+
+  public:
+  // int32 challenge_link_id = 2 [json_name = "challengeLinkId"];
+  void clear_challenge_link_id() ;
+  ::int32_t challenge_link_id() const;
+  void set_challenge_link_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_challenge_link_id() const;
+  void _internal_set_challenge_link_id(::int32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:debate_event.ConcedeChallenge)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<2, 4,
+                                   1, 43,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const ConcedeChallenge& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr voice_;
+    ::debate_event::AddChildClaim* PROTOBUF_NULLABLE statement_;
+    ::int32_t challenge_id_;
+    ::int32_t challenge_link_id_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_debate_5fevent_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull ConcedeChallenge_class_data_;
 // -------------------------------------------------------------------
 
 class DebateEvent final : public ::google::protobuf::Message
@@ -12687,7 +12705,7 @@ inline void ConcedeChallenge::clear_challenge_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.challenge_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000002U);
+                  0x00000004U);
 }
 inline ::int32_t ConcedeChallenge::challenge_id() const {
   // @@protoc_insertion_point(field_get:debate_event.ConcedeChallenge.challenge_id)
@@ -12695,7 +12713,7 @@ inline ::int32_t ConcedeChallenge::challenge_id() const {
 }
 inline void ConcedeChallenge::set_challenge_id(::int32_t value) {
   _internal_set_challenge_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   // @@protoc_insertion_point(field_set:debate_event.ConcedeChallenge.challenge_id)
 }
 inline ::int32_t ConcedeChallenge::_internal_challenge_id() const {
@@ -12712,7 +12730,7 @@ inline void ConcedeChallenge::clear_challenge_link_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.challenge_link_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000004U);
+                  0x00000008U);
 }
 inline ::int32_t ConcedeChallenge::challenge_link_id() const {
   // @@protoc_insertion_point(field_get:debate_event.ConcedeChallenge.challenge_link_id)
@@ -12720,7 +12738,7 @@ inline ::int32_t ConcedeChallenge::challenge_link_id() const {
 }
 inline void ConcedeChallenge::set_challenge_link_id(::int32_t value) {
   _internal_set_challenge_link_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   // @@protoc_insertion_point(field_set:debate_event.ConcedeChallenge.challenge_link_id)
 }
 inline ::int32_t ConcedeChallenge::_internal_challenge_link_id() const {
@@ -12795,6 +12813,105 @@ inline void ConcedeChallenge::set_allocated_voice(::std::string* PROTOBUF_NULLAB
     _impl_.voice_.Set("", GetArena());
   }
   // @@protoc_insertion_point(field_set_allocated:debate_event.ConcedeChallenge.voice)
+}
+
+// .debate_event.AddChildClaim statement = 4 [json_name = "statement"];
+inline bool ConcedeChallenge::has_statement() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.statement_ != nullptr);
+  return value;
+}
+inline void ConcedeChallenge::clear_statement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.statement_ != nullptr) _impl_.statement_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline const ::debate_event::AddChildClaim& ConcedeChallenge::_internal_statement() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::debate_event::AddChildClaim* p = _impl_.statement_;
+  return p != nullptr ? *p : reinterpret_cast<const ::debate_event::AddChildClaim&>(::debate_event::_AddChildClaim_default_instance_);
+}
+inline const ::debate_event::AddChildClaim& ConcedeChallenge::statement() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:debate_event.ConcedeChallenge.statement)
+  return _internal_statement();
+}
+inline void ConcedeChallenge::unsafe_arena_set_allocated_statement(
+    ::debate_event::AddChildClaim* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.statement_);
+  }
+  _impl_.statement_ = reinterpret_cast<::debate_event::AddChildClaim*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:debate_event.ConcedeChallenge.statement)
+}
+inline ::debate_event::AddChildClaim* PROTOBUF_NULLABLE ConcedeChallenge::release_statement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::debate_event::AddChildClaim* released = _impl_.statement_;
+  _impl_.statement_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::debate_event::AddChildClaim* PROTOBUF_NULLABLE ConcedeChallenge::unsafe_arena_release_statement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:debate_event.ConcedeChallenge.statement)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::debate_event::AddChildClaim* temp = _impl_.statement_;
+  _impl_.statement_ = nullptr;
+  return temp;
+}
+inline ::debate_event::AddChildClaim* PROTOBUF_NONNULL ConcedeChallenge::_internal_mutable_statement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.statement_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::debate_event::AddChildClaim>(GetArena());
+    _impl_.statement_ = reinterpret_cast<::debate_event::AddChildClaim*>(p);
+  }
+  return _impl_.statement_;
+}
+inline ::debate_event::AddChildClaim* PROTOBUF_NONNULL ConcedeChallenge::mutable_statement()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::debate_event::AddChildClaim* _msg = _internal_mutable_statement();
+  // @@protoc_insertion_point(field_mutable:debate_event.ConcedeChallenge.statement)
+  return _msg;
+}
+inline void ConcedeChallenge::set_allocated_statement(::debate_event::AddChildClaim* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.statement_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.statement_ = reinterpret_cast<::debate_event::AddChildClaim*>(value);
+  // @@protoc_insertion_point(field_set_allocated:debate_event.ConcedeChallenge.statement)
 }
 
 // -------------------------------------------------------------------

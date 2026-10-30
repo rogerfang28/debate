@@ -32,7 +32,9 @@ export type LinkKind =
   | "support"     // it supports this claim
   | "challenge"   // it challenges this claim
   | "undercut"    // it challenges an argument for this claim
-  | "undercutter"; // it challenges this argument (a pill is the focus)
+  | "undercutter" // it challenges this argument (a pill is the focus)
+  | "conceded"    // this claim concedes it (the challenge given way to)
+  | "concession"; // it concedes this challenge
 
 export interface Connection {
   id: string;
@@ -51,6 +53,11 @@ export interface Focus {
 }
 
 export const lineKey = (groupKey: string, end: string) => `${groupKey}|${end}`;
+
+// A concession's link to the challenge it gives way to wears this pill.
+export const CONCEDES_LABEL = "CONCEDES";
+const supportKind = (g: RelationGroup, up: boolean): LinkKind =>
+  g.label === CONCEDES_LABEL ? (up ? "conceded" : "concession") : up ? "parent" : "support";
 
 export function focusOf(selectedId: string | null, groups: RelationGroup[]): Focus | null {
   if (!selectedId) return null;
@@ -82,9 +89,9 @@ export function focusOf(selectedId: string | null, groups: RelationGroup[]): Foc
   const pill = groups.find((g) => g.key === selectedId);
   if (pill) {
     const challenge = isChallengeEdge(pill.type);
-    add(pill.targetId, challenge ? (pill.targetRelationKey ? "undercutOf" : "challenged") : "parent", pill.key, ["out"]);
+    add(pill.targetId, challenge ? (pill.targetRelationKey ? "undercutOf" : "challenged") : supportKind(pill, true), pill.key, ["out"]);
     for (const src of pill.sources) {
-      add(src.id, challenge ? "challenge" : "support", pill.key, [src.id]);
+      add(src.id, challenge ? "challenge" : supportKind(pill, false), pill.key, [src.id]);
     }
     for (const g of groups) {
       if (g.targetRelationKey !== pill.key) continue;
@@ -97,13 +104,13 @@ export function focusOf(selectedId: string | null, groups: RelationGroup[]): Foc
   for (const g of groups) {
     if (!g.sources.some((s) => s.id === selectedId) || g.targetId === selectedId) continue;
     const challenge = isChallengeEdge(g.type);
-    add(g.targetId, challenge ? (g.targetRelationKey ? "undercutOf" : "challenged") : "parent", g.key, [selectedId, "out"]);
+    add(g.targetId, challenge ? (g.targetRelationKey ? "undercutOf" : "challenged") : supportKind(g, true), g.key, [selectedId, "out"]);
   }
   for (const g of groups) {
     if (g.targetId !== selectedId) continue;
     const challenge = isChallengeEdge(g.type);
     for (const src of g.sources) {
-      add(src.id, challenge ? (g.targetRelationKey ? "undercut" : "challenge") : "support", g.key, [src.id, "out"]);
+      add(src.id, challenge ? (g.targetRelationKey ? "undercut" : "challenge") : supportKind(g, false), g.key, [src.id, "out"]);
     }
   }
   return { connections, connectedIds, litGroups, litLines, linesTo, claimsOn };
@@ -176,6 +183,8 @@ const KIND_LABEL: Record<LinkKind, string> = {
   challenge: "challenge",
   undercut: "challenges an argument for this",
   undercutter: "challenges this argument",
+  conceded: "the challenge this concedes",
+  concession: "concession",
 };
 
 export interface CardTarget {
@@ -245,7 +254,7 @@ function cardElement(host: HTMLElement, key: string, onPick: (id: string) => voi
 // The claim the selection hangs from (it supports it, challenges it, or
 // challenges an argument for it) is the one way back up the map, so its card
 // is marked: a "Parent" badge and an accent ring.
-const PARENT_KINDS = new Set<LinkKind>(["parent", "challenged", "undercutOf"]);
+const PARENT_KINDS = new Set<LinkKind>(["parent", "challenged", "undercutOf", "conceded"]);
 
 // The two things a card says, on two channels so they never compete: the
 // claim's STATUS is the dot (green true, red false, grey undetermined), and

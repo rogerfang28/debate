@@ -379,6 +379,13 @@ Plan ReadScenario(const std::string& text) {
             checkClaim(a.link_to_claim_id(), "link_to_claim_id");
             checkClaim(a.link_from_claim_id(), "link_from_claim_id");
             ++plan.concessions;
+            // Words make a concession box, a claim like any other.
+            if (!trim(a.claim_text()).empty()) {
+                if (!a.source_url().empty() && !isWebAddress(a.source_url())) {
+                    plan.errors.push_back(at + "source_url \"" + a.source_url() + "\" is not a web address.");
+                }
+                ++plan.claims;
+            }
         } else if (type == "ADD_CHILD_CLAIM" || type == "SUBMIT_CHALLENGE_CLAIM") {
             if (trim(a.claim_text()).empty()) plan.errors.push_back(at + "claim_text is empty.");
             for (const std::string& extra : a.extra_claim_texts()) {

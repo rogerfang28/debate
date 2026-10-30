@@ -1572,3 +1572,71 @@ TEST_F(HoldersAnswerTest, AJointChallengeAssertsEveryClaimNotJustTheFirst) {
             << "challenge claim " << std::get<1>(row);
     }
 }
+
+// A concession with words: the entrant of the reporter's claim concedes Paul's
+// challenge for the reporter, through the form. The words become a box under
+// the challenge, in the reporter's voice, and the CONCEDE move -- the
+// reporter's -- points at it.
+TEST_F(HoldersAnswerTest, ConcedingWithWordsAddsAConcessionBoxInTheVoice) {
+    const int debateId = createAndEnterDebate("The bridge should close");
+    const int root = currentClaimId();
+    auto said = baseEvent(debate_event::ADD_CHILD_CLAIM);
+    said.mutable_add_child_claim()->set_claim("The bridge is unsafe");
+    said.mutable_add_child_claim()->set_voice("the reporter");
+    send(said);
+    int reasonId = 0;
+    for (int id : dw().findChildrenIds(root)) reasonId = id;
+    ASSERT_GT(reasonId, 0);
+    goTo(aliceId_, "alice", reasonId);
+    auto start = baseEvent(debate_event::START_CHALLENGE_CLAIM);
+    send(start);
+    auto target = baseEvent(debate_event::ADD_CLAIM_TO_BE_CHALLENGED);
+    target.mutable_add_claim_to_be_challenged()->set_claim_id(reasonId);
+    send(target);
+    auto openChallenge = baseEvent(debate_event::OPEN_ADD_CHALLENGE);
+    send(openChallenge);
+    auto submit = baseEvent(debate_event::SUBMIT_CHALLENGE_CLAIM);
+    submit.mutable_submit_challenge_claim()->set_challenge_sentence("The bridge passed inspection");
+    submit.mutable_submit_challenge_claim()->set_voice("Paul");
+    send(submit);
+    const int paulsChallenge = currentClaimId();
+    ASSERT_NE(paulsChallenge, reasonId);
+
+    // Alice typed the reporter's claim in, so she concedes for the reporter.
+    std::string page = renderStepView(dw(), *db_, debateId, aliceId_, "alice", paulsChallenge);
+    ASSERT_NE(page.find("concedeChallengeButton_"), std::string::npos) << "the entrant concedes for the voice";
+    auto openConcede = baseEvent(debate_event::OPEN_CONCEDE_CHALLENGE);
+    send(openConcede);
+    page = renderStepView(dw(), *db_, debateId, aliceId_, "alice", paulsChallenge);
+    ASSERT_NE(page.find("submitConcedeButton_"), std::string::npos) << "the form is open";
+
+    const std::vector<int> before = dw().findChildrenIds(paulsChallenge);
+    auto concedeEvent = baseEvent(debate_event::CONCEDE_CHALLENGE);
+    concedeEvent.mutable_concede_challenge()->set_challenge_link_id(linkBetween(paulsChallenge, reasonId));
+    concedeEvent.mutable_concede_challenge()->mutable_statement()->set_claim("I was wrong: it passed in May.");
+    concedeEvent.mutable_concede_challenge()->mutable_statement()->set_source_url("https://example.org/correction");
+    send(concedeEvent);
+
+    int box = 0;
+    for (int id : dw().findChildrenIds(paulsChallenge)) {
+        if (std::find(before.begin(), before.end(), id) == before.end()) box = id;
+    }
+    ASSERT_GT(box, 0) << "a box under the challenge";
+    const int reporter = userNamed("the reporter");
+    const debate::Claim boxClaim = dw().getClaimById(box);
+    EXPECT_EQ(boxClaim.voice_id(), reporter);
+    EXPECT_EQ(boxClaim.sentence(), "I was wrong: it passed in May.");
+    ASSERT_EQ(boxClaim.sources_size(), 1);
+    EXPECT_EQ(boxClaim.sources(0).url(), "https://example.org/correction");
+
+    int concedes = 0;
+    for (const debate::Move& m : dw().getMovesForDebate(debateId)) {
+        if (m.type() != debate::CONCEDE) continue;
+        ++concedes;
+        EXPECT_EQ(m.actor_id(), reporter) << "the reporter's move";
+        EXPECT_NE(m.payload().find("\"concession_claim_id\":" + std::to_string(box)), std::string::npos) << m.payload();
+    }
+    EXPECT_EQ(concedes, 1);
+    page = renderStepView(dw(), *db_, debateId, aliceId_, "alice", box);
+    EXPECT_EQ(page.find("submitConcedeButton_"), std::string::npos) << "the form closed";
+}

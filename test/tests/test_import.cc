@@ -445,7 +445,9 @@ TEST_F(ImportFlowTest, ScenarioFileImportsAsTheAdmin) {
     // One claim per root, support and challenge step in the file, counted
     // rather than hard-coded so editing the case doesn't break the test.
     size_t expected = 0;
-    for (const char* step : {"CREATE_DEBATE\"", "ADD_CHILD_CLAIM\"", "SUBMIT_CHALLENGE_CLAIM\""}) {
+    for (const char* step : {"CREATE_DEBATE\"", "ADD_CHILD_CLAIM\"", "SUBMIT_CHALLENGE_CLAIM\"",
+                             // a concession with words adds its box
+                             "CONCEDE_CHALLENGE\"\n    claim_text:"}) {
         for (size_t at = dream.find(step); at != std::string::npos; at = dream.find(step, at + 1)) ++expected;
     }
     ASSERT_GT(expected, 0u);
@@ -464,6 +466,14 @@ TEST_F(ImportFlowTest, ScenarioFileImportsAsTheAdmin) {
     const std::vector<debate::Move> before = concedes();
     ASSERT_EQ(before.size(), 1u);
     EXPECT_EQ(before[0].actor_id(), dreamId);
+    // ...made with his words: a box under the moderators' challenge, in his voice.
+    const std::string boxKey = "\"concession_claim_id\":";
+    const size_t boxAt = before[0].payload().find(boxKey);
+    ASSERT_NE(boxAt, std::string::npos) << before[0].payload();
+    const debate::Claim box = moderator_->getDebateWrapper().getClaimById(
+        std::atoi(before[0].payload().c_str() + boxAt + boxKey.size()));
+    EXPECT_EQ(box.voice_id(), dreamId);
+    EXPECT_NE(box.sentence().find("disallowed mod"), std::string::npos) << box.sentence();
 
     // Someone who did not enter Dream's claim cannot concede for him.
     const std::string payload = before[0].payload();

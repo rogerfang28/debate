@@ -46,6 +46,8 @@ REP_R_AI = reddit("DreamWasTaken2", "1x6ahzn", "pgw7id0")      # 15 Oct, 13:16 U
 
 # (key, kind, anchor_key, voice, text, basis, url, excerpt, description)
 # kind: "root" | "support" (anchor = parent) | "challenge" (anchor = target)
+#     | "concession" (anchor = the challenge given way to; the claim given up
+#       is that challenge's target, and its voice must be the conceder's)
 # basis: one of backend/config/bases.pbtxt: EVIDENTIAL, AUTHORITY, DEFINITIONAL,
 # NORMATIVE, INFERENTIAL.
 #
@@ -61,6 +63,8 @@ def S(key, parent, voice, text, basis, url, excerpt, desc=""):
     N.append((key, "support", parent, voice, text, basis, url, excerpt, desc))
 def C(key, target, voice, text, basis, url, excerpt, desc=""):
     N.append((key, "challenge", target, voice, text, basis, url, excerpt, desc))
+def K(key, challenge, voice, text, basis, url, excerpt, desc=""):
+    N.append((key, "concession", challenge, voice, text, basis, url, excerpt, desc))
 
 AC = " (Quote from YouTube's auto-captions.)"
 
@@ -75,8 +79,8 @@ N.append(("root", "root", None, "Dream",
 
 # ---- 1. The 2020 speedrun, and was it an accident? (Dec 2020 - Oct 2026) --------
 # In order: Dream denies it, the moderators' evidence and the fight over the
-# odds, then his May 2021 concession (a CONCEDE move, below), and the
-# argument moves to whether he knew.
+# odds, then his May 2021 concession (a concession box: a CONCEDE move with
+# his words), and the argument moves to whether he knew.
 S("a1_clean", "root", "Dream",
   "He didn't cheat on his 2020 speedrun, so the moderators' statistics would turn out to be wrong.",
   "AUTHORITY", DEXERTO_DENY,
@@ -134,7 +138,7 @@ S("a1_parker", "a1_odds", "Matt Parker",
   "February 2021, Stand-up Maths. He found the odds about ten billion times less likely than any officially recognised result in any game, and deliberately said nothing about intent." + AC)
 # May 2021: Dream concedes the modified game, and the argument moves to whether
 # he knew.
-S("a1_admit", "a1", "Dream",
+K("a1_admit", "a1", "Dream",
   "A disallowed mod was in his game on about six streams, put there by a developer without his knowledge.",
   "EVIDENTIAL", PASTEBIN,
   "After considering this, I ended up finding out that I HAD actually been using a disallowed modification during ~6 of my live streams on Twitch.",
@@ -504,14 +508,6 @@ IMAGES = {
     "aimbot_msg": "https://i.redd.it/l3mgfgefxgyh1.jpeg",  # the 3 March 2026 message
 }
 
-# Concessions: (after_key, challenge_key, conceded_key). Right after the claim
-# `after_key` is entered, the voice of `conceded_key` concedes the challenge
-# `challenge_key` made against it -- a real CONCEDE move, so the claim reads as
-# given up by its own author, not just outvoted.
-CONCEDES = [
-    ("a1_admit", "a1", "a1_clean"),  # May 2021: the mods were right about the run
-]
-
 # ---- Emit ----------------------------------------------------------------------
 def esc(s):
     return s.replace("\\", "\\\\").replace('"', '\\"')
@@ -532,10 +528,11 @@ assert len(keys) == len(set(keys)), "duplicate keys"
 assert set(IMAGES) <= set(keys), set(IMAGES) - set(keys)
 valid_bases = {"", "EVIDENTIAL", "AUTHORITY", "DEFINITIONAL", "NORMATIVE", "INFERENTIAL"}
 by_key = {n[0]: n for n in N}
-for after, challenge, conceded in CONCEDES:
-    assert by_key[challenge][1] == "challenge" and by_key[challenge][2] == conceded, (challenge, conceded)
-    assert keys.index(after) > keys.index(challenge), ("concede after the challenge", after)
-concede_after = {after: (challenge, conceded) for after, challenge, conceded in CONCEDES}
+for n in N:
+    if n[1] == "concession":
+        challenge = by_key[n[2]]
+        assert challenge[1] == "challenge", ("a concession gives way to a challenge", n[0])
+        assert by_key[challenge[2]][3] == n[3], ("only the conceded claim's voice concedes", n[0])
 for n in N:
     assert n[5] in valid_bases, (n[0], n[5])
     assert n[2] is None or n[2] in keys[:keys.index(n[0])], ("anchor must come first", n[0], n[2])
@@ -561,7 +558,13 @@ for key, kind, anchor, voice, text, basis, url, excerpt, desc in N:
         continue
     target = ids[anchor]
     step(("event_type", "GO_TO_CLAIM"), ("claim_id", target))
-    if kind == "support":
+    if kind == "concession":
+        # The voice gives up the claim the challenge attacks, in its own words.
+        step(("event_type", "CONCEDE_CHALLENGE"), ("claim_text", text), ("claim_description", desc),
+             ("voice", voice), ("basis", basis), ("source_url", url), ("source_excerpt", excerpt),
+             ("source_image_url", IMAGES.get(key, "")),
+             ("link_to_claim_id", ids[by_key[anchor][2]]), ("link_from_claim_id", target))
+    elif kind == "support":
         step(("event_type", "ADD_CHILD_CLAIM"), ("claim_text", text), ("claim_description", desc),
              ("voice", voice), ("basis", basis), ("source_url", url), ("source_excerpt", excerpt),
              ("source_image_url", IMAGES.get(key, "")))
@@ -574,10 +577,6 @@ for key, kind, anchor, voice, text, basis, url, excerpt, desc in N:
              ("source_image_url", IMAGES.get(key, "")))
     ids[key] = next_id
     next_id += 1
-    if key in concede_after:
-        challenge, conceded = concede_after[key]
-        step(("event_type", "CONCEDE_CHALLENGE"), ("voice", by_key[conceded][3]),
-             ("link_to_claim_id", ids[conceded]), ("link_from_claim_id", ids[challenge]))
 
 total = next_id - 1
 lines.append("steps {")
