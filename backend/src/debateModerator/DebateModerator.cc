@@ -363,6 +363,31 @@ void DebateModerator::apply(debate_event::DebateEvent& event) {
         event.set_type(debate_event::NONE);
     }
 
+    // A concession made for a voice -- Dream giving up a claim the reader
+    // entered in his name -- is the voice's move, not the reader's. Only the
+    // reader who typed the conceded claim may make it, and only for the voice
+    // that claim names, so no one concedes for an account that speaks for
+    // itself. Anything else is refused rather than conceded as the reader.
+    int concederId = 0;
+    if (event.type() == debate_event::CONCEDE_CHALLENGE && !event.concede_challenge().voice().empty()) {
+        const std::string& raw = event.concede_challenge().voice();
+        const size_t first = raw.find_first_not_of(" \t\r\n");
+        const size_t last = raw.find_last_not_of(" \t\r\n");
+        const int voiceId = first == std::string::npos
+            ? -1 : dbWrapper.users.getUserId(raw.substr(first, last - first + 1));
+        const debate::Relationship::Link link =
+            debateWrapper.getLinkById(event.concede_challenge().challenge_link_id()).link();
+        const debate::Claim target = link.link_type() == debate::LinkType::CHALLENGE
+            ? debateWrapper.getClaimById(link.connect_to()) : debate::Claim();
+        if (voiceId > 0 && target.id() > 0 && target.voice_id() == voiceId && target.creator_id() == user_id) {
+            concederId = voiceId;
+        } else {
+            Log::warn("[DebateModerator] Concession for voice '" + raw + "' refused from user " +
+                      std::to_string(user_id) + ": the conceded claim is not one they entered in that voice.");
+            event.set_type(debate_event::NONE);
+        }
+    }
+
     // Implicit membership: anyone signed in may enter any debate, and their
     // first contribution makes them a member. Members' claims and stances
     // are what a debate's collection is built from, so this comes before
@@ -387,6 +412,7 @@ void DebateModerator::apply(debate_event::DebateEvent& event) {
     // event-to-move mapping lives in MoveLogger; nothing here or in any handler
     // knows what a move is.
     MoveLogger::PreState movePre = MoveLogger::capture(event, user_id, debateWrapper);
+    movePre.concederId = concederId;
 
     handleDebateEvent(user_id, event);
     if (!leavesDebatesUnchanged(event.type())) {

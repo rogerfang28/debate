@@ -368,6 +368,25 @@ static ui::Component BuildSelectedClaimPanel(
         ComponentGenerator::addChild(&panel, BuildPeopleField("selectedClaim", "Creator", "Created by:",
                                                               {person(claim.creator_id())}));
     }
+    // Concessions touching this claim: given up by its author, or a challenge
+    // its target's author gave way to. A move, not a status -- it says what
+    // someone did, the same for every reader.
+    for (int i = 0; i < fullDebateInfo.conceded_relation_ids_size() && i < fullDebateInfo.conceder_ids_size(); ++i) {
+        auto relIt = collectionProto.links_by_id().find(fullDebateInfo.conceded_relation_ids(i));
+        if (relIt == collectionProto.links_by_id().end()) continue;
+        const debate::Relationship& rel = relIt->second;
+        const int conceded = rel.to_case() == debate::Relationship::kToClaimId ? rel.to_claim_id() : 0;
+        const bool isChallenge =
+            std::find(rel.from_claim_ids().begin(), rel.from_claim_ids().end(), claimId) != rel.from_claim_ids().end();
+        if (conceded <= 0 || (conceded != claimId && !isChallenge)) continue;
+        const std::string who = person(fullDebateInfo.conceder_ids(i)).first;
+        std::string challengers;
+        for (int from : rel.from_claim_ids()) challengers += (challengers.empty() ? "#" : ", #") + std::to_string(from);
+        addField("Conceded" + std::to_string(i), "Conceded:",
+                 isChallenge ? who + " accepted this challenge and gave up #" + std::to_string(conceded) + "."
+                             : who + " gave this up, accepting the challenge " + challengers + ".",
+                 false, std::string(), "var(--warn)");
+    }
     addField(
         "Description",
         "Description:",

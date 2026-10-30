@@ -220,6 +220,10 @@ message GoToChallenge {
 message ConcedeChallenge {
     int32 challenge_id = 1;
     int32 challenge_link_id = 2;
+    // WHO concedes, when not the acting user: the voice of the conceded
+    // claim ("Dream", in 2021, giving up the run he had defended). Only the
+    // user who entered that claim in that voice may concede for it.
+    string voice = 3;
 }
 
 message DeleteChallenge {

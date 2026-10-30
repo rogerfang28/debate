@@ -401,6 +401,24 @@ private:
                 }
                 break;
             case debate_event::CONCEDE_CHALLENGE:
+                // A voice's concession names the challenge by its ends: the
+                // challenge (link_from_claim_id) and the claim it attacks
+                // (link_to_claim_id). The voice is who gives that claim up.
+                if (!action.voice().empty()) {
+                    const int challenger = RealClaimId(action.link_from_claim_id());
+                    const int challenged = RealClaimId(action.link_to_claim_id());
+                    int linkId = 0;
+                    for (const auto& l : moderator_.getDebateWrapper().getLinksForDebate(debate_id_)) {
+                        if (std::get<5>(l) == static_cast<int>(debate::LinkType::CHALLENGE) &&
+                            std::get<1>(l) == challenger && std::get<2>(l) == challenged) {
+                            linkId = std::get<0>(l);
+                            break;
+                        }
+                    }
+                    event.mutable_concede_challenge()->set_challenge_link_id(linkId);
+                    event.mutable_concede_challenge()->set_voice(action.voice());
+                    break;
+                }
                 event.mutable_concede_challenge()->set_challenge_link_id(
                     resolveChallengeLinkIdForUser(moderator_.getDebateWrapper(), debate_id_, user_id));
                 break;
@@ -460,7 +478,8 @@ private:
                 std::cout << std::endl;
                 break;
             case debate_event::CONCEDE_CHALLENGE:
-                std::cout << "  conceded challenge" << std::endl;
+                std::cout << "  conceded challenge"
+                          << (action.voice().empty() ? std::string() : " (by " + action.voice() + ")") << std::endl;
                 break;
             default:
                 break;

@@ -2474,6 +2474,36 @@ ui::Component FullDebatePageGenerator::GenerateMapSection(const rendering_info::
         }
     }
 
+    // Claims given up by their author, for the node's "conceded" tag: a JSON
+    // object of claim id -> who conceded it. One per claim; the first wins.
+    {
+        std::map<int, int> claimOfRelation;
+        for (const auto& link : tree.links()) {
+            if (link.link_type() == rendering_info::FULL_DEBATE_TREE_CHALLENGE) {
+                claimOfRelation[link.link_id()] = link.to_claim_id();
+            }
+        }
+        std::map<int, std::string> concededBy;
+        for (int i = 0; i < fullDebateInfo.conceded_relation_ids_size() && i < fullDebateInfo.conceder_ids_size(); ++i) {
+            auto it = claimOfRelation.find(fullDebateInfo.conceded_relation_ids(i));
+            if (it == claimOfRelation.end() || nodeById.count(it->second) == 0 || concededBy.count(it->second)) continue;
+            const std::string name = userDb != nullptr ? userDb->getUsername(fullDebateInfo.conceder_ids(i)) : "";
+            concededBy[it->second] = name.empty() ? "its author" : name;
+        }
+        if (!concededBy.empty()) {
+            std::string json = "{";
+            for (const auto& [claimId, name] : concededBy) {
+                std::string escaped;
+                for (char ch : name) {
+                    if (ch == '"' || ch == '\\') escaped += '\\';
+                    if (static_cast<unsigned char>(ch) >= 0x20) escaped += ch;
+                }
+                json += (json.size() > 1 ? "," : "") + ("\"" + std::to_string(claimId) + "\":\"" + escaped + "\"");
+            }
+            ComponentGenerator::addAttribute(&graphComp, "data-conceded", json + "}");
+        }
+    }
+
     // The graph edges below are assembled from BFS adjacency, which has lost
     // which stored relation produced each one. Recover both the basis and the
     // relation id by keying the tree's link list on its endpoints -- the same

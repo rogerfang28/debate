@@ -451,6 +451,33 @@ TEST_F(ImportFlowTest, ScenarioFileImportsAsTheAdmin) {
     ASSERT_GT(expected, 0u);
     EXPECT_EQ(moderator_->getDebateWrapper().getStatementsForDebate(ids[0]).size(), expected);
     EXPECT_EQ(moderator_->getUserId("guest"), -1) << "guest was aliased to the admin";
+
+    // His May 2021 concession is Dream's move, not the importer's.
+    const int dreamId = moderator_->getUserId("Dream");
+    auto concedes = [&]() {
+        std::vector<debate::Move> out;
+        for (const debate::Move& m : moderator_->getDebateWrapper().getMovesForDebate(ids[0])) {
+            if (m.type() == debate::CONCEDE) out.push_back(m);
+        }
+        return out;
+    };
+    const std::vector<debate::Move> before = concedes();
+    ASSERT_EQ(before.size(), 1u);
+    EXPECT_EQ(before[0].actor_id(), dreamId);
+
+    // Someone who did not enter Dream's claim cannot concede for him.
+    const std::string payload = before[0].payload();
+    const size_t at = payload.find("\"challenge_relation_id\":");
+    ASSERT_NE(at, std::string::npos);
+    const int relationId = std::atoi(payload.c_str() + at + std::string("\"challenge_relation_id\":").size());
+    debate_event::DebateEvent enter = as(bob_, debate_event::ENTER_DEBATE);
+    enter.mutable_enter_debate()->set_debate_id(ids[0]);
+    send(enter);
+    debate_event::DebateEvent forged = as(bob_, debate_event::CONCEDE_CHALLENGE);
+    forged.mutable_concede_challenge()->set_challenge_link_id(relationId);
+    forged.mutable_concede_challenge()->set_voice("Dream");
+    send(forged);
+    EXPECT_EQ(concedes().size(), 1u) << "bob conceded in Dream's name";
 }
 
 TEST(DebateImportTest, TheDocumentedExampleReads) {

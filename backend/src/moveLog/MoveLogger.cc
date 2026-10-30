@@ -344,7 +344,8 @@ void logForEvent(const debate_event::DebateEvent& event,
                     conceded.to_case() == debate::Relationship::kToRelationId
                         ? ",\"to_relation_id\":" + std::to_string(conceded.to_relation_id())
                         : std::string();
-                append(databaseWrapper, pre.debateId, user_id, "CONCEDE", true, pre.challengedClaimId,
+                const int conceder = pre.concederId > 0 ? pre.concederId : user_id;
+                append(databaseWrapper, pre.debateId, conceder, "CONCEDE", true, pre.challengedClaimId,
                        "{\"challenge_relation_id\":" + std::to_string(pre.challengeRelationId) +
                        ",\"challenging_claim_id\":" + std::to_string(pre.challengingClaimId) +
                        undercut + "}");

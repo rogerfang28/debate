@@ -32,6 +32,7 @@ DREAM_LOGS = "https://www.youtube.com/shorts/iSwIiTNVvWo"
 MASTERWYATT = "https://www.youtube.com/watch?v=Q934KcLk9gM"
 MANGO = "https://www.youtube.com/watch?v=2lkxXfMFu2Y"
 ELIOTEX = "https://www.youtube.com/watch?v=VVFywSmvUL4"
+DEXERTO_DENY = "https://www.dexerto.com/entertainment/minecraft-youtuber-dream-disputes-cheating-claims-as-backlash-continues-1479658/"
 
 def reddit(sub, thread, comment=""):
     return f"https://www.reddit.com/r/{sub}/comments/{thread}/" + (f"comment/{comment}/" if comment else "")
@@ -69,14 +70,23 @@ N.append(("root", "root", None, "Dream",
     "", "https://www.youtube.com/watch?v=18jB0zQysgg",
     "I did unintentionally cheat on a speedrun that I officially submitted to the leaderboards in 2020 and the speedrun mods were completely in the right for taking it down",
     "Dream's position, pieced together from his own words: 'The Truth' (December 2023), where he called the speedrun cheat unintentional and said it had nothing to do with his Manhunt videos, and his 2026 denials on Reddit and YouTube, quoted in the branches below. "
-    "Each branch is one allegation against it, told in order: the accusation, Dream's answer, and the replies." + AC))
+    "Each branch is one allegation against it, told in order: the accusation, Dream's answer, and the replies. "
+    "The speedrun thread starts from his 2020 denial, which he conceded in May 2021." + AC))
 
 # ---- 1. The 2020 speedrun, and was it an accident? (Dec 2020 - Oct 2026) --------
-C("a1", "root", "Speedrun mods",
+# In order: Dream denies it, the moderators' evidence and the fight over the
+# odds, then his May 2021 concession (a CONCEDE move, below), and the
+# argument moves to whether he knew.
+S("a1_clean", "root", "Dream",
+  "He didn't cheat on his 2020 speedrun, so the moderators' statistics would turn out to be wrong.",
+  "AUTHORITY", DEXERTO_DENY,
+  "As I didn't cheat, I know that there's going to be a way to disprove the statistics",
+  "12 December 2020, on Reddit, as quoted by Dexerto: his answer the day after the moderators rejected his Minecraft 1.16 run. He conceded in May 2021.")
+C("a1", "a1_clean", "Speedrun mods",
   "Dream's 2020 speedruns ran on a modified game: ender pearls dropped about three times as often as the game allows.",
   "EVIDENTIAL", MOD_REPORT,
   "The only sensible conclusion that can be drawn after this analysis is that Dream's game was modified in order to manipulate the pearl barter and rod drop rates.",
-  "December 2020. The volunteer moderators of Minecraft speedrunning on speedrun.com, in a published report. They removed his Minecraft 1.16 run.")
+  "11 December 2020. The volunteer moderators of Minecraft speedrunning on speedrun.com, in a published report. They removed his Minecraft 1.16 run, and Dream's denial came the next day.")
 S("a1_counts", "a1", "Speedrun mods",
   "On six streams, 42 of 262 trades gave ender pearls and 211 of 305 blazes gave rods, against normal rates of about 5% and 50%.",
   "EVIDENTIAL", MOD_REPORT,
@@ -128,7 +138,7 @@ S("a1_admit", "a1", "Dream",
   "A disallowed mod was in his game on about six streams, put there by a developer without his knowledge.",
   "EVIDENTIAL", PASTEBIN,
   "After considering this, I ended up finding out that I HAD actually been using a disallowed modification during ~6 of my live streams on Twitch.",
-  "May 2021, after five months of denial. He said the developer had copied the boosted drop rates from his challenge-video servers into a mod he used while streaming, and that the moderators were 'mostly right'. The moderators told Vice the run's validity was 'no longer under contention'.")
+  "May 2021, after five months of denial: Dream concedes the moderators' challenge. He said the developer had copied the boosted drop rates from his challenge-video servers into a mod he used while streaming, and that the moderators were 'mostly right'. The moderators told Vice the run's validity was 'no longer under contention'.")
 S("intent_karl21", "a1_admit", "Karl Jobst",
   "After interviews, chat logs and the developer's own account, Dream most likely didn't know.",
   "AUTHORITY", "https://www.youtube.com/watch?v=G3Yzk-3SZfs",
@@ -494,6 +504,14 @@ IMAGES = {
     "aimbot_msg": "https://i.redd.it/l3mgfgefxgyh1.jpeg",  # the 3 March 2026 message
 }
 
+# Concessions: (after_key, challenge_key, conceded_key). Right after the claim
+# `after_key` is entered, the voice of `conceded_key` concedes the challenge
+# `challenge_key` made against it -- a real CONCEDE move, so the claim reads as
+# given up by its own author, not just outvoted.
+CONCEDES = [
+    ("a1_admit", "a1", "a1_clean"),  # May 2021: the mods were right about the run
+]
+
 # ---- Emit ----------------------------------------------------------------------
 def esc(s):
     return s.replace("\\", "\\\\").replace('"', '\\"')
@@ -513,6 +531,11 @@ keys = [n[0] for n in N]
 assert len(keys) == len(set(keys)), "duplicate keys"
 assert set(IMAGES) <= set(keys), set(IMAGES) - set(keys)
 valid_bases = {"", "EVIDENTIAL", "AUTHORITY", "DEFINITIONAL", "NORMATIVE", "INFERENTIAL"}
+by_key = {n[0]: n for n in N}
+for after, challenge, conceded in CONCEDES:
+    assert by_key[challenge][1] == "challenge" and by_key[challenge][2] == conceded, (challenge, conceded)
+    assert keys.index(after) > keys.index(challenge), ("concede after the challenge", after)
+concede_after = {after: (challenge, conceded) for after, challenge, conceded in CONCEDES}
 for n in N:
     assert n[5] in valid_bases, (n[0], n[5])
     assert n[2] is None or n[2] in keys[:keys.index(n[0])], ("anchor must come first", n[0], n[2])
@@ -551,6 +574,10 @@ for key, kind, anchor, voice, text, basis, url, excerpt, desc in N:
              ("source_image_url", IMAGES.get(key, "")))
     ids[key] = next_id
     next_id += 1
+    if key in concede_after:
+        challenge, conceded = concede_after[key]
+        step(("event_type", "CONCEDE_CHALLENGE"), ("voice", by_key[conceded][3]),
+             ("link_to_claim_id", ids[conceded]), ("link_from_claim_id", ids[challenge]))
 
 total = next_id - 1
 lines.append("steps {")

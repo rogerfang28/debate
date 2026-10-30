@@ -48,6 +48,25 @@ steps {
 steps {
   action {
     username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "He didn't cheat on his 2020 speedrun, so the moderators' statistics would turn out to be wrong."
+    claim_description: "12 December 2020, on Reddit, as quoted by Dexerto: his answer the day after the moderators rejected his Minecraft 1.16 run. He conceded in May 2021."
+    voice: "Dream"
+    basis: "AUTHORITY"
+    source_url: "https://www.dexerto.com/entertainment/minecraft-youtuber-dream-disputes-cheating-claims-as-backlash-continues-1479658/"
+    source_excerpt: "As I didn't cheat, I know that there's going to be a way to disprove the statistics"
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 2
+  }
+}
+steps {
+  action {
+    username: "guest"
     event_type: "START_CHALLENGE_CLAIM"
   }
 }
@@ -55,7 +74,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 1
+    claim_id: 2
   }
 }
 steps {
@@ -69,7 +88,7 @@ steps {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
     claim_text: "Dream's 2020 speedruns ran on a modified game: ender pearls dropped about three times as often as the game allows."
-    challenge_description: "December 2020. The volunteer moderators of Minecraft speedrunning on speedrun.com, in a published report. They removed his Minecraft 1.16 run."
+    challenge_description: "11 December 2020. The volunteer moderators of Minecraft speedrunning on speedrun.com, in a published report. They removed his Minecraft 1.16 run, and Dream's denial came the next day."
     voice: "Speedrun mods"
     basis: "EVIDENTIAL"
     source_url: "https://mcspeedrun.com/dream.pdf"
@@ -80,7 +99,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 2
+    claim_id: 3
   }
 }
 steps {
@@ -99,7 +118,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 2
+    claim_id: 3
   }
 }
 steps {
@@ -118,7 +137,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 4
+    claim_id: 5
   }
 }
 steps {
@@ -131,7 +150,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 4
+    claim_id: 5
   }
 }
 steps {
@@ -156,7 +175,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 5
+    claim_id: 6
   }
 }
 steps {
@@ -169,7 +188,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 5
+    claim_id: 6
   }
 }
 steps {
@@ -194,7 +213,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 4
+    claim_id: 5
   }
 }
 steps {
@@ -207,7 +226,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 4
+    claim_id: 5
   }
 }
 steps {
@@ -232,7 +251,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 7
+    claim_id: 8
   }
 }
 steps {
@@ -245,7 +264,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 7
+    claim_id: 8
   }
 }
 steps {
@@ -270,7 +289,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 8
+    claim_id: 9
   }
 }
 steps {
@@ -289,7 +308,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 7
+    claim_id: 8
   }
 }
 steps {
@@ -302,7 +321,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 7
+    claim_id: 8
   }
 }
 steps {
@@ -327,7 +346,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 4
+    claim_id: 5
   }
 }
 steps {
@@ -346,7 +365,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 2
+    claim_id: 3
   }
 }
 steps {
@@ -354,7 +373,7 @@ steps {
     username: "guest"
     event_type: "ADD_CHILD_CLAIM"
     claim_text: "A disallowed mod was in his game on about six streams, put there by a developer without his knowledge."
-    claim_description: "May 2021, after five months of denial. He said the developer had copied the boosted drop rates from his challenge-video servers into a mod he used while streaming, and that the moderators were 'mostly right'. The moderators told Vice the run's validity was 'no longer under contention'."
+    claim_description: "May 2021, after five months of denial: Dream concedes the moderators' challenge. He said the developer had copied the boosted drop rates from his challenge-video servers into a mod he used while streaming, and that the moderators were 'mostly right'. The moderators told Vice the run's validity was 'no longer under contention'."
     voice: "Dream"
     basis: "EVIDENTIAL"
     source_url: "https://web.archive.org/web/20210530135206/https://pastebin.com/raw/7nfjLwi3"
@@ -364,8 +383,17 @@ steps {
 steps {
   action {
     username: "guest"
+    event_type: "CONCEDE_CHALLENGE"
+    voice: "Dream"
+    link_to_claim_id: 2
+    link_from_claim_id: 3
+  }
+}
+steps {
+  action {
+    username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 12
+    claim_id: 13
   }
 }
 steps {
@@ -384,7 +412,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 12
+    claim_id: 13
   }
 }
 steps {
@@ -397,7 +425,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 12
+    claim_id: 13
   }
 }
 steps {
@@ -422,7 +450,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 13
+    claim_id: 14
   }
 }
 steps {
@@ -435,7 +463,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 13
+    claim_id: 14
   }
 }
 steps {
@@ -498,7 +526,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 16
+    claim_id: 17
   }
 }
 steps {
@@ -511,7 +539,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 16
+    claim_id: 17
   }
 }
 steps {
@@ -536,7 +564,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 17
+    claim_id: 18
   }
 }
 steps {
@@ -555,7 +583,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 16
+    claim_id: 17
   }
 }
 steps {
@@ -568,7 +596,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 16
+    claim_id: 17
   }
 }
 steps {
@@ -593,7 +621,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 16
+    claim_id: 17
   }
 }
 steps {
@@ -612,7 +640,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 17
+    claim_id: 18
   }
 }
 steps {
@@ -625,7 +653,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 17
+    claim_id: 18
   }
 }
 steps {
@@ -650,7 +678,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 17
+    claim_id: 18
   }
 }
 steps {
@@ -663,7 +691,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 17
+    claim_id: 18
   }
 }
 steps {
@@ -726,7 +754,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 23
+    claim_id: 24
   }
 }
 steps {
@@ -745,7 +773,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 23
+    claim_id: 24
   }
 }
 steps {
@@ -764,7 +792,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 25
+    claim_id: 26
   }
 }
 steps {
@@ -777,7 +805,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 25
+    claim_id: 26
   }
 }
 steps {
@@ -802,7 +830,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 25
+    claim_id: 26
   }
 }
 steps {
@@ -815,7 +843,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 25
+    claim_id: 26
   }
 }
 steps {
@@ -840,7 +868,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 27
+    claim_id: 28
   }
 }
 steps {
@@ -853,7 +881,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 27
+    claim_id: 28
   }
 }
 steps {
@@ -878,7 +906,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 28
+    claim_id: 29
   }
 }
 steps {
@@ -891,7 +919,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 28
+    claim_id: 29
   }
 }
 steps {
@@ -916,7 +944,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 23
+    claim_id: 24
   }
 }
 steps {
@@ -929,7 +957,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 23
+    claim_id: 24
   }
 }
 steps {
@@ -954,7 +982,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 30
+    claim_id: 31
   }
 }
 steps {
@@ -1011,7 +1039,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 32
+    claim_id: 33
   }
 }
 steps {
@@ -1030,7 +1058,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 33
+    claim_id: 34
   }
 }
 steps {
@@ -1043,7 +1071,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 33
+    claim_id: 34
   }
 }
 steps {
@@ -1068,7 +1096,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 32
+    claim_id: 33
   }
 }
 steps {
@@ -1087,7 +1115,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 32
+    claim_id: 33
   }
 }
 steps {
@@ -1106,7 +1134,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 32
+    claim_id: 33
   }
 }
 steps {
@@ -1163,7 +1191,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 39
   }
 }
 steps {
@@ -1182,7 +1210,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 39
+    claim_id: 40
   }
 }
 steps {
@@ -1201,7 +1229,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 39
+    claim_id: 40
   }
 }
 steps {
@@ -1214,7 +1242,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 39
+    claim_id: 40
   }
 }
 steps {
@@ -1239,7 +1267,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 41
+    claim_id: 42
   }
 }
 steps {
@@ -1252,7 +1280,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 41
+    claim_id: 42
   }
 }
 steps {
@@ -1277,7 +1305,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 42
+    claim_id: 43
   }
 }
 steps {
@@ -1290,7 +1318,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 42
+    claim_id: 43
   }
 }
 steps {
@@ -1315,7 +1343,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 40
+    claim_id: 41
   }
 }
 steps {
@@ -1328,7 +1356,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 40
+    claim_id: 41
   }
 }
 steps {
@@ -1353,7 +1381,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 39
   }
 }
 steps {
@@ -1372,7 +1400,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 39
   }
 }
 steps {
@@ -1391,7 +1419,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 39
   }
 }
 steps {
@@ -1410,7 +1438,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 47
+    claim_id: 48
   }
 }
 steps {
@@ -1423,7 +1451,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 47
+    claim_id: 48
   }
 }
 steps {
@@ -1448,7 +1476,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 47
+    claim_id: 48
   }
 }
 steps {
@@ -1461,7 +1489,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 47
+    claim_id: 48
   }
 }
 steps {
@@ -1486,7 +1514,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 47
+    claim_id: 48
   }
 }
 steps {
@@ -1505,7 +1533,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 50
+    claim_id: 51
   }
 }
 steps {
@@ -1524,7 +1552,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 50
+    claim_id: 51
   }
 }
 steps {
@@ -1537,7 +1565,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 50
+    claim_id: 51
   }
 }
 steps {
@@ -1562,7 +1590,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 52
+    claim_id: 53
   }
 }
 steps {
@@ -1575,7 +1603,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 52
+    claim_id: 53
   }
 }
 steps {
@@ -1600,7 +1628,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 53
+    claim_id: 54
   }
 }
 steps {
@@ -1613,7 +1641,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 53
+    claim_id: 54
   }
 }
 steps {
@@ -1638,7 +1666,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 54
+    claim_id: 55
   }
 }
 steps {
@@ -1651,7 +1679,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 54
+    claim_id: 55
   }
 }
 steps {
@@ -1676,7 +1704,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 41
+    claim_id: 42
   }
 }
 steps {
@@ -1695,7 +1723,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 56
+    claim_id: 57
   }
 }
 steps {
@@ -1708,7 +1736,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 56
+    claim_id: 57
   }
 }
 steps {
@@ -1733,7 +1761,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 57
+    claim_id: 58
   }
 }
 steps {
@@ -1746,7 +1774,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 57
+    claim_id: 58
   }
 }
 steps {
@@ -1772,7 +1800,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 58
+    claim_id: 59
   }
 }
 steps {
@@ -1791,7 +1819,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 59
+    claim_id: 60
   }
 }
 steps {
@@ -1804,7 +1832,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 59
+    claim_id: 60
   }
 }
 steps {
@@ -1829,7 +1857,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 58
+    claim_id: 59
   }
 }
 steps {
@@ -1842,7 +1870,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 58
+    claim_id: 59
   }
 }
 steps {
@@ -1867,7 +1895,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 58
+    claim_id: 59
   }
 }
 steps {
@@ -1880,7 +1908,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 58
+    claim_id: 59
   }
 }
 steps {
@@ -1905,7 +1933,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 58
+    claim_id: 59
   }
 }
 steps {
@@ -1918,7 +1946,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 58
+    claim_id: 59
   }
 }
 steps {
@@ -1943,7 +1971,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 63
+    claim_id: 64
   }
 }
 steps {
@@ -1962,7 +1990,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 56
+    claim_id: 57
   }
 }
 steps {
@@ -1975,7 +2003,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 56
+    claim_id: 57
   }
 }
 steps {
@@ -2000,7 +2028,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 47
+    claim_id: 48
   }
 }
 steps {
@@ -2013,7 +2041,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 47
+    claim_id: 48
   }
 }
 steps {
@@ -2038,7 +2066,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 66
+    claim_id: 67
   }
 }
 steps {
@@ -2057,7 +2085,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 66
+    claim_id: 67
   }
 }
 steps {
@@ -2070,7 +2098,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 66
+    claim_id: 67
   }
 }
 steps {
@@ -2095,7 +2123,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 39
   }
 }
 steps {
@@ -2108,7 +2136,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 38
+    claim_id: 39
   }
 }
 steps {
@@ -2133,7 +2161,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 69
+    claim_id: 70
   }
 }
 steps {
@@ -2146,7 +2174,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 69
+    claim_id: 70
   }
 }
 steps {
@@ -2171,7 +2199,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 39
   }
 }
 steps {
@@ -2184,7 +2212,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 38
+    claim_id: 39
   }
 }
 steps {
@@ -2247,7 +2275,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 72
+    claim_id: 73
   }
 }
 steps {
@@ -2260,7 +2288,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 72
+    claim_id: 73
   }
 }
 steps {
@@ -2285,7 +2313,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 73
+    claim_id: 74
   }
 }
 steps {
@@ -2298,7 +2326,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 73
+    claim_id: 74
   }
 }
 steps {
@@ -2323,7 +2351,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 73
+    claim_id: 74
   }
 }
 steps {
@@ -2336,7 +2364,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 73
+    claim_id: 74
   }
 }
 steps {
@@ -2361,7 +2389,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 72
+    claim_id: 73
   }
 }
 steps {
@@ -2418,7 +2446,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 77
+    claim_id: 78
   }
 }
 steps {
@@ -2438,7 +2466,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 77
+    claim_id: 78
   }
 }
 steps {
@@ -2451,7 +2479,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 77
+    claim_id: 78
   }
 }
 steps {
@@ -2476,7 +2504,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 79
+    claim_id: 80
   }
 }
 steps {
@@ -2489,7 +2517,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 79
+    claim_id: 80
   }
 }
 steps {
@@ -2511,5 +2539,5 @@ steps {
   }
 }
 steps {
-  expectations { check_type: "COLLECTION_SIZE" expected_count: 80 }
+  expectations { check_type: "COLLECTION_SIZE" expected_count: 81 }
 }

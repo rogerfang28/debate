@@ -253,6 +253,8 @@ ui::Page GeneratePage(const moderator_to_vr::ModeratorToVRMessage& info, VRUserD
             for (int id : info.user().engagement().debating_info().viewer_held_claim_ids()) {
                 fullDebateInfo.add_viewer_held_claim_ids(id);
             }
+            *fullDebateInfo.mutable_conceded_relation_ids() = info.user().engagement().debating_info().conceded_relation_ids();
+            *fullDebateInfo.mutable_conceder_ids() = info.user().engagement().debating_info().conceder_ids();
             if (info.user().current_scope().has_full_debate() &&
                 info.user().current_scope().full_debate().top_view()) {
                 if (info.user().current_scope().full_debate().brief_view()) {

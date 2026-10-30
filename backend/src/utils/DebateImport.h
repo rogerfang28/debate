@@ -44,6 +44,7 @@ struct Plan {
     int claims = 0;  // the root included
     int supports = 0;
     int challenges = 0;
+    int concessions = 0;  // a voice giving up one of its claims
     // Named voices, in first-use order, each once. A claim with no voice is
     // the importer's own and is not listed.
     std::vector<std::string> voices;

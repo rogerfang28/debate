@@ -233,6 +233,12 @@ message DebatingInfo {
   // the claim panel can say WHY a claim is true or false for them, and warn
   // when two things they hold contradict each other.
   repeated int32 viewer_held_claim_ids = 26;
+  // Every concession in the debate, from the move log, oldest first: the
+  // challenge relation given way to, and who gave way (a voice, when one was
+  // conceded for). Aligned BY INDEX. Filled per response (not stored), so
+  // the claim panel and the graph can show a claim as given up by its author.
+  repeated int32 conceded_relation_ids = 27;
+  repeated int32 conceder_ids = 28;
 
   // The ARGUMENT the viewer has selected in the graph -- a relation id -- or 0.
   // Selecting a relation also moves current_claim to the claim that argument

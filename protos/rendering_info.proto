@@ -61,6 +61,9 @@ message FullDebateViewInfo {
 	int32 viewer_current_claim_id = 6;
 	// See user_engagement.DebatingInfo.viewer_held_claim_ids.
 	repeated int32 viewer_held_claim_ids = 7;
+	// See user_engagement.DebatingInfo.conceded_relation_ids; aligned by index.
+	repeated int32 conceded_relation_ids = 8;
+	repeated int32 conceder_ids = 9;
 }
 
 // A per-user matrix of claim statuses — used for visualization only.

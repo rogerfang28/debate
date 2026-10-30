@@ -7186,9 +7186,25 @@ class ConcedeChallenge final : public ::google::protobuf::Message
 
   // accessors -------------------------------------------------------
   enum : int {
+    kVoiceFieldNumber = 3,
     kChallengeIdFieldNumber = 1,
     kChallengeLinkIdFieldNumber = 2,
   };
+  // string voice = 3 [json_name = "voice"];
+  void clear_voice() ;
+  const ::std::string& voice() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_voice(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_voice();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_voice();
+  void set_allocated_voice(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_voice() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_voice(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_voice();
+
+  public:
   // int32 challenge_id = 1 [json_name = "challengeId"];
   void clear_challenge_id() ;
   ::int32_t challenge_id() const;
@@ -7213,8 +7229,8 @@ class ConcedeChallenge final : public ::google::protobuf::Message
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<1, 2,
-                                   0, 0,
+  static const ::google::protobuf::internal::TcParseTable<2, 3,
+                                   0, 43,
                                    2>
       _table_;
 
@@ -7235,6 +7251,7 @@ class ConcedeChallenge final : public ::google::protobuf::Message
         const ConcedeChallenge& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr voice_;
     ::int32_t challenge_id_;
     ::int32_t challenge_link_id_;
     PROTOBUF_TSAN_DECLARE_MEMBER
@@ -12670,7 +12687,7 @@ inline void ConcedeChallenge::clear_challenge_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.challenge_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000001U);
+                  0x00000002U);
 }
 inline ::int32_t ConcedeChallenge::challenge_id() const {
   // @@protoc_insertion_point(field_get:debate_event.ConcedeChallenge.challenge_id)
@@ -12678,7 +12695,7 @@ inline ::int32_t ConcedeChallenge::challenge_id() const {
 }
 inline void ConcedeChallenge::set_challenge_id(::int32_t value) {
   _internal_set_challenge_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   // @@protoc_insertion_point(field_set:debate_event.ConcedeChallenge.challenge_id)
 }
 inline ::int32_t ConcedeChallenge::_internal_challenge_id() const {
@@ -12695,7 +12712,7 @@ inline void ConcedeChallenge::clear_challenge_link_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.challenge_link_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000002U);
+                  0x00000004U);
 }
 inline ::int32_t ConcedeChallenge::challenge_link_id() const {
   // @@protoc_insertion_point(field_get:debate_event.ConcedeChallenge.challenge_link_id)
@@ -12703,7 +12720,7 @@ inline ::int32_t ConcedeChallenge::challenge_link_id() const {
 }
 inline void ConcedeChallenge::set_challenge_link_id(::int32_t value) {
   _internal_set_challenge_link_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   // @@protoc_insertion_point(field_set:debate_event.ConcedeChallenge.challenge_link_id)
 }
 inline ::int32_t ConcedeChallenge::_internal_challenge_link_id() const {
@@ -12713,6 +12730,71 @@ inline ::int32_t ConcedeChallenge::_internal_challenge_link_id() const {
 inline void ConcedeChallenge::_internal_set_challenge_link_id(::int32_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.challenge_link_id_ = value;
+}
+
+// string voice = 3 [json_name = "voice"];
+inline void ConcedeChallenge::clear_voice() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.voice_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& ConcedeChallenge::voice() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:debate_event.ConcedeChallenge.voice)
+  return _internal_voice();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void ConcedeChallenge::set_voice(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.voice_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:debate_event.ConcedeChallenge.voice)
+}
+inline ::std::string* PROTOBUF_NONNULL ConcedeChallenge::mutable_voice()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_voice();
+  // @@protoc_insertion_point(field_mutable:debate_event.ConcedeChallenge.voice)
+  return _s;
+}
+inline const ::std::string& ConcedeChallenge::_internal_voice() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.voice_.Get();
+}
+inline void ConcedeChallenge::_internal_set_voice(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.voice_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL ConcedeChallenge::_internal_mutable_voice() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.voice_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE ConcedeChallenge::release_voice() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:debate_event.ConcedeChallenge.voice)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.voice_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.voice_.Set("", GetArena());
+  }
+  return released;
+}
+inline void ConcedeChallenge::set_allocated_voice(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.voice_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.voice_.IsDefault()) {
+    _impl_.voice_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:debate_event.ConcedeChallenge.voice)
 }
 
 // -------------------------------------------------------------------

@@ -298,6 +298,15 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
 
   const { nodes = [], edges = [] } = component;
 
+  // Claims given up by their author (a CONCEDE move): claim id -> who.
+  const concededBy = useMemo<Record<string, string>>(() => {
+    try {
+      return JSON.parse(((component as any).attributes || {})["data-conceded"] || "{}");
+    } catch {
+      return {};
+    }
+  }, [component]);
+
   // ── Unique authors present, in first-seen order, for the legend ──
   const uniqueAuthors = useMemo(() => {
     const seen = new Set<string>();
@@ -1340,6 +1349,22 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                     </text>
                   </g>
                 )}
+                {/* Conceded: a tag straddling the top edge, so a claim its
+                    own author gave up reads as settled at any zoom. */}
+                {concededBy[node.id] && (() => {
+                  const label = `Conceded by ${concededBy[node.id]}`;
+                  const tagW = label.length * 4.6 + 14;
+                  return (
+                    <g style={{ pointerEvents: "none" }} transform={`translate(0, ${-h / 2})`}>
+                      <rect x={-tagW / 2} y={-7} width={tagW} height={14} rx={7} ry={7}
+                        fill="var(--surface-card)" stroke="var(--warn)" strokeWidth={1.2} />
+                      <text textAnchor="middle" dominantBaseline="central" fontSize="8" fontWeight="700"
+                        fill="var(--warn)" style={{ userSelect: "none" }}>
+                        {label}
+                      </text>
+                    </g>
+                  );
+                })()}
                 {/* Created by / Status — only at "full".
                     ═══ EXPERIMENT: SEMANTIC ZOOM ═══
                     At 8px these are the first things to become illegible, and

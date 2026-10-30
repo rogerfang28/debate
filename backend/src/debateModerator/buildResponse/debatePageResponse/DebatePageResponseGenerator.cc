@@ -4,6 +4,7 @@
 #include "../../../utils/Log.h"
 #include <iostream>
 #include <algorithm>
+#include <cctype>
 #include <set>
 #include <vector>
 #include "./BuildCollection.h"
@@ -89,4 +90,22 @@ void DebatePageResponseGenerator::BuildDebatePageResponse(
     auto* out = responseMessage.mutable_user()->mutable_engagement()->mutable_debating_info();
     out->clear_viewer_held_claim_ids();
     for (int id : held) out->add_viewer_held_claim_ids(id);
+
+    // Every concession, anyone's: a public move, shown to every reader. The
+    // challenge given way to is in the payload as challenge_relation_id.
+    out->clear_conceded_relation_ids();
+    out->clear_conceder_ids();
+    for (const debate::Move& m : moves) {
+        if (m.type() != debate::CONCEDE) continue;
+        const std::string needle = "\"challenge_relation_id\":";
+        const size_t at = m.payload().find(needle);
+        if (at == std::string::npos) continue;
+        int relationId = 0;
+        for (size_t i = at + needle.size(); i < m.payload().size() && std::isdigit(static_cast<unsigned char>(m.payload()[i])); ++i) {
+            relationId = relationId * 10 + (m.payload()[i] - '0');
+        }
+        if (relationId <= 0) continue;
+        out->add_conceded_relation_ids(relationId);
+        out->add_conceder_ids(m.actor_id());
+    }
 }
