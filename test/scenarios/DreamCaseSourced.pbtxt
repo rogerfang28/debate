@@ -954,34 +954,15 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 23
+    claim_id: 30
   }
 }
 steps {
   action {
     username: "guest"
-    event_type: "START_CHALLENGE_CLAIM"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 23
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "OPEN_ADD_CHALLENGE"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    event_type: "ADD_CHILD_CLAIM"
     claim_text: "Nothing he has seen shows Dream cheated in the duel."
-    challenge_description: "29 October 2026, also a long-time critic. (Quote from YouTube's auto-captions.)"
+    claim_description: "29 October 2026, also a long-time critic. (Quote from YouTube's auto-captions.)"
     voice: "Karl Jobst"
     basis: "AUTHORITY"
     source_url: "https://www.youtube.com/watch?v=Sd5SQ40sCoI"
@@ -1505,7 +1486,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 47
   }
 }
 steps {
@@ -1695,34 +1676,15 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 41
   }
 }
 steps {
   action {
     username: "guest"
-    event_type: "START_CHALLENGE_CLAIM"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 38
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "OPEN_ADD_CHALLENGE"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    event_type: "ADD_CHILD_CLAIM"
     claim_text: "The glitches come from a mod that takes screenshots to mark moments for editing, not from cuts."
-    challenge_description: "10 October 2026, on Reddit. He says the screenshot clears chat, fog and tooltips, so it looks like a cut, and that saving it on the main thread caused the lag spikes."
+    claim_description: "10 October 2026, on Reddit. He says the screenshot clears chat, fog and tooltips, so it looks like a cut, and that saving it on the main thread caused the lag spikes."
     voice: "Dream"
     basis: "EVIDENTIAL"
     source_url: "https://www.reddit.com/r/DreamWasTaken2/comments/1x261yj/comment/pf0ho3x/"
@@ -2038,7 +2000,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 47
   }
 }
 steps {
@@ -2051,7 +2013,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 38
+    claim_id: 47
   }
 }
 steps {
