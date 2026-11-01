@@ -516,6 +516,7 @@ inline constexpr DebatePageRenderingInfo::Impl_::Impl_(
         scope_type_{static_cast< ::rendering_info::ScopeType >(0)},
         is_challenge_debate_{false},
         modifying_current_claim_{false},
+        current_claim_is_group_{false},
         current_action_{static_cast< ::rendering_info::DebateActionType >(0)} {}
 
 template <typename>
@@ -587,7 +588,7 @@ const ::uint32_t
         protodesc_cold) = {
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_._has_bits_),
-        17, // hasbit index offset
+        18, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.viewer_user_id_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.viewer_username_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.debate_id_),
@@ -602,6 +603,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.current_action_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.connecting_info_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.challenging_info_),
+        PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.current_claim_is_group_),
         8,
         3,
         9,
@@ -613,9 +615,10 @@ const ::uint32_t
         1,
         2,
         12,
-        13,
+        14,
         6,
         7,
+        13,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_._has_bits_),
         13, // hasbit index offset
@@ -853,22 +856,22 @@ const ::uint32_t
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
         {0, sizeof(::rendering_info::DebatePageRenderingInfo)},
-        {31, sizeof(::rendering_info::FullDebateViewInfo)},
-        {54, sizeof(::rendering_info::PerUserClaimStatuses_UserClaimView_ClaimStatusesEntry_DoNotUse)},
-        {61, sizeof(::rendering_info::PerUserClaimStatuses_UserClaimView)},
-        {68, sizeof(::rendering_info::PerUserClaimStatuses)},
-        {73, sizeof(::rendering_info::FullDebateTree)},
-        {82, sizeof(::rendering_info::FullDebateTreeNode)},
-        {101, sizeof(::rendering_info::FullDebateTreeLink)},
-        {122, sizeof(::rendering_info::Steps)},
-        {131, sizeof(::rendering_info::HomePageRenderingInfo)},
-        {152, sizeof(::rendering_info::HomeDebateTopicRenderInfo)},
-        {197, sizeof(::rendering_info::ClaimRenderInfo)},
-        {210, sizeof(::rendering_info::UserStatus)},
-        {217, sizeof(::rendering_info::LinkRenderInfo)},
-        {230, sizeof(::rendering_info::ChallengeRenderInfo)},
-        {243, sizeof(::rendering_info::ConnectingRenderInfo)},
-        {254, sizeof(::rendering_info::ChallengingRenderInfo)},
+        {33, sizeof(::rendering_info::FullDebateViewInfo)},
+        {56, sizeof(::rendering_info::PerUserClaimStatuses_UserClaimView_ClaimStatusesEntry_DoNotUse)},
+        {63, sizeof(::rendering_info::PerUserClaimStatuses_UserClaimView)},
+        {70, sizeof(::rendering_info::PerUserClaimStatuses)},
+        {75, sizeof(::rendering_info::FullDebateTree)},
+        {84, sizeof(::rendering_info::FullDebateTreeNode)},
+        {103, sizeof(::rendering_info::FullDebateTreeLink)},
+        {124, sizeof(::rendering_info::Steps)},
+        {133, sizeof(::rendering_info::HomePageRenderingInfo)},
+        {154, sizeof(::rendering_info::HomeDebateTopicRenderInfo)},
+        {199, sizeof(::rendering_info::ClaimRenderInfo)},
+        {212, sizeof(::rendering_info::UserStatus)},
+        {219, sizeof(::rendering_info::LinkRenderInfo)},
+        {232, sizeof(::rendering_info::ChallengeRenderInfo)},
+        {245, sizeof(::rendering_info::ConnectingRenderInfo)},
+        {256, sizeof(::rendering_info::ChallengingRenderInfo)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::rendering_info::_DebatePageRenderingInfo_default_instance_._instance,
@@ -893,7 +896,7 @@ const char descriptor_table_protodef_rendering_5finfo_2eproto[] ABSL_ATTRIBUTE_S
     protodesc_cold) = {
     "\n\024rendering_info.proto\022\016rendering_info\032\014"
     "debate.proto\032\025user_engagement.proto\032\025mod"
-    "erator_to_vr.proto\"\347\006\n\027DebatePageRenderi"
+    "erator_to_vr.proto\"\234\007\n\027DebatePageRenderi"
     "ngInfo\022$\n\016viewer_user_id\030\001 \001(\005R\014viewerUs"
     "erId\022\'\n\017viewer_username\030\002 \001(\tR\016viewerUse"
     "rname\022\033\n\tdebate_id\030\003 \001(\005R\010debateId\0228\n\nsc"
@@ -915,122 +918,123 @@ const char descriptor_table_protodef_rendering_5finfo_2eproto[] ABSL_ATTRIBUTE_S
     "endering_info.ConnectingRenderInfoR\016conn"
     "ectingInfo\022P\n\020challenging_info\030\016 \001(\0132%.r"
     "endering_info.ChallengingRenderInfoR\017cha"
-    "llengingInfo\"\237\004\n\022FullDebateViewInfo\022$\n\016v"
-    "iewer_user_id\030\001 \001(\005R\014viewerUserId\022\'\n\017vie"
-    "wer_username\030\002 \001(\tR\016viewerUsername\022+\n\005st"
-    "eps\030\003 \003(\0132\025.rendering_info.StepsR\005steps\022"
-    "H\n\020full_debate_tree\030\004 \001(\0132\036.rendering_in"
-    "fo.FullDebateTreeR\016fullDebateTree\022P\n\021per"
-    "_user_statuses\030\005 \001(\0132$.rendering_info.Pe"
-    "rUserClaimStatusesR\017perUserStatuses\0225\n\027v"
-    "iewer_current_claim_id\030\006 \001(\005R\024viewerCurr"
-    "entClaimId\0221\n\025viewer_held_claim_ids\030\007 \003("
-    "\005R\022viewerHeldClaimIds\0222\n\025conceded_relati"
-    "on_ids\030\010 \003(\005R\023concededRelationIds\022!\n\014con"
-    "ceder_ids\030\t \003(\005R\013concederIds\0220\n\024concessi"
-    "on_claim_ids\030\n \003(\005R\022concessionClaimIds\"\323"
-    "\002\n\024PerUserClaimStatuses\022H\n\005users\030\001 \003(\01322"
-    ".rendering_info.PerUserClaimStatuses.Use"
-    "rClaimViewR\005users\032\360\001\n\rUserClaimView\022\032\n\010u"
-    "sername\030\001 \001(\tR\010username\022l\n\016claim_statuse"
-    "s\030\002 \003(\0132E.rendering_info.PerUserClaimSta"
-    "tuses.UserClaimView.ClaimStatusesEntryR\r"
-    "claimStatuses\032U\n\022ClaimStatusesEntry\022\020\n\003k"
-    "ey\030\001 \001(\005R\003key\022)\n\005value\030\002 \001(\0162\023.debate.Cl"
-    "aimStatusR\005value:\0028\001\"\250\001\n\016FullDebateTree\022"
-    "\"\n\rroot_claim_id\030\001 \001(\005R\013rootClaimId\0228\n\005n"
-    "odes\030\002 \003(\0132\".rendering_info.FullDebateTr"
-    "eeNodeR\005nodes\0228\n\005links\030\003 \003(\0132\".rendering"
-    "_info.FullDebateTreeLinkR\005links\"\305\002\n\022Full"
-    "DebateTreeNode\022\031\n\010claim_id\030\001 \001(\005R\007claimI"
-    "d\022\032\n\010sentence\030\002 \001(\tR\010sentence\022\035\n\ncreator"
-    "_id\030\003 \001(\005R\tcreatorId\022+\n\006status\030\004 \001(\0162\023.d"
-    "ebate.ClaimStatusR\006status\022\?\n\ruser_status"
-    "es\030\005 \003(\0132\032.rendering_info.UserStatusR\014us"
-    "erStatuses\022(\n\020parent_claim_ids\030\006 \003(\005R\016pa"
-    "rentClaimIds\022&\n\017child_claim_ids\030\007 \003(\005R\rc"
-    "hildClaimIds\022\031\n\010voice_id\030\010 \001(\005R\007voiceId\""
-    "\341\002\n\022FullDebateTreeLink\022\"\n\rfrom_claim_id\030"
-    "\001 \001(\005R\013fromClaimId\022\036\n\013to_claim_id\030\002 \001(\005R"
-    "\ttoClaimId\022C\n\tlink_type\030\003 \001(\0162&.renderin"
-    "g_info.FullDebateTreeLinkTypeR\010linkType\022"
-    "!\n\014is_challenge\030\004 \001(\010R\013isChallenge\022\027\n\007li"
-    "nk_id\030\005 \001(\005R\006linkId\022!\n\014challenge_id\030\006 \001("
-    "\005R\013challengeId\022\036\n\nconnection\030\007 \001(\tR\nconn"
-    "ection\022\035\n\ncreator_id\030\010 \001(\005R\tcreatorId\022$\n"
-    "\016to_relation_id\030\t \001(\005R\014toRelationId\"c\n\005S"
-    "teps\022\031\n\010claim_id\030\001 \001(\005R\007claimId\022\030\n\007summa"
-    "ry\030\002 \001(\tR\007summary\022%\n\016leaf_paragraph\030\003 \001("
-    "\tR\rleafParagraph\"\200\004\n\025HomePageRenderingIn"
-    "fo\022$\n\016viewer_user_id\030\001 \001(\005R\014viewerUserId"
-    "\022\'\n\017viewer_username\030\002 \001(\tR\016viewerUsernam"
-    "e\022V\n\021available_debates\030\003 \003(\0132).rendering"
-    "_info.HomeDebateTopicRenderInfoR\020availab"
-    "leDebates\022:\n\032can_create_or_join_debates\030"
-    "\004 \001(\010R\026canCreateOrJoinDebates\0223\n\006ai_job\030"
-    "\005 \001(\0132\034.user_engagement.AiJobStatusR\005aiJ"
-    "ob\0226\n\thome_view\030\006 \001(\0132\031.user_engagement."
-    "HomeViewR\010homeView\0222\n\007profile\030\007 \001(\0132\030.mo"
-    "derator_to_vr.ProfileR\007profile\022&\n\017viewer"
-    "_is_admin\030\010 \001(\010R\rviewerIsAdmin\022;\n\010activi"
-    "ty\030\t \001(\0132\037.moderator_to_vr.ActivityRepor"
-    "tR\010activity\"\327\006\n\031HomeDebateTopicRenderInf"
-    "o\022/\n\024debate_root_claim_id\030\001 \001(\005R\021debateR"
-    "ootClaimId\022\024\n\005topic\030\002 \001(\tR\005topic\022\035\n\ncrea"
-    "tor_id\030\003 \001(\005R\tcreatorId\022!\n\014is_challenge\030"
-    "\004 \001(\010R\013isChallenge\0222\n\025claim_its_challeng"
-    "ing\030\005 \001(\tR\023claimItsChallenging\022\033\n\troot_t"
-    "ext\030\006 \001(\tR\010rootText\022\037\n\013root_holder\030\007 \001(\t"
-    "R\nrootHolder\022\036\n\nunresolved\030\010 \001(\010R\nunreso"
-    "lved\022\035\n\nhinge_text\030\t \001(\tR\thingeText\022\037\n\013c"
-    "laim_count\030\n \001(\005R\nclaimCount\022!\n\014stance_c"
-    "ount\030\013 \001(\005R\013stanceCount\0220\n\024open_challeng"
-    "e_count\030\014 \001(\005R\022openChallengeCount\022\032\n\010inv"
-    "olved\030\r \003(\tR\010involved\022\"\n\rlast_moved_at\030\016"
-    " \001(\003R\013lastMovedAt\022!\n\014people_count\030\017 \001(\005R"
-    "\013peopleCount\0221\n\005owing\030\020 \003(\0132\033.moderator_"
-    "to_vr.OwingPartyR\005owing\022@\n\016owed_to_viewe"
-    "r\030\021 \003(\0132\032.moderator_to_vr.OwedReplyR\014owe"
-    "dToViewer\022(\n\020viewer_is_member\030\022 \001(\010R\016vie"
-    "werIsMember\022>\n\014recent_moves\030\023 \003(\0132\033.mode"
-    "rator_to_vr.RecentMoveR\013recentMoves\022!\n\014s"
-    "earch_match\030\024 \001(\010R\013searchMatch\022%\n\016matche"
-    "d_claims\030\025 \003(\tR\rmatchedClaims\"\312\001\n\017ClaimR"
-    "enderInfo\022\016\n\002id\030\001 \001(\005R\002id\022\032\n\010sentence\030\002 "
-    "\001(\tR\010sentence\022\035\n\ncreator_id\030\003 \001(\005R\tcreat"
-    "orId\022+\n\006status\030\004 \001(\0162\023.debate.ClaimStatu"
-    "sR\006status\022\?\n\ruser_statuses\030\005 \003(\0132\032.rende"
-    "ring_info.UserStatusR\014userStatuses\"U\n\nUs"
-    "erStatus\022\032\n\010username\030\001 \001(\tR\010username\022+\n\006"
-    "status\030\002 \001(\0162\023.debate.ClaimStatusR\006statu"
-    "s\"\241\001\n\016LinkRenderInfo\022\016\n\002id\030\001 \001(\005R\002id\022!\n\014"
-    "connect_from\030\002 \001(\005R\013connectFrom\022\035\n\nconne"
-    "ct_to\030\003 \001(\005R\tconnectTo\022\036\n\nconnection\030\004 \001"
-    "(\tR\nconnection\022\035\n\ncreator_id\030\005 \001(\005R\tcrea"
-    "torId\"\256\001\n\023ChallengeRenderInfo\022\016\n\002id\030\001 \001("
-    "\005R\002id\022\032\n\010sentence\030\002 \001(\tR\010sentence\022 \n\013des"
-    "cription\030\003 \001(\tR\013description\022\035\n\ncreator_i"
-    "d\030\004 \001(\005R\tcreatorId\022*\n\021challenge_link_id\030"
-    "\005 \001(\005R\017challengeLinkId\"\254\001\n\024ConnectingRen"
-    "derInfo\022\"\n\rfrom_claim_id\030\001 \001(\005R\013fromClai"
-    "mId\022\036\n\013to_claim_id\030\002 \001(\005R\ttoClaimId\022\036\n\nc"
-    "onnecting\030\003 \001(\010R\nconnecting\0220\n\024opened_co"
-    "nnect_modal\030\004 \001(\010R\022openedConnectModal\"\205\001"
-    "\n\025ChallengingRenderInfo\022\033\n\tclaim_ids\030\001 \003"
-    "(\005R\010claimIds\022\031\n\010link_ids\030\002 \003(\005R\007linkIds\022"
-    "4\n\026opened_challenge_modal\030\003 \001(\010R\024openedC"
-    "hallengeModal*\207\001\n\026FullDebateTreeLinkType"
-    "\022*\n&FULL_DEBATE_TREE_LINK_TYPE_UNSPECIFI"
-    "ED\020\000\022!\n\035FULL_DEBATE_TREE_PARENT_CHILD\020\001\022"
-    "\036\n\032FULL_DEBATE_TREE_CHALLENGE\020\002*J\n\tScope"
-    "Type\022\032\n\026SCOPE_TYPE_UNSPECIFIED\020\000\022\020\n\014SING"
-    "LE_CLAIM\020\001\022\017\n\013FULL_DEBATE\020\002*\317\001\n\020DebateAc"
-    "tionType\022\033\n\027ACTION_TYPE_UNSPECIFIED\020\000\022\021\n"
-    "\rVIEWING_CLAIM\020\001\022\026\n\022ADDING_CHILD_CLAIM\020\002"
-    "\022\025\n\021CONNECTING_CLAIMS\020\003\022\025\n\021CHALLENGING_C"
-    "LAIM\020\004\022\035\n\031EDITING_CLAIM_DESCRIPTION\020\005\022\021\n"
-    "\rEDITING_CLAIM\020\006\022\023\n\017REPORTING_CLAIM\020\007b\006p"
-    "roto3"
+    "llengingInfo\0223\n\026current_claim_is_group\030\017"
+    " \001(\010R\023currentClaimIsGroup\"\237\004\n\022FullDebate"
+    "ViewInfo\022$\n\016viewer_user_id\030\001 \001(\005R\014viewer"
+    "UserId\022\'\n\017viewer_username\030\002 \001(\tR\016viewerU"
+    "sername\022+\n\005steps\030\003 \003(\0132\025.rendering_info."
+    "StepsR\005steps\022H\n\020full_debate_tree\030\004 \001(\0132\036"
+    ".rendering_info.FullDebateTreeR\016fullDeba"
+    "teTree\022P\n\021per_user_statuses\030\005 \001(\0132$.rend"
+    "ering_info.PerUserClaimStatusesR\017perUser"
+    "Statuses\0225\n\027viewer_current_claim_id\030\006 \001("
+    "\005R\024viewerCurrentClaimId\0221\n\025viewer_held_c"
+    "laim_ids\030\007 \003(\005R\022viewerHeldClaimIds\0222\n\025co"
+    "nceded_relation_ids\030\010 \003(\005R\023concededRelat"
+    "ionIds\022!\n\014conceder_ids\030\t \003(\005R\013concederId"
+    "s\0220\n\024concession_claim_ids\030\n \003(\005R\022concess"
+    "ionClaimIds\"\323\002\n\024PerUserClaimStatuses\022H\n\005"
+    "users\030\001 \003(\01322.rendering_info.PerUserClai"
+    "mStatuses.UserClaimViewR\005users\032\360\001\n\rUserC"
+    "laimView\022\032\n\010username\030\001 \001(\tR\010username\022l\n\016"
+    "claim_statuses\030\002 \003(\0132E.rendering_info.Pe"
+    "rUserClaimStatuses.UserClaimView.ClaimSt"
+    "atusesEntryR\rclaimStatuses\032U\n\022ClaimStatu"
+    "sesEntry\022\020\n\003key\030\001 \001(\005R\003key\022)\n\005value\030\002 \001("
+    "\0162\023.debate.ClaimStatusR\005value:\0028\001\"\250\001\n\016Fu"
+    "llDebateTree\022\"\n\rroot_claim_id\030\001 \001(\005R\013roo"
+    "tClaimId\0228\n\005nodes\030\002 \003(\0132\".rendering_info"
+    ".FullDebateTreeNodeR\005nodes\0228\n\005links\030\003 \003("
+    "\0132\".rendering_info.FullDebateTreeLinkR\005l"
+    "inks\"\305\002\n\022FullDebateTreeNode\022\031\n\010claim_id\030"
+    "\001 \001(\005R\007claimId\022\032\n\010sentence\030\002 \001(\tR\010senten"
+    "ce\022\035\n\ncreator_id\030\003 \001(\005R\tcreatorId\022+\n\006sta"
+    "tus\030\004 \001(\0162\023.debate.ClaimStatusR\006status\022\?"
+    "\n\ruser_statuses\030\005 \003(\0132\032.rendering_info.U"
+    "serStatusR\014userStatuses\022(\n\020parent_claim_"
+    "ids\030\006 \003(\005R\016parentClaimIds\022&\n\017child_claim"
+    "_ids\030\007 \003(\005R\rchildClaimIds\022\031\n\010voice_id\030\010 "
+    "\001(\005R\007voiceId\"\341\002\n\022FullDebateTreeLink\022\"\n\rf"
+    "rom_claim_id\030\001 \001(\005R\013fromClaimId\022\036\n\013to_cl"
+    "aim_id\030\002 \001(\005R\ttoClaimId\022C\n\tlink_type\030\003 \001"
+    "(\0162&.rendering_info.FullDebateTreeLinkTy"
+    "peR\010linkType\022!\n\014is_challenge\030\004 \001(\010R\013isCh"
+    "allenge\022\027\n\007link_id\030\005 \001(\005R\006linkId\022!\n\014chal"
+    "lenge_id\030\006 \001(\005R\013challengeId\022\036\n\nconnectio"
+    "n\030\007 \001(\tR\nconnection\022\035\n\ncreator_id\030\010 \001(\005R"
+    "\tcreatorId\022$\n\016to_relation_id\030\t \001(\005R\014toRe"
+    "lationId\"c\n\005Steps\022\031\n\010claim_id\030\001 \001(\005R\007cla"
+    "imId\022\030\n\007summary\030\002 \001(\tR\007summary\022%\n\016leaf_p"
+    "aragraph\030\003 \001(\tR\rleafParagraph\"\200\004\n\025HomePa"
+    "geRenderingInfo\022$\n\016viewer_user_id\030\001 \001(\005R"
+    "\014viewerUserId\022\'\n\017viewer_username\030\002 \001(\tR\016"
+    "viewerUsername\022V\n\021available_debates\030\003 \003("
+    "\0132).rendering_info.HomeDebateTopicRender"
+    "InfoR\020availableDebates\022:\n\032can_create_or_"
+    "join_debates\030\004 \001(\010R\026canCreateOrJoinDebat"
+    "es\0223\n\006ai_job\030\005 \001(\0132\034.user_engagement.AiJ"
+    "obStatusR\005aiJob\0226\n\thome_view\030\006 \001(\0132\031.use"
+    "r_engagement.HomeViewR\010homeView\0222\n\007profi"
+    "le\030\007 \001(\0132\030.moderator_to_vr.ProfileR\007prof"
+    "ile\022&\n\017viewer_is_admin\030\010 \001(\010R\rviewerIsAd"
+    "min\022;\n\010activity\030\t \001(\0132\037.moderator_to_vr."
+    "ActivityReportR\010activity\"\327\006\n\031HomeDebateT"
+    "opicRenderInfo\022/\n\024debate_root_claim_id\030\001"
+    " \001(\005R\021debateRootClaimId\022\024\n\005topic\030\002 \001(\tR\005"
+    "topic\022\035\n\ncreator_id\030\003 \001(\005R\tcreatorId\022!\n\014"
+    "is_challenge\030\004 \001(\010R\013isChallenge\0222\n\025claim"
+    "_its_challenging\030\005 \001(\tR\023claimItsChalleng"
+    "ing\022\033\n\troot_text\030\006 \001(\tR\010rootText\022\037\n\013root"
+    "_holder\030\007 \001(\tR\nrootHolder\022\036\n\nunresolved\030"
+    "\010 \001(\010R\nunresolved\022\035\n\nhinge_text\030\t \001(\tR\th"
+    "ingeText\022\037\n\013claim_count\030\n \001(\005R\nclaimCoun"
+    "t\022!\n\014stance_count\030\013 \001(\005R\013stanceCount\0220\n\024"
+    "open_challenge_count\030\014 \001(\005R\022openChalleng"
+    "eCount\022\032\n\010involved\030\r \003(\tR\010involved\022\"\n\rla"
+    "st_moved_at\030\016 \001(\003R\013lastMovedAt\022!\n\014people"
+    "_count\030\017 \001(\005R\013peopleCount\0221\n\005owing\030\020 \003(\013"
+    "2\033.moderator_to_vr.OwingPartyR\005owing\022@\n\016"
+    "owed_to_viewer\030\021 \003(\0132\032.moderator_to_vr.O"
+    "wedReplyR\014owedToViewer\022(\n\020viewer_is_memb"
+    "er\030\022 \001(\010R\016viewerIsMember\022>\n\014recent_moves"
+    "\030\023 \003(\0132\033.moderator_to_vr.RecentMoveR\013rec"
+    "entMoves\022!\n\014search_match\030\024 \001(\010R\013searchMa"
+    "tch\022%\n\016matched_claims\030\025 \003(\tR\rmatchedClai"
+    "ms\"\312\001\n\017ClaimRenderInfo\022\016\n\002id\030\001 \001(\005R\002id\022\032"
+    "\n\010sentence\030\002 \001(\tR\010sentence\022\035\n\ncreator_id"
+    "\030\003 \001(\005R\tcreatorId\022+\n\006status\030\004 \001(\0162\023.deba"
+    "te.ClaimStatusR\006status\022\?\n\ruser_statuses\030"
+    "\005 \003(\0132\032.rendering_info.UserStatusR\014userS"
+    "tatuses\"U\n\nUserStatus\022\032\n\010username\030\001 \001(\tR"
+    "\010username\022+\n\006status\030\002 \001(\0162\023.debate.Claim"
+    "StatusR\006status\"\241\001\n\016LinkRenderInfo\022\016\n\002id\030"
+    "\001 \001(\005R\002id\022!\n\014connect_from\030\002 \001(\005R\013connect"
+    "From\022\035\n\nconnect_to\030\003 \001(\005R\tconnectTo\022\036\n\nc"
+    "onnection\030\004 \001(\tR\nconnection\022\035\n\ncreator_i"
+    "d\030\005 \001(\005R\tcreatorId\"\256\001\n\023ChallengeRenderIn"
+    "fo\022\016\n\002id\030\001 \001(\005R\002id\022\032\n\010sentence\030\002 \001(\tR\010se"
+    "ntence\022 \n\013description\030\003 \001(\tR\013description"
+    "\022\035\n\ncreator_id\030\004 \001(\005R\tcreatorId\022*\n\021chall"
+    "enge_link_id\030\005 \001(\005R\017challengeLinkId\"\254\001\n\024"
+    "ConnectingRenderInfo\022\"\n\rfrom_claim_id\030\001 "
+    "\001(\005R\013fromClaimId\022\036\n\013to_claim_id\030\002 \001(\005R\tt"
+    "oClaimId\022\036\n\nconnecting\030\003 \001(\010R\nconnecting"
+    "\0220\n\024opened_connect_modal\030\004 \001(\010R\022openedCo"
+    "nnectModal\"\205\001\n\025ChallengingRenderInfo\022\033\n\t"
+    "claim_ids\030\001 \003(\005R\010claimIds\022\031\n\010link_ids\030\002 "
+    "\003(\005R\007linkIds\0224\n\026opened_challenge_modal\030\003"
+    " \001(\010R\024openedChallengeModal*\207\001\n\026FullDebat"
+    "eTreeLinkType\022*\n&FULL_DEBATE_TREE_LINK_T"
+    "YPE_UNSPECIFIED\020\000\022!\n\035FULL_DEBATE_TREE_PA"
+    "RENT_CHILD\020\001\022\036\n\032FULL_DEBATE_TREE_CHALLEN"
+    "GE\020\002*J\n\tScopeType\022\032\n\026SCOPE_TYPE_UNSPECIF"
+    "IED\020\000\022\020\n\014SINGLE_CLAIM\020\001\022\017\n\013FULL_DEBATE\020\002"
+    "*\317\001\n\020DebateActionType\022\033\n\027ACTION_TYPE_UNS"
+    "PECIFIED\020\000\022\021\n\rVIEWING_CLAIM\020\001\022\026\n\022ADDING_"
+    "CHILD_CLAIM\020\002\022\025\n\021CONNECTING_CLAIMS\020\003\022\025\n\021"
+    "CHALLENGING_CLAIM\020\004\022\035\n\031EDITING_CLAIM_DES"
+    "CRIPTION\020\005\022\021\n\rEDITING_CLAIM\020\006\022\023\n\017REPORTI"
+    "NG_CLAIM\020\007b\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_rendering_5finfo_2eproto_deps[3] = {
@@ -1042,7 +1046,7 @@ static ::absl::once_flag descriptor_table_rendering_5finfo_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_rendering_5finfo_2eproto = {
     false,
     false,
-    5565,
+    5618,
     descriptor_table_protodef_rendering_5finfo_2eproto,
     "rendering_info.proto",
     &descriptor_table_rendering_5finfo_2eproto_once,
@@ -1239,16 +1243,16 @@ DebatePageRenderingInfo::GetClassData() const {
   return DebatePageRenderingInfo_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 14, 6, 95, 2>
+const ::_pbi::TcParseTable<4, 15, 6, 95, 2>
 DebatePageRenderingInfo::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_._has_bits_),
     0, // no _extensions_
-    14, 120,  // max_field_number, fast_idx_mask
+    15, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294950912,  // skipmap
+    4294934528,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    14,  // num_field_entries
+    15,  // num_field_entries
     6,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     DebatePageRenderingInfo_class_data_.base(),
@@ -1304,8 +1308,8 @@ DebatePageRenderingInfo::_table_ = {
      {88, 12, 0,
       PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.modifying_current_claim_)}},
     // .rendering_info.DebateActionType current_action = 12 [json_name = "currentAction"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebatePageRenderingInfo, _impl_.current_action_), 13>(),
-     {96, 13, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebatePageRenderingInfo, _impl_.current_action_), 14>(),
+     {96, 14, 0,
       PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.current_action_)}},
     // .rendering_info.ConnectingRenderInfo connecting_info = 13 [json_name = "connectingInfo"];
     {::_pbi::TcParser::FastMtS1,
@@ -1315,7 +1319,10 @@ DebatePageRenderingInfo::_table_ = {
     {::_pbi::TcParser::FastMtS1,
      {114, 7, 5,
       PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.challenging_info_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // bool current_claim_is_group = 15 [json_name = "currentClaimIsGroup"];
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(DebatePageRenderingInfo, _impl_.current_claim_is_group_), 13>(),
+     {120, 13, 0,
+      PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.current_claim_is_group_)}},
   }}, {{
     65535, 65535
   }}, {{
@@ -1342,11 +1349,13 @@ DebatePageRenderingInfo::_table_ = {
     // bool modifying_current_claim = 11 [json_name = "modifyingCurrentClaim"];
     {PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.modifying_current_claim_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // .rendering_info.DebateActionType current_action = 12 [json_name = "currentAction"];
-    {PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.current_action_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
+    {PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.current_action_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
     // .rendering_info.ConnectingRenderInfo connecting_info = 13 [json_name = "connectingInfo"];
     {PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.connecting_info_), _Internal::kHasBitsOffset + 6, 4, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // .rendering_info.ChallengingRenderInfo challenging_info = 14 [json_name = "challengingInfo"];
     {PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.challenging_info_), _Internal::kHasBitsOffset + 7, 5, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // bool current_claim_is_group = 15 [json_name = "currentClaimIsGroup"];
+    {PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.current_claim_is_group_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::rendering_info::ClaimRenderInfo>()},
@@ -1400,7 +1409,7 @@ PROTOBUF_NOINLINE void DebatePageRenderingInfo::Clear() {
       _impl_.challenging_info_->Clear();
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00003f00U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x00007f00U)) {
     ::memset(&_impl_.viewer_user_id_, 0, static_cast<::size_t>(
         reinterpret_cast<char*>(&_impl_.current_action_) -
         reinterpret_cast<char*>(&_impl_.viewer_user_id_)) + sizeof(_impl_.current_action_));
@@ -1540,7 +1549,7 @@ PROTOBUF_NOINLINE void DebatePageRenderingInfo::Clear() {
   }
 
   // .rendering_info.DebateActionType current_action = 12 [json_name = "currentAction"];
-  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
     if (this_._internal_current_action() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteEnumToArray(
@@ -1560,6 +1569,15 @@ PROTOBUF_NOINLINE void DebatePageRenderingInfo::Clear() {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         14, *this_._impl_.challenging_info_, this_._impl_.challenging_info_->GetCachedSize(), target,
         stream);
+  }
+
+  // bool current_claim_is_group = 15 [json_name = "currentClaimIsGroup"];
+  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (this_._internal_current_claim_is_group() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          15, this_._internal_current_claim_is_group(), target);
+    }
   }
 
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
@@ -1639,7 +1657,7 @@ PROTOBUF_NOINLINE void DebatePageRenderingInfo::Clear() {
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.challenging_info_);
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00003f00U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x00007f00U)) {
     // int32 viewer_user_id = 1 [json_name = "viewerUserId"];
     if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (this_._internal_viewer_user_id() != 0) {
@@ -1673,8 +1691,14 @@ PROTOBUF_NOINLINE void DebatePageRenderingInfo::Clear() {
         total_size += 2;
       }
     }
-    // .rendering_info.DebateActionType current_action = 12 [json_name = "currentAction"];
+    // bool current_claim_is_group = 15 [json_name = "currentClaimIsGroup"];
     if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (this_._internal_current_claim_is_group() != 0) {
+        total_size += 2;
+      }
+    }
+    // .rendering_info.DebateActionType current_action = 12 [json_name = "currentAction"];
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       if (this_._internal_current_action() != 0) {
         total_size += 1 +
                       ::_pbi::WireFormatLite::EnumSize(this_._internal_current_action());
@@ -1759,7 +1783,7 @@ void DebatePageRenderingInfo::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00003f00U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x00007f00U)) {
     if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (from._internal_viewer_user_id() != 0) {
         _this->_impl_.viewer_user_id_ = from._impl_.viewer_user_id_;
@@ -1786,6 +1810,11 @@ void DebatePageRenderingInfo::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (from._internal_current_claim_is_group() != 0) {
+        _this->_impl_.current_claim_is_group_ = from._impl_.current_claim_is_group_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       if (from._internal_current_action() != 0) {
         _this->_impl_.current_action_ = from._impl_.current_action_;
       }

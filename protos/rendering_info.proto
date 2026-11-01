@@ -34,6 +34,9 @@ message DebatePageRenderingInfo {
 	// TODO remove field, was used for user manual linking claims
 	ConnectingRenderInfo connecting_info = 13;
 	ChallengingRenderInfo challenging_info = 14;
+
+	// It has subdebates, so what goes under it can only be another subdebate.
+	bool current_claim_is_group = 15;
 }
 
 // Extra rendering payload for full-debate view.

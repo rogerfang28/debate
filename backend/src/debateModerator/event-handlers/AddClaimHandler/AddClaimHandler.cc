@@ -5,6 +5,7 @@
 #include "../../../utils/pathUtils.h"
 #include "../../../utils/Log.h"
 #include "../../../utils/BasisRegistry.h"
+#include "../../../utils/SubdebateTally.h"
 
 void AddClaimHandler::AddClaimUnderClaim(const std::vector<std::string>& claim_texts, const std::vector<std::string>& descriptions, const std::string& basis_in, const int& user_id, DebateWrapper& debateWrapper, int voice_id, const debate::Source* source) {
     // A basis the registry cannot explain is not stored: the dropdowns, the
@@ -23,10 +24,8 @@ void AddClaimHandler::AddClaimUnderClaim(const std::vector<std::string>& claim_t
 
     // A group has no truth for a reason to bear on: what goes under it is
     // another subdebate.
-    for (int linkId : debateWrapper.findLinksUnder(currentClaimID)) {
-        const debate::Relationship link = debateWrapper.getLinkById(linkId);
-        // Its links include the one above it, which says nothing about it.
-        if (link.link().connect_from() == currentClaimID && bases::Groups(link.basis())) {
+    for (const auto& row : debateWrapper.getLinksForDebate(debate_id)) {
+        if (MakesGroupOf(debateWrapper.getLinkById(std::get<0>(row)), currentClaimID)) {
             basis = bases::GroupName();
             break;
         }

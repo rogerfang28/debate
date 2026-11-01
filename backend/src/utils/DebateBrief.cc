@@ -89,7 +89,10 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
     std::vector<const debate::Relationship*> supports;
     std::vector<const debate::Relationship*> challenges;
     for (const auto& entry : c.links_by_id()) {
-        (entry.second.role() == debate::OPPOSES ? challenges : supports).push_back(&entry.second);
+        // A subdebate hangs under its topic on either side; against the topic
+        // it attacks nothing anyone holds, so it isn't a challenge to answer.
+        const bool attacks = entry.second.role() == debate::OPPOSES && !bases::Groups(entry.second.basis());
+        (attacks ? challenges : supports).push_back(&entry.second);
     }
     auto byId = [](const debate::Relationship* a, const debate::Relationship* b) { return a->id() < b->id(); };
     std::sort(supports.begin(), supports.end(), byId);
@@ -289,8 +292,9 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
     }
     // Each subdebate under a group: everything below its top claim, and who
     // owes a reply at any site in there.
-    if (facts.rootIsGroup) {
-        for (int top : childrenOf[facts.rootClaimId]) {
+    for (const debate::Relationship* rel : supports) {
+        if (!facts.rootIsGroup || targetClaimOf(c, *rel, nullptr) != facts.rootClaimId || !bases::Groups(rel->basis())) continue;
+        for (int top : rel->from_claim_ids()) {
             std::unordered_set<int> inside{top};
             std::queue<int> q;
             q.push(top);
@@ -315,6 +319,7 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
             sub.who = holderOf(top);
             if (const debate::Claim* cl = claimOf(c, top)) sub.text = cl->sentence();
             sub.turn = joinNames(owed);
+            sub.against = rel->role() == debate::OPPOSES;
             facts.subdebates.push_back(sub);
         }
     }
@@ -392,7 +397,8 @@ std::string FactsText(const Facts& facts) {
         out << "TOPIC [#" << facts.rootClaimId << "]: " << facts.rootText << "\n";
         out << "SUBDEBATES (the topic is a title with no truth of its own; each of these is argued separately):\n";
         for (const Subdebate& sub : facts.subdebates) {
-            out << "  [#" << sub.claimId << "] " << sub.who << ": " << sub.text
+            out << "  [#" << sub.claimId << "] " << (sub.against ? "against the topic, " : "for the topic, ")
+                << sub.who << ": " << sub.text
                 << " (" << (sub.turn.empty() ? "nothing open" : "waiting on " + sub.turn) << ")\n";
         }
     } else {

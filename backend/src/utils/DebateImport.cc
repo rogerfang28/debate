@@ -394,9 +394,6 @@ Plan ReadScenario(const std::string& text) {
             if (!a.basis().empty() && !bases::IsKnown(a.basis())) {
                 plan.errors.push_back(at + "\"" + a.basis() + "\" is not a basis; use one of " + basesList() + ".");
             }
-            if (type == "SUBMIT_CHALLENGE_CLAIM" && bases::Groups(a.basis())) {
-                plan.errors.push_back(at + "a challenge cannot be a subdebate.");
-            }
             if (!a.source_url().empty() && !isWebAddress(a.source_url())) {
                 plan.errors.push_back(at + "source_url \"" + a.source_url() + "\" is not a web address.");
             }

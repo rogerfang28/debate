@@ -85,6 +85,17 @@ ui::Component CreateStableActionSlot(
 }
 }
 
+// What the support and challenge forms offer: any claim can start a group by
+// taking a subdebate, and under a group nothing else can go.
+static std::vector<std::string> LinkKindsFor(const rendering_info::DebatePageRenderingInfo& info) {
+    const std::string groupKind = bases::GroupName();
+    if (groupKind.empty()) return bases::Names();
+    if (info.current_claim_is_group()) return {groupKind};
+    std::vector<std::string> kinds = bases::Names();
+    kinds.push_back(groupKind);
+    return kinds;
+}
+
 static user_engagement::DebatingInfo_CurrentDebateAction_ActionType MapDebateAction(rendering_info::DebateActionType actionType) {
     switch (actionType) {
         case rendering_info::VIEWING_CLAIM:
@@ -1812,23 +1823,10 @@ ui::Component FullDebatePageGenerator::AddAppropriateOverlays(const rendering_in
             // Basis dropdown: whatever backend/config/bases.pbtxt lists, in its
             // order. Nothing here knows the names. Any claim can start a group
             // by taking a subdebate; under a group nothing else can go.
-            std::vector<std::string> linkKinds = bases::Names();
-            std::string defaultKind = bases::DefaultName();
-            const std::string groupKind = bases::GroupName();
-            if (!groupKind.empty()) {
-                linkKinds.push_back(groupKind);
-                for (const auto& link : info.links()) {
-                    if (link.connect_from() == info.current_claim().id() && bases::Groups(link.connection())) {
-                        linkKinds = {groupKind};
-                        defaultKind = groupKind;
-                        break;
-                    }
-                }
-            }
             ui::Component basisDropdown = ComponentGenerator::createDropdown(
                 "linkTypeSelect",
-                linkKinds,
-                defaultKind,
+                LinkKindsFor(info),
+                info.current_claim_is_group() ? bases::GroupName() : bases::DefaultName(),
                 "linkType",
                 "bg-gray-700",
                 "text-white",
@@ -2091,8 +2089,8 @@ ui::Component FullDebatePageGenerator::AddAppropriateOverlays(const rendering_in
 
             ui::Component challengeBasisDropdown = ComponentGenerator::createDropdown(
                 "challengeLinkTypeSelect",
-                bases::Names(),
-                bases::DefaultName(),
+                LinkKindsFor(info),
+                info.current_claim_is_group() ? bases::GroupName() : bases::DefaultName(),
                 "challengeLinkType",
                 "bg-gray-700",
                 "text-white",
@@ -2500,12 +2498,13 @@ ui::Component FullDebatePageGenerator::GenerateMapSection(const rendering_info::
     }
 
     // What each group shows in place of a status: a JSON object of claim id ->
-    // [heading, counts]. Both are digits and plain words, so nothing to escape.
+    // its two lines. Both are digits and plain words, so nothing to escape.
     if (!tallies.empty()) {
         std::string json = "{";
         for (const auto& [claimId, tally] : tallies) {
-            json += (json.size() > 1 ? "," : "") + ("\"" + std::to_string(claimId) + "\":[\"" + tally.heading() +
-                                                    "\",\"" + tally.counts() + "\"]");
+            const auto lines = tally.lines();
+            json += (json.size() > 1 ? "," : "") + ("\"" + std::to_string(claimId) + "\":[\"" + lines[0] +
+                                                    "\",\"" + lines[1] + "\"]");
         }
         ComponentGenerator::addAttribute(&graphComp, "data-subdebates", json + "}");
     }

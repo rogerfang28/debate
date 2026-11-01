@@ -250,6 +250,8 @@ static int ConcedableLinkId(int claimId, const rendering_info::FullDebateViewInf
                             const std::string& viewerUsername) {
     for (const auto& link : fullDebateInfo.full_debate_tree().links()) {
         if (!link.is_challenge() || link.from_claim_id() != claimId) continue;
+        // A subdebate against a topic attacks nothing anyone holds.
+        if (bases::Groups(link.connection())) return -1;
         auto challengedIt = collectionProto.claims_by_id().find(link.to_claim_id());
         if (challengedIt == collectionProto.claims_by_id().end() || viewerUserId <= 0) return -1;
         const debate::Claim& challenged = challengedIt->second;
@@ -400,7 +402,7 @@ static ui::Component BuildSelectedClaimPanel(
     const auto tallyIt = tallies.find(claimId);
     const bool isGroup = tallyIt != tallies.end();
     if (isGroup) {
-        addField("Subdebates", "Subdebates:", tallyIt->second.heading() + ": " + tallyIt->second.counts(), false);
+        addField("Subdebates", "Subdebates:", tallyIt->second.summary(), false);
     } else {
         addField("Status", "Status:", StepViewClaimStatusToLabel(viewerStatus), false);
     }
@@ -570,9 +572,12 @@ static ui::Component BuildSelectedClaimPanel(
         ConcedableLinkId(claimId, fullDebateInfo, collectionProto, viewerUserId, viewerUsername);
 
     if (isGroup) {
-        // Nothing to agree with or challenge: anyone can add to the topic.
+        // Nothing to agree with: anyone can add to either side of the topic.
         ComponentGenerator::addChild(&buttonRow, ComponentGenerator::createButton(
             "addChildClaimButton", "Add subdebate", "", "bg-gray-700", "hover:bg-gray-600",
+            "text-white", "px-3 py-1.5", "rounded", "text-sm"));
+        ComponentGenerator::addChild(&buttonRow, ComponentGenerator::createButton(
+            "challengeClaimButton", "Add subdebate against", "", "bg-orange-600", "hover:bg-orange-700",
             "text-white", "px-3 py-1.5", "rounded", "text-sm"));
     } else if (viewerHolds) {
         // "Support", not "Add Child": a child claim is evidence offered FOR its
@@ -863,7 +868,8 @@ static OpenByHolder OpenChallengesByHolder(
     }
 
     for (const auto& link : tree.links()) {
-        if (!link.is_challenge()) continue;
+        // A subdebate against a topic is owed no reply: nobody holds the topic.
+        if (!link.is_challenge() || bases::Groups(link.connection())) continue;
         const int challengeClaimId = link.from_claim_id();
         const int targetClaimId = link.to_claim_id();
         auto targetIt = collectionProto.claims_by_id().find(targetClaimId);

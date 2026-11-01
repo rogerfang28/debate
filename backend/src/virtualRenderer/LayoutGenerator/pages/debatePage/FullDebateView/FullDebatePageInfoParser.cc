@@ -4,6 +4,7 @@
 #include "../../../../../utils/Log.h"
 #include "../../../../../utils/ClaimVoice.h"
 #include "../../../../../utils/Ordered.h"
+#include "../../../../../utils/SubdebateTally.h"
 #include <algorithm>
 #include <map>
 #include <unordered_map>
@@ -172,6 +173,12 @@ rendering_info::DebatePageRenderingInfo FullDebatePageInfoParser::ParseFromUser(
 	currentClaim->set_sentence(currentClaimProto.sentence());
 	currentClaim->set_creator_id(currentClaimProto.creator_id());
 	currentClaim->set_status(MapClaimStatusForUser(currentClaimProto, userProto.user_id(), userProto.username()));
+	for (const auto& linkEntry : collectionProto.links_by_id()) {
+		if (MakesGroupOf(linkEntry.second, currentClaim->id())) {
+			info.set_current_claim_is_group(true);
+			break;
+		}
+	}
 	std::unordered_set<int> visibleClaimIds;
 	visibleClaimIds.insert(currentClaim->id());
 

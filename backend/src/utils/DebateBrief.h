@@ -72,6 +72,8 @@ struct Subdebate {
     std::string text;
     // Comma-joined; empty when nobody owes anything.
     std::string turn;
+    // Linked to the topic by a challenge rather than a support.
+    bool against = false;
 };
 
 struct Facts {

@@ -163,11 +163,15 @@ ui::Page BriefView::GenerateBriefPage(
         std::string verdictWords;
         if (facts.rootIsGroup) {
             int waiting = 0;
-            for (const DebateBrief::Subdebate& sub : facts.subdebates) if (!sub.turn.empty()) ++waiting;
+            int against = 0;
+            for (const DebateBrief::Subdebate& sub : facts.subdebates) {
+                if (!sub.turn.empty()) ++waiting;
+                if (sub.against) ++against;
+            }
             const int total = static_cast<int>(facts.subdebates.size());
-            verdictWords = "This topic is split into " + std::to_string(total) +
-                           (total == 1 ? " subdebate; " : " subdebates; ") + std::to_string(waiting) +
-                           (waiting == 1 ? " is" : " are") + " still waiting on a reply.";
+            verdictWords = "This topic is split into " + std::to_string(total - against) + " for and " +
+                           std::to_string(against) + " against; " + std::to_string(waiting) + " of the " +
+                           std::to_string(total) + (waiting == 1 ? " is" : " are") + " still waiting on a reply.";
         } else if (hinge) {
             const bool several = hinge->turn.find(',') != std::string::npos;
             verdictWords = "It hangs on this claim: \"" + (hinge->moves.empty() ? std::string() : hinge->moves.front().text) +
@@ -189,7 +193,7 @@ ui::Page BriefView::GenerateBriefPage(
         ui::Component subdebates = card("briefSubdebates", "Subdebates");
         for (const DebateBrief::Subdebate& sub : facts.subdebates) {
             const std::string id = "briefSubdebate_" + std::to_string(sub.claimId);
-            ComponentGenerator::addChild(&subdebates, text(id, sub.who + ": " + sub.text, kBody));
+            ComponentGenerator::addChild(&subdebates, text(id, std::string(sub.against ? "Against, " : "For, ") + sub.who + ": " + sub.text, kBody));
             const bool waiting = !sub.turn.empty();
             const bool several = sub.turn.find(',') != std::string::npos;
             ComponentGenerator::addChild(&subdebates, text(id + "State",

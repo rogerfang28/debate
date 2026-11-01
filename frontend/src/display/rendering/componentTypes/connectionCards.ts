@@ -36,7 +36,9 @@ export type LinkKind =
   | "conceded"    // this claim concedes it (the challenge given way to)
   | "concession"  // it concedes this challenge
   | "group"       // this claim is a subdebate of it
-  | "subdebate";  // it is a subdebate of this claim
+  | "subdebate"   // it is a subdebate of this claim
+  | "groupAgainst"      // this claim is a subdebate against it
+  | "subdebateAgainst"; // it is a subdebate against this claim
 
 export interface Connection {
   id: string;
@@ -64,6 +66,10 @@ const supportKind = (g: RelationGroup, up: boolean): LinkKind =>
   g.label === CONCEDES_LABEL ? (up ? "conceded" : "concession")
     : g.label === SUBDEBATE_LABEL ? (up ? "group" : "subdebate")
     : up ? "parent" : "support";
+const challengeKind = (g: RelationGroup, up: boolean): LinkKind =>
+  g.label === SUBDEBATE_LABEL ? (up ? "groupAgainst" : "subdebateAgainst")
+    : g.targetRelationKey ? (up ? "undercutOf" : "undercut")
+    : up ? "challenged" : "challenge";
 
 export function focusOf(selectedId: string | null, groups: RelationGroup[]): Focus | null {
   if (!selectedId) return null;
@@ -95,9 +101,9 @@ export function focusOf(selectedId: string | null, groups: RelationGroup[]): Foc
   const pill = groups.find((g) => g.key === selectedId);
   if (pill) {
     const challenge = isChallengeEdge(pill.type);
-    add(pill.targetId, challenge ? (pill.targetRelationKey ? "undercutOf" : "challenged") : supportKind(pill, true), pill.key, ["out"]);
+    add(pill.targetId, challenge ? challengeKind(pill, true) : supportKind(pill, true), pill.key, ["out"]);
     for (const src of pill.sources) {
-      add(src.id, challenge ? "challenge" : supportKind(pill, false), pill.key, [src.id]);
+      add(src.id, challenge ? (pill.label === SUBDEBATE_LABEL ? "subdebateAgainst" : "challenge") : supportKind(pill, false), pill.key, [src.id]);
     }
     for (const g of groups) {
       if (g.targetRelationKey !== pill.key) continue;
@@ -110,13 +116,13 @@ export function focusOf(selectedId: string | null, groups: RelationGroup[]): Foc
   for (const g of groups) {
     if (!g.sources.some((s) => s.id === selectedId) || g.targetId === selectedId) continue;
     const challenge = isChallengeEdge(g.type);
-    add(g.targetId, challenge ? (g.targetRelationKey ? "undercutOf" : "challenged") : supportKind(g, true), g.key, [selectedId, "out"]);
+    add(g.targetId, challenge ? challengeKind(g, true) : supportKind(g, true), g.key, [selectedId, "out"]);
   }
   for (const g of groups) {
     if (g.targetId !== selectedId) continue;
     const challenge = isChallengeEdge(g.type);
     for (const src of g.sources) {
-      add(src.id, challenge ? (g.targetRelationKey ? "undercut" : "challenge") : supportKind(g, false), g.key, [src.id, "out"]);
+      add(src.id, challenge ? challengeKind(g, false) : supportKind(g, false), g.key, [src.id, "out"]);
     }
   }
   return { connections, connectedIds, litGroups, litLines, linesTo, claimsOn };
@@ -193,6 +199,8 @@ const KIND_LABEL: Record<LinkKind, string> = {
   concession: "concession",
   group: "the topic this is under",
   subdebate: "subdebate",
+  groupAgainst: "the topic this is against",
+  subdebateAgainst: "subdebate against",
 };
 
 export interface CardTarget {
@@ -262,13 +270,13 @@ function cardElement(host: HTMLElement, key: string, onPick: (id: string) => voi
 // The claim the selection hangs from (it supports it, challenges it, or
 // challenges an argument for it) is the one way back up the map, so its card
 // is marked: a "Parent" badge and an accent ring.
-const PARENT_KINDS = new Set<LinkKind>(["parent", "challenged", "undercutOf", "conceded"]);
+const PARENT_KINDS = new Set<LinkKind>(["parent", "challenged", "undercutOf", "conceded", "group", "groupAgainst"]);
 
 // The two things a card says, on two channels so they never compete: the
 // claim's STATUS is the dot (green true, red false, grey undetermined), and
 // the RELATION to the selection is the border and the label (orange dashed
 // for a challenge, as challenge lines are on the map; plain for a support).
-const CHALLENGE_KINDS = new Set<LinkKind>(["challenged", "undercutOf", "challenge", "undercut", "undercutter"]);
+const CHALLENGE_KINDS = new Set<LinkKind>(["challenged", "undercutOf", "challenge", "undercut", "undercutter", "groupAgainst", "subdebateAgainst"]);
 const CONCESSION_KINDS = new Set<LinkKind>(["conceded", "concession"]);
 
 function fill(el: HTMLElement, color: string, who: string, kind: string, arrow: string, text: string, target: string,

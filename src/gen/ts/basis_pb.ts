@@ -65,8 +65,9 @@ export type Basis = Message<"basis.Basis"> & {
 
   /**
    * Not a kind of reason: the claim below is a subdebate of the claim above,
-   * which is then a group that tallies its subdebates. Only supports can be
-   * this, and it is left out of Names() and the prompts' guides.
+   * which is then a group that tallies its subdebates. A support of this kind
+   * is a subdebate for it and a challenge one against it. Left out of Names()
+   * and the prompts' guides.
    *
    * @generated from field: bool groups = 7;
    */

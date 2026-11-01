@@ -1588,8 +1588,17 @@ TEST_F(HoldersAnswerTest, ASubdebateMakesItsParentAGroupThatTalliesInPlaceOfASta
     send(first);
     page = renderStepView(dw(), *db_, debateId, aliceId_, "alice", root);
     EXPECT_NE(page.find("1 subdebate: 1 true, 0 false, 0 undetermined"), std::string::npos);
-    EXPECT_NE(page.find("Add subdebate"), std::string::npos);
-    EXPECT_EQ(page.find("challengeClaimButton"), std::string::npos) << "a title has nothing to challenge";
+    EXPECT_NE(page.find("Add subdebate against"), std::string::npos);
+    EXPECT_EQ(page.find("endorseClaimButton_"), std::string::npos) << "a title has nothing to agree with";
+
+    // The form offers nothing but another subdebate.
+    auto openForm = baseEvent(debate_event::OPEN_ADD_CHILD_CLAIM);
+    send(openForm);
+    page = renderStepView(dw(), *db_, debateId, aliceId_, "alice", root);
+    ASSERT_NE(page.find("linkTypeSelect"), std::string::npos);
+    EXPECT_EQ(page.find("EVIDENTIAL"), std::string::npos);
+    auto closeForm = baseEvent(debate_event::CLOSE_ADD_CHILD_CLAIM);
+    send(closeForm);
 
     // Whatever the form says, what goes under a group is a subdebate.
     auto second = baseEvent(debate_event::ADD_CHILD_CLAIM);
@@ -1646,6 +1655,71 @@ TEST_F(HoldersAnswerTest, ASubdebateMakesItsParentAGroupThatTalliesInPlaceOfASta
     goTo(aliceId_, "alice", root);
     page = renderStepView(dw(), *db_, debateId, aliceId_, "alice", root);
     EXPECT_NE(page.find("2 subdebates, 1 with its own: "), std::string::npos);
+}
+
+// A subdebate is a link, so it can be a challenge too. Worded the other way, its
+// "true" means the opposite, so each side is counted on its own, and since nobody
+// holds a topic, nobody owes it a reply.
+TEST_F(HoldersAnswerTest, ASubdebateAgainstTheTopicIsCountedOnItsOwnSide) {
+    const int debateId = createAndEnterDebate("The bridge is unsafe");
+    const int root = currentClaimId();
+    auto cracks = baseEvent(debate_event::ADD_CHILD_CLAIM);
+    cracks.mutable_add_child_claim()->set_claim("Cracks were found");
+    cracks.mutable_add_child_claim()->set_basis("SUBDEBATE");
+    send(cracks);
+
+    auto against = [&](int user, const std::string& name, const std::string& sentence, const std::string& basis) {
+        goTo(user, name, root);
+        auto start = eventFor(user, name, debate_event::START_CHALLENGE_CLAIM);
+        send(start);
+        auto target = eventFor(user, name, debate_event::ADD_CLAIM_TO_BE_CHALLENGED);
+        target.mutable_add_claim_to_be_challenged()->set_claim_id(root);
+        send(target);
+        auto open = eventFor(user, name, debate_event::OPEN_ADD_CHALLENGE);
+        send(open);
+        auto submit = eventFor(user, name, debate_event::SUBMIT_CHALLENGE_CLAIM);
+        submit.mutable_submit_challenge_claim()->set_challenge_sentence(sentence);
+        submit.mutable_submit_challenge_claim()->set_basis(basis);
+        send(submit);
+        return currentClaimIdFor(user);
+    };
+    auto subdebateLinks = [&]() {
+        int count = 0;
+        for (const auto& row : dw().getLinksForDebate(debateId)) {
+            if (dw().getLinkById(std::get<0>(row)).basis() == "SUBDEBATE") ++count;
+        }
+        return count;
+    };
+
+    const int bob = userNamed("bob");
+    joinAndEnter(bob, "bob", debateId);
+    const int passed = against(bob, "bob", "It passed inspection", "SUBDEBATE");
+    ASSERT_NE(passed, root);
+    EXPECT_EQ(subdebateLinks(), 2);
+
+    goTo(bob, "bob", root);
+    std::string page = renderStepView(dw(), *db_, debateId, bob, "bob", root);
+    EXPECT_NE(page.find("For: 0 true, 0 false, 1 undetermined"), std::string::npos);
+    EXPECT_NE(page.find("Against: 1 true, 0 false, 0 undetermined"), std::string::npos);
+    EXPECT_EQ(page.find("debateStatusPerson_"), std::string::npos) << "nobody holds the topic, so nobody owes it";
+
+    // Whatever the form says, what goes against a group is a subdebate.
+    against(bob, "bob", "Traffic is light", "EVIDENTIAL");
+    EXPECT_EQ(subdebateLinks(), 3);
+
+    // It attacks nothing anyone holds, so there is nothing to concede.
+    page = renderStepView(dw(), *db_, debateId, aliceId_, "alice", passed);
+    EXPECT_EQ(page.find("concedeChallengeButton_"), std::string::npos);
+
+    // Under it, the argument is ordinary: a reply isn't a subdebate and doesn't
+    // make it a group, and that one is owed a reply.
+    const int reply = rebut(aliceId_, "alice", passed, "That inspection was three years ago");
+    EXPECT_EQ(subdebateLinks(), 3);
+    ASSERT_NE(reply, passed);
+    goTo(bob, "bob", root);
+    page = renderStepView(dw(), *db_, debateId, bob, "bob", root);
+    EXPECT_NE(page.find("3 subdebates."), std::string::npos);
+    EXPECT_NE(page.find("debateStatusPerson_bob"), std::string::npos) << "alice's reply waits on bob";
 }
 
 // A concession with words: the entrant of the reporter's claim concedes Paul's

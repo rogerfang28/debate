@@ -4151,6 +4151,7 @@ class DebatePageRenderingInfo final : public ::google::protobuf::Message
     kScopeTypeFieldNumber = 4,
     kIsChallengeDebateFieldNumber = 5,
     kModifyingCurrentClaimFieldNumber = 11,
+    kCurrentClaimIsGroupFieldNumber = 15,
     kCurrentActionFieldNumber = 12,
   };
   // repeated .rendering_info.ClaimRenderInfo children_claims = 8 [json_name = "childrenClaims"];
@@ -4329,6 +4330,16 @@ class DebatePageRenderingInfo final : public ::google::protobuf::Message
   void _internal_set_modifying_current_claim(bool value);
 
   public:
+  // bool current_claim_is_group = 15 [json_name = "currentClaimIsGroup"];
+  void clear_current_claim_is_group() ;
+  bool current_claim_is_group() const;
+  void set_current_claim_is_group(bool value);
+
+  private:
+  bool _internal_current_claim_is_group() const;
+  void _internal_set_current_claim_is_group(bool value);
+
+  public:
   // .rendering_info.DebateActionType current_action = 12 [json_name = "currentAction"];
   void clear_current_action() ;
   ::rendering_info::DebateActionType current_action() const;
@@ -4343,7 +4354,7 @@ class DebatePageRenderingInfo final : public ::google::protobuf::Message
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 14,
+  static const ::google::protobuf::internal::TcParseTable<4, 15,
                                    6, 95,
                                    2>
       _table_;
@@ -4378,6 +4389,7 @@ class DebatePageRenderingInfo final : public ::google::protobuf::Message
     int scope_type_;
     bool is_challenge_debate_;
     bool modifying_current_claim_;
+    bool current_claim_is_group_;
     int current_action_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
@@ -5286,7 +5298,7 @@ inline void DebatePageRenderingInfo::clear_current_action() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.current_action_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00002000U);
+                  0x00004000U);
 }
 inline ::rendering_info::DebateActionType DebatePageRenderingInfo::current_action() const {
   // @@protoc_insertion_point(field_get:rendering_info.DebatePageRenderingInfo.current_action)
@@ -5294,7 +5306,7 @@ inline ::rendering_info::DebateActionType DebatePageRenderingInfo::current_actio
 }
 inline void DebatePageRenderingInfo::set_current_action(::rendering_info::DebateActionType value) {
   _internal_set_current_action(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
   // @@protoc_insertion_point(field_set:rendering_info.DebatePageRenderingInfo.current_action)
 }
 inline ::rendering_info::DebateActionType DebatePageRenderingInfo::_internal_current_action() const {
@@ -5502,6 +5514,31 @@ inline void DebatePageRenderingInfo::set_allocated_challenging_info(::rendering_
 
   _impl_.challenging_info_ = reinterpret_cast<::rendering_info::ChallengingRenderInfo*>(value);
   // @@protoc_insertion_point(field_set_allocated:rendering_info.DebatePageRenderingInfo.challenging_info)
+}
+
+// bool current_claim_is_group = 15 [json_name = "currentClaimIsGroup"];
+inline void DebatePageRenderingInfo::clear_current_claim_is_group() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.current_claim_is_group_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00002000U);
+}
+inline bool DebatePageRenderingInfo::current_claim_is_group() const {
+  // @@protoc_insertion_point(field_get:rendering_info.DebatePageRenderingInfo.current_claim_is_group)
+  return _internal_current_claim_is_group();
+}
+inline void DebatePageRenderingInfo::set_current_claim_is_group(bool value) {
+  _internal_set_current_claim_is_group(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  // @@protoc_insertion_point(field_set:rendering_info.DebatePageRenderingInfo.current_claim_is_group)
+}
+inline bool DebatePageRenderingInfo::_internal_current_claim_is_group() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.current_claim_is_group_;
+}
+inline void DebatePageRenderingInfo::_internal_set_current_claim_is_group(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.current_claim_is_group_ = value;
 }
 
 // -------------------------------------------------------------------
