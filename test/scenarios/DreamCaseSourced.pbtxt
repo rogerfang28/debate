@@ -18,7 +18,7 @@ steps {
   action {
     username: "guest"
     event_type: "CREATE_DEBATE"
-    debate_topic: "Did Dream cheat or fake his Minecraft content?"
+    debate_topic: "Dream cheated or faked his Minecraft content."
   }
 }
 steps {
@@ -45,9 +45,28 @@ steps {
 steps {
   action {
     username: "guest"
-    event_type: "ADD_CHILD_CLAIM"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 1
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
     claim_text: "He didn't cheat on his 2020 speedrun, so the moderators' statistics would turn out to be wrong."
-    claim_description: "12 December 2020, on Reddit, as quoted by Dexerto: his answer the day after the moderators rejected his Minecraft 1.16 run. He conceded in May 2021."
+    challenge_description: "12 December 2020, on Reddit, as quoted by Dexerto: his answer the day after the moderators rejected his Minecraft 1.16 run. He conceded in May 2021."
     voice: "Dream"
     basis: "SUBDEBATE"
     source_url: "https://www.dexerto.com/entertainment/minecraft-youtuber-dream-disputes-cheating-claims-as-backlash-continues-1479658/"

@@ -52,10 +52,12 @@ REP_R_AI = reddit("DreamWasTaken2", "1x6ahzn", "pgw7id0")      # 15 Oct, 13:16 U
 # NORMATIVE, INFERENTIAL.
 #
 # Shape: the root is a topic with no truth of its own, and each allegation is a
-# subdebate under it (basis SUBDEBATE). Each claim answers its parent -- a
-# reason for it, or a reply against it -- never a loose fact filed nearby. Each
-# branch is a thread in date order: the accusation, Dream's answer, the reply to that, entered oldest
-# first so the map and the Brief read as the argument actually went. Claim
+# subdebate under it (basis SUBDEBATE): a support when it says what the topic
+# says, a challenge when it says the opposite, so "true" isn't counted together
+# across the two. Each claim answers its parent -- a reason for it, or a reply
+# against it -- never a loose fact filed nearby. Each branch is a thread in date
+# order: the accusation, Dream's answer, the reply to that, entered oldest first
+# so the map and the Brief read as the argument actually went. Claim
 # text is one short sentence with its reason; context, dates and caveats live
 # in the description.
 N = []
@@ -70,13 +72,13 @@ AC = " (Quote from YouTube's auto-captions.)"
 
 # ---- Root: the topic -------------------------------------------------------
 N.append(("root", "root", None, "",
-    "Did Dream cheat or fake his Minecraft content?", "", "", "", ""))
+    "Dream cheated or faked his Minecraft content.", "", "", "", ""))
 
 # ---- 1. The 2020 speedrun, and was it an accident? (Dec 2020 - Oct 2026) --------
 # In order: Dream denies it, the moderators' evidence and the fight over the
 # odds, then his May 2021 concession (a concession box: a CONCEDE move with
 # his words), and the argument moves to whether he knew.
-S("a1_clean", "root", "Dream",
+C("a1_clean", "root", "Dream",
   "He didn't cheat on his 2020 speedrun, so the moderators' statistics would turn out to be wrong.",
   "SUBDEBATE", DEXERTO_DENY,
   "As I didn't cheat, I know that there's going to be a way to disprove the statistics",
