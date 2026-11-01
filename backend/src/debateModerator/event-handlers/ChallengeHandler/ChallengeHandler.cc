@@ -113,7 +113,8 @@ void ChallengeHandler::AddLinkToBeChallenged(const int& link_id, const int& user
 
 void ChallengeHandler::SubmitChallengeClaim(const std::vector<std::string>& challenge_sentences, const std::vector<std::string>& descriptions, const std::string& basis_in, const int& user_id, DebateWrapper& debateWrapper, int voice_id, const debate::Source* source) {
     // Same rule as AddClaimUnderClaim: only a basis the registry knows is stored.
-    const std::string basis = bases::Sanitize(basis_in);
+    // A challenge attacks a claim, so it can't be a subdebate of it.
+    const std::string basis = bases::Groups(basis_in) ? std::string() : bases::Sanitize(basis_in);
     user::User userProto = debateWrapper.getUserProtobuf(user_id);
 
     // find the current claim (it's challenging that one)

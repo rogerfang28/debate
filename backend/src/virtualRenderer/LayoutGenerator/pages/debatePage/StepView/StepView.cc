@@ -7,6 +7,7 @@
 #include "../../../../../utils/ClaimVoice.h"
 #include "../../../../../utils/DebateChat.h"
 #include "../../../../../utils/Ordered.h"
+#include "../../../../../utils/SubdebateTally.h"
 #include "StepView.h"
 #include "../../../ComponentGenerator.h"
 #include "../FullDebateView/FullDebatePageGenerator.h"
@@ -394,9 +395,17 @@ static ui::Component BuildSelectedClaimPanel(
 
     addField("Sentence", "Selected Claim:", claim.sentence(), false);
     debate::ClaimStatus viewerStatus = StepViewMapClaimStatusForUser(claim, viewerUserId, viewerUsername);
-    addField("Status", "Status:", StepViewClaimStatusToLabel(viewerStatus), false);
+    // A group has no truth of its own: it shows how its subdebates stand.
+    const std::map<int, SubdebateTally> tallies = TallySubdebates(fullDebateInfo.full_debate_tree());
+    const auto tallyIt = tallies.find(claimId);
+    const bool isGroup = tallyIt != tallies.end();
+    if (isGroup) {
+        addField("Subdebates", "Subdebates:", tallyIt->second.heading() + ": " + tallyIt->second.counts(), false);
+    } else {
+        addField("Status", "Status:", StepViewClaimStatusToLabel(viewerStatus), false);
+    }
     // Why, for someone who can hold claims; a visitor holds nothing.
-    if (viewerUserId > 0 && !anonymous_user::IsAnonymousUsername(viewerUsername)) {
+    if (!isGroup && viewerUserId > 0 && !anonymous_user::IsAnonymousUsername(viewerUsername)) {
         const StatusExplanation why =
             ExplainStatusForViewer(claimId, fullDebateInfo, collectionProto, userDb, viewerUserId, viewerUsername);
         if (!why.why.empty()) addField("Why", "Why:", why.why, false, std::string(), "var(--text-2)");
@@ -404,7 +413,7 @@ static ui::Component BuildSelectedClaimPanel(
     }
     // Who else holds this claim true. Whoever it belongs to is left out: it
     // is theirs, and listing them would say nothing.
-    {
+    if (!isGroup) {
         const std::string holder = userDb.getUsername(ClaimVoiceId(claim));
         std::vector<std::pair<std::string, int>> agreed;
         // By name: user_statuses is a protobuf map, unspecified in order.
@@ -560,7 +569,12 @@ static ui::Component BuildSelectedClaimPanel(
     const int concedeChallengeLinkId =
         ConcedableLinkId(claimId, fullDebateInfo, collectionProto, viewerUserId, viewerUsername);
 
-    if (viewerHolds) {
+    if (isGroup) {
+        // Nothing to agree with or challenge: anyone can add to the topic.
+        ComponentGenerator::addChild(&buttonRow, ComponentGenerator::createButton(
+            "addChildClaimButton", "Add subdebate", "", "bg-gray-700", "hover:bg-gray-600",
+            "text-white", "px-3 py-1.5", "rounded", "text-sm"));
+    } else if (viewerHolds) {
         // "Support", not "Add Child": a child claim is evidence offered FOR its
         // parent, so the relationship is what the user is actually creating.
         // The component id stays addChildClaimButton -- it is the wire to the

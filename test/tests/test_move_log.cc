@@ -1573,6 +1573,81 @@ TEST_F(HoldersAnswerTest, AJointChallengeAssertsEveryClaimNotJustTheFirst) {
     }
 }
 
+// A subdebate makes the claim above it a group: a title with a tally where its
+// status would be, and nothing to agree with or challenge.
+TEST_F(HoldersAnswerTest, ASubdebateMakesItsParentAGroupThatTalliesInPlaceOfAStatus) {
+    const int debateId = createAndEnterDebate("Is the bridge safe?");
+    const int root = currentClaimId();
+
+    std::string page = renderStepView(dw(), *db_, debateId, aliceId_, "alice", root);
+    EXPECT_EQ(page.find("Subdebates:"), std::string::npos) << "not a group until something is under it";
+
+    auto first = baseEvent(debate_event::ADD_CHILD_CLAIM);
+    first.mutable_add_child_claim()->set_claim("Cracks were found");
+    first.mutable_add_child_claim()->set_basis("SUBDEBATE");
+    send(first);
+    page = renderStepView(dw(), *db_, debateId, aliceId_, "alice", root);
+    EXPECT_NE(page.find("1 subdebate: 1 true, 0 false, 0 undetermined"), std::string::npos);
+    EXPECT_NE(page.find("Add subdebate"), std::string::npos);
+    EXPECT_EQ(page.find("challengeClaimButton"), std::string::npos) << "a title has nothing to challenge";
+
+    // Whatever the form says, what goes under a group is a subdebate.
+    auto second = baseEvent(debate_event::ADD_CHILD_CLAIM);
+    second.mutable_add_child_claim()->set_claim("Traffic is light");
+    second.mutable_add_child_claim()->set_basis("EVIDENTIAL");
+    send(second);
+    int cracks = 0;
+    int traffic = 0;
+    for (int id : dw().findChildrenIds(root)) {
+        (dw().getClaimById(id).sentence() == "Cracks were found" ? cracks : traffic) = id;
+    }
+    ASSERT_GT(cracks, 0);
+    ASSERT_GT(traffic, 0);
+    for (int linkId : dw().findLinksUnder(root)) {
+        EXPECT_EQ(dw().getLinkById(linkId).basis(), "SUBDEBATE");
+    }
+
+    // The tally is the viewer's: bob refutes one and takes no view on the other.
+    const int bob = userNamed("bob");
+    joinAndEnter(bob, "bob", debateId);
+    rebut(bob, "bob", cracks, "Those cracks are only in the paint");
+    goTo(bob, "bob", root);
+    page = renderStepView(dw(), *db_, debateId, bob, "bob", root);
+    EXPECT_NE(page.find("2 subdebates: 0 true, 1 false, 1 undetermined"), std::string::npos);
+
+    // Nothing travels up the link, even for someone who refuted a subdebate.
+    EXPECT_TRUE(undetermined(shown(debateId, root, "bob")));
+
+    // A subdebate that is a group has no truth to count: it has its own tally.
+    goTo(aliceId_, "alice", traffic);
+    auto nested = baseEvent(debate_event::ADD_CHILD_CLAIM);
+    nested.mutable_add_child_claim()->set_claim("Counts from March");
+    nested.mutable_add_child_claim()->set_basis("SUBDEBATE");
+    send(nested);
+    goTo(aliceId_, "alice", root);
+    page = renderStepView(dw(), *db_, debateId, aliceId_, "alice", root);
+    EXPECT_NE(page.find("2 subdebates, 1 with its own: "), std::string::npos);
+
+    // Being a subdebate doesn't make a claim a group: a reason under it is a
+    // reason, and it stays one subdebate in the tally.
+    goTo(aliceId_, "alice", cracks);
+    auto reason = baseEvent(debate_event::ADD_CHILD_CLAIM);
+    reason.mutable_add_child_claim()->set_claim("An inspector photographed them");
+    reason.mutable_add_child_claim()->set_basis("EVIDENTIAL");
+    send(reason);
+    bool foundReason = false;
+    for (int linkId : dw().findLinksUnder(cracks)) {
+        const debate::Relationship link = dw().getLinkById(linkId);
+        if (link.link().connect_from() != cracks || link.role() != debate::SUPPORTS) continue;
+        foundReason = true;
+        EXPECT_EQ(link.basis(), "EVIDENTIAL");
+    }
+    EXPECT_TRUE(foundReason);
+    goTo(aliceId_, "alice", root);
+    page = renderStepView(dw(), *db_, debateId, aliceId_, "alice", root);
+    EXPECT_NE(page.find("2 subdebates, 1 with its own: "), std::string::npos);
+}
+
 // A concession with words: the entrant of the reporter's claim concedes Paul's
 // challenge for the reporter, through the form. The words become a box under
 // the challenge, in the reporter's voice, and the CONCEDE move -- the

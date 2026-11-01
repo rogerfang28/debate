@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file basis.proto.
  */
 export const file_basis: GenFile = /*@__PURE__*/
-  fileDesc("CgtiYXNpcy5wcm90bxIFYmFzaXMikQEKBUJhc2lzEgwKBG5hbWUYASABKAkSJwoLcHJvcGFnYXRpb24YAiABKA4yEi5iYXNpcy5Qcm9wYWdhdGlvbhITCgtkZXNjcmlwdGlvbhgDIAEoCRISCgphc19zdXBwb3J0GAQgASgJEhQKDGFzX2NoYWxsZW5nZRgFIAEoCRISCgppc19kZWZhdWx0GAYgASgIIiwKDUJhc2lzUmVnaXN0cnkSGwoFYmFzZXMYASADKAsyDC5iYXNpcy5CYXNpcypRCgtQcm9wYWdhdGlvbhIbChdQUk9QQUdBVElPTl9VTlNQRUNJRklFRBAAEgwKCENPTExBUFNFEAESDQoJVU5TVVBQT1JUEAISCAoETk9ORRADYgZwcm90bzM");
+  fileDesc("CgtiYXNpcy5wcm90bxIFYmFzaXMioQEKBUJhc2lzEgwKBG5hbWUYASABKAkSJwoLcHJvcGFnYXRpb24YAiABKA4yEi5iYXNpcy5Qcm9wYWdhdGlvbhITCgtkZXNjcmlwdGlvbhgDIAEoCRISCgphc19zdXBwb3J0GAQgASgJEhQKDGFzX2NoYWxsZW5nZRgFIAEoCRISCgppc19kZWZhdWx0GAYgASgIEg4KBmdyb3VwcxgHIAEoCCIsCg1CYXNpc1JlZ2lzdHJ5EhsKBWJhc2VzGAEgAygLMgwuYmFzaXMuQmFzaXMqUQoLUHJvcGFnYXRpb24SGwoXUFJPUEFHQVRJT05fVU5TUEVDSUZJRUQQABIMCghDT0xMQVBTRRABEg0KCVVOU1VQUE9SVBACEggKBE5PTkUQA2IGcHJvdG8z");
 
 /**
  * @generated from message basis.Basis
@@ -62,6 +62,15 @@ export type Basis = Message<"basis.Basis"> & {
    * @generated from field: bool is_default = 6;
    */
   isDefault: boolean;
+
+  /**
+   * Not a kind of reason: the claim below is a subdebate of the claim above,
+   * which is then a group that tallies its subdebates. Only supports can be
+   * this, and it is left out of Names() and the prompts' guides.
+   *
+   * @generated from field: bool groups = 7;
+   */
+  groups: boolean;
 };
 
 /**

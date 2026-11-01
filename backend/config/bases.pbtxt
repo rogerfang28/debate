@@ -75,3 +75,13 @@ bases {
   as_support: "Given the claims already on the table, this is what follows from them."
   as_challenge: "The premises can all be true and the conclusion still not follow: a non sequitur, an irrelevance, or a step that proves less than it needs to."
 }
+
+# Not a kind of reason, so it isn't offered for a challenge or explained to the
+# model. The claim above becomes a group: it has no truth of its own and counts
+# its subdebates instead, which is why nothing travels up this link.
+bases {
+  name: "SUBDEBATE"
+  propagation: NONE
+  groups: true
+  description: "A debate of its own under a shared topic; it says nothing about the topic's truth."
+}

@@ -161,7 +161,14 @@ ui::Page BriefView::GenerateBriefPage(
              {"font-weight", "600"}, {"letter-spacing", "0.06em"}, {"text-transform", "uppercase"}, {"margin", "0"}}));
 
         std::string verdictWords;
-        if (hinge) {
+        if (facts.rootIsGroup) {
+            int waiting = 0;
+            for (const DebateBrief::Subdebate& sub : facts.subdebates) if (!sub.turn.empty()) ++waiting;
+            const int total = static_cast<int>(facts.subdebates.size());
+            verdictWords = "This topic is split into " + std::to_string(total) +
+                           (total == 1 ? " subdebate; " : " subdebates; ") + std::to_string(waiting) +
+                           (waiting == 1 ? " is" : " are") + " still waiting on a reply.";
+        } else if (hinge) {
             const bool several = hinge->turn.find(',') != std::string::npos;
             verdictWords = "It hangs on this claim: \"" + (hinge->moves.empty() ? std::string() : hinge->moves.front().text) +
                            "\" It has been challenged, and " + hinge->turn + (several ? " still owe" : " still owes") + " a reply.";
@@ -177,8 +184,24 @@ ui::Page BriefView::GenerateBriefPage(
         ComponentGenerator::addChild(&column, verdict);
     }
 
+    // ---- Subdebates ----------------------------------------------------------------
+    if (facts.rootIsGroup) {
+        ui::Component subdebates = card("briefSubdebates", "Subdebates");
+        for (const DebateBrief::Subdebate& sub : facts.subdebates) {
+            const std::string id = "briefSubdebate_" + std::to_string(sub.claimId);
+            ComponentGenerator::addChild(&subdebates, text(id, sub.who + ": " + sub.text, kBody));
+            const bool waiting = !sub.turn.empty();
+            const bool several = sub.turn.find(',') != std::string::npos;
+            ComponentGenerator::addChild(&subdebates, text(id + "State",
+                waiting ? sub.turn + (several ? " still owe" : " still owes") + " a reply." : "Nothing open.",
+                {{"color", waiting ? "var(--open)" : "var(--settled)"}, {"font-size", "13px"},
+                 {"margin", "0 0 0.5rem"}}));
+        }
+        ComponentGenerator::addChild(&column, subdebates);
+    }
+
     // ---- The story --------------------------------------------------------------
-    {
+    if (!facts.rootIsGroup) {
         ui::Component story = card("briefStory", "The story");
         {
             int open = 0;
@@ -197,7 +220,7 @@ ui::Page BriefView::GenerateBriefPage(
     }
 
     // ---- Sides ---------------------------------------------------------------------
-    {
+    if (!facts.rootIsGroup) {
         ui::Component sides = card("briefSides", "Sides");
         // Undecided is only worth naming for people who are PARTY to a
         // dispute -- they challenged something without taking a side on the

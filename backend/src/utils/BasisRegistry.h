@@ -32,8 +32,15 @@ std::string FilePath();
 // registry existed.
 const basis::BasisRegistry& Registry();
 
-// Names in file order. This is the dropdown.
+// The kinds of reason, in file order. This is the dropdown. The grouping kind
+// isn't a reason, so it is left out; see GroupName.
 std::vector<std::string> Names();
+
+// The kind that makes a claim a subdebate of the one above it, else "".
+std::string GroupName();
+
+// Whether a link of this kind is a grouping link.
+bool Groups(const std::string& name);
 
 // The entry marked is_default, else the first entry, else "".
 std::string DefaultName();

@@ -7,6 +7,7 @@
 #include "../../../../../utils/DemoMode.h"
 #include "../../../../../utils/AnonymousUser.h"
 #include "../../../../../utils/ClaimVoice.h"
+#include "../../../../../utils/SubdebateTally.h"
 #include "../../../../../database/virtualrenderer/VRUserDatabase.h"
 #include "user.pb.h"
 #include "user_engagement.pb.h"
@@ -1809,11 +1810,25 @@ ui::Component FullDebatePageGenerator::AddAppropriateOverlays(const rendering_in
             ComponentGenerator::addChild(&modalContent, basisLabel);
 
             // Basis dropdown: whatever backend/config/bases.pbtxt lists, in its
-            // order. Nothing here knows the names.
+            // order. Nothing here knows the names. Any claim can start a group
+            // by taking a subdebate; under a group nothing else can go.
+            std::vector<std::string> linkKinds = bases::Names();
+            std::string defaultKind = bases::DefaultName();
+            const std::string groupKind = bases::GroupName();
+            if (!groupKind.empty()) {
+                linkKinds.push_back(groupKind);
+                for (const auto& link : info.links()) {
+                    if (link.connect_from() == info.current_claim().id() && bases::Groups(link.connection())) {
+                        linkKinds = {groupKind};
+                        defaultKind = groupKind;
+                        break;
+                    }
+                }
+            }
             ui::Component basisDropdown = ComponentGenerator::createDropdown(
                 "linkTypeSelect",
-                bases::Names(),
-                bases::DefaultName(),
+                linkKinds,
+                defaultKind,
                 "linkType",
                 "bg-gray-700",
                 "text-white",
@@ -2449,6 +2464,7 @@ ui::Component FullDebatePageGenerator::GenerateMapSection(const rendering_info::
     // kind, linked to the challenge by a CONCEDES pill.
     const std::set<int> concessionBoxes(fullDebateInfo.concession_claim_ids().begin(),
                                         fullDebateInfo.concession_claim_ids().end());
+    const std::map<int, SubdebateTally> tallies = TallySubdebates(tree);
 
     // Add nodes
     for (int claimId : claimIds) {
@@ -2478,7 +2494,20 @@ ui::Component FullDebatePageGenerator::GenerateMapSection(const rendering_info::
             gNode->set_type("challenge");
         } else if (concessionBoxes.count(claimId) > 0) {
             gNode->set_type("concession");
+        } else if (tallies.count(claimId) > 0) {
+            gNode->set_type("group");
         }
+    }
+
+    // What each group shows in place of a status: a JSON object of claim id ->
+    // [heading, counts]. Both are digits and plain words, so nothing to escape.
+    if (!tallies.empty()) {
+        std::string json = "{";
+        for (const auto& [claimId, tally] : tallies) {
+            json += (json.size() > 1 ? "," : "") + ("\"" + std::to_string(claimId) + "\":[\"" + tally.heading() +
+                                                    "\",\"" + tally.counts() + "\"]");
+        }
+        ComponentGenerator::addAttribute(&graphComp, "data-subdebates", json + "}");
     }
 
     // Claims given up by their author, for the node's "conceded" tag: a JSON

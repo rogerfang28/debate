@@ -12,7 +12,7 @@ import {
   JUNCTION_CHAR_WIDTH,
   JUNCTION_PADDING_X,
 } from "./graphLayout";
-import { focusOf, navigationFor, placeConnectionCards, lineKey, CONCEDES_LABEL } from "./connectionCards";
+import { focusOf, navigationFor, placeConnectionCards, lineKey, CONCEDES_LABEL, SUBDEBATE_LABEL } from "./connectionCards";
 import type { CardTarget } from "./connectionCards";
 
 interface DebateGraphProps extends BaseComponentProps {
@@ -53,12 +53,14 @@ function statusColorOf(node: GraphNode): string {
 }
 
 // A node's border when nothing is highlighting it: a challenge is orange
-// whatever its status, a concession fuchsia, the main claim wears the accent
-// until it is settled, and anything else shows its status.
+// whatever its status, a concession fuchsia, a group and the main claim wear
+// the accent (the main claim until it is settled), and anything else shows its
+// status.
 function restingStroke(node: GraphNode): string {
   const colors = STATUS_COLORS[node.status || ""] || DEFAULT_NODE_COLOR;
   if (node.type === "challenge") return "var(--challenge)";
   if (node.type === "concession") return "var(--concede)";
+  if (node.type === "group") return ROOT_STROKE;
   if (node.isRoot && (node.status || "UNDETERMINED") === "UNDETERMINED") return ROOT_STROKE;
   return colors.stroke;
 }
@@ -308,12 +310,21 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
     }
   }, [component]);
 
+  // What each group shows in place of an author and a status.
+  const subdebates = useMemo<Record<string, [string, string]>>(() => {
+    try {
+      return JSON.parse(((component as any).attributes || {})["data-subdebates"] || "{}");
+    } catch {
+      return {};
+    }
+  }, [component]);
+
   // ── Unique authors present, in first-seen order, for the legend ──
   const uniqueAuthors = useMemo(() => {
     const seen = new Set<string>();
     const list: string[] = [];
     for (const n of nodes) {
-      if (n.creatorUsername && !seen.has(n.creatorUsername)) {
+      if (n.type !== "group" && n.creatorUsername && !seen.has(n.creatorUsername)) {
         seen.add(n.creatorUsername);
         list.push(n.creatorUsername);
       }
@@ -824,7 +835,7 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
       // selected claim's list of links, each sitting at the pane edge in
       // its claim's direction, so the list stays put while you read.
       const p = toPane(n);
-      targets.push({ id: c.id, kind: c.kind, color: statusColorOf(n), who: n.creatorUsername || `#${n.id}`, text: n.text, ...p });
+      targets.push({ id: c.id, kind: c.kind, color: statusColorOf(n), who: n.type === "group" ? "" : n.creatorUsername || `#${n.id}`, text: n.text, ...p });
     }
     placeConnectionCards(host, toPane(sel), targets, { width, height }, (id) => selectAndFlyRef.current(id),
       (id) => hoverCardRef.current(id), hot);
@@ -997,6 +1008,8 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
               ? EDGE_COLORS.challenges
               : group.label === CONCEDES_LABEL
                 ? "var(--concede)"
+                : group.label === SUBDEBATE_LABEL
+                ? EDGE_COLORS.NORMAL
                 : isSupportEdge(group.type)
                 ? EDGE_COLORS.PARENT_CHILD
                 : EDGE_COLORS.NORMAL;
@@ -1088,6 +1101,8 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
               ? EDGE_COLORS.challenges
               : group.label === CONCEDES_LABEL
                 ? "var(--concede)"
+                : group.label === SUBDEBATE_LABEL
+                ? EDGE_COLORS.NORMAL
                 : isSupportEdge(group.type)
                 ? EDGE_COLORS.PARENT_CHILD
                 : EDGE_COLORS.NORMAL;
@@ -1340,7 +1355,7 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                 {/* Author badge — colored dot + initial, top-left corner.
                     Separate visual channel from the status color (node fill/
                     border) so the two don't compete for the same signal. */}
-                {node.creatorUsername && (
+                {node.creatorUsername && !subdebates[node.id] && (
                   <g style={{ pointerEvents: "none" }}>
                     <circle
                       cx={-w / 2 + 12}
@@ -1396,17 +1411,17 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                       fontSize="8"
                       style={{ pointerEvents: "none" }}
                     >
-                      By: {node.creatorUsername || `#${node.id}`}
+                      {subdebates[node.id] ? subdebates[node.id][0] : `By: ${node.creatorUsername || `#${node.id}`}`}
                     </text>
                     <text
                       textAnchor="middle"
                       y={statusY}
-                      fill={statusColor}
+                      fill={subdebates[node.id] ? "var(--text-2)" : statusColor}
                       fontSize="8"
                       fontWeight="600"
                       style={{ pointerEvents: "none" }}
                     >
-                      {statusLabel}
+                      {subdebates[node.id] ? subdebates[node.id][1] : statusLabel}
                     </text>
                   </>
                 )}
@@ -1655,6 +1670,10 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
         <span style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
           <span style={{ width: 12, height: 0, borderTop: "2px solid var(--concede)", display: "inline-block" }} />
           Concession
+        </span>
+        <span style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
+          <span style={{ width: 12, height: 0, borderTop: `2px solid ${EDGE_COLORS.NORMAL}`, display: "inline-block" }} />
+          Subdebate
         </span>
         {uniqueAuthors.length > 0 && (
           <span

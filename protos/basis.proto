@@ -63,6 +63,11 @@ message Basis {
   // Preselected in dropdowns and used where a prompt needs one example basis.
   // Exactly one entry should set it; the first that does wins.
   bool is_default = 6;
+
+  // Not a kind of reason: the claim below is a subdebate of the claim above,
+  // which is then a group that tallies its subdebates. Only supports can be
+  // this, and it is left out of Names() and the prompts' guides.
+  bool groups = 7;
 }
 
 message BasisRegistry {

@@ -1,4 +1,5 @@
 #include "DebateBrief.h"
+#include "BasisRegistry.h"
 
 #include "ClaimVoice.h"
 
@@ -134,7 +135,13 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
     if (facts.rootClaimId == 0 && !claimIds.empty()) facts.rootClaimId = claimIds.front();
     if (const debate::Claim* root = claimOf(c, facts.rootClaimId)) {
         facts.rootText = root->sentence();
-        facts.rootHolder = holderOf(facts.rootClaimId);
+        for (const debate::Relationship* rel : supports) {
+            if (targetClaimOf(c, *rel, nullptr) == facts.rootClaimId && bases::Groups(rel->basis())) {
+                facts.rootIsGroup = true;
+                break;
+            }
+        }
+        if (!facts.rootIsGroup) facts.rootHolder = holderOf(facts.rootClaimId);
     }
 
     // Depth: distance from the main claim, down supports and across
@@ -280,6 +287,38 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
         }
         addChallengeMoves(builds[found->second], rel, target);
     }
+    // Each subdebate under a group: everything below its top claim, and who
+    // owes a reply at any site in there.
+    if (facts.rootIsGroup) {
+        for (int top : childrenOf[facts.rootClaimId]) {
+            std::unordered_set<int> inside{top};
+            std::queue<int> q;
+            q.push(top);
+            while (!q.empty()) {
+                const int id = q.front();
+                q.pop();
+                for (int child : childrenOf[id]) {
+                    if (inside.insert(child).second) q.push(child);
+                }
+                for (const debate::Relationship* rel : challengesOn[id]) {
+                    for (int from : rel->from_claim_ids()) {
+                        if (inside.insert(from).second) q.push(from);
+                    }
+                }
+            }
+            std::set<std::string> owed;
+            for (const SiteBuild& b : builds) {
+                if (inside.count(b.site.targetClaimId)) owed.insert(b.owed.begin(), b.owed.end());
+            }
+            Subdebate sub;
+            sub.claimId = top;
+            sub.who = holderOf(top);
+            if (const debate::Claim* cl = claimOf(c, top)) sub.text = cl->sentence();
+            sub.turn = joinNames(owed);
+            facts.subdebates.push_back(sub);
+        }
+    }
+
     for (SiteBuild& b : builds) {
         if (!b.owed.empty()) {
             b.site.open = true;
@@ -298,11 +337,12 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
         if (a.depth != b.depth) return a.depth < b.depth;
         return a.id < b.id;
     });
-    if (!facts.sites.empty() && facts.sites.front().open) facts.sites.front().hinge = true;
+    if (!facts.rootIsGroup && !facts.sites.empty() && facts.sites.front().open) facts.sites.front().hinge = true;
 
     // Stances on the main claim: everyone who holds something true here, or
     // has said where they stand on the main claim.
-    if (const debate::Claim* root = claimOf(c, facts.rootClaimId)) {
+    const debate::Claim* root = facts.rootIsGroup ? nullptr : claimOf(c, facts.rootClaimId);
+    if (root) {
         std::set<std::string> people;
         for (int id : claimIds) {
             for (const std::string& h : holdersOf(id)) people.insert(h);
@@ -326,7 +366,7 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
     std::set<std::string> seenUrls;
     for (int id : claimIds) {
         const debate::Claim* cl = claimOf(c, id);
-        if (!cl) continue;
+        if (!cl || (facts.rootIsGroup && id == facts.rootClaimId)) continue;
         Move m;
         m.claimId = id;
         m.who = holderOf(id);
@@ -348,12 +388,21 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
 
 std::string FactsText(const Facts& facts) {
     std::ostringstream out;
-    out << "MAIN CLAIM [#" << facts.rootClaimId << "] by " << facts.rootHolder << ": " << facts.rootText << "\n";
-    out << "STANCES ON THE MAIN CLAIM:";
-    for (const Stance& s : facts.stances) {
-        out << " " << s.who << "=" << (s.status == debate::TRUE_CLAIM ? "true" : s.status == debate::FALSE_CLAIM ? "false" : "undecided") << ";";
+    if (facts.rootIsGroup) {
+        out << "TOPIC [#" << facts.rootClaimId << "]: " << facts.rootText << "\n";
+        out << "SUBDEBATES (the topic is a title with no truth of its own; each of these is argued separately):\n";
+        for (const Subdebate& sub : facts.subdebates) {
+            out << "  [#" << sub.claimId << "] " << sub.who << ": " << sub.text
+                << " (" << (sub.turn.empty() ? "nothing open" : "waiting on " + sub.turn) << ")\n";
+        }
+    } else {
+        out << "MAIN CLAIM [#" << facts.rootClaimId << "] by " << facts.rootHolder << ": " << facts.rootText << "\n";
+        out << "STANCES ON THE MAIN CLAIM:";
+        for (const Stance& s : facts.stances) {
+            out << " " << s.who << "=" << (s.status == debate::TRUE_CLAIM ? "true" : s.status == debate::FALSE_CLAIM ? "false" : "undecided") << ";";
+        }
+        out << "\n";
     }
-    out << "\n";
     out << "BATTLE SITES (id, then the exchange, oldest first):\n";
     for (const Site& site : facts.sites) {
         out << "SITE " << site.id << (site.hinge ? " [HINGE: the open challenge nearest the main claim]" : "") << "\n";

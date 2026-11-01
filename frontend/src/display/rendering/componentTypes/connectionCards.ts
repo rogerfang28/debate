@@ -34,7 +34,9 @@ export type LinkKind =
   | "undercut"    // it challenges an argument for this claim
   | "undercutter" // it challenges this argument (a pill is the focus)
   | "conceded"    // this claim concedes it (the challenge given way to)
-  | "concession"; // it concedes this challenge
+  | "concession"  // it concedes this challenge
+  | "group"       // this claim is a subdebate of it
+  | "subdebate";  // it is a subdebate of this claim
 
 export interface Connection {
   id: string;
@@ -56,8 +58,12 @@ export const lineKey = (groupKey: string, end: string) => `${groupKey}|${end}`;
 
 // A concession's link to the challenge it gives way to wears this pill.
 export const CONCEDES_LABEL = "CONCEDES";
+// A subdebate's link to its group wears this one, and carries no truth.
+export const SUBDEBATE_LABEL = "SUBDEBATE";
 const supportKind = (g: RelationGroup, up: boolean): LinkKind =>
-  g.label === CONCEDES_LABEL ? (up ? "conceded" : "concession") : up ? "parent" : "support";
+  g.label === CONCEDES_LABEL ? (up ? "conceded" : "concession")
+    : g.label === SUBDEBATE_LABEL ? (up ? "group" : "subdebate")
+    : up ? "parent" : "support";
 
 export function focusOf(selectedId: string | null, groups: RelationGroup[]): Focus | null {
   if (!selectedId) return null;
@@ -185,6 +191,8 @@ const KIND_LABEL: Record<LinkKind, string> = {
   undercutter: "challenges this argument",
   conceded: "the challenge this concedes",
   concession: "concession",
+  group: "the topic this is under",
+  subdebate: "subdebate",
 };
 
 export interface CardTarget {

@@ -65,10 +65,24 @@ struct Stance {
     debate::ClaimStatus status = debate::UNDETERMINED;
 };
 
+// One debate under a group: its top claim, and who owes a reply anywhere in it.
+struct Subdebate {
+    int claimId = 0;
+    std::string who;
+    std::string text;
+    // Comma-joined; empty when nobody owes anything.
+    std::string turn;
+};
+
 struct Facts {
     int rootClaimId = 0;
     std::string rootText;
+    // Empty when the root is a group: a title nobody claims.
     std::string rootHolder;
+    // Set when the root is a group. It then has no stances and no hinge, and
+    // isn't on the timeline: there is nothing to be for or against.
+    bool rootIsGroup = false;
+    std::vector<Subdebate> subdebates;
     // Everyone with a view on the main claim: true first, then false, then
     // undecided.
     std::vector<Stance> stances;

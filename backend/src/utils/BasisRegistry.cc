@@ -155,11 +155,28 @@ const basis::BasisRegistry& Registry() {
 std::vector<std::string> Names() {
     std::vector<std::string> names;
     for (const auto& b : Registry().bases()) {
-        if (!b.name().empty()) {
+        if (!b.name().empty() && !b.groups()) {
             names.push_back(b.name());
         }
     }
     return names;
+}
+
+std::string GroupName() {
+    for (const auto& b : Registry().bases()) {
+        if (b.groups() && !b.name().empty()) {
+            return b.name();
+        }
+    }
+    return "";
+}
+
+bool Groups(const std::string& name) {
+    if (name.empty()) {
+        return false;
+    }
+    const basis::Basis* b = find(Registry(), name);
+    return b != nullptr && b->groups();
 }
 
 std::string DefaultName() {
@@ -210,6 +227,7 @@ std::string GuideAsList() {
     }
     std::ostringstream out;
     for (const auto& b : registry.bases()) {
+        if (b.groups()) continue;
         out << "   " << b.name() << " -- " << b.description();
         if (!b.as_support().empty()) {
             out << " Supporting: " << b.as_support();
@@ -230,6 +248,7 @@ std::string GuideInline() {
     std::ostringstream out;
     bool first = true;
     for (const auto& b : registry.bases()) {
+        if (b.groups()) continue;
         if (!first) {
             out << ", ";
         }

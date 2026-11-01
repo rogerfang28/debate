@@ -334,6 +334,10 @@ void HomePageResponseGenerator::BuildHomePageResponse(
                 break;
             }
         }
+        // A group has no hinge, but its subdebates can still be open.
+        for (const DebateBrief::Subdebate& sub : facts.subdebates) {
+            if (!sub.turn.empty()) topicProto->set_unresolved(true);
+        }
         for (const DebateBrief::Stance& stance : facts.stances) {
             topicProto->add_involved(stance.who);
         }
