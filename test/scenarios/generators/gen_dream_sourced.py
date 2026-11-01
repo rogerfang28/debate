@@ -265,7 +265,7 @@ S("e1_soulsand", "e1", "masterwyatt",
   "A singular soul sand block that didn't exist in his video that would have blocked the clutch.",
   "He rules out look-alike seeds; a custom server jar is the only innocent explanation he leaves open. At the time he judged the clutch itself not provably staged; the hidden cut and the furnace came three days later (see the 'uncut' Manhunts)." + AC)
 S("e1_pool", "e1", "Dream",
-  "Dream himself had said a ravine water pool he once clutched in was probably placed by his seed-finders.",
+  "A ravine water pool he once clutched in was probably placed by his seed-finders.",
   "EVIDENTIAL", reddit("DreamWasTaken", "1oqfc0q", "np835rd"),
   "We play on custom server jar's, mods, and many things that could potentially slightly tweak small things like world gen, however I think in this case it was probably actually added!",
   "16 November 2025, on Reddit, before the investigation. He named the seed-finders as Callahan and Ken, and said the early Manhunts had looser rules.")
@@ -412,7 +412,7 @@ C("b1_mod2_back", "b1_mod2", "Tayler",
   "a loop that only adds to a number can never make the timer go backwards. Yet, right before the major stunts, like the boat clutch, the timer completely resets and drops down.",
   "17 October 2026. She also asks why a mod would push a timer to clear chat when Minecraft has a setting that hides chat instantly." + AC)
 S("b1_mod2_concede", "b1_mod2_back", "Dream",
-  "Dream himself left the backward jumps unexplained, though he says there are simple answers.",
+  "Why the timer sometimes went backward is still to be explained, though there are simple answers.",
   "EVIDENTIAL", DREAM_R2,
   "There's obviously more to it that I'm sure will be explored in the future (by me, or by them), like why did it decrease a couple times, why such large differences, and other stuff.",
   "15 October 2026, in his own comment, two days before Tayler's video; it goes on 'There are surprisingly simple answers in most cases.' None had been given by 29 October.")
@@ -486,7 +486,7 @@ C("aimbot", "root", "Karl Jobst",
   "Now, this I have a problem with because Dream admitted to me that he did use Aimbot.",
   "29 October 2026; he shows Dream's message on screen. It concerns Dream's PvP after he broke his wrist sparring in April 2025 and had surgery, not the 2020 duel. In March Karl had pointed to a visible aim 'wiggle' in Dream's 2026 fights." + AC)
 S("aimbot_msg", "aimbot", "Dream",
-  "In the message he wrote that he used aimbot after his surgery so he could keep making videos while in a cast.",
+  "He used aimbot after his surgery so he could keep making videos while in a cast.",
   "EVIDENTIAL", KARL_OCT,
   "I did use aimbot after my surgery because I was worried about being able to make videos at all during the time and I was in a clunky cast for months on my mouse hand.",
   "A Discord message dated 3 March 2026, shown in Karl Jobst's video at about 37:50.")
@@ -495,11 +495,11 @@ C("aimbot_dream", "aimbot", "Dream",
   "NORMATIVE", DREAM_R1_AIM,
   "Whether or not I used aimbot during practice while my wrist was broken, not in any events or competition, is pretty much irrelevant and pointless to acknowledge from my POV. Any extrapolation from that possibility to techno is dumb.",
   "10 October 2026, on Reddit, before Karl's video: neither a denial nor an admission.")
-C("aimbot_dream_r", "aimbot_dream", "Dream",
-  "His own earlier message says it wasn't only practice: he used it to keep making videos and to play with friends who \"don't care and/or know\".",
+C("aimbot_dream_r", "aimbot_dream", "Karl Jobst",
+  "Dream's own message says it wasn't only practice: he used it to keep making videos and to play with friends who \"don't care and/or know\".",
   "EVIDENTIAL", KARL_OCT,
   "the alternative was no videos or streams for months, and I just play with my friends pretty much who don't care and/or know.",
-  "The 3 March 2026 message, as shown by Karl Jobst on 29 October.")
+  "Dream's words in his 3 March 2026 message, as shown by Karl Jobst on 29 October.")
 
 # Pictures of sources, shown under the quote in the claim panel: the
 # screenshots themselves, where the words are in an image.

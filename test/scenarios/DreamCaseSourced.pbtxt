@@ -1115,7 +1115,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CHILD_CLAIM"
-    claim_text: "Dream himself had said a ravine water pool he once clutched in was probably placed by his seed-finders."
+    claim_text: "A ravine water pool he once clutched in was probably placed by his seed-finders."
     claim_description: "16 November 2025, on Reddit, before the investigation. He named the seed-finders as Callahan and Ken, and said the early Manhunts had looser rules."
     voice: "Dream"
     basis: "EVIDENTIAL"
@@ -1971,7 +1971,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CHILD_CLAIM"
-    claim_text: "Dream himself left the backward jumps unexplained, though he says there are simple answers."
+    claim_text: "Why the timer sometimes went backward is still to be explained, though there are simple answers."
     claim_description: "15 October 2026, in his own comment, two days before Tayler's video; it goes on 'There are surprisingly simple answers in most cases.' None had been given by 29 October."
     voice: "Dream"
     basis: "EVIDENTIAL"
@@ -2446,7 +2446,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CHILD_CLAIM"
-    claim_text: "In the message he wrote that he used aimbot after his surgery so he could keep making videos while in a cast."
+    claim_text: "He used aimbot after his surgery so he could keep making videos while in a cast."
     claim_description: "A Discord message dated 3 March 2026, shown in Karl Jobst's video at about 37:50."
     voice: "Dream"
     basis: "EVIDENTIAL"
@@ -2523,9 +2523,9 @@ steps {
   action {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
-    claim_text: "His own earlier message says it wasn't only practice: he used it to keep making videos and to play with friends who \"don't care and/or know\"."
-    challenge_description: "The 3 March 2026 message, as shown by Karl Jobst on 29 October."
-    voice: "Dream"
+    claim_text: "Dream's own message says it wasn't only practice: he used it to keep making videos and to play with friends who \"don't care and/or know\"."
+    challenge_description: "Dream's words in his 3 March 2026 message, as shown by Karl Jobst on 29 October."
+    voice: "Karl Jobst"
     basis: "EVIDENTIAL"
     source_url: "https://www.youtube.com/watch?v=Sd5SQ40sCoI"
     source_excerpt: "the alternative was no videos or streams for months, and I just play with my friends pretty much who don't care and/or know."
