@@ -51,10 +51,10 @@ REP_R_AI = reddit("DreamWasTaken2", "1x6ahzn", "pgw7id0")      # 15 Oct, 13:16 U
 # basis: one of backend/config/bases.pbtxt: EVIDENTIAL, AUTHORITY, DEFINITIONAL,
 # NORMATIVE, INFERENTIAL.
 #
-# Shape: the root is Dream's own account, and every allegation is a challenge
-# to it. Each claim answers its parent -- a reason for it, or a reply against
-# it -- never a loose fact filed nearby. Each branch is a thread in date
-# order: the accusation, Dream's answer, the reply to that, entered oldest
+# Shape: the root is a topic with no truth of its own, and each allegation is a
+# subdebate under it (basis SUBDEBATE). Each claim answers its parent -- a
+# reason for it, or a reply against it -- never a loose fact filed nearby. Each
+# branch is a thread in date order: the accusation, Dream's answer, the reply to that, entered oldest
 # first so the map and the Brief read as the argument actually went. Claim
 # text is one short sentence with its reason; context, dates and caveats live
 # in the description.
@@ -68,14 +68,9 @@ def K(key, challenge, voice, text, basis, url, excerpt, desc=""):
 
 AC = " (Quote from YouTube's auto-captions.)"
 
-# ---- Root: Dream's account -------------------------------------------------------
-N.append(("root", "root", None, "Dream",
-    "Dream never knowingly cheated: his one cheated speedrun was an accident, and his Manhunts, records and fights are real.",
-    "", "https://www.youtube.com/watch?v=18jB0zQysgg",
-    "I did unintentionally cheat on a speedrun that I officially submitted to the leaderboards in 2020 and the speedrun mods were completely in the right for taking it down",
-    "Dream's position, pieced together from his own words: 'The Truth' (December 2023), where he called the speedrun cheat unintentional and said it had nothing to do with his Manhunt videos, and his 2026 denials on Reddit and YouTube, quoted in the branches below. "
-    "Each branch is one allegation against it, told in order: the accusation, Dream's answer, and the replies. "
-    "The speedrun thread starts from his 2020 denial, which he conceded in May 2021." + AC))
+# ---- Root: the topic -------------------------------------------------------
+N.append(("root", "root", None, "",
+    "Did Dream cheat or fake his Minecraft content?", "", "", "", ""))
 
 # ---- 1. The 2020 speedrun, and was it an accident? (Dec 2020 - Oct 2026) --------
 # In order: Dream denies it, the moderators' evidence and the fight over the
@@ -83,7 +78,7 @@ N.append(("root", "root", None, "Dream",
 # his words), and the argument moves to whether he knew.
 S("a1_clean", "root", "Dream",
   "He didn't cheat on his 2020 speedrun, so the moderators' statistics would turn out to be wrong.",
-  "AUTHORITY", DEXERTO_DENY,
+  "SUBDEBATE", DEXERTO_DENY,
   "As I didn't cheat, I know that there's going to be a way to disprove the statistics",
   "12 December 2020, on Reddit, as quoted by Dexerto: his answer the day after the moderators rejected his Minecraft 1.16 run. He conceded in May 2021.")
 C("a1", "a1_clean", "Speedrun mods",
@@ -148,6 +143,11 @@ S("intent_karl21", "a1_admit", "Karl Jobst",
   "AUTHORITY", "https://www.youtube.com/watch?v=G3Yzk-3SZfs",
   "in my opinion it is definitely more likely that he really didn't know his drop rates and barter rates were modified",
   "June 2021. Karl reversed this view in 2026." + AC)
+S("a1_truth", "a1_admit", "Dream",
+  "He did cheat on a speedrun he submitted, but unintentionally, and the moderators were right to take it down.",
+  "AUTHORITY", "https://www.youtube.com/watch?v=18jB0zQysgg",
+  "I did unintentionally cheat on a speedrun that I officially submitted to the leaderboards in 2020 and the speedrun mods were completely in the right for taking it down",
+  "December 2023, 'The Truth'. He also said it had nothing to do with his Manhunt videos." + AC)
 C("a1_admit_r", "a1_admit", "MrMangoHands",
   "The developer's story doesn't hold: the loading-speed mod his mod was said to copy didn't exist until December 2020, after the runs.",
   "EVIDENTIAL", MANGO,
@@ -160,9 +160,9 @@ C("intent_karl26", "intent_karl21", "Karl Jobst",
   "29 October 2026, the first time the developer was named publicly. His reasons: Dream's friends play along with staged Manhunts, and George and Sapnap watched the 1.15 record run live. Dream named Callahan as a seed-finder on Reddit in November 2025." + AC)
 
 # ---- 2. A parkour macro (Feb - Mar 2026) ------------------------------------------
-C("mcc", "root", "Luna",
+S("mcc", "root", "Luna",
   "Dream used a jump macro: in his 2020 Championship parkour he jumped at the last possible moment 225 times out of 226, too consistent for a human.",
-  "EVIDENTIAL", KARL_2026,
+  "SUBDEBATE", KARL_2026,
   "tweet by Luna who claimed that Dream jumped from the last possible tick 225 out of 226 times. She also uploaded a video showing 225 tick perfect jumps in a row. The claim is that this is impossible.",
   "February 2026. Luna's post couldn't be opened; this is Karl Jobst's account of it. A 'last possible tick' jump leaves one game tick (50 milliseconds) to press jump. Sportskeeda covered the wave of accusations of 'perfect one-pixel jumps'." + AC)
 C("mcc_dream", "mcc", "Dream",
@@ -197,9 +197,9 @@ C("mcc_dream_r", "mcc_dream", "Dart Spark",
   "22 March 2026, 'Debunking Dream's Responses With Parkour Tick Mechanics'." + AC)
 
 # ---- 3. The Technoblade duel (Feb - Oct 2026) -------------------------------------
-C("c1", "root", "GlesticOfficial",
+S("c1", "root", "GlesticOfficial",
   "Dream used aim assist for years, including in his 2020 duel with Technoblade.",
-  "EVIDENTIAL", "https://www.youtube.com/watch?v=ca-NuR3Syug",
+  "SUBDEBATE", "https://www.youtube.com/watch?v=ca-NuR3Syug",
   "Through the process, I realized that Dream had been using the same cheat for perhaps his entire career, or at least the wide majority of it. This includes his manhunts, Minecraft Championships, and worst of all– his $100,000 duel with Technoblade.",
   "February 2026. The duel was a best of ten hosted by MrBeast in August 2020; Technoblade won 6 to 4, and died in 2022. In his July follow-up Glestic admits the evidence 'is not conclusive'.")
 S("c1_stat", "c1", "GlesticOfficial",
@@ -244,9 +244,9 @@ S("c1_karl", "c1_dart", "Karl Jobst",
   "29 October 2026, also a long-time critic." + AC)
 
 # ---- 4. Staged Manhunt worlds (Oct 2026) ------------------------------------------
-C("e1", "root", "masterwyatt",
+S("e1", "root", "masterwyatt",
   "Dream's early Manhunts were staged: the worlds don't match their seeds, and a death was cut out.",
-  "EVIDENTIAL", MASTERWYATT,
+  "SUBDEBATE", MASTERWYATT,
   "if you observe that there's a brick pattern that matches a seed uh in your video, screenshot, whatever, and the eyes don't match, that means it was modified without any doubt.",
   "6 October 2026, checked with a seed-finder. Manhunt is Dream's series where he speedruns while friends hunt him. Other mismatches: a ruined-portal chest without the Frost Walker boots Dream used, a desert temple's loot, and slimes outside slime chunks." + AC)
 S("e1_pearl", "e1", "masterwyatt",
@@ -276,9 +276,9 @@ S("e1_death", "e1", "masterwyatt",
   "He allows the death may have been unfair, as Dream had connection problems at the time." + AC)
 
 # ---- 5. The "uncut" Manhunts (Oct 2026) -------------------------------------------
-C("b1", "root", "Dart Spark",
+S("b1", "root", "Dart Spark",
   "Dream's three original \"uncut\" Manhunts hide 46 cuts, found by reading the game's clock from the hunger bar.",
-  "EVIDENTIAL", DART,
+  "SUBDEBATE", DART,
   "New evidence was just discovered that suggests Dream cuts his supposedly uncut Manhunts in order to fake them. And not just once or twice, but 46 different times across the three original videos.",
   "9 October 2026, with help from Angle, repeater64, Fanda857 and masterwyatt. The speedrun investigators had already found splices in the Manhunts by May 2023 (Eliotex, 23 October 2026)." + AC)
 # How the cuts were found, and the fight over whether the method works.
@@ -453,9 +453,9 @@ C("b1_skeppy", "b1", "Skeppy",
   "15 October 2026. He played in two Manhunts, can't judge the ones analysed, and called some of the evidence 'hard to argue with'." + AC)
 
 # ---- 6. The world records (Oct 2026) ---------------------------------------------
-C("d1", "root", "MrMangoHands",
+S("d1", "root", "MrMangoHands",
   "Dream's 2020 world records were spliced: in his first 1.14 record the stronghold loaded in half a second, against over 1.2 seconds in all 47 runs he streamed weeks later.",
-  "EVIDENTIAL", MANGO,
+  "SUBDEBATE", MANGO,
   "the shortest time to finish stronghold generation from any of these 47 streamed runs is over 1.2 seconds compared to half a second for his first world record and like 2/3 of a second for his next",
   "23 October 2026, 'Dream Cheated Every World Record'. He was a leaderboard moderator from February 2021. The timing covers the two 1.14 records of March 2020; he challenges anyone to find a streamed run under one second." + AC)
 C("d1_valid", "d1", "Dream",
@@ -480,9 +480,9 @@ S("d1_hidden", "d1", "Christopher Norton",
   "28 October 2026. The fan wiki Wikitubia dates the 1.15 record going private to 22 October, 'for unknown reasons'. Checked 29 October: all three 2020 record videos are private, copies by others remain, and his 2025 practice streams are still public, so 'he hid every speedrun' overstates it." + AC)
 
 # ---- 7. A private admission (Mar - Oct 2026) -------------------------------------
-C("aimbot", "root", "Karl Jobst",
+S("aimbot", "root", "Karl Jobst",
   "Dream privately admitted to him using an aimbot in PvP after his wrist injury.",
-  "EVIDENTIAL", KARL_OCT,
+  "SUBDEBATE", KARL_OCT,
   "Now, this I have a problem with because Dream admitted to me that he did use Aimbot.",
   "29 October 2026; he shows Dream's message on screen. It concerns Dream's PvP after he broke his wrist sparring in April 2025 and had surgery, not the 2020 duel. In March Karl had pointed to a visible aim 'wiggle' in Dream's 2026 fights." + AC)
 S("aimbot_msg", "aimbot", "Dream",
@@ -526,7 +526,7 @@ def step(*fields):
 keys = [n[0] for n in N]
 assert len(keys) == len(set(keys)), "duplicate keys"
 assert set(IMAGES) <= set(keys), set(IMAGES) - set(keys)
-valid_bases = {"", "EVIDENTIAL", "AUTHORITY", "DEFINITIONAL", "NORMATIVE", "INFERENTIAL"}
+valid_bases = {"", "EVIDENTIAL", "AUTHORITY", "DEFINITIONAL", "NORMATIVE", "INFERENTIAL", "SUBDEBATE"}
 by_key = {n[0]: n for n in N}
 for n in N:
     if n[1] == "concession":
@@ -587,7 +587,8 @@ io.open(OUT, "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
 # The sources, grouped by page, for a reader checking the case.
 by_url = {}
 for key, kind, anchor, voice, text, basis, url, excerpt, desc in N:
-    by_url.setdefault(url, []).append((voice, excerpt))
+    if url:
+        by_url.setdefault(url, []).append((voice, excerpt))
 md = ["# Sources behind DreamCaseSourced.pbtxt", "",
       "Every page below was opened and quoted on 2026-10-29 by four research passes, one per strand: "
       "the 2020 speedrun case, the 2026 Manhunt hidden-cuts investigation, the 2026 Technoblade duel theory, "
@@ -606,4 +607,4 @@ io.open(OUT_SOURCES, "w", encoding="utf-8", newline="\n").write("\n".join(md))
 
 print(f"wrote {OUT}: {total} claims, {len(lines)} lines")
 print(f"wrote {OUT_SOURCES}: {len(by_url)} distinct source urls")
-print(f"voices: {len({n[3] for n in N})}")
+print(f"voices: {len({n[3] for n in N if n[3]})}")

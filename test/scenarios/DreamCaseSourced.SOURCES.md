@@ -2,52 +2,52 @@
 
 Every page below was opened and quoted on 2026-10-29 by four research passes, one per strand: the 2020 speedrun case, the 2026 Manhunt hidden-cuts investigation, the 2026 Technoblade duel theory, and credibility and context. Quotes from YouTube videos are YouTube's automatic captions unless the claim's description says otherwise. Reddit comments were read on 2026-10-30 through the Arctic Shift archive of Reddit (reddit.com was blocked) and are quoted from the original text. Nothing here is the reader's own claim.
 
-1. https://www.youtube.com/watch?v=18jB0zQysgg  
-   voice: Dream  
-   > I did unintentionally cheat on a speedrun that I officially submitted to the leaderboards in 2020 and the speedrun mods were completely in the right for taking it down
-
-2. https://www.dexerto.com/entertainment/minecraft-youtuber-dream-disputes-cheating-claims-as-backlash-continues-1479658/  
+1. https://www.dexerto.com/entertainment/minecraft-youtuber-dream-disputes-cheating-claims-as-backlash-continues-1479658/  
    voice: Dream  
    > As I didn't cheat, I know that there's going to be a way to disprove the statistics
 
-3. https://mcspeedrun.com/dream.pdf  
+2. https://mcspeedrun.com/dream.pdf  
    voice: Speedrun mods  
    > The only sensible conclusion that can be drawn after this analysis is that Dream's game was modified in order to manipulate the pearl barter and rod drop rates.
    > The data collected show that 42 of the 262 piglin barters performed throughout these streams yielded ender pearls, and 211 of the 305 killed blazes dropped blaze rods.
    > This is about 1 in 7.5 trillion. ... This is a loose (i.e., almost certainly an overestimate) upper bound on the chance that anyone in the Minecraft speedrunning community would ever get luck comparable to Dream's
    > To account for the stopping rule, we will correct for the worst possible (most biased) stopping rule.
 
-4. https://web.archive.org/web/20210106221537/https://dotesports.com/streaming/news/dream-minecraft-speedrun-controversy-a-history-of-events  
+3. https://web.archive.org/web/20210106221537/https://dotesports.com/streaming/news/dream-minecraft-speedrun-controversy-a-history-of-events  
    voice: Dream  
    > Rather than taking a truly random sample, the sample starts when the luck seems off, and the sample ends as soon as I hit a personal best goal of 19 minutes
 
-5. https://drive.google.com/file/d/1yfLURFdDhMfrvI2cFMdYM8f_M_IRoAlM/view  
+4. https://drive.google.com/file/d/1yfLURFdDhMfrvI2cFMdYM8f_M_IRoAlM/view  
    voice: Photoexcitation  
    > I identify two major issues with the MST Report: it does not account for stopping bartering after a successful trade and it incorrectly applies some bias corrections.
 
-6. https://archive.org/details/rebuttal_202106  
+5. https://archive.org/details/rebuttal_202106  
    voice: Speedrun mods  
    > Even if Dream's response calculation were done correctly, the 1 in 10 million posterior probability would not be directly comparable to the 1 in 7.5 trillion figure and would still imply a 99.99999% chance of Dream cheating.
 
-7. https://www.youtube.com/watch?v=f8TlTaTHgzo  
+6. https://www.youtube.com/watch?v=f8TlTaTHgzo  
    voice: Karl Jobst  
    > this means that figures such as one in a million one in ten million or even one in a hundred million are demonstrably false
 
-8. https://archive.org/details/agreements-counterarguments-dream_202106  
+7. https://archive.org/details/agreements-counterarguments-dream_202106  
    voice: Photoexcitation  
    > Even in the best-possible interpretation, the probability that any speedrunner had any streak of luck as strong as Dream's is extremely low, providing significant evidence that the ender pearl and/or blaze rod drop probabilities were modified
 
-9. https://www.youtube.com/watch?v=8Ko3TdPy0TU  
+8. https://www.youtube.com/watch?v=8Ko3TdPy0TU  
    voice: Matt Parker  
    > i'm not assigning guilt i'm just saying that definitively as a disinterested party i can confirm these speed runs done by dream should not be included in the list of world records
 
-10. https://web.archive.org/web/20210530135206/https://pastebin.com/raw/7nfjLwi3  
+9. https://web.archive.org/web/20210530135206/https://pastebin.com/raw/7nfjLwi3  
    voice: Dream  
    > After considering this, I ended up finding out that I HAD actually been using a disallowed modification during ~6 of my live streams on Twitch.
 
-11. https://www.youtube.com/watch?v=G3Yzk-3SZfs  
+10. https://www.youtube.com/watch?v=G3Yzk-3SZfs  
    voice: Karl Jobst  
    > in my opinion it is definitely more likely that he really didn't know his drop rates and barter rates were modified
+
+11. https://www.youtube.com/watch?v=18jB0zQysgg  
+   voice: Dream  
+   > I did unintentionally cheat on a speedrun that I officially submitted to the leaderboards in 2020 and the speedrun mods were completely in the right for taking it down
 
 12. https://www.youtube.com/watch?v=2lkxXfMFu2Y  
    voice: MrMangoHands  

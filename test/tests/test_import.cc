@@ -454,6 +454,14 @@ TEST_F(ImportFlowTest, ScenarioFileImportsAsTheAdmin) {
     EXPECT_EQ(moderator_->getDebateWrapper().getStatementsForDebate(ids[0]).size(), expected);
     EXPECT_EQ(moderator_->getUserId("guest"), -1) << "guest was aliased to the admin";
 
+    // The topic's seven subdebates, and only those: replies under them keep
+    // their own kinds.
+    int subdebateLinks = 0;
+    for (const auto& row : moderator_->getDebateWrapper().getLinksForDebate(ids[0])) {
+        if (moderator_->getDebateWrapper().getLinkById(std::get<0>(row)).basis() == "SUBDEBATE") ++subdebateLinks;
+    }
+    EXPECT_EQ(subdebateLinks, 7);
+
     // His May 2021 concession is Dream's move, not the importer's.
     const int dreamId = moderator_->getUserId("Dream");
     auto concedes = [&]() {
