@@ -409,6 +409,66 @@ TEST(StatusEngineLegacyTest, AcceptSeedsTrueForTheAcceptorAndUnacceptRemovesIt) 
     EXPECT_TRUE(present);
 }
 
+// ---------------------------------------------------------------------------
+// Quoted voices: someone entered in a debate holds what they said, and nothing
+// is worked out for them from where their words sit.
+// ---------------------------------------------------------------------------
+TEST(StatusEngineLegacyTest, AQuotedVoiceHoldsOnlyWhatItSaid) {
+    const int guest = 9, dream = 3, luna = 4, karl = 5;
+    auto voiced = [&](int id, int voice) {
+        debate::Claim c = claim(id);
+        c.set_creator_id(guest);
+        c.set_voice_id(voice);
+        return c;
+    };
+    // [1] Dream's main claim, [2] Luna's challenge to it, [3] Karl's challenge
+    // to Luna, [4] Dream's own words quoted in support of Luna.
+    std::vector<debate::Claim> claims{voiced(1, dream), voiced(2, luna), voiced(3, karl), voiced(4, dream)};
+
+    debate::Relationship againstOne;
+    againstOne.set_id(10);
+    againstOne.add_from_claim_ids(2);
+    againstOne.set_to_claim_id(1);
+    againstOne.set_role(debate::OPPOSES);
+    debate::Relationship againstTwo;
+    againstTwo.set_id(11);
+    againstTwo.add_from_claim_ids(3);
+    againstTwo.set_to_claim_id(2);
+    againstTwo.set_role(debate::OPPOSES);
+    debate::Relationship forTwo;
+    forTwo.set_id(12);
+    forTwo.add_from_claim_ids(4);
+    forTwo.set_to_claim_id(2);
+    forTwo.set_role(debate::SUPPORTS);
+
+    auto oppose = [&](int seq, int target, int voice) {
+        debate::Move m = moveBy(seq, guest, debate::OPPOSE, debate::TARGET_CLAIM, target);
+        m.set_payload("{\"voice_id\":" + std::to_string(voice) + "}");
+        return m;
+    };
+    std::vector<debate::Move> moves{
+        moveBy(1, guest, debate::ASSERT, debate::TARGET_CLAIM, 1),
+        moveBy(2, guest, debate::ASSERT, debate::TARGET_CLAIM, 2),
+        oppose(3, 1, luna),
+        moveBy(4, guest, debate::ASSERT, debate::TARGET_CLAIM, 3),
+        oppose(5, 2, karl),
+        moveBy(6, guest, debate::ASSERT, debate::TARGET_CLAIM, 4),
+    };
+    const std::map<int, std::string> users{{guest, "guest"}, {dream, "Dream"}, {luna, "Luna"}, {karl, "Karl"}};
+
+    bool present = false;
+    const auto r = StatusEngine::computeLegacyStatuses(claims, {againstOne, againstTwo, forTwo}, moves, users);
+    EXPECT_EQ(legacyOf(r, "Karl", 3, &present), debate::ClaimStatus::TRUE_CLAIM);
+    EXPECT_EQ(legacyOf(r, "Karl", 2, &present), debate::ClaimStatus::FALSE_CLAIM);
+    legacyOf(r, "Karl", 1, &present);
+    EXPECT_FALSE(present) << "answering Luna doesn't put Karl on Dream's side";
+
+    EXPECT_EQ(legacyOf(r, "Dream", 1, &present), debate::ClaimStatus::TRUE_CLAIM)
+        << "being quoted in support of an accusation doesn't turn Dream against himself";
+    legacyOf(r, "Dream", 2, &present);
+    EXPECT_FALSE(present) << "nor does it make the accusation his";
+}
+
 TEST(StatusEngineLegacyTest, AcceptOnARelationWritesNothing) {
     std::vector<debate::Claim> claims{claim(1)};
     const std::map<int, std::string> users{{1, "alice"}, {2, "bob"}};

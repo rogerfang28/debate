@@ -606,6 +606,28 @@ LegacyResult computeLegacyStatuses(const std::vector<debate::Claim>& claims,
         if (c.voice_id() > 0) voiceOfClaim[c.id()] = c.voice_id();
     }
 
+    // A quoted voice has only what it said. Someone entered in a debate never
+    // took part in it, so nothing is inferred for them: Karl Jobst replying
+    // deep in one thread doesn't commit him to the claims above it, and Dream's
+    // own words quoted in support of an accusation don't make him its believer.
+    // Whoever made a move here themselves, other than conceding, is a
+    // participant: the rules below apply to them.
+    std::set<std::string> quoted;
+    {
+        std::set<int> voices;
+        for (const auto& c : claims) {
+            if (c.voice_id() > 0 && c.voice_id() != c.creator_id()) voices.insert(c.voice_id());
+        }
+        for (const auto& c : claims) voices.erase(c.creator_id());
+        for (const debate::Move* m : ordered) {
+            if (m->type() != debate::CONCEDE) voices.erase(m->actor_id());
+        }
+        for (int voice : voices) {
+            auto v = usernames.find(voice);
+            if (v != usernames.end()) quoted.insert(v->second);
+        }
+    }
+
     for (const debate::Move* m : ordered) {
         auto nameIt = usernames.find(m->actor_id());
         if (nameIt == usernames.end() || nameIt->second.empty()) {
@@ -678,7 +700,8 @@ LegacyResult computeLegacyStatuses(const std::vector<debate::Claim>& claims,
 
                 // Step 1c: every PARENT_CHILD descendant of the challenge claim.
                 // Conceding accepts the whole supporting chain, not just its head.
-                if (challengingClaimId > 0) {
+                // A quoted voice gave up the one claim, and no more.
+                if (challengingClaimId > 0 && !quoted.count(user)) {
                     std::set<int> visited{challengingClaimId};
                     std::vector<int> queue{challengingClaimId};
                     while (!queue.empty()) {
@@ -699,7 +722,7 @@ LegacyResult computeLegacyStatuses(const std::vector<debate::Claim>& claims,
 
                 // Step 2: anything challenging the challenge claim is marked TRUE.
                 auto inIt = g.challengeIncoming.find(challengingClaimId);
-                if (inIt != g.challengeIncoming.end()) {
+                if (inIt != g.challengeIncoming.end() && !quoted.count(user)) {
                     for (int challengerId : inIt->second) {
                         put(challengerId, user, debate::ClaimStatus::TRUE_CLAIM);
                     }
@@ -813,6 +836,7 @@ LegacyResult computeLegacyStatuses(const std::vector<debate::Claim>& claims,
             }
 
             for (const std::string& user : users) {
+                if (quoted.count(user)) continue;
                 bool found = false;
                 const debate::ClaimStatus cs = lookup(table, claimId, user, &found);
                 const debate::ClaimStatus ns =

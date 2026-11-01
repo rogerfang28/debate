@@ -164,7 +164,7 @@ ui::Page BriefView::GenerateBriefPage(
         if (hinge) {
             const bool several = hinge->turn.find(',') != std::string::npos;
             verdictWords = "It hangs on this claim: \"" + (hinge->moves.empty() ? std::string() : hinge->moves.front().text) +
-                           "\" It has been challenged, and " + hinge->turn + (several ? " have" : " has") + " not replied.";
+                           "\" It has been challenged, and " + hinge->turn + (several ? " still owe" : " still owes") + " a reply.";
         } else {
             verdictWords = "Nothing in this debate is currently challenged.";
         }
@@ -183,9 +183,11 @@ ui::Page BriefView::GenerateBriefPage(
         {
             int open = 0;
             for (const DebateBrief::Site& s : facts.sites) if (s.open) ++open;
+            int positions = 0;
+            for (const DebateBrief::Stance& s : facts.stances) if (s.status != debate::UNDETERMINED) ++positions;
             std::ostringstream words;
             words << facts.rootHolder << " claims: " << facts.rootText << " "
-                  << facts.stances.size() << (facts.stances.size() == 1 ? " person has" : " people have")
+                  << positions << (positions == 1 ? " person has" : " people have")
                   << " taken a position. " << facts.sites.size()
                   << (facts.sites.size() == 1 ? " disagreement has" : " disagreements have") << " been raised, and "
                   << open << (open == 1 ? " still waits" : " still wait") << " for a reply.";
@@ -242,7 +244,7 @@ ui::Page BriefView::GenerateBriefPage(
         };
         row("briefSidesTrue", "Say it is true:", trueNames, "var(--settled)");
         row("briefSidesFalse", "Say it is false:", falseNames, "var(--open)");
-        row("briefSidesUndecided", "Undecided:", undecided, "var(--text-3)");
+        row("briefSidesUndecided", "No stated side:", undecided, "var(--text-3)");
         if (evidenceOnly > 0) {
             ComponentGenerator::addChild(&sides, text("briefSidesEvidenceOnly",
                 std::to_string(evidenceOnly) + (evidenceOnly == 1 ? " other voice is" : " other voices are") +
@@ -313,8 +315,8 @@ ui::Page BriefView::GenerateBriefPage(
             // The dot, and one sentence.
             std::string dotWords, dotColor;
             if (site.open) {
-                dotWords = (site.turn == viewerName ? "You have" : site.turn + (site.turn.find(',') == std::string::npos ? " has" : " have"))
-                           + " not replied.";
+                dotWords = (site.turn == viewerName ? "You still owe" : site.turn + (site.turn.find(',') == std::string::npos ? " still owes" : " still owe"))
+                           + " a reply.";
                 dotColor = "var(--open)";
             } else if (site.outcome.find("conceded") != std::string::npos) {
                 dotWords = site.outcome + ".";
