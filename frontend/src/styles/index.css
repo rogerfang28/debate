@@ -28,6 +28,8 @@
   --challenge:     #f97316;   /* a challenge itself: its claim, pill and line */
   --challenge-soft: rgba(249,115,22,0.14);
   --challenge-panel: #2a2119; /* --panel-2 tinted towards --challenge, opaque */
+  --concede:       #e879f9;   /* someone gave way: the box, its pill and tag */
+  --concede-panel: #2a1d30;   /* --panel-2 tinted towards --concede, opaque */
   --settled:       #3dcf8e;   /* nothing waits */
   --settled-soft:  rgba(61,207,142,0.14);
   --warn:          #f2b84b;
@@ -1065,6 +1067,13 @@ tr:hover td {
 }
 .graph-card-challenge .graph-card-kind {
   color: var(--challenge);
+  font-weight: 600;
+}
+.graph-card.graph-card-concession {
+  border: 1.5px solid var(--concede);
+}
+.graph-card-concession .graph-card-kind {
+  color: var(--concede);
   font-weight: 600;
 }
 .graph-card-arrow {

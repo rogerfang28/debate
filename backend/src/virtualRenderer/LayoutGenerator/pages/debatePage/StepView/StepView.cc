@@ -242,6 +242,8 @@ static ui::Component BuildPeopleField(const std::string& idPrefix, const std::st
 // Concede: the selected claim is a challenge, and the viewer holds the claim
 // it challenges -- or entered it in someone else's voice, and concedes for
 // them. The challenge's relation id, or -1.
+static std::string ClaimLinksIn(const std::string& line, const debate::Collection& collectionProto);
+
 static int ConcedableLinkId(int claimId, const rendering_info::FullDebateViewInfo& fullDebateInfo,
                             const debate::Collection& collectionProto, int viewerUserId,
                             const std::string& viewerUsername) {
@@ -337,7 +339,8 @@ static ui::Component BuildSelectedClaimPanel(
 
     // `href`: the value is a link (a source's page), opened in a new tab.
     auto addField = [&](const std::string& idSuffix, const std::string& label, const std::string& value, bool italic,
-                        const std::string& href = std::string(), const std::string& color = std::string()) {
+                        const std::string& href = std::string(), const std::string& color = std::string(),
+                        bool claimLinks = false) {
         ui::Component row = ComponentGenerator::createContainer(
             "selectedClaim" + idSuffix + "Row",
             "",
@@ -373,6 +376,10 @@ static ui::Component BuildSelectedClaimPanel(
         (*valueText.mutable_css())["overflow-wrap"] = "break-word";
         if (!color.empty()) {
             (*valueText.mutable_css())["color"] = color;
+        }
+        if (claimLinks) {
+            const std::string links = ClaimLinksIn(value, collectionProto);
+            if (!links.empty()) ComponentGenerator::addAttribute(&valueText, "data-claim-links", links);
         }
         if (!href.empty()) {
             ComponentGenerator::addAttribute(&valueText, "data-href", href);
@@ -440,18 +447,37 @@ static ui::Component BuildSelectedClaimPanel(
             std::find(rel.from_claim_ids().begin(), rel.from_claim_ids().end(), claimId) != rel.from_claim_ids().end();
         if (conceded <= 0 || (conceded != claimId && !isChallenge && box != claimId)) continue;
         const std::string who = person(fullDebateInfo.conceder_ids(i)).first;
+        // Who and what, not just numbers: [#N] are links, as in the chat.
+        auto ref = [](int id) { return "[#" + std::to_string(id) + "]"; };
         std::string challengers;
-        for (int from : rel.from_claim_ids()) challengers += (challengers.empty() ? "#" : ", #") + std::to_string(from);
-        const std::string inBox = box > 0 && box != claimId ? " See the concession, #" + std::to_string(box) + "." : "";
+        for (int from : rel.from_claim_ids()) {
+            auto fromIt = collectionProto.claims_by_id().find(from);
+            if (challengers.empty() && fromIt != collectionProto.claims_by_id().end()) {
+                challengers = "the challenge from " + person(ClaimVoiceId(fromIt->second)).first + " ";
+            }
+            challengers += ref(from) + " ";
+        }
+        challengers.pop_back();
+        std::string givenUp;
+        auto concededIt = collectionProto.claims_by_id().find(conceded);
+        if (concededIt != collectionProto.claims_by_id().end()) {
+            givenUp = concededIt->second.sentence();
+            if (givenUp.size() > 70) {
+                const size_t cut = givenUp.rfind(' ', 70);
+                givenUp = givenUp.substr(0, cut == std::string::npos ? 70 : cut) + "\u2026";
+            }
+            givenUp = "\u201c" + givenUp + "\u201d ";
+        }
+        const std::string inBox = box > 0 && box != claimId ? " See the concession " + ref(box) + "." : "";
         if (box == claimId) {
             addField("Concession" + std::to_string(i), "Concession:",
-                     who + " concedes the challenge " + challengers + ", giving up #" + std::to_string(conceded) + ".",
-                     false, std::string(), "var(--warn)");
+                     who + " concedes " + challengers + ", giving up " + givenUp + ref(conceded) + ".",
+                     false, std::string(), "var(--concede)", true);
         } else {
             addField("Conceded" + std::to_string(i), "Conceded:",
-                     (isChallenge ? who + " accepted this challenge and gave up #" + std::to_string(conceded) + "."
-                                  : who + " gave this up, accepting the challenge " + challengers + ".") + inBox,
-                     false, std::string(), "var(--warn)");
+                     (isChallenge ? who + " accepted this challenge and gave up " + givenUp + ref(conceded) + "."
+                                  : who + " gave this up, accepting " + challengers + ".") + inBox,
+                     false, std::string(), "var(--concede)", true);
         }
     }
     addField(

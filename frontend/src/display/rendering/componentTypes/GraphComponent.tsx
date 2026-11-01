@@ -53,12 +53,12 @@ function statusColorOf(node: GraphNode): string {
 }
 
 // A node's border when nothing is highlighting it: a challenge is orange
-// whatever its status, a concession yellow, the main claim wears the accent
+// whatever its status, a concession fuchsia, the main claim wears the accent
 // until it is settled, and anything else shows its status.
 function restingStroke(node: GraphNode): string {
   const colors = STATUS_COLORS[node.status || ""] || DEFAULT_NODE_COLOR;
   if (node.type === "challenge") return "var(--challenge)";
-  if (node.type === "concession") return "var(--warn)";
+  if (node.type === "concession") return "var(--concede)";
   if (node.isRoot && (node.status || "UNDETERMINED") === "UNDETERMINED") return ROOT_STROKE;
   return colors.stroke;
 }
@@ -996,13 +996,14 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
             const color = isChallenge
               ? EDGE_COLORS.challenges
               : group.label === CONCEDES_LABEL
-                ? "var(--warn)"
+                ? "var(--concede)"
                 : isSupportEdge(group.type)
                 ? EDGE_COLORS.PARENT_CHILD
                 : EDGE_COLORS.NORMAL;
             // The selected claim's connections light up: the accent, or a
             // brighter red for a challenge. Restyling only; nothing moves.
-            const litColor = isChallenge ? EDGE_COLORS.challenges : "var(--accent)";
+            const concedes = group.label === CONCEDES_LABEL;
+            const litColor = isChallenge ? EDGE_COLORS.challenges : concedes ? "var(--concede)" : "var(--accent)";
             const lit = (end: string) => !!focus?.litLines.has(lineKey(group.key, end));
             // A hovered connection's lines get a halo under them.
             const halo = (end: string, x1: number, y1: number, x2: number, y2: number) =>
@@ -1056,8 +1057,8 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                     x2={group.x}
                     y2={group.y}
                     stroke={lit(source.id) ? litColor : color}
-                    strokeWidth={lit(source.id) ? 2.5 : 1.5}
-                    strokeOpacity={lit(source.id) ? 1 : 0.7}
+                    strokeWidth={lit(source.id) || concedes ? 2.5 : 1.5}
+                    strokeOpacity={lit(source.id) || concedes ? 1 : 0.7}
                   />
                 ))}
                 {/* The pill's own segment, into whatever it is about: a claim,
@@ -1068,8 +1069,8 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                   x2={group.tx}
                   y2={group.ty}
                   stroke={lit("out") ? litColor : color}
-                  strokeWidth={(isChallenge ? 2.5 : 1.5) + (lit("out") ? 1 : 0)}
-                  strokeOpacity={lit("out") ? 1 : 0.7}
+                  strokeWidth={(isChallenge || concedes ? 2.5 : 1.5) + (lit("out") ? 1 : 0)}
+                  strokeOpacity={lit("out") || concedes ? 1 : 0.7}
                   strokeDasharray={isChallenge ? "6,3" : "none"}
                 />
                 {group.sources.map((source) =>
@@ -1086,12 +1087,14 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
             const color = isChallenge
               ? EDGE_COLORS.challenges
               : group.label === CONCEDES_LABEL
-                ? "var(--warn)"
+                ? "var(--concede)"
                 : isSupportEdge(group.type)
                 ? EDGE_COLORS.PARENT_CHILD
                 : EDGE_COLORS.NORMAL;
             // ═══ EXPERIMENT: SEMANTIC ZOOM ─ basis labels vanish on the map ═══
-            const label = semanticZoom && detailTier === "map" ? "" : group.label;
+            // A concession's pill stays: it is the turn in the argument.
+            const concedes = group.label === CONCEDES_LABEL;
+            const label = semanticZoom && detailTier === "map" && !concedes ? "" : group.label;
             const jw = label.length * JUNCTION_CHAR_WIDTH + JUNCTION_PADDING_X * 2;
             // A selected pill wears the same solid yellow outline a current
             // claim does. Its own colour (support/challenge) stays in the text.
@@ -1106,7 +1109,7 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                 key={group.key}
                 transform={`translate(${group.x},${group.y})`}
                 className="graph-junction"
-                opacity={focus && !focus.litGroups.has(group.key) && !isSelectedJunction ? 0.45 : 1}
+                opacity={focus && !focus.litGroups.has(group.key) && !isSelectedJunction ? (concedes ? 0.85 : 0.45) : 1}
                 style={{ cursor: group.selectable ? "pointer" : "default", transition: "opacity 150ms" }}
                 onClick={(e) => {
                   if (group.selectable) handleJunctionClick(group.key, e);
@@ -1145,7 +1148,7 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                       width={jw}
                       height={JUNCTION_HEIGHT}
                       rx={JUNCTION_HEIGHT / 2}
-                      fill="var(--bg)"
+                      fill={concedes ? "var(--concede)" : "var(--bg)"}
                       stroke={junctionStroke}
                       strokeWidth={junctionStrokeWidth}
                     />
@@ -1153,8 +1156,8 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                       textAnchor="middle"
                       dominantBaseline="central"
                       fontSize={9}
-                      fontWeight={600}
-                      fill={color}
+                      fontWeight={concedes ? 700 : 600}
+                      fill={concedes ? "var(--bg)" : color}
                       style={{ pointerEvents: "none", letterSpacing: "0.03em" }}
                     >
                       {label}
@@ -1190,9 +1193,13 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
             const isChallenge = node.type === "challenge";
             // Challenge (root) claims get an orange-tinted body and border; the
             // current/selected highlight still takes precedence when active.
-            const fill = isChallenge ? "var(--challenge-panel)" : colors.fill;
-            const stroke = isCurrent ? CURRENT_STROKE : restingStroke(node);
-            const strokeWidth = isCurrent ? 4 : isSelected ? 3 : isChallenge ? 3 : 2;
+            // A concession has its own tint and weight; a claim given up keeps
+            // its body but wears a broken fuchsia border.
+            const isConcession = node.type === "concession";
+            const isConceded = !!concededBy[node.id];
+            const fill = isChallenge ? "var(--challenge-panel)" : isConcession ? "var(--concede-panel)" : colors.fill;
+            const stroke = isCurrent ? CURRENT_STROKE : isConceded ? "var(--concede)" : restingStroke(node);
+            const strokeWidth = isCurrent ? 4 : isSelected || isChallenge || isConcession || isConceded ? 3 : 2;
             // ═══════════ EXPERIMENT: SEMANTIC ZOOM (per-node detail) ═══════════
             // `tier` is "full" whenever the experiment is off, so every branch
             // below collapses to the original behaviour.
@@ -1254,7 +1261,7 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                 key={node.id}
                 className="graph-node"
                 data-claim-id={node.id}
-                opacity={dimmed ? 0.45 : 1}
+                opacity={dimmed ? (isConcession || isConceded ? 0.85 : 0.45) : 1}
                 style={{ cursor: "pointer", transition: "opacity 150ms" }}
                 transform={`translate(${cx},${cy})`}
                 onClick={(e) => handleNodeClick(node, e)}
@@ -1314,6 +1321,7 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                   fill={fill}
                   stroke={stroke}
                   strokeWidth={strokeWidth}
+                  strokeDasharray={isConceded && !isCurrent ? "6,3" : undefined}
                 />
                 {/* Claim sentence (wrapped, up to MAX_LINES), top-anchored */}
                 <text
@@ -1358,15 +1366,18 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                 )}
                 {/* Conceded, or the concession itself: a tag straddling the
                     top edge, so either reads at any zoom. */}
-                {(concededBy[node.id] || node.type === "concession") && (() => {
-                  const label = concededBy[node.id] ? `Conceded by ${concededBy[node.id]}` : "Concession";
-                  const tagW = label.length * 4.6 + 14;
+                {(isConceded || isConcession) && (() => {
+                  const label = isConceded ? `Conceded by ${concededBy[node.id]}` : "Concession";
+                  // Counter-scaled like the claim's text, so it reads at any zoom.
+                  const tagFont = 9 * fontScale;
+                  const tagW = label.length * tagFont * 0.56 + 14 * fontScale;
+                  const tagH = tagFont + 8 * fontScale;
                   return (
                     <g style={{ pointerEvents: "none" }} transform={`translate(0, ${-h / 2})`}>
-                      <rect x={-tagW / 2} y={-7} width={tagW} height={14} rx={7} ry={7}
-                        fill="var(--surface-card)" stroke="var(--warn)" strokeWidth={1.2} />
-                      <text textAnchor="middle" dominantBaseline="central" fontSize="8" fontWeight="700"
-                        fill="var(--warn)" style={{ userSelect: "none" }}>
+                      <rect x={-tagW / 2} y={-tagH / 2} width={tagW} height={tagH} rx={tagH / 2} ry={tagH / 2}
+                        fill="var(--concede)" />
+                      <text textAnchor="middle" dominantBaseline="central" fontSize={tagFont} fontWeight="700"
+                        fill="var(--bg)" style={{ userSelect: "none" }}>
                         {label}
                       </text>
                     </g>
@@ -1575,6 +1586,41 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
         <span aria-hidden="true">{keyOpen ? "▾" : "▸"}</span>
         Key
       </button>
+      {/* The selected claim is a concession or was conceded: said up here too,
+          where no connection card can cover it. */}
+      {(() => {
+        const selected = nodes.find((n) => n.id === selectedId);
+        if (!selected) return null;
+        const words = concededBy[selected.id]
+          ? `Conceded by ${concededBy[selected.id]}`
+          : selected.type === "concession"
+            ? `Concession by ${selected.creatorUsername || "its author"}`
+            : "";
+        if (!words) return null;
+        return (
+          <span
+            className="graph-concession-chip"
+            style={{
+              position: "absolute",
+              top: "0.75rem",
+              left: "calc(0.75rem + 72px)",
+              height: "28px",
+              display: "flex",
+              alignItems: "center",
+              padding: "0 0.65rem",
+              borderRadius: "14px",
+              background: "var(--concede)",
+              color: "var(--bg)",
+              fontSize: "0.75rem",
+              fontWeight: 700,
+              zIndex: 5,
+              pointerEvents: "none",
+            }}
+          >
+            {words}
+          </span>
+        );
+      })()}
       {keyOpen && (
       <div
         style={{
@@ -1608,6 +1654,10 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
         <span style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
           <span style={{ width: 12, height: 0, borderTop: "2px dashed var(--challenge)", display: "inline-block" }} />
           Challenge
+        </span>
+        <span style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
+          <span style={{ width: 12, height: 0, borderTop: "2px solid var(--concede)", display: "inline-block" }} />
+          Concession
         </span>
         {uniqueAuthors.length > 0 && (
           <span

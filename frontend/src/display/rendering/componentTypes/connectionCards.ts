@@ -261,13 +261,15 @@ const PARENT_KINDS = new Set<LinkKind>(["parent", "challenged", "undercutOf", "c
 // the RELATION to the selection is the border and the label (orange dashed
 // for a challenge, as challenge lines are on the map; plain for a support).
 const CHALLENGE_KINDS = new Set<LinkKind>(["challenged", "undercutOf", "challenge", "undercut", "undercutter"]);
+const CONCESSION_KINDS = new Set<LinkKind>(["conceded", "concession"]);
 
 function fill(el: HTMLElement, color: string, who: string, kind: string, arrow: string, text: string, target: string,
-              parent = false, challenge = false, hot = false) {
+              parent = false, challenge = false, hot = false, concession = false) {
   if (el.style.getPropertyValue("--card-color") !== color) el.style.setProperty("--card-color", color);
   el.classList.toggle("graph-card-parent", parent);
   el.classList.toggle("graph-card-challenge", challenge);
   el.classList.toggle("graph-card-hot", hot);
+  el.classList.toggle("graph-card-concession", concession);
   el.dataset.target = target;
   const set = (sel: string, value: string) => {
     const part = el.querySelector<HTMLElement>(sel)!;
@@ -335,7 +337,7 @@ export function placeConnectionCards(
         const key = `c${c.t.id}`;
         const el = cardElement(host, key, onPick, onHover);
         fill(el, c.t.color, c.t.who, KIND_LABEL[c.t.kind], arrowFor(c.dx, c.dy), c.t.text, c.t.id,
-             PARENT_KINDS.has(c.t.kind), CHALLENGE_KINDS.has(c.t.kind), hot.has(c.t.id));
+             PARENT_KINDS.has(c.t.kind), CHALLENGE_KINDS.has(c.t.kind), hot.has(c.t.id), CONCESSION_KINDS.has(c.t.kind));
         keep.add(key);
         placed.push({ key, run, el, x: c.x, y: c.y, w: 0, h: 0 });
       }
