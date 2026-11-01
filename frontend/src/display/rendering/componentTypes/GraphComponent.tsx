@@ -1368,15 +1368,12 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                     top edge, so either reads at any zoom. */}
                 {(isConceded || isConcession) && (() => {
                   const label = isConceded ? `Conceded by ${concededBy[node.id]}` : "Concession";
-                  // Counter-scaled like the claim's text, so it reads at any zoom.
-                  const tagFont = 9 * fontScale;
-                  const tagW = label.length * tagFont * 0.56 + 14 * fontScale;
-                  const tagH = tagFont + 8 * fontScale;
+                  const tagW = label.length * 4.6 + 14;
                   return (
                     <g style={{ pointerEvents: "none" }} transform={`translate(0, ${-h / 2})`}>
-                      <rect x={-tagW / 2} y={-tagH / 2} width={tagW} height={tagH} rx={tagH / 2} ry={tagH / 2}
+                      <rect x={-tagW / 2} y={-7} width={tagW} height={14} rx={7} ry={7}
                         fill="var(--concede)" />
-                      <text textAnchor="middle" dominantBaseline="central" fontSize={tagFont} fontWeight="700"
+                      <text textAnchor="middle" dominantBaseline="central" fontSize="8" fontWeight="700"
                         fill="var(--bg)" style={{ userSelect: "none" }}>
                         {label}
                       </text>
