@@ -187,7 +187,8 @@ enum MoveType {
   RETRACT      = 11;  // author withdraws; distinct from CONCEDE
   REDACT       = 12;  // administrative removal; blanks text, keeps the node
   CONTRADICT   = 13;  // marks two claims mutually incompatible
-  UNACCEPT     = 14;  // takes back an ACCEPT; the user no longer holds it true
+  UNACCEPT     = 14;  // takes back an ACCEPT or a REJECT; the user's own mark on it goes
+  REJECT       = 15;  // "I hold this false": disagreeing with a claim without arguing why
 }
 
 enum TargetType {

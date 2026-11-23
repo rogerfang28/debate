@@ -5,6 +5,7 @@
 #include <iostream>
 #include <algorithm>
 #include <cctype>
+#include <map>
 #include <set>
 #include <vector>
 #include "./BuildCollection.h"
@@ -79,6 +80,7 @@ void DebatePageResponseGenerator::BuildDebatePageResponse(
                 if (onClaim) held.insert(m.target_id());
                 break;
             case debate::UNACCEPT:
+            case debate::REJECT:
             case debate::CONCEDE:
             case debate::RETRACT:
                 if (onClaim) held.erase(m.target_id());
@@ -90,6 +92,33 @@ void DebatePageResponseGenerator::BuildDebatePageResponse(
     auto* out = responseMessage.mutable_user()->mutable_engagement()->mutable_debating_info();
     out->clear_viewer_held_claim_ids();
     for (int id : held) out->add_viewer_held_claim_ids(id);
+
+    // Readers' votes: each person's latest own mark on a claim, in log order.
+    // ACCEPT is agree, REJECT is disagree, UNACCEPT clears either. Claims
+    // someone made or challenged aren't votes: only these explicit marks are.
+    std::map<std::pair<int, int>, int> mark;  // (claim, actor) -> +1 / -1
+    for (const debate::Move& m : moves) {
+        if (m.target_type() != debate::TARGET_CLAIM) continue;
+        const std::pair<int, int> key{m.target_id(), m.actor_id()};
+        if (m.type() == debate::ACCEPT) mark[key] = 1;
+        else if (m.type() == debate::REJECT) mark[key] = -1;
+        else if (m.type() == debate::UNACCEPT) mark.erase(key);
+    }
+    std::map<int, std::pair<int, int>> votes;  // claim -> (agree, disagree)
+    out->clear_viewer_rejected_claim_ids();
+    for (const auto& [key, value] : mark) {
+        auto& v = votes[key.first];
+        (value > 0 ? v.first : v.second)++;
+        if (value < 0 && key.second == viewer) out->add_viewer_rejected_claim_ids(key.first);
+    }
+    out->clear_vote_claim_ids();
+    out->clear_vote_agree();
+    out->clear_vote_disagree();
+    for (const auto& [claimId, v] : votes) {
+        out->add_vote_claim_ids(claimId);
+        out->add_vote_agree(v.first);
+        out->add_vote_disagree(v.second);
+    }
 
     // Every concession, anyone's: a public move, shown to every reader. The
     // payload names the challenge given way to, and the concession box if

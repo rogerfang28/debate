@@ -677,6 +677,14 @@ LegacyResult computeLegacyStatuses(const std::vector<debate::Claim>& claims,
                 }
                 break;
 
+            case debate::REJECT:
+                // "I disagree": the user holds the claim false, with no
+                // challenge of their own to show for it.
+                if (m->target_type() == debate::TARGET_CLAIM) {
+                    put(target, user, debate::ClaimStatus::FALSE_CLAIM);
+                }
+                break;
+
             case debate::UNACCEPT:
                 // ...and takes it back. The entry goes; the rules below
                 // re-derive whatever the graph gives this user.

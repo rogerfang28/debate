@@ -209,6 +209,8 @@ export interface CardTarget {
   color: string;  // the claim's status colour, a CSS colour or var()
   who: string;
   text: string;
+  score?: string;  // a subdebate's: how it is going
+  scoreShort?: string;  // the same in fewer words, for a small map
   x: number;  // the connected claim's centre, in pane pixels
   y: number;
 }
@@ -235,6 +237,12 @@ const GAP = 6;         // between two cards
 const MAX_PER_SIDE = 6;  // more than this on one edge: the nearest few and "+N more"
 const CARD_W = 300;      // index.css .graph-card
 const EST_CARD_H = 112;  // a three-line sentence; only used to budget a run
+// A small map keeps room to be seen: narrower cards, two lines of the sentence
+// (the rest is in the tooltip and on the claim itself).
+const COMPACT_BELOW_W = 1000;
+const COMPACT_BELOW_H = 700;
+const COMPACT_CARD_W = 240;  // index.css .graph-cards-compact
+const COMPACT_CARD_H = 88;
 
 const arrowFor = (dx: number, dy: number) =>
   Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "→" : "←") : dy > 0 ? "↓" : "↑";
@@ -255,7 +263,8 @@ function cardElement(host: HTMLElement, key: string, onPick: (id: string) => voi
     '<span class="graph-card-dot"></span>' +
     '<span class="graph-card-top"><span class="graph-card-badge">Parent</span><span class="graph-card-who"></span><span class="graph-card-kind"></span></span>' +
     '<span class="graph-card-arrow"></span>' +
-    '<span class="graph-card-text"></span>';
+    '<span class="graph-card-text"></span>' +
+    '<span class="graph-card-score"></span>';
   el.addEventListener("click", (e) => {
     e.stopPropagation();
     const id = el!.dataset.target;
@@ -280,7 +289,7 @@ const CHALLENGE_KINDS = new Set<LinkKind>(["challenged", "undercutOf", "challeng
 const CONCESSION_KINDS = new Set<LinkKind>(["conceded", "concession"]);
 
 function fill(el: HTMLElement, color: string, who: string, kind: string, arrow: string, text: string, target: string,
-              parent = false, challenge = false, hot = false, concession = false) {
+              parent = false, challenge = false, hot = false, concession = false, score = "") {
   if (el.style.getPropertyValue("--card-color") !== color) el.style.setProperty("--card-color", color);
   el.classList.toggle("graph-card-parent", parent);
   el.classList.toggle("graph-card-challenge", challenge);
@@ -295,6 +304,7 @@ function fill(el: HTMLElement, color: string, who: string, kind: string, arrow: 
   set(".graph-card-kind", kind);
   set(".graph-card-arrow", arrow);
   set(".graph-card-text", text);
+  set(".graph-card-score", score);
   el.title = text;
 }
 
@@ -316,12 +326,15 @@ export function placeConnectionCards(
   const placed: Placed[] = [];
 
   if (focus && pane.width > 0 && pane.height > 0) {
-    const cardW = Math.min(CARD_W, pane.width - 2 * MARGIN);
+    const compact = pane.width < COMPACT_BELOW_W || pane.height < COMPACT_BELOW_H;
+    host.classList.toggle("graph-cards-compact", compact);
+    const cardW = Math.min(compact ? COMPACT_CARD_W : CARD_W, pane.width - 2 * MARGIN);
+    const estH = compact ? COMPACT_CARD_H : EST_CARD_H;
     const narrow = pane.width < 2 * cardW + 2 * MARGIN + GAP;
     // How many cards a run holds: MAX_PER_SIDE, or fewer if the pane is small.
     const fitAlong = (len: number, size: number) => Math.max(1, Math.floor((len - 2 * MARGIN + GAP) / (size + GAP)));
     const capacity = (run: Run) =>
-      Math.min(MAX_PER_SIDE, run === "top" || run === "bottom" ? fitAlong(pane.width, cardW) : fitAlong(pane.height, EST_CARD_H));
+      Math.min(MAX_PER_SIDE, run === "top" || run === "bottom" ? fitAlong(pane.width, cardW) : fitAlong(pane.height, estH));
 
     // 1. The exit point and the side it is on, per connection.
     const bySide = new Map<Run, { t: CardTarget; x: number; y: number; dx: number; dy: number; dist: number }[]>();
@@ -353,7 +366,7 @@ export function placeConnectionCards(
         const key = `c${c.t.id}`;
         const el = cardElement(host, key, onPick, onHover);
         fill(el, c.t.color, c.t.who, KIND_LABEL[c.t.kind], arrowFor(c.dx, c.dy), c.t.text, c.t.id,
-             PARENT_KINDS.has(c.t.kind), CHALLENGE_KINDS.has(c.t.kind), hot.has(c.t.id), CONCESSION_KINDS.has(c.t.kind));
+             PARENT_KINDS.has(c.t.kind), CHALLENGE_KINDS.has(c.t.kind), hot.has(c.t.id), CONCESSION_KINDS.has(c.t.kind), compact ? c.t.scoreShort ?? c.t.score : c.t.score);
         keep.add(key);
         placed.push({ key, run, el, x: c.x, y: c.y, w: 0, h: 0 });
       }

@@ -6,7 +6,10 @@
 #include "../../../../../utils/DebateBrief.h"
 #include "../../../../../utils/Ordered.h"
 #include "../../../../../utils/AiAvailability.h"
+#include "../../../../../utils/SubdebateTally.h"
 
+#include <algorithm>
+#include <map>
 #include <set>
 #include <sstream>
 #include <string>
@@ -164,14 +167,22 @@ ui::Page BriefView::GenerateBriefPage(
         if (facts.rootIsGroup) {
             int waiting = 0;
             int against = 0;
+            const std::map<int, SubdebateScore> scores = ScoreSubdebates(fullDebateInfo);
+            std::map<int, SubdebateScore> ours;
             for (const DebateBrief::Subdebate& sub : facts.subdebates) {
                 if (!sub.turn.empty()) ++waiting;
                 if (sub.against) ++against;
+                auto score = scores.find(sub.claimId);
+                if (score != scores.end()) ours.insert(*score);
             }
             const int total = static_cast<int>(facts.subdebates.size());
             verdictWords = "This topic is split into " + std::to_string(total - against) + " for and " +
                            std::to_string(against) + " against; " + std::to_string(waiting) + " of the " +
                            std::to_string(total) + (waiting == 1 ? " is" : " are") + " still waiting on a reply.";
+            if (!ours.empty()) {
+                const auto leads = LeadsByGroup(ours);
+                if (!leads.empty()) verdictWords += " " + leads.begin()->second.words();
+            }
         } else if (hinge) {
             const bool several = hinge->turn.find(',') != std::string::npos;
             verdictWords = "It hangs on this claim: \"" + (hinge->moves.empty() ? std::string() : hinge->moves.front().text) +
@@ -188,12 +199,119 @@ ui::Page BriefView::GenerateBriefPage(
         ComponentGenerator::addChild(&column, verdict);
     }
 
+    // ---- What readers agree with most --------------------------------------------
+    // Signed-in readers' own Agree / Disagree marks, as counts. A share from one
+    // or two votes says little, so a claim is listed from kMinVotes on.
+    {
+        constexpr int kMinVotes = 3;
+        constexpr size_t kShown = 5;
+        std::map<int, const DebateBrief::Move*> byId;
+        for (const DebateBrief::Move& m : facts.timeline) byId[m.claimId] = &m;
+        struct Row { int id; int agree; int disagree; };
+        std::vector<Row> rows;
+        for (int i = 0; i < fullDebateInfo.vote_claim_ids_size(); ++i) {
+            const int id = fullDebateInfo.vote_claim_ids(i);
+            const int agree = fullDebateInfo.vote_agree(i);
+            const int disagree = fullDebateInfo.vote_disagree(i);
+            if (byId.count(id) && agree + disagree >= kMinVotes) rows.push_back({id, agree, disagree});
+        }
+        // Highest share agreeing first (compared without dividing), then most votes.
+        std::stable_sort(rows.begin(), rows.end(), [](const Row& a, const Row& b) {
+            const long lhs = static_cast<long>(a.agree) * (b.agree + b.disagree);
+            const long rhs = static_cast<long>(b.agree) * (a.agree + a.disagree);
+            if (lhs != rhs) return lhs > rhs;
+            return a.agree + a.disagree > b.agree + b.disagree;
+        });
+
+        ui::Component readers = card("briefReaders", "What readers agree with most");
+        ComponentGenerator::addChild(&readers, text("briefReadersNote",
+            "Signed-in readers can mark any claim Agree or Disagree. A claim shows here once it has " +
+            std::to_string(kMinVotes) + " votes. Counts only, never names; this is readers' opinion, "
+            "not what the debaters have shown.", kMuted));
+        if (rows.empty()) {
+            ComponentGenerator::addChild(&readers, text("briefReadersNone",
+                "No claim has " + std::to_string(kMinVotes) + " votes yet. Open a claim and mark it to start the list.",
+                kMuted));
+        }
+        for (size_t i = 0; i < rows.size() && i < kShown; ++i) {
+            const Row& r = rows[i];
+            const int total = r.agree + r.disagree;
+            const std::string sid = std::to_string(r.id);
+            ui::Component line = ComponentGenerator::createContainer("briefReadersRow_" + sid, "w-full", "", "", "", "", "", "");
+            css(&line, {{"display", "flex"}, {"flex-direction", "row"}, {"justify-content", "space-between"},
+                        {"align-items", "center"}, {"gap", "0.75rem"}});
+            const DebateBrief::Move& m = *byId.at(r.id);
+            ComponentGenerator::addChild(&line, text("briefReadersClaim_" + sid,
+                std::to_string((r.agree * 100 + total / 2) / total) + "% agree (" + std::to_string(r.agree) + " of " +
+                std::to_string(total) + "): " + m.text + (m.who.empty() ? "" : " \xE2\x80\x94 " + m.who), kBody));
+            ComponentGenerator::addChild(&line, smallButton("briefOpenClaim_" + sid, "Open in debate"));
+            ComponentGenerator::addChild(&readers, line);
+        }
+        ComponentGenerator::addChild(&column, readers);
+    }
+
     // ---- Subdebates ----------------------------------------------------------------
     if (facts.rootIsGroup) {
         ui::Component subdebates = card("briefSubdebates", "Subdebates");
-        for (const DebateBrief::Subdebate& sub : facts.subdebates) {
+        ComponentGenerator::addChild(&subdebates, text("briefSubdebatesNote",
+            "What has become of each side's claims. Green: defended, so every challenge to it was answered. Red: being challenged, solid where nobody has replied at all, pale where a reply was itself challenged. Pink: conceded, the only way a claim is defeated. Grey: never challenged. A subdebate leans toward the side with less of its bar red or pink; only a conceded subdebate is won. This shows who has been answered, not who is right.",
+            {{"color", "var(--text-3)"}, {"font-size", "12.5px"}, {"line-height", "1.4"}, {"margin", "0 0 0.5rem"}}));
+
+        const std::map<int, SubdebateScore> scores = ScoreSubdebates(fullDebateInfo);
+        auto rankOf = [&](const DebateBrief::Subdebate& sub) {
+            auto score = scores.find(sub.claimId);
+            return score == scores.end() ? 4 : score->second.rank();
+        };
+        auto gapOf = [&](const DebateBrief::Subdebate& sub) {
+            auto score = scores.find(sub.claimId);
+            return score == scores.end() ? 0.0 : score->second.gap();
+        };
+        std::vector<DebateBrief::Subdebate> rows = facts.subdebates;
+        std::stable_sort(rows.begin(), rows.end(), [&](const DebateBrief::Subdebate& a, const DebateBrief::Subdebate& b) {
+            if (rankOf(a) != rankOf(b)) return rankOf(a) < rankOf(b);
+            return gapOf(a) > gapOf(b);
+        });
+
+        for (const DebateBrief::Subdebate& sub : rows) {
             const std::string id = "briefSubdebate_" + std::to_string(sub.claimId);
             ComponentGenerator::addChild(&subdebates, text(id, std::string(sub.against ? "Against, " : "For, ") + sub.who + ": " + sub.text, kBody));
+            auto score = scores.find(sub.claimId);
+            if (score != scores.end()) {
+                const SubdebateScore& s = score->second;
+                const std::string conceder = s.concederId > 0 ? nameOf(s.concederId) : std::string();
+                ComponentGenerator::addChild(&subdebates, text(id + "Score",
+                    !conceder.empty() ? "Conceded by " + conceder + ", so the side " +
+                                            (s.lead() > 0 ? "for the topic" : "against it") + " wins."
+                        : s.top == ClaimOutcome::Conceded ? s.label() + "."
+                        : s.label() + ". Its own claim is " + s.topWords() + ".",
+                    {{"color", "var(--text)"}, {"font-size", "13px"}, {"font-weight", "600"}, {"margin", "0"}}));
+                // One side's line and its bar. The bar is shares of that side,
+                // so a side with more claims doesn't draw a bigger one.
+                auto addSide = [&](const std::string& part, const std::string& name, const SubdebateScore::Side& side) {
+                    ComponentGenerator::addChild(&subdebates, text(id + part, name + ": " + side.words(), kMuted));
+                    if (side.claims == 0) return;
+                    ui::Component bar = ComponentGenerator::createContainer(id + part + "Bar", "w-full", "", "", "", "", "", "");
+                    css(&bar, {{"display", "flex"}, {"flex-direction", "row"}, {"gap", "2px"}, {"height", "6px"},
+                               {"border-radius", "9999px"}, {"overflow", "hidden"}});
+                    auto segment = [&](const std::string& kind, int count, const std::string& color, const std::string& opacity = "1") {
+                        if (count == 0) return;
+                        ui::Component seg = ComponentGenerator::createContainer(id + part + kind, "", "", "", "", "", "", "");
+                        css(&seg, {{"flex", std::to_string(count) + " 1 0"}, {"min-width", "0"}, {"height", "6px"},
+                                   {"background", color}, {"opacity", opacity}, {"display", "block"}, {"gap", "0"}});
+                        ComponentGenerator::addChild(&bar, seg);
+                    };
+                    segment("Defended", side.defended, "var(--settled)");
+                    // Answered, but the answer was challenged in turn: paler
+                    // than a challenge nobody has replied to.
+                    segment("Challenged", side.challenged - side.unanswered, "var(--open)", "0.5");
+                    segment("Unanswered", side.unanswered, "var(--open)");
+                    segment("Conceded", side.conceded, "var(--concede)");
+                    segment("Untouched", side.untouched, "var(--line-strong)");
+                    ComponentGenerator::addChild(&subdebates, bar);
+                };
+                addSide("For", "For the topic", s.forTopic);
+                addSide("Against", "Against it", s.againstTopic);
+            }
             const bool waiting = !sub.turn.empty();
             const bool several = sub.turn.find(',') != std::string::npos;
             ComponentGenerator::addChild(&subdebates, text(id + "State",

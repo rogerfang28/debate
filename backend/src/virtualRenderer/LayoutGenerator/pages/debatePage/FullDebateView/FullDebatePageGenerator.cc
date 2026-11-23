@@ -2507,6 +2507,13 @@ ui::Component FullDebatePageGenerator::GenerateMapSection(const rendering_info::
                                                     "\",\"" + lines[1] + "\"]");
         }
         ComponentGenerator::addAttribute(&graphComp, "data-subdebates", json + "}");
+
+        // How each subdebate is going, for its box and its card.
+        json = "{";
+        for (const auto& [claimId, score] : ScoreSubdebates(fullDebateInfo)) {
+            json += (json.size() > 1 ? "," : "") + ("\"" + std::to_string(claimId) + "\":" + score.json());
+        }
+        ComponentGenerator::addAttribute(&graphComp, "data-subdebate-scores", json + "}");
     }
 
     // Claims given up by their author, for the node's "conceded" tag: a JSON

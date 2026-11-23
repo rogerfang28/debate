@@ -542,6 +542,28 @@ static ui::Component BuildSelectedClaimPanel(
     );
     (*buttonRow.mutable_css())["margin-top"] = "0.5rem";
 
+    // Readers' votes: how many signed-in people marked it agree or disagree.
+    // Counts only, never names; everyone sees them, visitors included.
+    if (!isGroup) {
+        int agree = 0;
+        int disagree = 0;
+        for (int i = 0; i < fullDebateInfo.vote_claim_ids_size(); ++i) {
+            if (fullDebateInfo.vote_claim_ids(i) == claimId) {
+                agree = fullDebateInfo.vote_agree(i);
+                disagree = fullDebateInfo.vote_disagree(i);
+            }
+        }
+        const int total = agree + disagree;
+        std::string words = "Readers: no votes yet";
+        if (total > 0) {
+            words = "Readers: " + std::to_string(agree) + " agree, " + std::to_string(disagree) + " disagree";
+            // A share means little from one or two votes.
+            if (total >= 3) words += " (" + std::to_string((agree * 100 + total / 2) / total) + "% agree)";
+        }
+        ComponentGenerator::addChild(&panel, ComponentGenerator::createText(
+            "claimVotes_" + std::to_string(claimId), words, "text-sm", "text-gray-400", "", "mt-2"));
+    }
+
     // A read-only demo build, and an anonymous visitor, see the claim and
     // none of the buttons that change it: a visitor can read, and signs in
     // (top right) to take part. The server still refuses a visitor's
@@ -567,6 +589,10 @@ static ui::Component BuildSelectedClaimPanel(
     const bool viewerAgreed = !viewerIsVoice &&
         std::find(fullDebateInfo.viewer_held_claim_ids().begin(), fullDebateInfo.viewer_held_claim_ids().end(),
                   claimId) != fullDebateInfo.viewer_held_claim_ids().end();
+    // Marked "I disagree" by their own act, and not withdrawn.
+    const bool viewerRejected =
+        std::find(fullDebateInfo.viewer_rejected_claim_ids().begin(), fullDebateInfo.viewer_rejected_claim_ids().end(),
+                  claimId) != fullDebateInfo.viewer_rejected_claim_ids().end();
 
     const int concedeChallengeLinkId =
         ConcedableLinkId(claimId, fullDebateInfo, collectionProto, viewerUserId, viewerUsername);
@@ -649,6 +675,18 @@ static ui::Component BuildSelectedClaimPanel(
                 "text-sm"
             );
             ComponentGenerator::addChild(&buttonRow, agreeButton);
+        }
+        // Disagreeing needs no argument; challenging is for giving one.
+        if (viewerRejected) {
+            ComponentGenerator::addChild(&buttonRow, ComponentGenerator::createButton(
+                "unendorseClaimButton_" + std::to_string(claimId),
+                "Withdraw disagreement", "", "bg-gray-600", "hover:bg-gray-700",
+                "text-white", "px-3 py-1.5", "rounded", "text-sm"));
+        } else if (!viewerAgreed) {
+            ComponentGenerator::addChild(&buttonRow, ComponentGenerator::createButton(
+                "disagreeClaimButton_" + std::to_string(claimId),
+                "Disagree", "", "bg-gray-700", "hover:bg-gray-600",
+                "text-white", "px-3 py-1.5", "rounded", "text-sm"));
         }
     }
 

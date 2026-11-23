@@ -96,6 +96,17 @@ function colorForAuthor(username: string): string {
   return AUTHOR_PALETTE[hashString(username) % AUTHOR_PALETTE.length];
 }
 
+// What has become of one side's claims in a subdebate (SubdebateTally.h).
+interface SubdebateSide {
+  claims: number;
+  defended: number;
+  challenged: number;
+  // Of those being challenged, how many have had no reply at all.
+  unanswered?: number;
+  conceded: number;
+  untouched: number;
+}
+
 const NODE_WIDTH = 160;
 const NODE_HEIGHT = 80;
 
@@ -318,6 +329,52 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
       return {};
     }
   }, [component]);
+
+  // How each subdebate is going, for its box and its card.
+  const subdebateScores = useMemo<Record<string, {
+    summary: string; label: string;
+    // Which way it leans, against the topic: 1 for, -1 against, 0 even.
+    lead?: number; leadWords?: string; won?: boolean; group?: number;
+    for: SubdebateSide; against: SubdebateSide;
+  }>>(() => {
+    try {
+      return JSON.parse(((component as any).attributes || {})["data-subdebate-scores"] || "{}");
+    } catch {
+      return {};
+    }
+  }, [component]);
+  // Which way each group's subdebates are going, for the group's pill.
+  const groupLeads = useMemo(() => {
+    const out: Record<string, { for: number; against: number; even: number; untouched: number }> = {};
+    for (const s of Object.values(subdebateScores)) {
+      if (!s.group) continue;
+      const g = (out[String(s.group)] ??= { for: 0, against: 0, even: 0, untouched: 0 });
+      if (s.leadWords === "Not challenged") g.untouched++;
+      else if ((s.lead ?? 0) > 0) g.for++;
+      else if ((s.lead ?? 0) < 0) g.against++;
+      else g.even++;
+    }
+    return out;
+  }, [subdebateScores]);
+  const leadColor = (lead: number | undefined) =>
+    (lead ?? 0) > 0 ? "var(--accent)" : (lead ?? 0) < 0 ? "var(--challenge)" : "var(--text-3)";
+  // A card's line on a small map, where the full one would wrap: for–against.
+  const shortScore = (id: string) => {
+    const s = subdebateScores[id];
+    if (!s) return undefined;
+    const sum = (k: keyof SubdebateSide) => (s.for[k] ?? 0) + (s.against[k] ?? 0);
+    if (sum("defended") + sum("challenged") + sum("conceded") === 0) return s.summary;
+    const pair = (k: keyof SubdebateSide) => `${s.for[k] ?? 0}–${s.against[k] ?? 0}`;
+    // Which way it leans comes first and stands in for the defended pair, to keep one line.
+    if (s.leadWords) {
+      return `${s.leadWords} · Chal ${pair("challenged")}` +
+        (sum("unanswered") > 0 ? `, no reply ${pair("unanswered")}` : "") +
+        (sum("conceded") > 0 ? `, Con ${pair("conceded")}` : "");
+    }
+    return `Def ${pair("defended")}, Chal ${pair("challenged")}` +
+      (sum("unanswered") > 0 ? `, no reply ${pair("unanswered")}` : "") +
+      (sum("conceded") > 0 ? `, Con ${pair("conceded")}` : "");
+  };
 
   // ── Unique authors present, in first-seen order, for the legend ──
   const uniqueAuthors = useMemo(() => {
@@ -835,7 +892,13 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
       // selected claim's list of links, each sitting at the pane edge in
       // its claim's direction, so the list stays put while you read.
       const p = toPane(n);
-      targets.push({ id: c.id, kind: c.kind, color: statusColorOf(n), who: n.type === "group" ? "" : n.creatorUsername || `#${n.id}`, text: n.text, ...p });
+      // Which way it leans leads the score line, as on the box's pill.
+      const sub = subdebateScores[n.id];
+      const g = groupLeads[n.id];
+      const leaning = sub?.leadWords ? `${sub.leadWords} · ` : "";
+      const groupLine = g ? `Subdebates: for ${g.for}, against ${g.against}, even ${g.even}` : undefined;
+      targets.push({ id: c.id, kind: c.kind, color: statusColorOf(n), who: n.type === "group" ? "" : n.creatorUsername || `#${n.id}`, text: n.text,
+        score: sub ? leaning + sub.summary : groupLine, scoreShort: sub ? shortScore(n.id) : groupLine, ...p });
     }
     placeConnectionCards(host, toPane(sel), targets, { width, height }, (id) => selectAndFlyRef.current(id),
       (id) => hoverCardRef.current(id), hot);
@@ -1382,7 +1445,9 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                 {/* Conceded, or the concession itself: a tag straddling the
                     top edge, so either reads at any zoom. */}
                 {(isConceded || isConcession) && (() => {
-                  const label = isConceded ? `Conceded by ${concededBy[node.id]}` : "Concession";
+                  // A subdebate whose own claim was given up: say who won with it.
+                  const won = isConceded && subdebateScores[node.id]?.won ? ` · ${subdebateScores[node.id].leadWords}` : "";
+                  const label = isConceded ? `Conceded by ${concededBy[node.id]}${won}` : "Concession";
                   const tagW = label.length * 4.6 + 14;
                   return (
                     <g style={{ pointerEvents: "none" }} transform={`translate(0, ${-h / 2})`}>
@@ -1392,6 +1457,117 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                         fill="var(--bg)" style={{ userSelect: "none" }}>
                         {label}
                       </text>
+                    </g>
+                  );
+                })()}
+                {/* Which way it leans: a pill straddling the top edge. On a subdebate it
+                    is filled with the leading side's colour; on a topic it counts
+                    its subdebates each way. A conceded subdebate says it on its
+                    Conceded tag. Drawn at a fixed size in map units, like the
+                    box, so it shrinks with the map instead of keeping its size
+                    on screen. */}
+                {!isConceded && (subdebateScores[node.id] || groupLeads[node.id]) && (() => {
+                  const pillFont = 8;
+                  const pillH = 14;
+                  const score = subdebateScores[node.id];
+                  if (score) {
+                    const label = score.leadWords ?? "";
+                    if (!label) return null;
+                    const pillW = label.length * pillFont * 0.6 + 14;
+                    return (
+                      <g style={{ pointerEvents: "none" }} transform={`translate(0, ${-h / 2})`}>
+                        <rect x={-pillW / 2} y={-pillH / 2} width={pillW} height={pillH} rx={pillH / 2} ry={pillH / 2}
+                          fill={leadColor(score.lead)} />
+                        <text textAnchor="middle" dominantBaseline="central" fontSize={pillFont} fontWeight="700"
+                          fill="var(--bg)" style={{ userSelect: "none" }}>
+                          {label}
+                        </text>
+                      </g>
+                    );
+                  }
+                  const g = groupLeads[node.id];
+                  const plain = `Subdebates: for ${g.for} · against ${g.against} · even ${g.even}` +
+                    (g.untouched > 0 ? ` · not challenged ${g.untouched}` : "");
+                  const pillW = plain.length * pillFont * 0.56 + 14;
+                  return (
+                    <g style={{ pointerEvents: "none" }} transform={`translate(0, ${-h / 2})`}>
+                      <rect x={-pillW / 2} y={-pillH / 2} width={pillW} height={pillH} rx={pillH / 2} ry={pillH / 2}
+                        fill="var(--panel-2)" stroke="var(--line-strong)" strokeWidth={1} />
+                      <text textAnchor="middle" dominantBaseline="central" fontSize={pillFont} fontWeight="700"
+                        fill="var(--text)" style={{ userSelect: "none" }}>
+                        {"Subdebates: "}
+                        <tspan fill="var(--accent-hover)">for {g.for}</tspan>
+                        {" · "}
+                        <tspan fill="var(--challenge)">against {g.against}</tspan>
+                        {` · even ${g.even}`}
+                        {g.untouched > 0 && ` · not challenged ${g.untouched}`}
+                      </text>
+                    </g>
+                  );
+                })()}
+                {/* A subdebate: what has become of each side's claims, along the
+                    box's bottom edge. Two bars, for the topic (blue tick) over
+                    against it (orange tick), each as shares of its own side, so
+                    the side with more claims doesn't draw a bigger bar. The tag
+                    under them says it in numbers. All of it is a fixed size in
+                    map units, like the box, so it shrinks with the map. */}
+                {subdebateScores[node.id] && (() => {
+                  const score = subdebateScores[node.id];
+                  const barH = 3;
+                  const gap = 1;
+                  const tick = 4;
+                  const barW = w - 16 - tick - gap;
+                  const barX = -w / 2 + 8 + tick + gap;
+                  const row = (side: SubdebateSide, y: number, tickColor: string) => {
+                    let x = barX;
+                    const unanswered = side.unanswered ?? 0;
+                    // Answered but challenged again is pale; no reply at all is solid.
+                    const parts: [number, string, number][] = [
+                      [side.defended, "var(--settled)", 1],
+                      [side.challenged - unanswered, "var(--open)", 0.5],
+                      [unanswered, "var(--open)", 1],
+                      [side.conceded, "var(--concede)", 1],
+                      [side.untouched, "var(--text-3)", 1],
+                    ];
+                    return (
+                      <>
+                        <rect x={-w / 2 + 8} y={y} width={tick} height={barH} fill={tickColor} />
+                        {side.claims === 0
+                          ? <rect x={barX} y={y} width={barW} height={barH} fill="var(--panel)" />
+                          : parts.map(([count, color, opacity], i) => {
+                              const width = (barW * count) / side.claims;
+                              const rect = count > 0 ? <rect key={i} x={x} y={y} width={width} height={barH} fill={color} fillOpacity={opacity} /> : null;
+                              x += width;
+                              return rect;
+                            })}
+                      </>
+                    );
+                  };
+                  const barsTop = h / 2 - barH - gap / 2;
+                  const barsBottom = h / 2 + barH + gap / 2;
+                  const tagFont = 8;
+                  const tagLineH = 11;
+                  const sideWords = (side: SubdebateSide) =>
+                    `${side.defended} defended, ${side.challenged} challenged` +
+                    `${(side.unanswered ?? 0) > 0 ? ` (${side.unanswered} no reply)` : ""}` +
+                    `${side.conceded > 0 ? `, ${side.conceded} conceded` : ""}`;
+                  const forLine = `For ${sideWords(score.for)}`;
+                  const againstLine = `Against ${sideWords(score.against)}`;
+                  const tagW = Math.max(forLine.length, againstLine.length) * tagFont * 0.56 + 12;
+                  const tagH = 2 * tagLineH + 4;
+                  const tagTop = barsBottom + gap;
+                  return (
+                    <g style={{ pointerEvents: "none" }}>
+                      {row(score.for, barsTop, "var(--accent)")}
+                      {row(score.against, barsTop + barH + gap, "var(--challenge)")}
+                      <g>
+                        <rect x={-tagW / 2} y={tagTop} width={tagW} height={tagH} rx={8}
+                          fill="var(--panel-2)" stroke="var(--line-strong)" strokeWidth={1} />
+                        <text textAnchor="middle" fontSize={tagFont} fontWeight="700" fill="var(--text)" style={{ userSelect: "none" }}>
+                          <tspan x={0} y={tagTop + 2 + tagLineH * 0.8} fill="var(--accent-hover)">{forLine}</tspan>
+                          <tspan x={0} y={tagTop + 2 + tagLineH * 1.8} fill="var(--challenge)">{againstLine}</tspan>
+                        </text>
+                      </g>
                     </g>
                   );
                 })()}
@@ -1674,6 +1850,14 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
         <span style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
           <span style={{ width: 12, height: 0, borderTop: `2px solid ${EDGE_COLORS.NORMAL}`, display: "inline-block" }} />
           Subdebate
+        </span>
+        <span style={{ flexBasis: "100%" }}>
+          A subdebate's bars: <span style={{ color: "var(--accent-hover)" }}>blue</span> is the side for the topic,{" "}
+          <span style={{ color: "var(--challenge)" }}>orange</span> the side against it. Each bar is that side's own claims:{" "}
+          <span style={{ color: "var(--settled)" }}>defended</span>, <span style={{ color: "var(--open)" }}>being challenged</span> (solid where nobody has
+          replied, pale where a reply was challenged again), <span style={{ color: "var(--concede)" }}>conceded</span>, grey never
+          challenged. Numbers are for–against. The pill on top says which way it leans: toward the side with less of its
+          bar red or pink. Only a conceded subdebate is won.
         </span>
         {uniqueAuthors.length > 0 && (
           <span

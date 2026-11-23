@@ -68,6 +68,11 @@ message FullDebateViewInfo {
 	repeated int32 conceded_relation_ids = 8;
 	repeated int32 conceder_ids = 9;
 	repeated int32 concession_claim_ids = 10;
+	// See user_engagement.DebatingInfo.vote_claim_ids; aligned by index.
+	repeated int32 vote_claim_ids = 11;
+	repeated int32 vote_agree = 12;
+	repeated int32 vote_disagree = 13;
+	repeated int32 viewer_rejected_claim_ids = 14;
 }
 
 // A per-user matrix of claim statuses — used for visualization only.

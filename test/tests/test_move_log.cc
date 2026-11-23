@@ -39,6 +39,8 @@
 #include "debateModerator/DebateModerator.h"
 #include "statusEngine/StatusEngine.h"
 #include "debateModerator/buildResponse/debatePageResponse/BuildCollection.h"
+#include "debateModerator/buildResponse/debatePageResponse/DebatePageResponseGenerator.h"
+#include "moderator_to_vr.pb.h"
 #include <optional>
 
 namespace {
@@ -1276,6 +1278,98 @@ TEST_F(AgreementFlowTest, ALaterChallengeOverridesAnEarlierAgreement) {
     EXPECT_EQ(show(shown(debateId, root, "alice")), "TRUE") << "and not for alice";
 }
 
+// "I disagree" is the mirror of agreeing: the reader holds the claim FALSE,
+// with no challenge of their own, and withdrawing takes it back. Switching
+// from one mark to the other is just the newer mark.
+TEST_F(AgreementFlowTest, DisagreeingHoldsTheClaimFalseForTheReaderAndForNobodyElse) {
+    const int debateId = createAndEnterDebate("The bridge should close");
+    const int root = currentClaimId();
+    const int bob = userNamed("bob");
+    const int carol = userNamed("carol");
+    joinAndEnter(bob, "bob", debateId);
+    joinAndEnter(carol, "carol", debateId);
+
+    auto disagree = eventFor(bob, "bob", debate_event::DISAGREE_CLAIM);
+    disagree.mutable_disagree_claim()->set_claim_id(root);
+    send(disagree);
+
+    bool logged = false;
+    bool opposed = false;
+    for (const auto& m : readMoves(*db_, debateId)) {
+        if (m.type == "REJECT" && m.actorId == bob && m.targetType == "claim" && m.targetId == root) logged = true;
+        if (m.type == "OPPOSE" && m.actorId == bob) opposed = true;
+    }
+    EXPECT_TRUE(logged) << "a REJECT by bob against the root";
+    EXPECT_FALSE(opposed) << "no challenge was written";
+    EXPECT_EQ(show(shown(debateId, root, "bob")), "FALSE");
+    EXPECT_EQ(show(shown(debateId, root, "alice")), "TRUE") << "the author's view is untouched";
+    EXPECT_TRUE(undetermined(shown(debateId, root, "carol"))) << "nobody else's either";
+
+    // Changing his mind: agreeing replaces the disagreement.
+    auto agree = eventFor(bob, "bob", debate_event::ENDORSE_CLAIM);
+    agree.mutable_endorse_claim()->set_claim_id(root);
+    send(agree);
+    EXPECT_EQ(show(shown(debateId, root, "bob")), "TRUE");
+
+    // Disagreeing again, then withdrawing, leaves him with no view.
+    send(disagree);
+    EXPECT_EQ(show(shown(debateId, root, "bob")), "FALSE");
+    auto withdraw = eventFor(bob, "bob", debate_event::UNENDORSE_CLAIM);
+    withdraw.mutable_unendorse_claim()->set_claim_id(root);
+    send(withdraw);
+    EXPECT_TRUE(undetermined(shown(debateId, root, "bob")));
+}
+
+// Readers' votes: each person's latest own mark counts once. Bob agrees,
+// Carol disagrees then changes her mind, Dave disagrees then withdraws.
+TEST_F(AgreementFlowTest, VotesCountEachReadersLatestMarkOnce) {
+    const int debateId = createAndEnterDebate("The bridge should close");
+    const int root = currentClaimId();
+    const int bob = userNamed("bob");
+    const int carol = userNamed("carol");
+    const int dave = userNamed("dave");
+    joinAndEnter(bob, "bob", debateId);
+    joinAndEnter(carol, "carol", debateId);
+    joinAndEnter(dave, "dave", debateId);
+
+    auto mark = [&](int id, const std::string& name, debate_event::EventType type) {
+        auto e = eventFor(id, name, type);
+        if (type == debate_event::ENDORSE_CLAIM) e.mutable_endorse_claim()->set_claim_id(root);
+        if (type == debate_event::DISAGREE_CLAIM) e.mutable_disagree_claim()->set_claim_id(root);
+        if (type == debate_event::UNENDORSE_CLAIM) e.mutable_unendorse_claim()->set_claim_id(root);
+        send(e);
+    };
+    mark(bob, "bob", debate_event::ENDORSE_CLAIM);
+    mark(carol, "carol", debate_event::DISAGREE_CLAIM);
+    mark(carol, "carol", debate_event::ENDORSE_CLAIM);
+    mark(dave, "dave", debate_event::DISAGREE_CLAIM);
+    mark(dave, "dave", debate_event::UNENDORSE_CLAIM);
+    mark(bob, "bob", debate_event::ENDORSE_CLAIM);  // twice is still one vote
+
+    auto votesFor = [&](int viewer) {
+        moderator_to_vr::ModeratorToVRMessage response;
+        DebatePageResponseGenerator::BuildDebatePageResponse(response, viewer, dw().getUserProtobuf(viewer), dw());
+        return response.user().engagement().debating_info();
+    };
+    const auto info = votesFor(dave);
+    int agree = -1;
+    int disagree = -1;
+    for (int i = 0; i < info.vote_claim_ids_size(); ++i) {
+        if (info.vote_claim_ids(i) == root) {
+            agree = info.vote_agree(i);
+            disagree = info.vote_disagree(i);
+        }
+    }
+    EXPECT_EQ(agree, 2) << "bob and carol";
+    EXPECT_EQ(disagree, 0) << "carol changed her mind; dave withdrew";
+    EXPECT_EQ(info.viewer_rejected_claim_ids_size(), 0);
+
+    mark(dave, "dave", debate_event::DISAGREE_CLAIM);
+    const auto after = votesFor(dave);
+    ASSERT_EQ(after.viewer_rejected_claim_ids_size(), 1);
+    EXPECT_EQ(after.viewer_rejected_claim_ids(0), root) << "dave's own disagreement is marked for his buttons";
+}
+
 // Without a claim id, the move lands on the claim the user stands on.
 TEST_F(AgreementFlowTest, AgreeingWithNoClaimNamedMeansTheClaimTheUserStandsOn) {
     const int debateId = createAndEnterDebate("The bridge should close");
@@ -1434,6 +1528,7 @@ TEST_F(BackfillTest, ADebateWithoutALogGetsOneThatReplaysToItsStoredStatuses) {
 #include "virtualRenderer/LayoutGenerator/pages/debatePage/StepView/StepView.h"
 #include "virtualRenderer/LayoutGenerator/pages/debatePage/FullDebateView/FullDebatePageInfoParser.h"
 #include "database/virtualrenderer/VRUserDatabase.h"
+#include "utils/SubdebateTally.h"
 
 using HoldersAnswerTest = UndercutFlowTest;
 
@@ -1720,6 +1815,179 @@ TEST_F(HoldersAnswerTest, ASubdebateAgainstTheTopicIsCountedOnItsOwnSide) {
     page = renderStepView(dw(), *db_, debateId, bob, "bob", root);
     EXPECT_NE(page.find("3 subdebates."), std::string::npos);
     EXPECT_NE(page.find("debateStatusPerson_bob"), std::string::npos) << "alice's reply waits on bob";
+}
+
+// How each subdebate is going is counted against the topic, whichever way the
+// subdebate is worded, and comes out the same for every viewer.
+TEST(SubdebateScoreTest, CountsWhatBecameOfEachSidesClaims) {
+    rendering_info::FullDebateViewInfo info;
+    auto* tree = info.mutable_full_debate_tree();
+    auto link = [&](int from, int to, bool challenge, const std::string& kind, int id = 0) {
+        auto* row = tree->add_links();
+        row->set_from_claim_id(from);
+        row->set_to_claim_id(to);
+        row->set_link_type(challenge ? rendering_info::FULL_DEBATE_TREE_CHALLENGE : rendering_info::FULL_DEBATE_TREE_PARENT_CHILD);
+        row->set_connection(kind);
+        row->set_link_id(id);
+    };
+    const int topic = 1;
+
+    // Both sides have a claim under fire: 4 is against the topic and answered by
+    // 5, and 6 is against the top claim with nothing back.
+    const int contested = 2;
+    link(topic, contested, false, "SUBDEBATE");
+    link(4, contested, true, "EVIDENTIAL");
+    link(5, 4, true, "EVIDENTIAL");
+    link(6, contested, true, "EVIDENTIAL");
+
+    // Worded against the topic, and given up: 7 is for the topic. The concession's
+    // own box isn't a claim in the count, but it speaks for whoever gave way, so
+    // 17, against the box, is for the topic.
+    const int conceded = 3;
+    link(conceded, topic, true, "SUBDEBATE");
+    link(7, conceded, true, "EVIDENTIAL", 70);
+    link(7, 8, false, "CONCEDES");
+    link(17, 8, true, "EVIDENTIAL");
+    info.add_conceded_relation_ids(70);
+    info.add_conceder_ids(9);
+    info.add_concession_claim_ids(8);
+
+    // Only one side is under fire, once on a reason under the claim.
+    const int oneSided = 10;
+    link(topic, oneSided, false, "SUBDEBATE");
+    link(oneSided, 11, false, "EVIDENTIAL");
+    link(12, 11, true, "EVIDENTIAL");
+    link(13, oneSided, true, "EVIDENTIAL");
+
+    // Challenged, and the challenge answered: the claim is defended.
+    const int defended = 20;
+    link(topic, defended, false, "SUBDEBATE");
+    link(21, defended, true, "EVIDENTIAL");
+    link(22, 21, true, "EVIDENTIAL");
+
+    // More claims isn't leading: the big side has most of its claims under
+    // fire, and the small side has none.
+    const int bigger = 30;
+    link(topic, bigger, false, "SUBDEBATE");
+    link(bigger, 31, false, "EVIDENTIAL");
+    link(bigger, 32, false, "EVIDENTIAL");
+    link(bigger, 33, false, "EVIDENTIAL");
+    link(34, 31, true, "EVIDENTIAL");
+    link(35, 32, true, "EVIDENTIAL");
+    link(36, 33, true, "EVIDENTIAL");
+
+    const int untouched = 14;
+    link(topic, untouched, false, "SUBDEBATE");
+
+    // Answered, and the answer challenged in turn: 40 is still being challenged,
+    // but has had a reply, so only 42 is unanswered.
+    const int answered = 40;
+    link(topic, answered, false, "SUBDEBATE");
+    link(41, answered, true, "EVIDENTIAL");
+    link(42, 41, true, "EVIDENTIAL");
+    link(43, 42, true, "EVIDENTIAL");
+
+    // A subdebate with subdebates has its own tally, and no score of its own.
+    const int nested = 15;
+    link(topic, nested, false, "SUBDEBATE");
+    link(nested, 16, false, "SUBDEBATE");
+
+    const std::map<int, SubdebateScore> scores = ScoreSubdebates(info);
+
+    ASSERT_EQ(scores.count(contested), 1u);
+    ASSERT_EQ(scores.count(contested), 1u);
+    EXPECT_EQ(scores.at(contested).top, ClaimOutcome::Challenged);
+    EXPECT_EQ(scores.at(contested).forTopic.claims, 2);
+    EXPECT_EQ(scores.at(contested).forTopic.challenged, 1);
+    EXPECT_EQ(scores.at(contested).forTopic.untouched, 1);
+    EXPECT_EQ(scores.at(contested).againstTopic.claims, 2);
+    EXPECT_EQ(scores.at(contested).againstTopic.challenged, 1);
+    EXPECT_EQ(scores.at(contested).againstTopic.untouched, 1);
+    EXPECT_EQ(scores.at(contested).label(), "Contested, even");
+    EXPECT_EQ(scores.at(contested).lead(), 0);
+    EXPECT_EQ(scores.at(contested).leadWords(), "Even");
+    EXPECT_EQ(scores.at(contested).forTopic.unanswered, 1);
+    EXPECT_EQ(scores.at(contested).againstTopic.unanswered, 1);
+    EXPECT_EQ(scores.at(contested).forTopic.words(), "2 claims. 1 being challenged with no reply yet, 1 never challenged.");
+    EXPECT_EQ(scores.at(contested).summary(),
+              "Defended 0\xE2\x80\x93" "0, challenged 1\xE2\x80\x93" "1 (no reply 1\xE2\x80\x93" "1)");
+
+    ASSERT_EQ(scores.count(conceded), 1u);
+    EXPECT_EQ(scores.at(conceded).top, ClaimOutcome::Conceded);
+    EXPECT_EQ(scores.at(conceded).concederId, 9);
+    EXPECT_EQ(scores.at(conceded).forTopic.claims, 2);
+    EXPECT_EQ(scores.at(conceded).forTopic.untouched, 2);
+    EXPECT_EQ(scores.at(conceded).againstTopic.claims, 1);
+    EXPECT_EQ(scores.at(conceded).againstTopic.conceded, 1);
+    EXPECT_EQ(scores.at(conceded).label(), "Conceded");
+    // Its own claim, against the topic, was given up: the side for the topic wins.
+    EXPECT_TRUE(scores.at(conceded).won());
+    EXPECT_EQ(scores.at(conceded).lead(), 1);
+    EXPECT_EQ(scores.at(conceded).leadWords(), "For wins");
+    EXPECT_EQ(scores.at(conceded).summary(), "Defended 0\xE2\x80\x93" "0, challenged 0\xE2\x80\x93" "0, conceded 0\xE2\x80\x93" "1");
+
+    ASSERT_EQ(scores.count(oneSided), 1u);
+    EXPECT_EQ(scores.at(oneSided).forTopic.challenged, 2);
+    EXPECT_EQ(scores.at(oneSided).againstTopic.challenged, 0);
+    EXPECT_EQ(scores.at(oneSided).againstTopic.untouched, 2);
+    EXPECT_EQ(scores.at(oneSided).label(), "One-sided against the topic");
+    EXPECT_EQ(scores.at(oneSided).leadWords(), "Leaning against");
+    EXPECT_FALSE(scores.at(oneSided).won());
+
+    ASSERT_EQ(scores.count(defended), 1u);
+    EXPECT_EQ(scores.at(defended).top, ClaimOutcome::Defended);
+    EXPECT_EQ(scores.at(defended).forTopic.defended, 1);
+    EXPECT_EQ(scores.at(defended).forTopic.untouched, 1);
+    EXPECT_EQ(scores.at(defended).againstTopic.challenged, 1);
+
+    ASSERT_EQ(scores.count(bigger), 1u);
+    EXPECT_EQ(scores.at(bigger).forTopic.claims, 4);
+    EXPECT_EQ(scores.at(bigger).againstTopic.claims, 3);
+    EXPECT_EQ(scores.at(bigger).forTopic.challenged, 3);
+    EXPECT_EQ(scores.at(bigger).againstTopic.challenged, 0);
+    EXPECT_GT(scores.at(bigger).forTopic.underFire(), scores.at(bigger).againstTopic.underFire());
+    EXPECT_EQ(scores.at(bigger).label(), "One-sided against the topic");
+    EXPECT_EQ(scores.at(defended).leadWords(), "Leaning for");
+
+    ASSERT_EQ(scores.count(untouched), 1u);
+    EXPECT_EQ(scores.at(untouched).label(), "Not challenged");
+    EXPECT_EQ(scores.at(untouched).leadWords(), "Not challenged");
+    EXPECT_EQ(scores.at(untouched).lead(), 0);
+    EXPECT_EQ(scores.at(untouched).summary(), "Never challenged");
+    EXPECT_EQ(scores.at(untouched).againstTopic.words(), "no claims.");
+
+    ASSERT_EQ(scores.count(answered), 1u);
+    EXPECT_EQ(scores.at(answered).top, ClaimOutcome::Challenged);
+    EXPECT_EQ(scores.at(answered).forTopic.challenged, 2);
+    EXPECT_EQ(scores.at(answered).forTopic.unanswered, 1);
+    EXPECT_EQ(scores.at(answered).againstTopic.defended, 1);
+    EXPECT_EQ(scores.at(answered).againstTopic.unanswered, 0);
+    EXPECT_EQ(scores.at(answered).forTopic.words(), "2 claims. 2 being challenged (1 with no reply yet).");
+    // Going unanswered isn't a defeat: only a concession is.
+    EXPECT_EQ(scores.at(answered).forTopic.conceded, 0);
+
+    EXPECT_EQ(scores.count(nested), 0u);
+    EXPECT_EQ(scores.count(16), 1u);
+    EXPECT_EQ(scores.at(16).group, nested);
+    EXPECT_EQ(scores.at(conceded).group, topic);
+    EXPECT_TRUE(scores.at(conceded).against);
+
+    // Which way each group's subdebates are going.
+    const std::map<int, GroupLeads> leads = LeadsByGroup(scores);
+    ASSERT_EQ(leads.count(topic), 1u);
+    EXPECT_EQ(leads.at(topic).forTopic, 2);      // conceded, defended
+    EXPECT_EQ(leads.at(topic).againstTopic, 3);  // oneSided, bigger, answered
+    EXPECT_EQ(leads.at(topic).even, 1);          // contested
+    EXPECT_EQ(leads.at(topic).untouched, 1);
+    EXPECT_EQ(leads.at(topic).words(),
+              "2 lean toward the topic and 3 lean against it; 1 is even and 1 is not challenged.");
+    ASSERT_EQ(leads.count(nested), 1u);
+    EXPECT_EQ(leads.at(nested).untouched, 1);
+
+    // Most telling first.
+    EXPECT_LT(scores.at(conceded).rank(), scores.at(oneSided).rank());
+    EXPECT_LT(scores.at(oneSided).rank(), scores.at(contested).rank());
+    EXPECT_LT(scores.at(contested).rank(), scores.at(untouched).rank());
 }
 
 // A concession with words: the entrant of the reporter's claim concedes Paul's

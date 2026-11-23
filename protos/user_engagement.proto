@@ -242,6 +242,14 @@ message DebatingInfo {
   repeated int32 conceder_ids = 28;
   // The concession box each concession added, or 0 for one made without words.
   repeated int32 concession_claim_ids = 29;
+  // Readers' votes, from the move log: each signed-in person's latest own
+  // mark on a claim (agree or disagree; withdrawn marks don't count).
+  // Aligned BY INDEX. Filled per response (not stored).
+  repeated int32 vote_claim_ids = 30;
+  repeated int32 vote_agree = 31;
+  repeated int32 vote_disagree = 32;
+  // The claims the viewer has marked "I disagree" and not withdrawn.
+  repeated int32 viewer_rejected_claim_ids = 33;
 
   // The ARGUMENT the viewer has selected in the graph -- a relation id -- or 0.
   // Selecting a relation also moves current_claim to the claim that argument

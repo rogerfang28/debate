@@ -1089,6 +1089,33 @@ tr:hover td {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+.graph-card-score {
+  grid-column: 2;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: normal;
+}
+.graph-card-score:empty {
+  display: none;
+}
+/* A small map: connectionCards.ts marks the host, and budgets for this size. */
+.graph-cards-compact .graph-card {
+  width: min(240px, calc(100% - 16px));
+  padding: 7px 10px;
+  column-gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+.graph-cards-compact .graph-card-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.graph-cards-compact .graph-card-score {
+  font-size: 11.5px;
+}
 
 /* --- Map Section (legacy — kept for pbtxt compatibility) --- */
 #mapSection {

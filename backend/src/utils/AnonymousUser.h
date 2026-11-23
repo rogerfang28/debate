@@ -62,6 +62,7 @@ inline bool OpensSignIn(debate_event::EventType type) {
         case debate_event::ADD_CLAIM_TO_BE_CHALLENGED:
         case debate_event::ADD_LINK_TO_BE_CHALLENGED:
         case debate_event::ENDORSE_CLAIM:
+        case debate_event::DISAGREE_CLAIM:
         case debate_event::OPEN_ADD_CHILD_CLAIM:
         case debate_event::START_EDIT_CLAIM:
         case debate_event::START_EDIT_CLAIM_DESCRIPTION:
@@ -93,6 +94,8 @@ inline std::string SignInTitle(const std::string& pendingAction) {
             return "Sign in to challenge this argument";
         case debate_event::ENDORSE_CLAIM:
             return "Sign in to agree";
+        case debate_event::DISAGREE_CLAIM:
+            return "Sign in to disagree";
         case debate_event::OPEN_ADD_CHILD_CLAIM:
             return "Sign in to support this claim";
         case debate_event::START_EDIT_CLAIM:

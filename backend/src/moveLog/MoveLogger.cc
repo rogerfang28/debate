@@ -112,9 +112,12 @@ PreState capture(const debate_event::DebateEvent& event,
 
         // --- Agreement: the claim named, or the one the user stands on.
         case debate_event::ENDORSE_CLAIM:
-        case debate_event::UNENDORSE_CLAIM: {
+        case debate_event::UNENDORSE_CLAIM:
+        case debate_event::DISAGREE_CLAIM: {
             const int given = event.type() == debate_event::ENDORSE_CLAIM
                 ? event.endorse_claim().claim_id()
+                : event.type() == debate_event::DISAGREE_CLAIM
+                ? event.disagree_claim().claim_id()
                 : event.unendorse_claim().claim_id();
             pre.targetClaimId = given > 0
                 ? given : currentClaimIdOf(debateWrapper.getUserProtobuf(user_id));
@@ -364,6 +367,11 @@ void logForEvent(const debate_event::DebateEvent& event,
             break;
         case debate_event::UNENDORSE_CLAIM:
             append(databaseWrapper, pre.debateId, user_id, "UNACCEPT", true, pre.targetClaimId);
+            break;
+        // "I disagree" without a challenge: REJECT holds it false; UNACCEPT
+        // takes either mark back.
+        case debate_event::DISAGREE_CLAIM:
+            append(databaseWrapper, pre.debateId, user_id, "REJECT", true, pre.targetClaimId);
             break;
 
         case debate_event::SUBMIT_CONNECT_CLAIMS: {

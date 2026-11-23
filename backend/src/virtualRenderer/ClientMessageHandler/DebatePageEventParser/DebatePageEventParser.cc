@@ -345,6 +345,12 @@ debate_event::DebateEvent DebatePageEventParser::ParseDebatePageEvent(
         event.set_type(debate_event::ENDORSE_CLAIM);
         event.mutable_endorse_claim()->set_claim_id(std::stoi(claimId));
     }
+    else if (componentId.find("disagreeClaimButton_") == 0 && eventType == "onClick") {
+        const std::string claimId = componentId.substr(strlen("disagreeClaimButton_"));
+        Log::debug("  DISAGREE_CLAIM for user: " + std::to_string(user_id) + " claim ID: " + claimId);
+        event.set_type(debate_event::DISAGREE_CLAIM);
+        event.mutable_disagree_claim()->set_claim_id(std::stoi(claimId));
+    }
     else if (componentId.find("unendorseClaimButton_") == 0 && eventType == "onClick") {
         const std::string claimId = componentId.substr(strlen("unendorseClaimButton_"));
         Log::debug("  UNENDORSE_CLAIM for user: " + std::to_string(user_id) + " claim ID: " + claimId);

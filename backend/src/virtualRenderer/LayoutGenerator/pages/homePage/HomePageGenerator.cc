@@ -251,9 +251,12 @@ ui::Component featuredCase(const Topic& t) {
     }
 
     // Where it stands, in a sentence: the Brief's computed verdict.
-    const std::string verdict = t.unresolved()
-        ? "Still unresolved. It hangs on \"" + truncate(t.hinge_text(), 160) + "\""
-        : "No open challenges. Every challenge so far has an answer.";
+    // A topic split into subdebates has no single hinge claim.
+    const std::string verdict = !t.unresolved()
+        ? "No open challenges. Every challenge so far has an answer."
+        : t.hinge_text().empty()
+        ? "Still unresolved. Its subdebates are still being argued; the brief shows which way each leans."
+        : "Still unresolved. It hangs on \"" + truncate(t.hinge_text(), 160) + "\"";
     ComponentGenerator::addChild(&hero, text("featuredVerdict", verdict,
         {{"color", "var(--text-2)"}, {"font-size", "14px"}, {"font-weight", "400"}, {"line-height", "1.55"},
          {"margin", "0"}}));

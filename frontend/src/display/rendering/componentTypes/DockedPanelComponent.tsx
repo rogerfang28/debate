@@ -22,6 +22,9 @@ import { childKeys } from "../childKeys";
 // does not pop the panel open again, and a reload keeps it where it was.
 const storageKey = (id: string) => `docked:${id}:collapsed`;
 
+// Until the reader has chosen, a window too small to spare the room starts folded.
+const FOLDED_BELOW = 1500;
+
 const DockedPanelComponent: React.FC<BaseComponentProps> = ({ component, className, style }) => {
   const id = component.id || "dockedPanel";
   const attributes = (component as any).attributes || {};
@@ -31,10 +34,12 @@ const DockedPanelComponent: React.FC<BaseComponentProps> = ({ component, classNa
   const nested = component.children || component.components || [];
 
   const [collapsed, setCollapsed] = useState<boolean>(() => {
+    const startFolded = window.innerWidth < FOLDED_BELOW;
     try {
-      return localStorage.getItem(storageKey(id)) === "1";
+      const stored = localStorage.getItem(storageKey(id));
+      return stored === null ? startFolded : stored === "1";
     } catch {
-      return false;
+      return startFolded;
     }
   });
   const toggle = () => {

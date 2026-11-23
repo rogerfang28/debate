@@ -735,6 +735,31 @@ struct EndorseClaimDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 EndorseClaimDefaultTypeInternal _EndorseClaim_default_instance_;
 
+inline constexpr DisagreeClaim::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        claim_id_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR DisagreeClaim::DisagreeClaim(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(DisagreeClaim_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct DisagreeClaimDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR DisagreeClaimDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~DisagreeClaimDefaultTypeInternal() {}
+  union {
+    DisagreeClaim _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 DisagreeClaimDefaultTypeInternal _DisagreeClaim_default_instance_;
+
 inline constexpr DeleteLink::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -1254,6 +1279,11 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::debate_event::UnendorseClaim, _impl_.claim_id_),
         0,
         0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::debate_event::DisagreeClaim, _impl_._has_bits_),
+        4, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::debate_event::DisagreeClaim, _impl_.claim_id_),
+        0,
+        0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::debate_event::SelectClaim, _impl_._has_bits_),
         4, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::debate_event::SelectClaim, _impl_.claim_id_),
@@ -1450,10 +1480,11 @@ const ::uint32_t
         0x085, // bitmap
         PROTOBUF_FIELD_OFFSET(::debate_event::DebateEvent, _impl_._has_bits_),
         PROTOBUF_FIELD_OFFSET(::debate_event::DebateEvent, _impl_._oneof_case_[0]),
-        46, // hasbit index offset
+        47, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::debate_event::DebateEvent, _impl_.user_),
         PROTOBUF_FIELD_OFFSET(::debate_event::DebateEvent, _impl_.occurred_at_),
         PROTOBUF_FIELD_OFFSET(::debate_event::DebateEvent, _impl_.type_),
+        PROTOBUF_FIELD_OFFSET(::debate_event::DebateEvent, _impl_.payload_),
         PROTOBUF_FIELD_OFFSET(::debate_event::DebateEvent, _impl_.payload_),
         PROTOBUF_FIELD_OFFSET(::debate_event::DebateEvent, _impl_.payload_),
         PROTOBUF_FIELD_OFFSET(::debate_event::DebateEvent, _impl_.payload_),
@@ -1534,6 +1565,7 @@ const ::uint32_t
         ~0u,
         ~0u,
         ~0u,
+        ~0u,
 };
 
 static const ::_pbi::MigrationSchema
@@ -1548,37 +1580,38 @@ static const ::_pbi::MigrationSchema
         {65, sizeof(::debate_event::SelectLink)},
         {70, sizeof(::debate_event::EndorseClaim)},
         {75, sizeof(::debate_event::UnendorseClaim)},
-        {80, sizeof(::debate_event::SelectClaim)},
-        {85, sizeof(::debate_event::SubmitEditClaimDescription)},
-        {90, sizeof(::debate_event::SubmitEditClaim)},
-        {95, sizeof(::debate_event::ConnectFromClaim)},
-        {100, sizeof(::debate_event::ConnectToClaim)},
-        {105, sizeof(::debate_event::SubmitConnectClaims)},
-        {114, sizeof(::debate_event::DeleteLink)},
-        {119, sizeof(::debate_event::JoinDebate)},
-        {124, sizeof(::debate_event::Login)},
-        {135, sizeof(::debate_event::AddClaimToBeChallenged)},
-        {140, sizeof(::debate_event::RemoveClaimToBeChallenged)},
-        {145, sizeof(::debate_event::AddLinkToBeChallenged)},
-        {150, sizeof(::debate_event::RemoveLinkToBeChallenged)},
-        {155, sizeof(::debate_event::SubmitChallengeClaim)},
-        {176, sizeof(::debate_event::GenerateDebate)},
-        {183, sizeof(::debate_event::AskChat)},
-        {190, sizeof(::debate_event::GoToChallenge)},
-        {195, sizeof(::debate_event::ConcedeChallenge)},
-        {206, sizeof(::debate_event::DeleteChallenge)},
-        {211, sizeof(::debate_event::LeaveDebate)},
-        {216, sizeof(::debate_event::MoveUserToTimestamp)},
-        {223, sizeof(::debate_event::StartTutorial)},
-        {228, sizeof(::debate_event::HomeTab)},
-        {233, sizeof(::debate_event::ExploreSearch)},
-        {238, sizeof(::debate_event::ExploreOption)},
-        {243, sizeof(::debate_event::OpenDebateClaim)},
-        {250, sizeof(::debate_event::OpenProfile)},
-        {255, sizeof(::debate_event::RenameAccount)},
-        {260, sizeof(::debate_event::ImportDebate)},
-        {265, sizeof(::debate_event::UserAuthInfo)},
-        {274, sizeof(::debate_event::DebateEvent)},
+        {80, sizeof(::debate_event::DisagreeClaim)},
+        {85, sizeof(::debate_event::SelectClaim)},
+        {90, sizeof(::debate_event::SubmitEditClaimDescription)},
+        {95, sizeof(::debate_event::SubmitEditClaim)},
+        {100, sizeof(::debate_event::ConnectFromClaim)},
+        {105, sizeof(::debate_event::ConnectToClaim)},
+        {110, sizeof(::debate_event::SubmitConnectClaims)},
+        {119, sizeof(::debate_event::DeleteLink)},
+        {124, sizeof(::debate_event::JoinDebate)},
+        {129, sizeof(::debate_event::Login)},
+        {140, sizeof(::debate_event::AddClaimToBeChallenged)},
+        {145, sizeof(::debate_event::RemoveClaimToBeChallenged)},
+        {150, sizeof(::debate_event::AddLinkToBeChallenged)},
+        {155, sizeof(::debate_event::RemoveLinkToBeChallenged)},
+        {160, sizeof(::debate_event::SubmitChallengeClaim)},
+        {181, sizeof(::debate_event::GenerateDebate)},
+        {188, sizeof(::debate_event::AskChat)},
+        {195, sizeof(::debate_event::GoToChallenge)},
+        {200, sizeof(::debate_event::ConcedeChallenge)},
+        {211, sizeof(::debate_event::DeleteChallenge)},
+        {216, sizeof(::debate_event::LeaveDebate)},
+        {221, sizeof(::debate_event::MoveUserToTimestamp)},
+        {228, sizeof(::debate_event::StartTutorial)},
+        {233, sizeof(::debate_event::HomeTab)},
+        {238, sizeof(::debate_event::ExploreSearch)},
+        {243, sizeof(::debate_event::ExploreOption)},
+        {248, sizeof(::debate_event::OpenDebateClaim)},
+        {255, sizeof(::debate_event::OpenProfile)},
+        {260, sizeof(::debate_event::RenameAccount)},
+        {265, sizeof(::debate_event::ImportDebate)},
+        {270, sizeof(::debate_event::UserAuthInfo)},
+        {279, sizeof(::debate_event::DebateEvent)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::debate_event::_CreateDebate_default_instance_._instance,
@@ -1591,6 +1624,7 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::debate_event::_SelectLink_default_instance_._instance,
     &::debate_event::_EndorseClaim_default_instance_._instance,
     &::debate_event::_UnendorseClaim_default_instance_._instance,
+    &::debate_event::_DisagreeClaim_default_instance_._instance,
     &::debate_event::_SelectClaim_default_instance_._instance,
     &::debate_event::_SubmitEditClaimDescription_default_instance_._instance,
     &::debate_event::_SubmitEditClaim_default_instance_._instance,
@@ -1626,212 +1660,178 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
 const char descriptor_table_protodef_debate_5fevent_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
     "\n\022debate_event.proto\022\014debate_event\032\037goog"
-    "le/protobuf/timestamp.proto\"\267\001\n\014CreateDe"
-    "bate\022!\n\014debate_topic\030\002 \001(\tR\013debateTopic\022"
-    "\024\n\005voice\030\003 \001(\tR\005voice\022\035\n\nsource_url\030\004 \001("
-    "\tR\tsourceUrl\022%\n\016source_excerpt\030\005 \001(\tR\rso"
-    "urceExcerpt\022(\n\020source_image_url\030\006 \001(\tR\016s"
-    "ourceImageUrl\"+\n\014DeleteDebate\022\033\n\tdebate_"
-    "id\030\001 \001(\005R\010debateId\"*\n\013EnterDebate\022\033\n\tdeb"
-    "ate_id\030\001 \001(\005R\010debateId\"\265\002\n\rAddChildClaim"
-    "\022\024\n\005claim\030\001 \001(\tR\005claim\022 \n\013description\030\002 "
-    "\001(\tR\013description\022!\n\014extra_claims\030\004 \003(\tR\013"
-    "extraClaims\022-\n\022extra_descriptions\030\005 \003(\tR"
-    "\021extraDescriptions\022\024\n\005voice\030\006 \001(\tR\005voice"
-    "\022\035\n\nsource_url\030\007 \001(\tR\tsourceUrl\022%\n\016sourc"
-    "e_excerpt\030\010 \001(\tR\rsourceExcerpt\022(\n\020source"
-    "_image_url\030\t \001(\tR\016sourceImageUrl\022\024\n\005basi"
-    "s\030\003 \001(\tR\005basis\"-\n\020DeleteChildClaim\022\031\n\010cl"
-    "aim_id\030\002 \001(\005R\007claimId\"z\n\rAddConnection\022\033"
-    "\n\tdebate_id\030\002 \001(\005R\010debateId\022\027\n\007from_id\030\003"
-    " \001(\005R\006fromId\022\023\n\005to_id\030\004 \001(\005R\004toId\022\036\n\ncon"
-    "nection\030\005 \001(\tR\nconnection\"&\n\tGoToClaim\022\031"
-    "\n\010claim_id\030\002 \001(\005R\007claimId\"%\n\nSelectLink\022"
-    "\027\n\007link_id\030\001 \001(\005R\006linkId\")\n\014EndorseClaim"
-    "\022\031\n\010claim_id\030\001 \001(\005R\007claimId\"+\n\016Unendorse"
-    "Claim\022\031\n\010claim_id\030\001 \001(\005R\007claimId\"(\n\013Sele"
-    "ctClaim\022\031\n\010claim_id\030\001 \001(\005R\007claimId\"E\n\032Su"
-    "bmitEditClaimDescription\022\'\n\017new_descript"
-    "ion\030\001 \001(\tR\016newDescription\".\n\017SubmitEditC"
-    "laim\022\033\n\tnew_claim\030\001 \001(\tR\010newClaim\"6\n\020Con"
-    "nectFromClaim\022\"\n\rfrom_claim_id\030\001 \001(\005R\013fr"
-    "omClaimId\"0\n\016ConnectToClaim\022\036\n\013to_claim_"
-    "id\030\002 \001(\005R\ttoClaimId\"y\n\023SubmitConnectClai"
-    "ms\022\036\n\nconnection\030\001 \001(\tR\nconnection\022\"\n\rfr"
-    "om_claim_id\030\002 \001(\005R\013fromClaimId\022\036\n\013to_cla"
-    "im_id\030\003 \001(\005R\ttoClaimId\"%\n\nDeleteLink\022\027\n\007"
-    "link_id\030\001 \001(\005R\006linkId\")\n\nJoinDebate\022\033\n\td"
-    "ebate_id\030\001 \001(\005R\010debateId\"x\n\005Login\022\032\n\010use"
-    "rname\030\001 \001(\tR\010username\022\032\n\010password\030\002 \001(\tR"
-    "\010password\022(\n\017google_id_token\030\003 \001(\tH\000R\rgo"
-    "ogleIdTokenB\r\n\013auth_method\"3\n\026AddClaimTo"
-    "BeChallenged\022\031\n\010claim_id\030\001 \001(\005R\007claimId\""
-    "6\n\031RemoveClaimToBeChallenged\022\031\n\010claim_id"
-    "\030\001 \001(\005R\007claimId\"0\n\025AddLinkToBeChallenged"
-    "\022\027\n\007link_id\030\001 \001(\005R\006linkId\"3\n\030RemoveLinkT"
-    "oBeChallenged\022\027\n\007link_id\030\001 \001(\005R\006linkId\"\356"
-    "\002\n\024SubmitChallengeClaim\022-\n\022challenge_sen"
-    "tence\030\001 \001(\tR\021challengeSentence\0223\n\025challe"
-    "nge_description\030\002 \001(\tR\024challengeDescript"
-    "ion\022\'\n\017extra_sentences\030\003 \003(\tR\016extraSente"
-    "nces\022-\n\022extra_descriptions\030\005 \003(\tR\021extraD"
-    "escriptions\022\024\n\005basis\030\004 \001(\tR\005basis\022\024\n\005voi"
-    "ce\030\006 \001(\tR\005voice\022\035\n\nsource_url\030\007 \001(\tR\tsou"
-    "rceUrl\022%\n\016source_excerpt\030\010 \001(\tR\rsourceEx"
-    "cerpt\022(\n\020source_image_url\030\t \001(\tR\016sourceI"
-    "mageUrl\"@\n\016GenerateDebate\022\024\n\005topic\030\001 \001(\t"
-    "R\005topic\022\030\n\007passage\030\002 \001(\tR\007passage\"H\n\007Ask"
-    "Chat\022\032\n\010question\030\001 \001(\tR\010question\022!\n\014quic"
-    "k_prompt\030\002 \001(\tR\013quickPrompt\"2\n\rGoToChall"
-    "enge\022!\n\014challenge_id\030\001 \001(\005R\013challengeId\""
-    "\262\001\n\020ConcedeChallenge\022!\n\014challenge_id\030\001 \001"
-    "(\005R\013challengeId\022*\n\021challenge_link_id\030\002 \001"
-    "(\005R\017challengeLinkId\022\024\n\005voice\030\003 \001(\tR\005voic"
-    "e\0229\n\tstatement\030\004 \001(\0132\033.debate_event.AddC"
-    "hildClaimR\tstatement\"4\n\017DeleteChallenge\022"
-    "!\n\014challenge_id\030\001 \001(\005R\013challengeId\"*\n\013Le"
-    "aveDebate\022\033\n\tdebate_id\030\001 \001(\005R\010debateId\"j"
-    "\n\023MoveUserToTimestamp\022\031\n\010claim_id\030\001 \001(\005R"
-    "\007claimId\0228\n\ttimestamp\030\002 \001(\0132\032.google.pro"
-    "tobuf.TimestampR\ttimestamp\"\'\n\rStartTutor"
-    "ial\022\026\n\006script\030\001 \001(\tR\006script\"\033\n\007HomeTab\022\020"
-    "\n\003tab\030\001 \001(\tR\003tab\"%\n\rExploreSearch\022\024\n\005que"
-    "ry\030\001 \001(\tR\005query\"%\n\rExploreOption\022\024\n\005valu"
-    "e\030\001 \001(\tR\005value\"I\n\017OpenDebateClaim\022\033\n\tdeb"
-    "ate_id\030\001 \001(\005R\010debateId\022\031\n\010claim_id\030\002 \001(\005"
-    "R\007claimId\"&\n\013OpenProfile\022\027\n\007user_id\030\001 \001("
-    "\005R\006userId\"2\n\rRenameAccount\022!\n\014new_userna"
-    "me\030\001 \001(\tR\013newUsername\"\"\n\014ImportDebate\022\022\n"
-    "\004text\030\001 \001(\tR\004text\"e\n\014UserAuthInfo\022\032\n\010use"
-    "rname\030\001 \001(\tR\010username\022\027\n\007user_id\030\002 \001(\005R\006"
-    "userId\022 \n\014is_logged_in\030\003 \001(\010R\nisLoggedIn"
-    "\"\274\027\n\013DebateEvent\022.\n\004user\030\001 \001(\0132\032.debate_"
-    "event.UserAuthInfoR\004user\022;\n\013occurred_at\030"
-    "\003 \001(\0132\032.google.protobuf.TimestampR\noccur"
-    "redAt\022+\n\004type\030\004 \001(\0162\027.debate_event.Event"
-    "TypeR\004type\022A\n\rcreate_debate\030\n \001(\0132\032.deba"
-    "te_event.CreateDebateH\000R\014createDebate\022A\n"
-    "\rdelete_debate\030\014 \001(\0132\032.debate_event.Dele"
-    "teDebateH\000R\014deleteDebate\022>\n\014enter_debate"
-    "\030\r \001(\0132\031.debate_event.EnterDebateH\000R\013ent"
-    "erDebate\022E\n\017add_child_claim\030\020 \001(\0132\033.deba"
-    "te_event.AddChildClaimH\000R\raddChildClaim\022"
-    "9\n\013go_to_claim\030\024 \001(\0132\027.debate_event.GoTo"
-    "ClaimH\000R\tgoToClaim\022N\n\022delete_child_claim"
-    "\030\027 \001(\0132\036.debate_event.DeleteChildClaimH\000"
-    "R\020deleteChildClaim\022m\n\035submit_edit_claim_"
-    "description\030\031 \001(\0132(.debate_event.SubmitE"
-    "ditClaimDescriptionH\000R\032submitEditClaimDe"
-    "scription\022K\n\021submit_edit_claim\030\034 \001(\0132\035.d"
-    "ebate_event.SubmitEditClaimH\000R\017submitEdi"
-    "tClaim\022N\n\022connect_from_claim\030\036 \001(\0132\036.deb"
-    "ate_event.ConnectFromClaimH\000R\020connectFro"
-    "mClaim\022H\n\020connect_to_claim\030\037 \001(\0132\034.debat"
-    "e_event.ConnectToClaimH\000R\016connectToClaim"
-    "\022W\n\025submit_connect_claims\030  \001(\0132!.debate"
-    "_event.SubmitConnectClaimsH\000R\023submitConn"
-    "ectClaims\022;\n\013delete_link\030\" \001(\0132\030.debate_"
-    "event.DeleteLinkH\000R\ndeleteLink\022;\n\013join_d"
-    "ebate\030# \001(\0132\030.debate_event.JoinDebateH\000R"
-    "\njoinDebate\022+\n\005login\030$ \001(\0132\023.debate_even"
-    "t.LoginH\000R\005login\022b\n\032add_claim_to_be_chal"
-    "lenged\030& \001(\0132$.debate_event.AddClaimToBe"
-    "ChallengedH\000R\026addClaimToBeChallenged\022_\n\031"
-    "add_link_to_be_challenged\030\' \001(\0132#.debate"
-    "_event.AddLinkToBeChallengedH\000R\025addLinkT"
-    "oBeChallenged\022Z\n\026submit_challenge_claim\030"
-    "( \001(\0132\".debate_event.SubmitChallengeClai"
-    "mH\000R\024submitChallengeClaim\022E\n\017go_to_chall"
-    "enge\030) \001(\0132\033.debate_event.GoToChallengeH"
-    "\000R\rgoToChallenge\022M\n\021concede_challenge\030* "
-    "\001(\0132\036.debate_event.ConcedeChallengeH\000R\020c"
-    "oncedeChallenge\022k\n\035remove_claim_to_be_ch"
-    "allenged\030. \001(\0132\'.debate_event.RemoveClai"
-    "mToBeChallengedH\000R\031removeClaimToBeChalle"
-    "nged\022h\n\034remove_link_to_be_challenged\030/ \001"
-    "(\0132&.debate_event.RemoveLinkToBeChalleng"
-    "edH\000R\030removeLinkToBeChallenged\022J\n\020delete"
-    "_challenge\0300 \001(\0132\035.debate_event.DeleteCh"
-    "allengeH\000R\017deleteChallenge\022>\n\014leave_deba"
-    "te\0301 \001(\0132\031.debate_event.LeaveDebateH\000R\013l"
-    "eaveDebate\022X\n\026move_user_to_timestamp\0302 \001"
-    "(\0132!.debate_event.MoveUserToTimestampH\000R"
-    "\023moveUserToTimestamp\022>\n\014select_claim\0303 \001"
-    "(\0132\031.debate_event.SelectClaimH\000R\013selectC"
-    "laim\0222\n\010ask_chat\030: \001(\0132\025.debate_event.As"
-    "kChatH\000R\007askChat\022G\n\017generate_debate\0305 \001("
-    "\0132\034.debate_event.GenerateDebateH\000R\016gener"
-    "ateDebate\022D\n\016start_tutorial\0306 \001(\0132\033.deba"
-    "te_event.StartTutorialH\000R\rstartTutorial\022"
-    ";\n\013select_link\0307 \001(\0132\030.debate_event.Sele"
-    "ctLinkH\000R\nselectLink\022A\n\rendorse_claim\0308 "
-    "\001(\0132\032.debate_event.EndorseClaimH\000R\014endor"
-    "seClaim\022G\n\017unendorse_claim\0309 \001(\0132\034.debat"
-    "e_event.UnendorseClaimH\000R\016unendorseClaim"
-    "\0222\n\010home_tab\030; \001(\0132\025.debate_event.HomeTa"
-    "bH\000R\007homeTab\022D\n\016explore_search\030< \001(\0132\033.d"
-    "ebate_event.ExploreSearchH\000R\rexploreSear"
-    "ch\022D\n\016explore_option\030= \001(\0132\033.debate_even"
-    "t.ExploreOptionH\000R\rexploreOption\022K\n\021open"
-    "_debate_claim\030> \001(\0132\035.debate_event.OpenD"
-    "ebateClaimH\000R\017openDebateClaim\022>\n\014open_pr"
-    "ofile\030\? \001(\0132\031.debate_event.OpenProfileH\000"
-    "R\013openProfile\022D\n\016rename_account\030@ \001(\0132\033."
-    "debate_event.RenameAccountH\000R\rrenameAcco"
-    "unt\022A\n\rimport_debate\030A \001(\0132\032.debate_even"
-    "t.ImportDebateH\000R\014importDebateB\t\n\007payloa"
-    "dJ\004\0104\0205*\253\020\n\tEventType\022\032\n\026EVENT_KIND_UNSP"
-    "ECIFIED\020\000\022\010\n\004NONE\020\001\022\021\n\rCREATE_DEBATE\020\002\022\021"
-    "\n\rCLEAR_DEBATES\020\003\022\021\n\rDELETE_DEBATE\020\004\022\020\n\014"
-    "ENTER_DEBATE\020\005\022\013\n\007GO_HOME\020\006\022\020\n\014GO_TO_PAR"
-    "ENT\020\007\022\030\n\024OPEN_ADD_CHILD_CLAIM\020\010\022\023\n\017ADD_C"
-    "HILD_CLAIM\020\t\022\034\n\030DELETE_CURRENT_STATEMENT"
-    "\020\n\022\020\n\014REPORT_CLAIM\020\013\022\017\n\013GO_TO_CLAIM\020\014\022\031\n"
-    "\025CLOSE_ADD_CHILD_CLAIM\020\r\022\026\n\022CLOSE_REPORT"
-    "_CLAIM\020\016\022\032\n\026SUBMIT_ADD_CHILD_CLAIM\020\017\022\026\n\022"
-    "DELETE_CHILD_CLAIM\020\020\022 \n\034START_EDIT_CLAIM"
-    "_DESCRIPTION\020\021\022!\n\035SUBMIT_EDIT_CLAIM_DESC"
-    "RIPTION\020\022\022!\n\035CANCEL_EDIT_CLAIM_DESCRIPTI"
-    "ON\020\023\022\024\n\020START_EDIT_CLAIM\020\024\022\025\n\021SUBMIT_EDI"
-    "T_CLAIM\020\025\022\025\n\021CANCEL_EDIT_CLAIM\020\026\022\026\n\022CONN"
-    "ECT_FROM_CLAIM\020\027\022\024\n\020CONNECT_TO_CLAIM\020\030\022\031"
-    "\n\025SUBMIT_CONNECT_CLAIMS\020\031\022\031\n\025CANCEL_CONN"
-    "ECT_CLAIMS\020\032\022\017\n\013DELETE_LINK\020\033\022\017\n\013JOIN_DE"
-    "BATE\020\034\022\t\n\005LOGIN\020\035\022\n\n\006LOGOUT\020\036\022\031\n\025START_C"
-    "HALLENGE_CLAIM\020\037\022\036\n\032ADD_CLAIM_TO_BE_CHAL"
-    "LENGED\020 \022\035\n\031ADD_LINK_TO_BE_CHALLENGED\020!\022"
-    "\032\n\026SUBMIT_CHALLENGE_CLAIM\020\"\022\023\n\017GO_TO_CHA"
-    "LLENGE\020#\022\025\n\021CONCEDE_CHALLENGE\020$\022\032\n\026CANCE"
-    "L_CHALLENGE_CLAIM\020%\022\026\n\022OPEN_ADD_CHALLENG"
-    "E\020&\022\027\n\023CLOSE_ADD_CHALLENGE\020\'\022!\n\035REMOVE_C"
-    "LAIM_TO_BE_CHALLENGED\020(\022 \n\034REMOVE_LINK_T"
-    "O_BE_CHALLENGED\020)\022\024\n\020DELETE_CHALLENGE\020*\022"
-    "!\n\035GO_TO_CHALLENGED_PARENT_CLAIM\020+\022\020\n\014LE"
-    "AVE_DEBATE\020,\022\"\n\036GO_TO_HISTORY_OF_CURRENT"
-    "_CLAIM\020-\022\032\n\026MOVE_USER_TO_TIMESTAMP\020.\022\030\n\024"
-    "MOVE_USER_TO_PRESENT\020/\022\037\n\033START_MODIFICA"
-    "TION_OF_CLAIM\0200\022 \n\034SUBMIT_MODIFICATION_O"
-    "F_CLAIM\0201\022 \n\034CANCEL_MODIFICATION_OF_CLAI"
-    "M\0202\022\022\n\016GO_TO_OVERVIEW\0203\022\032\n\026GO_TO_FULL_DE"
-    "BATE_VIEW\0204\022\020\n\014SELECT_CLAIM\0205\022\023\n\017GENERAT"
-    "E_DEBATE\020:\022\025\n\021DISMISS_AI_NOTICE\020<\022\022\n\016CAN"
-    "CEL_AI_WORK\020=\022\022\n\016START_TUTORIAL\020>\022\021\n\rTUT"
-    "ORIAL_NEXT\020\?\022\021\n\rTUTORIAL_EXIT\020@\022\017\n\013SELEC"
-    "T_LINK\020A\022\021\n\rENDORSE_CLAIM\020B\022\023\n\017UNENDORSE"
-    "_CLAIM\020C\022\014\n\010ASK_CHAT\020D\022\016\n\nCLEAR_CHAT\020E\022\017"
-    "\n\013GO_TO_BRIEF\020F\022\022\n\016GENERATE_BRIEF\020G\022\030\n\024O"
-    "PEN_CLAIM_IN_DEBATE\020H\022\020\n\014OPEN_SIGN_IN\020I\022"
-    "\021\n\rCLOSE_SIGN_IN\020J\022\025\n\021OPEN_DEBATE_BRIEF\020"
-    "K\022\022\n\016GO_TO_HOME_TAB\020L\022\022\n\016EXPLORE_SEARCH\020"
-    "M\022\022\n\016EXPLORE_FILTER\020N\022\020\n\014EXPLORE_SORT\020O\022"
-    "\025\n\021OPEN_DEBATE_CLAIM\020P\022\026\n\022OPEN_CREATE_DE"
-    "BATE\020Q\022\027\n\023CLOSE_CREATE_DEBATE\020R\022\020\n\014OPEN_"
-    "PROFILE\020S\022\021\n\rPROFILE_PANEL\020T\022\022\n\016RENAME_A"
-    "CCOUNT\020U\022\022\n\016DELETE_ACCOUNT\020V\022\017\n\013IMPORT_O"
-    "PEN\020W\022\022\n\016IMPORT_PREVIEW\020X\022\022\n\016IMPORT_PUBL"
-    "ISH\020Y\022\020\n\014IMPORT_CLOSE\020Z\022\021\n\rACTIVITY_OPEN"
-    "\020[\022\022\n\016ACTIVITY_CLOSE\020\\\022\023\n\017ACTIVITY_FILTE"
-    "R\020]\022\032\n\026OPEN_CONCEDE_CHALLENGE\020^\"\004\0106\0206\"\004\010"
+    "le/protobuf/timestamp.proto\"y\n\014CreateDeb"
+    "ate\022\024\n\014debate_topic\030\002 \001(\t\022\r\n\005voice\030\003 \001(\t"
+    "\022\022\n\nsource_url\030\004 \001(\t\022\026\n\016source_excerpt\030\005"
+    " \001(\t\022\030\n\020source_image_url\030\006 \001(\t\"!\n\014Delete"
+    "Debate\022\021\n\tdebate_id\030\001 \001(\005\" \n\013EnterDebate"
+    "\022\021\n\tdebate_id\030\001 \001(\005\"\311\001\n\rAddChildClaim\022\r\n"
+    "\005claim\030\001 \001(\t\022\023\n\013description\030\002 \001(\t\022\024\n\014ext"
+    "ra_claims\030\004 \003(\t\022\032\n\022extra_descriptions\030\005 "
+    "\003(\t\022\r\n\005voice\030\006 \001(\t\022\022\n\nsource_url\030\007 \001(\t\022\026"
+    "\n\016source_excerpt\030\010 \001(\t\022\030\n\020source_image_u"
+    "rl\030\t \001(\t\022\r\n\005basis\030\003 \001(\t\"$\n\020DeleteChildCl"
+    "aim\022\020\n\010claim_id\030\002 \001(\005\"V\n\rAddConnection\022\021"
+    "\n\tdebate_id\030\002 \001(\005\022\017\n\007from_id\030\003 \001(\005\022\r\n\005to"
+    "_id\030\004 \001(\005\022\022\n\nconnection\030\005 \001(\t\"\035\n\tGoToCla"
+    "im\022\020\n\010claim_id\030\002 \001(\005\"\035\n\nSelectLink\022\017\n\007li"
+    "nk_id\030\001 \001(\005\" \n\014EndorseClaim\022\020\n\010claim_id\030"
+    "\001 \001(\005\"\"\n\016UnendorseClaim\022\020\n\010claim_id\030\001 \001("
+    "\005\"!\n\rDisagreeClaim\022\020\n\010claim_id\030\001 \001(\005\"\037\n\013"
+    "SelectClaim\022\020\n\010claim_id\030\001 \001(\005\"5\n\032SubmitE"
+    "ditClaimDescription\022\027\n\017new_description\030\001"
+    " \001(\t\"$\n\017SubmitEditClaim\022\021\n\tnew_claim\030\001 \001"
+    "(\t\")\n\020ConnectFromClaim\022\025\n\rfrom_claim_id\030"
+    "\001 \001(\005\"%\n\016ConnectToClaim\022\023\n\013to_claim_id\030\002"
+    " \001(\005\"U\n\023SubmitConnectClaims\022\022\n\nconnectio"
+    "n\030\001 \001(\t\022\025\n\rfrom_claim_id\030\002 \001(\005\022\023\n\013to_cla"
+    "im_id\030\003 \001(\005\"\035\n\nDeleteLink\022\017\n\007link_id\030\001 \001"
+    "(\005\"\037\n\nJoinDebate\022\021\n\tdebate_id\030\001 \001(\005\"U\n\005L"
+    "ogin\022\020\n\010username\030\001 \001(\t\022\020\n\010password\030\002 \001(\t"
+    "\022\031\n\017google_id_token\030\003 \001(\tH\000B\r\n\013auth_meth"
+    "od\"*\n\026AddClaimToBeChallenged\022\020\n\010claim_id"
+    "\030\001 \001(\005\"-\n\031RemoveClaimToBeChallenged\022\020\n\010c"
+    "laim_id\030\001 \001(\005\"(\n\025AddLinkToBeChallenged\022\017"
+    "\n\007link_id\030\001 \001(\005\"+\n\030RemoveLinkToBeChallen"
+    "ged\022\017\n\007link_id\030\001 \001(\005\"\352\001\n\024SubmitChallenge"
+    "Claim\022\032\n\022challenge_sentence\030\001 \001(\t\022\035\n\025cha"
+    "llenge_description\030\002 \001(\t\022\027\n\017extra_senten"
+    "ces\030\003 \003(\t\022\032\n\022extra_descriptions\030\005 \003(\t\022\r\n"
+    "\005basis\030\004 \001(\t\022\r\n\005voice\030\006 \001(\t\022\022\n\nsource_ur"
+    "l\030\007 \001(\t\022\026\n\016source_excerpt\030\010 \001(\t\022\030\n\020sourc"
+    "e_image_url\030\t \001(\t\"0\n\016GenerateDebate\022\r\n\005t"
+    "opic\030\001 \001(\t\022\017\n\007passage\030\002 \001(\t\"1\n\007AskChat\022\020"
+    "\n\010question\030\001 \001(\t\022\024\n\014quick_prompt\030\002 \001(\t\"%"
+    "\n\rGoToChallenge\022\024\n\014challenge_id\030\001 \001(\005\"\202\001"
+    "\n\020ConcedeChallenge\022\024\n\014challenge_id\030\001 \001(\005"
+    "\022\031\n\021challenge_link_id\030\002 \001(\005\022\r\n\005voice\030\003 \001"
+    "(\t\022.\n\tstatement\030\004 \001(\0132\033.debate_event.Add"
+    "ChildClaim\"\'\n\017DeleteChallenge\022\024\n\014challen"
+    "ge_id\030\001 \001(\005\" \n\013LeaveDebate\022\021\n\tdebate_id\030"
+    "\001 \001(\005\"V\n\023MoveUserToTimestamp\022\020\n\010claim_id"
+    "\030\001 \001(\005\022-\n\ttimestamp\030\002 \001(\0132\032.google.proto"
+    "buf.Timestamp\"\037\n\rStartTutorial\022\016\n\006script"
+    "\030\001 \001(\t\"\026\n\007HomeTab\022\013\n\003tab\030\001 \001(\t\"\036\n\rExplor"
+    "eSearch\022\r\n\005query\030\001 \001(\t\"\036\n\rExploreOption\022"
+    "\r\n\005value\030\001 \001(\t\"6\n\017OpenDebateClaim\022\021\n\tdeb"
+    "ate_id\030\001 \001(\005\022\020\n\010claim_id\030\002 \001(\005\"\036\n\013OpenPr"
+    "ofile\022\017\n\007user_id\030\001 \001(\005\"%\n\rRenameAccount\022"
+    "\024\n\014new_username\030\001 \001(\t\"\034\n\014ImportDebate\022\014\n"
+    "\004text\030\001 \001(\t\"G\n\014UserAuthInfo\022\020\n\010username\030"
+    "\001 \001(\t\022\017\n\007user_id\030\002 \001(\005\022\024\n\014is_logged_in\030\003"
+    " \001(\010\"\364\022\n\013DebateEvent\022(\n\004user\030\001 \001(\0132\032.deb"
+    "ate_event.UserAuthInfo\022/\n\013occurred_at\030\003 "
+    "\001(\0132\032.google.protobuf.Timestamp\022%\n\004type\030"
+    "\004 \001(\0162\027.debate_event.EventType\0223\n\rcreate"
+    "_debate\030\n \001(\0132\032.debate_event.CreateDebat"
+    "eH\000\0223\n\rdelete_debate\030\014 \001(\0132\032.debate_even"
+    "t.DeleteDebateH\000\0221\n\014enter_debate\030\r \001(\0132\031"
+    ".debate_event.EnterDebateH\000\0226\n\017add_child"
+    "_claim\030\020 \001(\0132\033.debate_event.AddChildClai"
+    "mH\000\022.\n\013go_to_claim\030\024 \001(\0132\027.debate_event."
+    "GoToClaimH\000\022<\n\022delete_child_claim\030\027 \001(\0132"
+    "\036.debate_event.DeleteChildClaimH\000\022Q\n\035sub"
+    "mit_edit_claim_description\030\031 \001(\0132(.debat"
+    "e_event.SubmitEditClaimDescriptionH\000\022:\n\021"
+    "submit_edit_claim\030\034 \001(\0132\035.debate_event.S"
+    "ubmitEditClaimH\000\022<\n\022connect_from_claim\030\036"
+    " \001(\0132\036.debate_event.ConnectFromClaimH\000\0228"
+    "\n\020connect_to_claim\030\037 \001(\0132\034.debate_event."
+    "ConnectToClaimH\000\022B\n\025submit_connect_claim"
+    "s\030  \001(\0132!.debate_event.SubmitConnectClai"
+    "msH\000\022/\n\013delete_link\030\" \001(\0132\030.debate_event"
+    ".DeleteLinkH\000\022/\n\013join_debate\030# \001(\0132\030.deb"
+    "ate_event.JoinDebateH\000\022$\n\005login\030$ \001(\0132\023."
+    "debate_event.LoginH\000\022J\n\032add_claim_to_be_"
+    "challenged\030& \001(\0132$.debate_event.AddClaim"
+    "ToBeChallengedH\000\022H\n\031add_link_to_be_chall"
+    "enged\030\' \001(\0132#.debate_event.AddLinkToBeCh"
+    "allengedH\000\022D\n\026submit_challenge_claim\030( \001"
+    "(\0132\".debate_event.SubmitChallengeClaimH\000"
+    "\0226\n\017go_to_challenge\030) \001(\0132\033.debate_event"
+    ".GoToChallengeH\000\022;\n\021concede_challenge\030* "
+    "\001(\0132\036.debate_event.ConcedeChallengeH\000\022P\n"
+    "\035remove_claim_to_be_challenged\030. \001(\0132\'.d"
+    "ebate_event.RemoveClaimToBeChallengedH\000\022"
+    "N\n\034remove_link_to_be_challenged\030/ \001(\0132&."
+    "debate_event.RemoveLinkToBeChallengedH\000\022"
+    "9\n\020delete_challenge\0300 \001(\0132\035.debate_event"
+    ".DeleteChallengeH\000\0221\n\014leave_debate\0301 \001(\013"
+    "2\031.debate_event.LeaveDebateH\000\022C\n\026move_us"
+    "er_to_timestamp\0302 \001(\0132!.debate_event.Mov"
+    "eUserToTimestampH\000\0221\n\014select_claim\0303 \001(\013"
+    "2\031.debate_event.SelectClaimH\000\022)\n\010ask_cha"
+    "t\030: \001(\0132\025.debate_event.AskChatH\000\0227\n\017gene"
+    "rate_debate\0305 \001(\0132\034.debate_event.Generat"
+    "eDebateH\000\0225\n\016start_tutorial\0306 \001(\0132\033.deba"
+    "te_event.StartTutorialH\000\022/\n\013select_link\030"
+    "7 \001(\0132\030.debate_event.SelectLinkH\000\0223\n\rend"
+    "orse_claim\0308 \001(\0132\032.debate_event.EndorseC"
+    "laimH\000\0227\n\017unendorse_claim\0309 \001(\0132\034.debate"
+    "_event.UnendorseClaimH\000\022)\n\010home_tab\030; \001("
+    "\0132\025.debate_event.HomeTabH\000\0225\n\016explore_se"
+    "arch\030< \001(\0132\033.debate_event.ExploreSearchH"
+    "\000\0225\n\016explore_option\030= \001(\0132\033.debate_event"
+    ".ExploreOptionH\000\022:\n\021open_debate_claim\030> "
+    "\001(\0132\035.debate_event.OpenDebateClaimH\000\0221\n\014"
+    "open_profile\030\? \001(\0132\031.debate_event.OpenPr"
+    "ofileH\000\0225\n\016rename_account\030@ \001(\0132\033.debate"
+    "_event.RenameAccountH\000\0223\n\rimport_debate\030"
+    "A \001(\0132\032.debate_event.ImportDebateH\000\0225\n\016d"
+    "isagree_claim\030B \001(\0132\033.debate_event.Disag"
+    "reeClaimH\000B\t\n\007payloadJ\004\0104\0205*\277\020\n\tEventTyp"
+    "e\022\032\n\026EVENT_KIND_UNSPECIFIED\020\000\022\010\n\004NONE\020\001\022"
+    "\021\n\rCREATE_DEBATE\020\002\022\021\n\rCLEAR_DEBATES\020\003\022\021\n"
+    "\rDELETE_DEBATE\020\004\022\020\n\014ENTER_DEBATE\020\005\022\013\n\007GO"
+    "_HOME\020\006\022\020\n\014GO_TO_PARENT\020\007\022\030\n\024OPEN_ADD_CH"
+    "ILD_CLAIM\020\010\022\023\n\017ADD_CHILD_CLAIM\020\t\022\034\n\030DELE"
+    "TE_CURRENT_STATEMENT\020\n\022\020\n\014REPORT_CLAIM\020\013"
+    "\022\017\n\013GO_TO_CLAIM\020\014\022\031\n\025CLOSE_ADD_CHILD_CLA"
+    "IM\020\r\022\026\n\022CLOSE_REPORT_CLAIM\020\016\022\032\n\026SUBMIT_A"
+    "DD_CHILD_CLAIM\020\017\022\026\n\022DELETE_CHILD_CLAIM\020\020"
+    "\022 \n\034START_EDIT_CLAIM_DESCRIPTION\020\021\022!\n\035SU"
+    "BMIT_EDIT_CLAIM_DESCRIPTION\020\022\022!\n\035CANCEL_"
+    "EDIT_CLAIM_DESCRIPTION\020\023\022\024\n\020START_EDIT_C"
+    "LAIM\020\024\022\025\n\021SUBMIT_EDIT_CLAIM\020\025\022\025\n\021CANCEL_"
+    "EDIT_CLAIM\020\026\022\026\n\022CONNECT_FROM_CLAIM\020\027\022\024\n\020"
+    "CONNECT_TO_CLAIM\020\030\022\031\n\025SUBMIT_CONNECT_CLA"
+    "IMS\020\031\022\031\n\025CANCEL_CONNECT_CLAIMS\020\032\022\017\n\013DELE"
+    "TE_LINK\020\033\022\017\n\013JOIN_DEBATE\020\034\022\t\n\005LOGIN\020\035\022\n\n"
+    "\006LOGOUT\020\036\022\031\n\025START_CHALLENGE_CLAIM\020\037\022\036\n\032"
+    "ADD_CLAIM_TO_BE_CHALLENGED\020 \022\035\n\031ADD_LINK"
+    "_TO_BE_CHALLENGED\020!\022\032\n\026SUBMIT_CHALLENGE_"
+    "CLAIM\020\"\022\023\n\017GO_TO_CHALLENGE\020#\022\025\n\021CONCEDE_"
+    "CHALLENGE\020$\022\032\n\026CANCEL_CHALLENGE_CLAIM\020%\022"
+    "\026\n\022OPEN_ADD_CHALLENGE\020&\022\027\n\023CLOSE_ADD_CHA"
+    "LLENGE\020\'\022!\n\035REMOVE_CLAIM_TO_BE_CHALLENGE"
+    "D\020(\022 \n\034REMOVE_LINK_TO_BE_CHALLENGED\020)\022\024\n"
+    "\020DELETE_CHALLENGE\020*\022!\n\035GO_TO_CHALLENGED_"
+    "PARENT_CLAIM\020+\022\020\n\014LEAVE_DEBATE\020,\022\"\n\036GO_T"
+    "O_HISTORY_OF_CURRENT_CLAIM\020-\022\032\n\026MOVE_USE"
+    "R_TO_TIMESTAMP\020.\022\030\n\024MOVE_USER_TO_PRESENT"
+    "\020/\022\037\n\033START_MODIFICATION_OF_CLAIM\0200\022 \n\034S"
+    "UBMIT_MODIFICATION_OF_CLAIM\0201\022 \n\034CANCEL_"
+    "MODIFICATION_OF_CLAIM\0202\022\022\n\016GO_TO_OVERVIE"
+    "W\0203\022\032\n\026GO_TO_FULL_DEBATE_VIEW\0204\022\020\n\014SELEC"
+    "T_CLAIM\0205\022\023\n\017GENERATE_DEBATE\020:\022\025\n\021DISMIS"
+    "S_AI_NOTICE\020<\022\022\n\016CANCEL_AI_WORK\020=\022\022\n\016STA"
+    "RT_TUTORIAL\020>\022\021\n\rTUTORIAL_NEXT\020\?\022\021\n\rTUTO"
+    "RIAL_EXIT\020@\022\017\n\013SELECT_LINK\020A\022\021\n\rENDORSE_"
+    "CLAIM\020B\022\023\n\017UNENDORSE_CLAIM\020C\022\014\n\010ASK_CHAT"
+    "\020D\022\016\n\nCLEAR_CHAT\020E\022\017\n\013GO_TO_BRIEF\020F\022\022\n\016G"
+    "ENERATE_BRIEF\020G\022\030\n\024OPEN_CLAIM_IN_DEBATE\020"
+    "H\022\020\n\014OPEN_SIGN_IN\020I\022\021\n\rCLOSE_SIGN_IN\020J\022\025"
+    "\n\021OPEN_DEBATE_BRIEF\020K\022\022\n\016GO_TO_HOME_TAB\020"
+    "L\022\022\n\016EXPLORE_SEARCH\020M\022\022\n\016EXPLORE_FILTER\020"
+    "N\022\020\n\014EXPLORE_SORT\020O\022\025\n\021OPEN_DEBATE_CLAIM"
+    "\020P\022\026\n\022OPEN_CREATE_DEBATE\020Q\022\027\n\023CLOSE_CREA"
+    "TE_DEBATE\020R\022\020\n\014OPEN_PROFILE\020S\022\021\n\rPROFILE"
+    "_PANEL\020T\022\022\n\016RENAME_ACCOUNT\020U\022\022\n\016DELETE_A"
+    "CCOUNT\020V\022\017\n\013IMPORT_OPEN\020W\022\022\n\016IMPORT_PREV"
+    "IEW\020X\022\022\n\016IMPORT_PUBLISH\020Y\022\020\n\014IMPORT_CLOS"
+    "E\020Z\022\021\n\rACTIVITY_OPEN\020[\022\022\n\016ACTIVITY_CLOSE"
+    "\020\\\022\023\n\017ACTIVITY_FILTER\020]\022\032\n\026OPEN_CONCEDE_"
+    "CHALLENGE\020^\022\022\n\016DISAGREE_CLAIM\020_\"\004\0106\0206\"\004\010"
     "7\0207\"\004\0108\0208\"\004\0109\0209\"\004\010;\020;b\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
@@ -1842,13 +1842,13 @@ static ::absl::once_flag descriptor_table_debate_5fevent_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_debate_5fevent_2eproto = {
     false,
     false,
-    8309,
+    6949,
     descriptor_table_protodef_debate_5fevent_2eproto,
     "debate_event.proto",
     &descriptor_table_debate_5fevent_2eproto_once,
     descriptor_table_debate_5fevent_2eproto_deps,
     1,
-    41,
+    42,
     schemas,
     file_default_instances,
     TableStruct_debate_5fevent_2eproto::offsets,
@@ -1861,7 +1861,7 @@ const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL EventType_descriptor(
   return file_level_enum_descriptors_debate_5fevent_2eproto[0];
 }
 PROTOBUF_CONSTINIT const uint32_t EventType_internal_data_[] = {
-    3538944u, 64u, 4294967248u, 511u, };
+    3538944u, 64u, 4294967248u, 1023u, };
 // ===================================================================
 
 class CreateDebate::_Internal {
@@ -2005,23 +2005,23 @@ CreateDebate::_table_ = {
   }, {{
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
-    // string debate_topic = 2 [json_name = "debateTopic"];
+    // string debate_topic = 2;
     {::_pbi::TcParser::FastUS1,
      {18, 0, 0,
       PROTOBUF_FIELD_OFFSET(CreateDebate, _impl_.debate_topic_)}},
-    // string voice = 3 [json_name = "voice"];
+    // string voice = 3;
     {::_pbi::TcParser::FastUS1,
      {26, 1, 0,
       PROTOBUF_FIELD_OFFSET(CreateDebate, _impl_.voice_)}},
-    // string source_url = 4 [json_name = "sourceUrl"];
+    // string source_url = 4;
     {::_pbi::TcParser::FastUS1,
      {34, 2, 0,
       PROTOBUF_FIELD_OFFSET(CreateDebate, _impl_.source_url_)}},
-    // string source_excerpt = 5 [json_name = "sourceExcerpt"];
+    // string source_excerpt = 5;
     {::_pbi::TcParser::FastUS1,
      {42, 3, 0,
       PROTOBUF_FIELD_OFFSET(CreateDebate, _impl_.source_excerpt_)}},
-    // string source_image_url = 6 [json_name = "sourceImageUrl"];
+    // string source_image_url = 6;
     {::_pbi::TcParser::FastUS1,
      {50, 4, 0,
       PROTOBUF_FIELD_OFFSET(CreateDebate, _impl_.source_image_url_)}},
@@ -2029,15 +2029,15 @@ CreateDebate::_table_ = {
   }}, {{
     65535, 65535
   }}, {{
-    // string debate_topic = 2 [json_name = "debateTopic"];
+    // string debate_topic = 2;
     {PROTOBUF_FIELD_OFFSET(CreateDebate, _impl_.debate_topic_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string voice = 3 [json_name = "voice"];
+    // string voice = 3;
     {PROTOBUF_FIELD_OFFSET(CreateDebate, _impl_.voice_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string source_url = 4 [json_name = "sourceUrl"];
+    // string source_url = 4;
     {PROTOBUF_FIELD_OFFSET(CreateDebate, _impl_.source_url_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string source_excerpt = 5 [json_name = "sourceExcerpt"];
+    // string source_excerpt = 5;
     {PROTOBUF_FIELD_OFFSET(CreateDebate, _impl_.source_excerpt_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string source_image_url = 6 [json_name = "sourceImageUrl"];
+    // string source_image_url = 6;
     {PROTOBUF_FIELD_OFFSET(CreateDebate, _impl_.source_image_url_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -2099,7 +2099,7 @@ PROTOBUF_NOINLINE void CreateDebate::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string debate_topic = 2 [json_name = "debateTopic"];
+  // string debate_topic = 2;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_debate_topic().empty()) {
       const ::std::string& _s = this_._internal_debate_topic();
@@ -2109,7 +2109,7 @@ PROTOBUF_NOINLINE void CreateDebate::Clear() {
     }
   }
 
-  // string voice = 3 [json_name = "voice"];
+  // string voice = 3;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     if (!this_._internal_voice().empty()) {
       const ::std::string& _s = this_._internal_voice();
@@ -2119,7 +2119,7 @@ PROTOBUF_NOINLINE void CreateDebate::Clear() {
     }
   }
 
-  // string source_url = 4 [json_name = "sourceUrl"];
+  // string source_url = 4;
   if (CheckHasBit(cached_has_bits, 0x00000004U)) {
     if (!this_._internal_source_url().empty()) {
       const ::std::string& _s = this_._internal_source_url();
@@ -2129,7 +2129,7 @@ PROTOBUF_NOINLINE void CreateDebate::Clear() {
     }
   }
 
-  // string source_excerpt = 5 [json_name = "sourceExcerpt"];
+  // string source_excerpt = 5;
   if (CheckHasBit(cached_has_bits, 0x00000008U)) {
     if (!this_._internal_source_excerpt().empty()) {
       const ::std::string& _s = this_._internal_source_excerpt();
@@ -2139,7 +2139,7 @@ PROTOBUF_NOINLINE void CreateDebate::Clear() {
     }
   }
 
-  // string source_image_url = 6 [json_name = "sourceImageUrl"];
+  // string source_image_url = 6;
   if (CheckHasBit(cached_has_bits, 0x00000010U)) {
     if (!this_._internal_source_image_url().empty()) {
       const ::std::string& _s = this_._internal_source_image_url();
@@ -2175,35 +2175,35 @@ PROTOBUF_NOINLINE void CreateDebate::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
-    // string debate_topic = 2 [json_name = "debateTopic"];
+    // string debate_topic = 2;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_debate_topic().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_debate_topic());
       }
     }
-    // string voice = 3 [json_name = "voice"];
+    // string voice = 3;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_voice().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_voice());
       }
     }
-    // string source_url = 4 [json_name = "sourceUrl"];
+    // string source_url = 4;
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_source_url().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_source_url());
       }
     }
-    // string source_excerpt = 5 [json_name = "sourceExcerpt"];
+    // string source_excerpt = 5;
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!this_._internal_source_excerpt().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_source_excerpt());
       }
     }
-    // string source_image_url = 6 [json_name = "sourceImageUrl"];
+    // string source_image_url = 6;
     if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_source_image_url().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
@@ -2420,14 +2420,14 @@ DeleteDebate::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::DeleteDebate>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DeleteDebate, _impl_.debate_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(DeleteDebate, _impl_.debate_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     {PROTOBUF_FIELD_OFFSET(DeleteDebate, _impl_.debate_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -2465,7 +2465,7 @@ PROTOBUF_NOINLINE void DeleteDebate::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 debate_id = 1 [json_name = "debateId"];
+  // int32 debate_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_debate_id() != 0) {
       target =
@@ -2498,7 +2498,7 @@ PROTOBUF_NOINLINE void DeleteDebate::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_debate_id() != 0) {
@@ -2668,14 +2668,14 @@ EnterDebate::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::EnterDebate>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(EnterDebate, _impl_.debate_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(EnterDebate, _impl_.debate_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     {PROTOBUF_FIELD_OFFSET(EnterDebate, _impl_.debate_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -2713,7 +2713,7 @@ PROTOBUF_NOINLINE void EnterDebate::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 debate_id = 1 [json_name = "debateId"];
+  // int32 debate_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_debate_id() != 0) {
       target =
@@ -2746,7 +2746,7 @@ PROTOBUF_NOINLINE void EnterDebate::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_debate_id() != 0) {
@@ -2969,39 +2969,39 @@ AddChildClaim::_table_ = {
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
     {::_pbi::TcParser::MiniParse, {}},
-    // string claim = 1 [json_name = "claim"];
+    // string claim = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 2, 0,
       PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.claim_)}},
-    // string description = 2 [json_name = "description"];
+    // string description = 2;
     {::_pbi::TcParser::FastUS1,
      {18, 3, 0,
       PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.description_)}},
-    // string basis = 3 [json_name = "basis"];
+    // string basis = 3;
     {::_pbi::TcParser::FastUS1,
      {26, 4, 0,
       PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.basis_)}},
-    // repeated string extra_claims = 4 [json_name = "extraClaims"];
+    // repeated string extra_claims = 4;
     {::_pbi::TcParser::FastUR1,
      {34, 0, 0,
       PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.extra_claims_)}},
-    // repeated string extra_descriptions = 5 [json_name = "extraDescriptions"];
+    // repeated string extra_descriptions = 5;
     {::_pbi::TcParser::FastUR1,
      {42, 1, 0,
       PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.extra_descriptions_)}},
-    // string voice = 6 [json_name = "voice"];
+    // string voice = 6;
     {::_pbi::TcParser::FastUS1,
      {50, 5, 0,
       PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.voice_)}},
-    // string source_url = 7 [json_name = "sourceUrl"];
+    // string source_url = 7;
     {::_pbi::TcParser::FastUS1,
      {58, 6, 0,
       PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.source_url_)}},
-    // string source_excerpt = 8 [json_name = "sourceExcerpt"];
+    // string source_excerpt = 8;
     {::_pbi::TcParser::FastUS1,
      {66, 7, 0,
       PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.source_excerpt_)}},
-    // string source_image_url = 9 [json_name = "sourceImageUrl"];
+    // string source_image_url = 9;
     {::_pbi::TcParser::FastUS1,
      {74, 8, 0,
       PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.source_image_url_)}},
@@ -3014,23 +3014,23 @@ AddChildClaim::_table_ = {
   }}, {{
     65535, 65535
   }}, {{
-    // string claim = 1 [json_name = "claim"];
+    // string claim = 1;
     {PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.claim_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string description = 2 [json_name = "description"];
+    // string description = 2;
     {PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.description_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string basis = 3 [json_name = "basis"];
+    // string basis = 3;
     {PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.basis_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // repeated string extra_claims = 4 [json_name = "extraClaims"];
+    // repeated string extra_claims = 4;
     {PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.extra_claims_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
-    // repeated string extra_descriptions = 5 [json_name = "extraDescriptions"];
+    // repeated string extra_descriptions = 5;
     {PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.extra_descriptions_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
-    // string voice = 6 [json_name = "voice"];
+    // string voice = 6;
     {PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.voice_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string source_url = 7 [json_name = "sourceUrl"];
+    // string source_url = 7;
     {PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.source_url_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string source_excerpt = 8 [json_name = "sourceExcerpt"];
+    // string source_excerpt = 8;
     {PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.source_excerpt_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string source_image_url = 9 [json_name = "sourceImageUrl"];
+    // string source_image_url = 9;
     {PROTOBUF_FIELD_OFFSET(AddChildClaim, _impl_.source_image_url_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -3108,7 +3108,7 @@ PROTOBUF_NOINLINE void AddChildClaim::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string claim = 1 [json_name = "claim"];
+  // string claim = 1;
   if (CheckHasBit(cached_has_bits, 0x00000004U)) {
     if (!this_._internal_claim().empty()) {
       const ::std::string& _s = this_._internal_claim();
@@ -3118,7 +3118,7 @@ PROTOBUF_NOINLINE void AddChildClaim::Clear() {
     }
   }
 
-  // string description = 2 [json_name = "description"];
+  // string description = 2;
   if (CheckHasBit(cached_has_bits, 0x00000008U)) {
     if (!this_._internal_description().empty()) {
       const ::std::string& _s = this_._internal_description();
@@ -3128,7 +3128,7 @@ PROTOBUF_NOINLINE void AddChildClaim::Clear() {
     }
   }
 
-  // string basis = 3 [json_name = "basis"];
+  // string basis = 3;
   if (CheckHasBit(cached_has_bits, 0x00000010U)) {
     if (!this_._internal_basis().empty()) {
       const ::std::string& _s = this_._internal_basis();
@@ -3138,7 +3138,7 @@ PROTOBUF_NOINLINE void AddChildClaim::Clear() {
     }
   }
 
-  // repeated string extra_claims = 4 [json_name = "extraClaims"];
+  // repeated string extra_claims = 4;
   if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
     for (int i = 0, n = this_._internal_extra_claims_size(); i < n; ++i) {
       const auto& s = this_._internal_extra_claims().Get(i);
@@ -3148,7 +3148,7 @@ PROTOBUF_NOINLINE void AddChildClaim::Clear() {
     }
   }
 
-  // repeated string extra_descriptions = 5 [json_name = "extraDescriptions"];
+  // repeated string extra_descriptions = 5;
   if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
     for (int i = 0, n = this_._internal_extra_descriptions_size(); i < n; ++i) {
       const auto& s = this_._internal_extra_descriptions().Get(i);
@@ -3158,7 +3158,7 @@ PROTOBUF_NOINLINE void AddChildClaim::Clear() {
     }
   }
 
-  // string voice = 6 [json_name = "voice"];
+  // string voice = 6;
   if (CheckHasBit(cached_has_bits, 0x00000020U)) {
     if (!this_._internal_voice().empty()) {
       const ::std::string& _s = this_._internal_voice();
@@ -3168,7 +3168,7 @@ PROTOBUF_NOINLINE void AddChildClaim::Clear() {
     }
   }
 
-  // string source_url = 7 [json_name = "sourceUrl"];
+  // string source_url = 7;
   if (CheckHasBit(cached_has_bits, 0x00000040U)) {
     if (!this_._internal_source_url().empty()) {
       const ::std::string& _s = this_._internal_source_url();
@@ -3178,7 +3178,7 @@ PROTOBUF_NOINLINE void AddChildClaim::Clear() {
     }
   }
 
-  // string source_excerpt = 8 [json_name = "sourceExcerpt"];
+  // string source_excerpt = 8;
   if (CheckHasBit(cached_has_bits, 0x00000080U)) {
     if (!this_._internal_source_excerpt().empty()) {
       const ::std::string& _s = this_._internal_source_excerpt();
@@ -3188,7 +3188,7 @@ PROTOBUF_NOINLINE void AddChildClaim::Clear() {
     }
   }
 
-  // string source_image_url = 9 [json_name = "sourceImageUrl"];
+  // string source_image_url = 9;
   if (CheckHasBit(cached_has_bits, 0x00000100U)) {
     if (!this_._internal_source_image_url().empty()) {
       const ::std::string& _s = this_._internal_source_image_url();
@@ -3224,7 +3224,7 @@ PROTOBUF_NOINLINE void AddChildClaim::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
-    // repeated string extra_claims = 4 [json_name = "extraClaims"];
+    // repeated string extra_claims = 4;
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
       total_size +=
           1 * ::google::protobuf::internal::FromIntSize(this_._internal_extra_claims().size());
@@ -3233,7 +3233,7 @@ PROTOBUF_NOINLINE void AddChildClaim::Clear() {
             this_._internal_extra_claims().Get(i));
       }
     }
-    // repeated string extra_descriptions = 5 [json_name = "extraDescriptions"];
+    // repeated string extra_descriptions = 5;
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
       total_size +=
           1 * ::google::protobuf::internal::FromIntSize(this_._internal_extra_descriptions().size());
@@ -3242,42 +3242,42 @@ PROTOBUF_NOINLINE void AddChildClaim::Clear() {
             this_._internal_extra_descriptions().Get(i));
       }
     }
-    // string claim = 1 [json_name = "claim"];
+    // string claim = 1;
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_claim().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_claim());
       }
     }
-    // string description = 2 [json_name = "description"];
+    // string description = 2;
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!this_._internal_description().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_description());
       }
     }
-    // string basis = 3 [json_name = "basis"];
+    // string basis = 3;
     if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_basis().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_basis());
       }
     }
-    // string voice = 6 [json_name = "voice"];
+    // string voice = 6;
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (!this_._internal_voice().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_voice());
       }
     }
-    // string source_url = 7 [json_name = "sourceUrl"];
+    // string source_url = 7;
     if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       if (!this_._internal_source_url().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_source_url());
       }
     }
-    // string source_excerpt = 8 [json_name = "sourceExcerpt"];
+    // string source_excerpt = 8;
     if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (!this_._internal_source_excerpt().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
@@ -3286,7 +3286,7 @@ PROTOBUF_NOINLINE void AddChildClaim::Clear() {
     }
   }
    {
-    // string source_image_url = 9 [json_name = "sourceImageUrl"];
+    // string source_image_url = 9;
     if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (!this_._internal_source_image_url().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
@@ -3536,14 +3536,14 @@ DeleteChildClaim::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::DeleteChildClaim>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 claim_id = 2 [json_name = "claimId"];
+    // int32 claim_id = 2;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DeleteChildClaim, _impl_.claim_id_), 0>(),
      {16, 0, 0,
       PROTOBUF_FIELD_OFFSET(DeleteChildClaim, _impl_.claim_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 claim_id = 2 [json_name = "claimId"];
+    // int32 claim_id = 2;
     {PROTOBUF_FIELD_OFFSET(DeleteChildClaim, _impl_.claim_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -3581,7 +3581,7 @@ PROTOBUF_NOINLINE void DeleteChildClaim::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 claim_id = 2 [json_name = "claimId"];
+  // int32 claim_id = 2;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_claim_id() != 0) {
       target =
@@ -3614,7 +3614,7 @@ PROTOBUF_NOINLINE void DeleteChildClaim::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 claim_id = 2 [json_name = "claimId"];
+    // int32 claim_id = 2;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_claim_id() != 0) {
@@ -3811,32 +3811,32 @@ AddConnection::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::AddConnection>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 to_id = 4 [json_name = "toId"];
+    // int32 to_id = 4;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(AddConnection, _impl_.to_id_), 3>(),
      {32, 3, 0,
       PROTOBUF_FIELD_OFFSET(AddConnection, _impl_.to_id_)}},
-    // string connection = 5 [json_name = "connection"];
+    // string connection = 5;
     {::_pbi::TcParser::FastUS1,
      {42, 0, 0,
       PROTOBUF_FIELD_OFFSET(AddConnection, _impl_.connection_)}},
-    // int32 debate_id = 2 [json_name = "debateId"];
+    // int32 debate_id = 2;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(AddConnection, _impl_.debate_id_), 1>(),
      {16, 1, 0,
       PROTOBUF_FIELD_OFFSET(AddConnection, _impl_.debate_id_)}},
-    // int32 from_id = 3 [json_name = "fromId"];
+    // int32 from_id = 3;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(AddConnection, _impl_.from_id_), 2>(),
      {24, 2, 0,
       PROTOBUF_FIELD_OFFSET(AddConnection, _impl_.from_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 debate_id = 2 [json_name = "debateId"];
+    // int32 debate_id = 2;
     {PROTOBUF_FIELD_OFFSET(AddConnection, _impl_.debate_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // int32 from_id = 3 [json_name = "fromId"];
+    // int32 from_id = 3;
     {PROTOBUF_FIELD_OFFSET(AddConnection, _impl_.from_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // int32 to_id = 4 [json_name = "toId"];
+    // int32 to_id = 4;
     {PROTOBUF_FIELD_OFFSET(AddConnection, _impl_.to_id_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // string connection = 5 [json_name = "connection"];
+    // string connection = 5;
     {PROTOBUF_FIELD_OFFSET(AddConnection, _impl_.connection_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -3885,7 +3885,7 @@ PROTOBUF_NOINLINE void AddConnection::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 debate_id = 2 [json_name = "debateId"];
+  // int32 debate_id = 2;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     if (this_._internal_debate_id() != 0) {
       target =
@@ -3894,7 +3894,7 @@ PROTOBUF_NOINLINE void AddConnection::Clear() {
     }
   }
 
-  // int32 from_id = 3 [json_name = "fromId"];
+  // int32 from_id = 3;
   if (CheckHasBit(cached_has_bits, 0x00000004U)) {
     if (this_._internal_from_id() != 0) {
       target =
@@ -3903,7 +3903,7 @@ PROTOBUF_NOINLINE void AddConnection::Clear() {
     }
   }
 
-  // int32 to_id = 4 [json_name = "toId"];
+  // int32 to_id = 4;
   if (CheckHasBit(cached_has_bits, 0x00000008U)) {
     if (this_._internal_to_id() != 0) {
       target =
@@ -3912,7 +3912,7 @@ PROTOBUF_NOINLINE void AddConnection::Clear() {
     }
   }
 
-  // string connection = 5 [json_name = "connection"];
+  // string connection = 5;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_connection().empty()) {
       const ::std::string& _s = this_._internal_connection();
@@ -3948,28 +3948,28 @@ PROTOBUF_NOINLINE void AddConnection::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
-    // string connection = 5 [json_name = "connection"];
+    // string connection = 5;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_connection().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_connection());
       }
     }
-    // int32 debate_id = 2 [json_name = "debateId"];
+    // int32 debate_id = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (this_._internal_debate_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_debate_id());
       }
     }
-    // int32 from_id = 3 [json_name = "fromId"];
+    // int32 from_id = 3;
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (this_._internal_from_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_from_id());
       }
     }
-    // int32 to_id = 4 [json_name = "toId"];
+    // int32 to_id = 4;
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (this_._internal_to_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
@@ -4167,14 +4167,14 @@ GoToClaim::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::GoToClaim>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 claim_id = 2 [json_name = "claimId"];
+    // int32 claim_id = 2;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(GoToClaim, _impl_.claim_id_), 0>(),
      {16, 0, 0,
       PROTOBUF_FIELD_OFFSET(GoToClaim, _impl_.claim_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 claim_id = 2 [json_name = "claimId"];
+    // int32 claim_id = 2;
     {PROTOBUF_FIELD_OFFSET(GoToClaim, _impl_.claim_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -4212,7 +4212,7 @@ PROTOBUF_NOINLINE void GoToClaim::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 claim_id = 2 [json_name = "claimId"];
+  // int32 claim_id = 2;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_claim_id() != 0) {
       target =
@@ -4245,7 +4245,7 @@ PROTOBUF_NOINLINE void GoToClaim::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 claim_id = 2 [json_name = "claimId"];
+    // int32 claim_id = 2;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_claim_id() != 0) {
@@ -4415,14 +4415,14 @@ SelectLink::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::SelectLink>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 link_id = 1 [json_name = "linkId"];
+    // int32 link_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(SelectLink, _impl_.link_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(SelectLink, _impl_.link_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 link_id = 1 [json_name = "linkId"];
+    // int32 link_id = 1;
     {PROTOBUF_FIELD_OFFSET(SelectLink, _impl_.link_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -4460,7 +4460,7 @@ PROTOBUF_NOINLINE void SelectLink::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 link_id = 1 [json_name = "linkId"];
+  // int32 link_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_link_id() != 0) {
       target =
@@ -4493,7 +4493,7 @@ PROTOBUF_NOINLINE void SelectLink::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 link_id = 1 [json_name = "linkId"];
+    // int32 link_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_link_id() != 0) {
@@ -4663,14 +4663,14 @@ EndorseClaim::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::EndorseClaim>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(EndorseClaim, _impl_.claim_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(EndorseClaim, _impl_.claim_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     {PROTOBUF_FIELD_OFFSET(EndorseClaim, _impl_.claim_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -4708,7 +4708,7 @@ PROTOBUF_NOINLINE void EndorseClaim::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 claim_id = 1 [json_name = "claimId"];
+  // int32 claim_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_claim_id() != 0) {
       target =
@@ -4741,7 +4741,7 @@ PROTOBUF_NOINLINE void EndorseClaim::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_claim_id() != 0) {
@@ -4911,14 +4911,14 @@ UnendorseClaim::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::UnendorseClaim>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(UnendorseClaim, _impl_.claim_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(UnendorseClaim, _impl_.claim_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     {PROTOBUF_FIELD_OFFSET(UnendorseClaim, _impl_.claim_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -4956,7 +4956,7 @@ PROTOBUF_NOINLINE void UnendorseClaim::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 claim_id = 1 [json_name = "claimId"];
+  // int32 claim_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_claim_id() != 0) {
       target =
@@ -4989,7 +4989,7 @@ PROTOBUF_NOINLINE void UnendorseClaim::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_claim_id() != 0) {
@@ -5042,6 +5042,254 @@ void UnendorseClaim::InternalSwap(UnendorseClaim* PROTOBUF_RESTRICT PROTOBUF_NON
 }
 
 ::google::protobuf::Metadata UnendorseClaim::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class DisagreeClaim::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<DisagreeClaim>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(DisagreeClaim, _impl_._has_bits_);
+};
+
+DisagreeClaim::DisagreeClaim(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, DisagreeClaim_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:debate_event.DisagreeClaim)
+}
+DisagreeClaim::DisagreeClaim(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const DisagreeClaim& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, DisagreeClaim_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(from._impl_) {
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+PROTOBUF_NDEBUG_INLINE DisagreeClaim::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0} {}
+
+inline void DisagreeClaim::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.claim_id_ = {};
+}
+DisagreeClaim::~DisagreeClaim() {
+  // @@protoc_insertion_point(destructor:debate_event.DisagreeClaim)
+  SharedDtor(*this);
+}
+inline void DisagreeClaim::SharedDtor(MessageLite& self) {
+  DisagreeClaim& this_ = static_cast<DisagreeClaim&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL DisagreeClaim::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) DisagreeClaim(arena);
+}
+constexpr auto DisagreeClaim::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(DisagreeClaim),
+                                            alignof(DisagreeClaim));
+}
+constexpr auto DisagreeClaim::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_DisagreeClaim_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &DisagreeClaim::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<DisagreeClaim>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &DisagreeClaim::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<DisagreeClaim>(), &DisagreeClaim::ByteSizeLong,
+              &DisagreeClaim::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(DisagreeClaim, _impl_._cached_size_),
+          false,
+      },
+      &DisagreeClaim::kDescriptorMethods,
+      &descriptor_table_debate_5fevent_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull DisagreeClaim_class_data_ =
+        DisagreeClaim::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+DisagreeClaim::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&DisagreeClaim_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(DisagreeClaim_class_data_.tc_table);
+  return DisagreeClaim_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<0, 1, 0, 0, 2>
+DisagreeClaim::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(DisagreeClaim, _impl_._has_bits_),
+    0, // no _extensions_
+    1, 0,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967294,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    1,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    DisagreeClaim_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::debate_event::DisagreeClaim>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // int32 claim_id = 1;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DisagreeClaim, _impl_.claim_id_), 0>(),
+     {8, 0, 0,
+      PROTOBUF_FIELD_OFFSET(DisagreeClaim, _impl_.claim_id_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // int32 claim_id = 1;
+    {PROTOBUF_FIELD_OFFSET(DisagreeClaim, _impl_.claim_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void DisagreeClaim::Clear() {
+// @@protoc_insertion_point(message_clear_start:debate_event.DisagreeClaim)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.claim_id_ = 0;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL DisagreeClaim::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const DisagreeClaim& this_ = static_cast<const DisagreeClaim&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL DisagreeClaim::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const DisagreeClaim& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:debate_event.DisagreeClaim)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // int32 claim_id = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (this_._internal_claim_id() != 0) {
+      target =
+          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
+              stream, this_._internal_claim_id(), target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:debate_event.DisagreeClaim)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t DisagreeClaim::ByteSizeLong(const MessageLite& base) {
+  const DisagreeClaim& this_ = static_cast<const DisagreeClaim&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t DisagreeClaim::ByteSizeLong() const {
+  const DisagreeClaim& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:debate_event.DisagreeClaim)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+   {
+    // int32 claim_id = 1;
+    cached_has_bits = this_._impl_._has_bits_[0];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (this_._internal_claim_id() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_claim_id());
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void DisagreeClaim::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<DisagreeClaim*>(&to_msg);
+  auto& from = static_cast<const DisagreeClaim&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:debate_event.DisagreeClaim)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (from._internal_claim_id() != 0) {
+      _this->_impl_.claim_id_ = from._impl_.claim_id_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void DisagreeClaim::CopyFrom(const DisagreeClaim& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:debate_event.DisagreeClaim)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void DisagreeClaim::InternalSwap(DisagreeClaim* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  swap(_impl_.claim_id_, other->_impl_.claim_id_);
+}
+
+::google::protobuf::Metadata DisagreeClaim::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // ===================================================================
@@ -5159,14 +5407,14 @@ SelectClaim::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::SelectClaim>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(SelectClaim, _impl_.claim_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(SelectClaim, _impl_.claim_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     {PROTOBUF_FIELD_OFFSET(SelectClaim, _impl_.claim_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -5204,7 +5452,7 @@ PROTOBUF_NOINLINE void SelectClaim::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 claim_id = 1 [json_name = "claimId"];
+  // int32 claim_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_claim_id() != 0) {
       target =
@@ -5237,7 +5485,7 @@ PROTOBUF_NOINLINE void SelectClaim::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_claim_id() != 0) {
@@ -5421,14 +5669,14 @@ SubmitEditClaimDescription::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::SubmitEditClaimDescription>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // string new_description = 1 [json_name = "newDescription"];
+    // string new_description = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(SubmitEditClaimDescription, _impl_.new_description_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // string new_description = 1 [json_name = "newDescription"];
+    // string new_description = 1;
     {PROTOBUF_FIELD_OFFSET(SubmitEditClaimDescription, _impl_.new_description_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -5472,7 +5720,7 @@ PROTOBUF_NOINLINE void SubmitEditClaimDescription::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string new_description = 1 [json_name = "newDescription"];
+  // string new_description = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_new_description().empty()) {
       const ::std::string& _s = this_._internal_new_description();
@@ -5506,7 +5754,7 @@ PROTOBUF_NOINLINE void SubmitEditClaimDescription::Clear() {
   (void)cached_has_bits;
 
    {
-    // string new_description = 1 [json_name = "newDescription"];
+    // string new_description = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_new_description().empty()) {
@@ -5696,14 +5944,14 @@ SubmitEditClaim::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::SubmitEditClaim>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // string new_claim = 1 [json_name = "newClaim"];
+    // string new_claim = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(SubmitEditClaim, _impl_.new_claim_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // string new_claim = 1 [json_name = "newClaim"];
+    // string new_claim = 1;
     {PROTOBUF_FIELD_OFFSET(SubmitEditClaim, _impl_.new_claim_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -5747,7 +5995,7 @@ PROTOBUF_NOINLINE void SubmitEditClaim::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string new_claim = 1 [json_name = "newClaim"];
+  // string new_claim = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_new_claim().empty()) {
       const ::std::string& _s = this_._internal_new_claim();
@@ -5781,7 +6029,7 @@ PROTOBUF_NOINLINE void SubmitEditClaim::Clear() {
   (void)cached_has_bits;
 
    {
-    // string new_claim = 1 [json_name = "newClaim"];
+    // string new_claim = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_new_claim().empty()) {
@@ -5957,14 +6205,14 @@ ConnectFromClaim::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::ConnectFromClaim>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 from_claim_id = 1 [json_name = "fromClaimId"];
+    // int32 from_claim_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(ConnectFromClaim, _impl_.from_claim_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(ConnectFromClaim, _impl_.from_claim_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 from_claim_id = 1 [json_name = "fromClaimId"];
+    // int32 from_claim_id = 1;
     {PROTOBUF_FIELD_OFFSET(ConnectFromClaim, _impl_.from_claim_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -6002,7 +6250,7 @@ PROTOBUF_NOINLINE void ConnectFromClaim::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 from_claim_id = 1 [json_name = "fromClaimId"];
+  // int32 from_claim_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_from_claim_id() != 0) {
       target =
@@ -6035,7 +6283,7 @@ PROTOBUF_NOINLINE void ConnectFromClaim::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 from_claim_id = 1 [json_name = "fromClaimId"];
+    // int32 from_claim_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_from_claim_id() != 0) {
@@ -6205,14 +6453,14 @@ ConnectToClaim::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::ConnectToClaim>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 to_claim_id = 2 [json_name = "toClaimId"];
+    // int32 to_claim_id = 2;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(ConnectToClaim, _impl_.to_claim_id_), 0>(),
      {16, 0, 0,
       PROTOBUF_FIELD_OFFSET(ConnectToClaim, _impl_.to_claim_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 to_claim_id = 2 [json_name = "toClaimId"];
+    // int32 to_claim_id = 2;
     {PROTOBUF_FIELD_OFFSET(ConnectToClaim, _impl_.to_claim_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -6250,7 +6498,7 @@ PROTOBUF_NOINLINE void ConnectToClaim::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 to_claim_id = 2 [json_name = "toClaimId"];
+  // int32 to_claim_id = 2;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_to_claim_id() != 0) {
       target =
@@ -6283,7 +6531,7 @@ PROTOBUF_NOINLINE void ConnectToClaim::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 to_claim_id = 2 [json_name = "toClaimId"];
+    // int32 to_claim_id = 2;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_to_claim_id() != 0) {
@@ -6481,26 +6729,26 @@ SubmitConnectClaims::_table_ = {
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
     {::_pbi::TcParser::MiniParse, {}},
-    // string connection = 1 [json_name = "connection"];
+    // string connection = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(SubmitConnectClaims, _impl_.connection_)}},
-    // int32 from_claim_id = 2 [json_name = "fromClaimId"];
+    // int32 from_claim_id = 2;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(SubmitConnectClaims, _impl_.from_claim_id_), 1>(),
      {16, 1, 0,
       PROTOBUF_FIELD_OFFSET(SubmitConnectClaims, _impl_.from_claim_id_)}},
-    // int32 to_claim_id = 3 [json_name = "toClaimId"];
+    // int32 to_claim_id = 3;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(SubmitConnectClaims, _impl_.to_claim_id_), 2>(),
      {24, 2, 0,
       PROTOBUF_FIELD_OFFSET(SubmitConnectClaims, _impl_.to_claim_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // string connection = 1 [json_name = "connection"];
+    // string connection = 1;
     {PROTOBUF_FIELD_OFFSET(SubmitConnectClaims, _impl_.connection_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // int32 from_claim_id = 2 [json_name = "fromClaimId"];
+    // int32 from_claim_id = 2;
     {PROTOBUF_FIELD_OFFSET(SubmitConnectClaims, _impl_.from_claim_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // int32 to_claim_id = 3 [json_name = "toClaimId"];
+    // int32 to_claim_id = 3;
     {PROTOBUF_FIELD_OFFSET(SubmitConnectClaims, _impl_.to_claim_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -6549,7 +6797,7 @@ PROTOBUF_NOINLINE void SubmitConnectClaims::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string connection = 1 [json_name = "connection"];
+  // string connection = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_connection().empty()) {
       const ::std::string& _s = this_._internal_connection();
@@ -6559,7 +6807,7 @@ PROTOBUF_NOINLINE void SubmitConnectClaims::Clear() {
     }
   }
 
-  // int32 from_claim_id = 2 [json_name = "fromClaimId"];
+  // int32 from_claim_id = 2;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     if (this_._internal_from_claim_id() != 0) {
       target =
@@ -6568,7 +6816,7 @@ PROTOBUF_NOINLINE void SubmitConnectClaims::Clear() {
     }
   }
 
-  // int32 to_claim_id = 3 [json_name = "toClaimId"];
+  // int32 to_claim_id = 3;
   if (CheckHasBit(cached_has_bits, 0x00000004U)) {
     if (this_._internal_to_claim_id() != 0) {
       target =
@@ -6603,21 +6851,21 @@ PROTOBUF_NOINLINE void SubmitConnectClaims::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
-    // string connection = 1 [json_name = "connection"];
+    // string connection = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_connection().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_connection());
       }
     }
-    // int32 from_claim_id = 2 [json_name = "fromClaimId"];
+    // int32 from_claim_id = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (this_._internal_from_claim_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_from_claim_id());
       }
     }
-    // int32 to_claim_id = 3 [json_name = "toClaimId"];
+    // int32 to_claim_id = 3;
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (this_._internal_to_claim_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
@@ -6810,14 +7058,14 @@ DeleteLink::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::DeleteLink>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 link_id = 1 [json_name = "linkId"];
+    // int32 link_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DeleteLink, _impl_.link_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(DeleteLink, _impl_.link_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 link_id = 1 [json_name = "linkId"];
+    // int32 link_id = 1;
     {PROTOBUF_FIELD_OFFSET(DeleteLink, _impl_.link_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -6855,7 +7103,7 @@ PROTOBUF_NOINLINE void DeleteLink::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 link_id = 1 [json_name = "linkId"];
+  // int32 link_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_link_id() != 0) {
       target =
@@ -6888,7 +7136,7 @@ PROTOBUF_NOINLINE void DeleteLink::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 link_id = 1 [json_name = "linkId"];
+    // int32 link_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_link_id() != 0) {
@@ -7058,14 +7306,14 @@ JoinDebate::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::JoinDebate>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(JoinDebate, _impl_.debate_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(JoinDebate, _impl_.debate_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     {PROTOBUF_FIELD_OFFSET(JoinDebate, _impl_.debate_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -7103,7 +7351,7 @@ PROTOBUF_NOINLINE void JoinDebate::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 debate_id = 1 [json_name = "debateId"];
+  // int32 debate_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_debate_id() != 0) {
       target =
@@ -7136,7 +7384,7 @@ PROTOBUF_NOINLINE void JoinDebate::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_debate_id() != 0) {
@@ -7355,22 +7603,22 @@ Login::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::Login>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // string password = 2 [json_name = "password"];
+    // string password = 2;
     {::_pbi::TcParser::FastUS1,
      {18, 1, 0,
       PROTOBUF_FIELD_OFFSET(Login, _impl_.password_)}},
-    // string username = 1 [json_name = "username"];
+    // string username = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(Login, _impl_.username_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // string username = 1 [json_name = "username"];
+    // string username = 1;
     {PROTOBUF_FIELD_OFFSET(Login, _impl_.username_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string password = 2 [json_name = "password"];
+    // string password = 2;
     {PROTOBUF_FIELD_OFFSET(Login, _impl_.password_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string google_id_token = 3 [json_name = "googleIdToken"];
+    // string google_id_token = 3;
     {PROTOBUF_FIELD_OFFSET(Login, _impl_.auth_method_.google_id_token_), _Internal::kOneofCaseOffset + 0, 0, (0 | ::_fl::kFcOneof | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -7422,7 +7670,7 @@ PROTOBUF_NOINLINE void Login::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string username = 1 [json_name = "username"];
+  // string username = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_username().empty()) {
       const ::std::string& _s = this_._internal_username();
@@ -7432,7 +7680,7 @@ PROTOBUF_NOINLINE void Login::Clear() {
     }
   }
 
-  // string password = 2 [json_name = "password"];
+  // string password = 2;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     if (!this_._internal_password().empty()) {
       const ::std::string& _s = this_._internal_password();
@@ -7442,7 +7690,7 @@ PROTOBUF_NOINLINE void Login::Clear() {
     }
   }
 
-  // string google_id_token = 3 [json_name = "googleIdToken"];
+  // string google_id_token = 3;
   if (this_.auth_method_case() == kGoogleIdToken) {
     const ::std::string& _s = this_._internal_google_id_token();
     ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -7476,14 +7724,14 @@ PROTOBUF_NOINLINE void Login::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    // string username = 1 [json_name = "username"];
+    // string username = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_username().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_username());
       }
     }
-    // string password = 2 [json_name = "password"];
+    // string password = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_password().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
@@ -7492,7 +7740,7 @@ PROTOBUF_NOINLINE void Login::Clear() {
     }
   }
   switch (this_.auth_method_case()) {
-    // string google_id_token = 3 [json_name = "googleIdToken"];
+    // string google_id_token = 3;
     case kGoogleIdToken: {
       total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                       this_._internal_google_id_token());
@@ -7707,14 +7955,14 @@ AddClaimToBeChallenged::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::AddClaimToBeChallenged>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(AddClaimToBeChallenged, _impl_.claim_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(AddClaimToBeChallenged, _impl_.claim_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     {PROTOBUF_FIELD_OFFSET(AddClaimToBeChallenged, _impl_.claim_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -7752,7 +8000,7 @@ PROTOBUF_NOINLINE void AddClaimToBeChallenged::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 claim_id = 1 [json_name = "claimId"];
+  // int32 claim_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_claim_id() != 0) {
       target =
@@ -7785,7 +8033,7 @@ PROTOBUF_NOINLINE void AddClaimToBeChallenged::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_claim_id() != 0) {
@@ -7955,14 +8203,14 @@ RemoveClaimToBeChallenged::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::RemoveClaimToBeChallenged>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(RemoveClaimToBeChallenged, _impl_.claim_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(RemoveClaimToBeChallenged, _impl_.claim_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     {PROTOBUF_FIELD_OFFSET(RemoveClaimToBeChallenged, _impl_.claim_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -8000,7 +8248,7 @@ PROTOBUF_NOINLINE void RemoveClaimToBeChallenged::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 claim_id = 1 [json_name = "claimId"];
+  // int32 claim_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_claim_id() != 0) {
       target =
@@ -8033,7 +8281,7 @@ PROTOBUF_NOINLINE void RemoveClaimToBeChallenged::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_claim_id() != 0) {
@@ -8203,14 +8451,14 @@ AddLinkToBeChallenged::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::AddLinkToBeChallenged>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 link_id = 1 [json_name = "linkId"];
+    // int32 link_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(AddLinkToBeChallenged, _impl_.link_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(AddLinkToBeChallenged, _impl_.link_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 link_id = 1 [json_name = "linkId"];
+    // int32 link_id = 1;
     {PROTOBUF_FIELD_OFFSET(AddLinkToBeChallenged, _impl_.link_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -8248,7 +8496,7 @@ PROTOBUF_NOINLINE void AddLinkToBeChallenged::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 link_id = 1 [json_name = "linkId"];
+  // int32 link_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_link_id() != 0) {
       target =
@@ -8281,7 +8529,7 @@ PROTOBUF_NOINLINE void AddLinkToBeChallenged::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 link_id = 1 [json_name = "linkId"];
+    // int32 link_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_link_id() != 0) {
@@ -8451,14 +8699,14 @@ RemoveLinkToBeChallenged::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::RemoveLinkToBeChallenged>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 link_id = 1 [json_name = "linkId"];
+    // int32 link_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(RemoveLinkToBeChallenged, _impl_.link_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(RemoveLinkToBeChallenged, _impl_.link_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 link_id = 1 [json_name = "linkId"];
+    // int32 link_id = 1;
     {PROTOBUF_FIELD_OFFSET(RemoveLinkToBeChallenged, _impl_.link_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -8496,7 +8744,7 @@ PROTOBUF_NOINLINE void RemoveLinkToBeChallenged::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 link_id = 1 [json_name = "linkId"];
+  // int32 link_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_link_id() != 0) {
       target =
@@ -8529,7 +8777,7 @@ PROTOBUF_NOINLINE void RemoveLinkToBeChallenged::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 link_id = 1 [json_name = "linkId"];
+    // int32 link_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_link_id() != 0) {
@@ -8752,39 +9000,39 @@ SubmitChallengeClaim::_table_ = {
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
     {::_pbi::TcParser::MiniParse, {}},
-    // string challenge_sentence = 1 [json_name = "challengeSentence"];
+    // string challenge_sentence = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 2, 0,
       PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.challenge_sentence_)}},
-    // string challenge_description = 2 [json_name = "challengeDescription"];
+    // string challenge_description = 2;
     {::_pbi::TcParser::FastUS1,
      {18, 3, 0,
       PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.challenge_description_)}},
-    // repeated string extra_sentences = 3 [json_name = "extraSentences"];
+    // repeated string extra_sentences = 3;
     {::_pbi::TcParser::FastUR1,
      {26, 0, 0,
       PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.extra_sentences_)}},
-    // string basis = 4 [json_name = "basis"];
+    // string basis = 4;
     {::_pbi::TcParser::FastUS1,
      {34, 4, 0,
       PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.basis_)}},
-    // repeated string extra_descriptions = 5 [json_name = "extraDescriptions"];
+    // repeated string extra_descriptions = 5;
     {::_pbi::TcParser::FastUR1,
      {42, 1, 0,
       PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.extra_descriptions_)}},
-    // string voice = 6 [json_name = "voice"];
+    // string voice = 6;
     {::_pbi::TcParser::FastUS1,
      {50, 5, 0,
       PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.voice_)}},
-    // string source_url = 7 [json_name = "sourceUrl"];
+    // string source_url = 7;
     {::_pbi::TcParser::FastUS1,
      {58, 6, 0,
       PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.source_url_)}},
-    // string source_excerpt = 8 [json_name = "sourceExcerpt"];
+    // string source_excerpt = 8;
     {::_pbi::TcParser::FastUS1,
      {66, 7, 0,
       PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.source_excerpt_)}},
-    // string source_image_url = 9 [json_name = "sourceImageUrl"];
+    // string source_image_url = 9;
     {::_pbi::TcParser::FastUS1,
      {74, 8, 0,
       PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.source_image_url_)}},
@@ -8797,23 +9045,23 @@ SubmitChallengeClaim::_table_ = {
   }}, {{
     65535, 65535
   }}, {{
-    // string challenge_sentence = 1 [json_name = "challengeSentence"];
+    // string challenge_sentence = 1;
     {PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.challenge_sentence_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string challenge_description = 2 [json_name = "challengeDescription"];
+    // string challenge_description = 2;
     {PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.challenge_description_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // repeated string extra_sentences = 3 [json_name = "extraSentences"];
+    // repeated string extra_sentences = 3;
     {PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.extra_sentences_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
-    // string basis = 4 [json_name = "basis"];
+    // string basis = 4;
     {PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.basis_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // repeated string extra_descriptions = 5 [json_name = "extraDescriptions"];
+    // repeated string extra_descriptions = 5;
     {PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.extra_descriptions_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
-    // string voice = 6 [json_name = "voice"];
+    // string voice = 6;
     {PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.voice_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string source_url = 7 [json_name = "sourceUrl"];
+    // string source_url = 7;
     {PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.source_url_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string source_excerpt = 8 [json_name = "sourceExcerpt"];
+    // string source_excerpt = 8;
     {PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.source_excerpt_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string source_image_url = 9 [json_name = "sourceImageUrl"];
+    // string source_image_url = 9;
     {PROTOBUF_FIELD_OFFSET(SubmitChallengeClaim, _impl_.source_image_url_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -8891,7 +9139,7 @@ PROTOBUF_NOINLINE void SubmitChallengeClaim::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string challenge_sentence = 1 [json_name = "challengeSentence"];
+  // string challenge_sentence = 1;
   if (CheckHasBit(cached_has_bits, 0x00000004U)) {
     if (!this_._internal_challenge_sentence().empty()) {
       const ::std::string& _s = this_._internal_challenge_sentence();
@@ -8901,7 +9149,7 @@ PROTOBUF_NOINLINE void SubmitChallengeClaim::Clear() {
     }
   }
 
-  // string challenge_description = 2 [json_name = "challengeDescription"];
+  // string challenge_description = 2;
   if (CheckHasBit(cached_has_bits, 0x00000008U)) {
     if (!this_._internal_challenge_description().empty()) {
       const ::std::string& _s = this_._internal_challenge_description();
@@ -8911,7 +9159,7 @@ PROTOBUF_NOINLINE void SubmitChallengeClaim::Clear() {
     }
   }
 
-  // repeated string extra_sentences = 3 [json_name = "extraSentences"];
+  // repeated string extra_sentences = 3;
   if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
     for (int i = 0, n = this_._internal_extra_sentences_size(); i < n; ++i) {
       const auto& s = this_._internal_extra_sentences().Get(i);
@@ -8921,7 +9169,7 @@ PROTOBUF_NOINLINE void SubmitChallengeClaim::Clear() {
     }
   }
 
-  // string basis = 4 [json_name = "basis"];
+  // string basis = 4;
   if (CheckHasBit(cached_has_bits, 0x00000010U)) {
     if (!this_._internal_basis().empty()) {
       const ::std::string& _s = this_._internal_basis();
@@ -8931,7 +9179,7 @@ PROTOBUF_NOINLINE void SubmitChallengeClaim::Clear() {
     }
   }
 
-  // repeated string extra_descriptions = 5 [json_name = "extraDescriptions"];
+  // repeated string extra_descriptions = 5;
   if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
     for (int i = 0, n = this_._internal_extra_descriptions_size(); i < n; ++i) {
       const auto& s = this_._internal_extra_descriptions().Get(i);
@@ -8941,7 +9189,7 @@ PROTOBUF_NOINLINE void SubmitChallengeClaim::Clear() {
     }
   }
 
-  // string voice = 6 [json_name = "voice"];
+  // string voice = 6;
   if (CheckHasBit(cached_has_bits, 0x00000020U)) {
     if (!this_._internal_voice().empty()) {
       const ::std::string& _s = this_._internal_voice();
@@ -8951,7 +9199,7 @@ PROTOBUF_NOINLINE void SubmitChallengeClaim::Clear() {
     }
   }
 
-  // string source_url = 7 [json_name = "sourceUrl"];
+  // string source_url = 7;
   if (CheckHasBit(cached_has_bits, 0x00000040U)) {
     if (!this_._internal_source_url().empty()) {
       const ::std::string& _s = this_._internal_source_url();
@@ -8961,7 +9209,7 @@ PROTOBUF_NOINLINE void SubmitChallengeClaim::Clear() {
     }
   }
 
-  // string source_excerpt = 8 [json_name = "sourceExcerpt"];
+  // string source_excerpt = 8;
   if (CheckHasBit(cached_has_bits, 0x00000080U)) {
     if (!this_._internal_source_excerpt().empty()) {
       const ::std::string& _s = this_._internal_source_excerpt();
@@ -8971,7 +9219,7 @@ PROTOBUF_NOINLINE void SubmitChallengeClaim::Clear() {
     }
   }
 
-  // string source_image_url = 9 [json_name = "sourceImageUrl"];
+  // string source_image_url = 9;
   if (CheckHasBit(cached_has_bits, 0x00000100U)) {
     if (!this_._internal_source_image_url().empty()) {
       const ::std::string& _s = this_._internal_source_image_url();
@@ -9007,7 +9255,7 @@ PROTOBUF_NOINLINE void SubmitChallengeClaim::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
-    // repeated string extra_sentences = 3 [json_name = "extraSentences"];
+    // repeated string extra_sentences = 3;
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
       total_size +=
           1 * ::google::protobuf::internal::FromIntSize(this_._internal_extra_sentences().size());
@@ -9016,7 +9264,7 @@ PROTOBUF_NOINLINE void SubmitChallengeClaim::Clear() {
             this_._internal_extra_sentences().Get(i));
       }
     }
-    // repeated string extra_descriptions = 5 [json_name = "extraDescriptions"];
+    // repeated string extra_descriptions = 5;
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
       total_size +=
           1 * ::google::protobuf::internal::FromIntSize(this_._internal_extra_descriptions().size());
@@ -9025,42 +9273,42 @@ PROTOBUF_NOINLINE void SubmitChallengeClaim::Clear() {
             this_._internal_extra_descriptions().Get(i));
       }
     }
-    // string challenge_sentence = 1 [json_name = "challengeSentence"];
+    // string challenge_sentence = 1;
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_challenge_sentence().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_challenge_sentence());
       }
     }
-    // string challenge_description = 2 [json_name = "challengeDescription"];
+    // string challenge_description = 2;
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!this_._internal_challenge_description().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_challenge_description());
       }
     }
-    // string basis = 4 [json_name = "basis"];
+    // string basis = 4;
     if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_basis().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_basis());
       }
     }
-    // string voice = 6 [json_name = "voice"];
+    // string voice = 6;
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (!this_._internal_voice().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_voice());
       }
     }
-    // string source_url = 7 [json_name = "sourceUrl"];
+    // string source_url = 7;
     if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       if (!this_._internal_source_url().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_source_url());
       }
     }
-    // string source_excerpt = 8 [json_name = "sourceExcerpt"];
+    // string source_excerpt = 8;
     if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (!this_._internal_source_excerpt().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
@@ -9069,7 +9317,7 @@ PROTOBUF_NOINLINE void SubmitChallengeClaim::Clear() {
     }
   }
    {
-    // string source_image_url = 9 [json_name = "sourceImageUrl"];
+    // string source_image_url = 9;
     if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (!this_._internal_source_image_url().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
@@ -9336,20 +9584,20 @@ GenerateDebate::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::GenerateDebate>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // string passage = 2 [json_name = "passage"];
+    // string passage = 2;
     {::_pbi::TcParser::FastUS1,
      {18, 1, 0,
       PROTOBUF_FIELD_OFFSET(GenerateDebate, _impl_.passage_)}},
-    // string topic = 1 [json_name = "topic"];
+    // string topic = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(GenerateDebate, _impl_.topic_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // string topic = 1 [json_name = "topic"];
+    // string topic = 1;
     {PROTOBUF_FIELD_OFFSET(GenerateDebate, _impl_.topic_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string passage = 2 [json_name = "passage"];
+    // string passage = 2;
     {PROTOBUF_FIELD_OFFSET(GenerateDebate, _impl_.passage_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -9399,7 +9647,7 @@ PROTOBUF_NOINLINE void GenerateDebate::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string topic = 1 [json_name = "topic"];
+  // string topic = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_topic().empty()) {
       const ::std::string& _s = this_._internal_topic();
@@ -9409,7 +9657,7 @@ PROTOBUF_NOINLINE void GenerateDebate::Clear() {
     }
   }
 
-  // string passage = 2 [json_name = "passage"];
+  // string passage = 2;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     if (!this_._internal_passage().empty()) {
       const ::std::string& _s = this_._internal_passage();
@@ -9445,14 +9693,14 @@ PROTOBUF_NOINLINE void GenerateDebate::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    // string topic = 1 [json_name = "topic"];
+    // string topic = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_topic().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_topic());
       }
     }
-    // string passage = 2 [json_name = "passage"];
+    // string passage = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_passage().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
@@ -9656,20 +9904,20 @@ AskChat::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::AskChat>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // string quick_prompt = 2 [json_name = "quickPrompt"];
+    // string quick_prompt = 2;
     {::_pbi::TcParser::FastUS1,
      {18, 1, 0,
       PROTOBUF_FIELD_OFFSET(AskChat, _impl_.quick_prompt_)}},
-    // string question = 1 [json_name = "question"];
+    // string question = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(AskChat, _impl_.question_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // string question = 1 [json_name = "question"];
+    // string question = 1;
     {PROTOBUF_FIELD_OFFSET(AskChat, _impl_.question_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string quick_prompt = 2 [json_name = "quickPrompt"];
+    // string quick_prompt = 2;
     {PROTOBUF_FIELD_OFFSET(AskChat, _impl_.quick_prompt_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -9719,7 +9967,7 @@ PROTOBUF_NOINLINE void AskChat::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string question = 1 [json_name = "question"];
+  // string question = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_question().empty()) {
       const ::std::string& _s = this_._internal_question();
@@ -9729,7 +9977,7 @@ PROTOBUF_NOINLINE void AskChat::Clear() {
     }
   }
 
-  // string quick_prompt = 2 [json_name = "quickPrompt"];
+  // string quick_prompt = 2;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     if (!this_._internal_quick_prompt().empty()) {
       const ::std::string& _s = this_._internal_quick_prompt();
@@ -9765,14 +10013,14 @@ PROTOBUF_NOINLINE void AskChat::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    // string question = 1 [json_name = "question"];
+    // string question = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_question().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_question());
       }
     }
-    // string quick_prompt = 2 [json_name = "quickPrompt"];
+    // string quick_prompt = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_quick_prompt().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
@@ -9959,14 +10207,14 @@ GoToChallenge::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::GoToChallenge>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 challenge_id = 1 [json_name = "challengeId"];
+    // int32 challenge_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(GoToChallenge, _impl_.challenge_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(GoToChallenge, _impl_.challenge_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 challenge_id = 1 [json_name = "challengeId"];
+    // int32 challenge_id = 1;
     {PROTOBUF_FIELD_OFFSET(GoToChallenge, _impl_.challenge_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -10004,7 +10252,7 @@ PROTOBUF_NOINLINE void GoToChallenge::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 challenge_id = 1 [json_name = "challengeId"];
+  // int32 challenge_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_challenge_id() != 0) {
       target =
@@ -10037,7 +10285,7 @@ PROTOBUF_NOINLINE void GoToChallenge::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 challenge_id = 1 [json_name = "challengeId"];
+    // int32 challenge_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_challenge_id() != 0) {
@@ -10239,32 +10487,32 @@ ConcedeChallenge::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::ConcedeChallenge>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // .debate_event.AddChildClaim statement = 4 [json_name = "statement"];
+    // .debate_event.AddChildClaim statement = 4;
     {::_pbi::TcParser::FastMtS1,
      {34, 1, 0,
       PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.statement_)}},
-    // int32 challenge_id = 1 [json_name = "challengeId"];
+    // int32 challenge_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(ConcedeChallenge, _impl_.challenge_id_), 2>(),
      {8, 2, 0,
       PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.challenge_id_)}},
-    // int32 challenge_link_id = 2 [json_name = "challengeLinkId"];
+    // int32 challenge_link_id = 2;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(ConcedeChallenge, _impl_.challenge_link_id_), 3>(),
      {16, 3, 0,
       PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.challenge_link_id_)}},
-    // string voice = 3 [json_name = "voice"];
+    // string voice = 3;
     {::_pbi::TcParser::FastUS1,
      {26, 0, 0,
       PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.voice_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 challenge_id = 1 [json_name = "challengeId"];
+    // int32 challenge_id = 1;
     {PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.challenge_id_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // int32 challenge_link_id = 2 [json_name = "challengeLinkId"];
+    // int32 challenge_link_id = 2;
     {PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.challenge_link_id_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // string voice = 3 [json_name = "voice"];
+    // string voice = 3;
     {PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.voice_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // .debate_event.AddChildClaim statement = 4 [json_name = "statement"];
+    // .debate_event.AddChildClaim statement = 4;
     {PROTOBUF_FIELD_OFFSET(ConcedeChallenge, _impl_.statement_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
   }},
   {{
@@ -10321,7 +10569,7 @@ PROTOBUF_NOINLINE void ConcedeChallenge::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 challenge_id = 1 [json_name = "challengeId"];
+  // int32 challenge_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000004U)) {
     if (this_._internal_challenge_id() != 0) {
       target =
@@ -10330,7 +10578,7 @@ PROTOBUF_NOINLINE void ConcedeChallenge::Clear() {
     }
   }
 
-  // int32 challenge_link_id = 2 [json_name = "challengeLinkId"];
+  // int32 challenge_link_id = 2;
   if (CheckHasBit(cached_has_bits, 0x00000008U)) {
     if (this_._internal_challenge_link_id() != 0) {
       target =
@@ -10339,7 +10587,7 @@ PROTOBUF_NOINLINE void ConcedeChallenge::Clear() {
     }
   }
 
-  // string voice = 3 [json_name = "voice"];
+  // string voice = 3;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_voice().empty()) {
       const ::std::string& _s = this_._internal_voice();
@@ -10349,7 +10597,7 @@ PROTOBUF_NOINLINE void ConcedeChallenge::Clear() {
     }
   }
 
-  // .debate_event.AddChildClaim statement = 4 [json_name = "statement"];
+  // .debate_event.AddChildClaim statement = 4;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         4, *this_._impl_.statement_, this_._impl_.statement_->GetCachedSize(), target,
@@ -10382,26 +10630,26 @@ PROTOBUF_NOINLINE void ConcedeChallenge::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
-    // string voice = 3 [json_name = "voice"];
+    // string voice = 3;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_voice().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_voice());
       }
     }
-    // .debate_event.AddChildClaim statement = 4 [json_name = "statement"];
+    // .debate_event.AddChildClaim statement = 4;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.statement_);
     }
-    // int32 challenge_id = 1 [json_name = "challengeId"];
+    // int32 challenge_id = 1;
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (this_._internal_challenge_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_challenge_id());
       }
     }
-    // int32 challenge_link_id = 2 [json_name = "challengeLinkId"];
+    // int32 challenge_link_id = 2;
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (this_._internal_challenge_link_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
@@ -10603,14 +10851,14 @@ DeleteChallenge::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::DeleteChallenge>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 challenge_id = 1 [json_name = "challengeId"];
+    // int32 challenge_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DeleteChallenge, _impl_.challenge_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(DeleteChallenge, _impl_.challenge_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 challenge_id = 1 [json_name = "challengeId"];
+    // int32 challenge_id = 1;
     {PROTOBUF_FIELD_OFFSET(DeleteChallenge, _impl_.challenge_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -10648,7 +10896,7 @@ PROTOBUF_NOINLINE void DeleteChallenge::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 challenge_id = 1 [json_name = "challengeId"];
+  // int32 challenge_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_challenge_id() != 0) {
       target =
@@ -10681,7 +10929,7 @@ PROTOBUF_NOINLINE void DeleteChallenge::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 challenge_id = 1 [json_name = "challengeId"];
+    // int32 challenge_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_challenge_id() != 0) {
@@ -10851,14 +11099,14 @@ LeaveDebate::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::LeaveDebate>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(LeaveDebate, _impl_.debate_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(LeaveDebate, _impl_.debate_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     {PROTOBUF_FIELD_OFFSET(LeaveDebate, _impl_.debate_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -10896,7 +11144,7 @@ PROTOBUF_NOINLINE void LeaveDebate::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 debate_id = 1 [json_name = "debateId"];
+  // int32 debate_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_debate_id() != 0) {
       target =
@@ -10929,7 +11177,7 @@ PROTOBUF_NOINLINE void LeaveDebate::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_debate_id() != 0) {
@@ -11128,20 +11376,20 @@ MoveUserToTimestamp::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::MoveUserToTimestamp>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // .google.protobuf.Timestamp timestamp = 2 [json_name = "timestamp"];
+    // .google.protobuf.Timestamp timestamp = 2;
     {::_pbi::TcParser::FastMtS1,
      {18, 0, 0,
       PROTOBUF_FIELD_OFFSET(MoveUserToTimestamp, _impl_.timestamp_)}},
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(MoveUserToTimestamp, _impl_.claim_id_), 1>(),
      {8, 1, 0,
       PROTOBUF_FIELD_OFFSET(MoveUserToTimestamp, _impl_.claim_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     {PROTOBUF_FIELD_OFFSET(MoveUserToTimestamp, _impl_.claim_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // .google.protobuf.Timestamp timestamp = 2 [json_name = "timestamp"];
+    // .google.protobuf.Timestamp timestamp = 2;
     {PROTOBUF_FIELD_OFFSET(MoveUserToTimestamp, _impl_.timestamp_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
   }},
   {{
@@ -11186,7 +11434,7 @@ PROTOBUF_NOINLINE void MoveUserToTimestamp::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 claim_id = 1 [json_name = "claimId"];
+  // int32 claim_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     if (this_._internal_claim_id() != 0) {
       target =
@@ -11195,7 +11443,7 @@ PROTOBUF_NOINLINE void MoveUserToTimestamp::Clear() {
     }
   }
 
-  // .google.protobuf.Timestamp timestamp = 2 [json_name = "timestamp"];
+  // .google.protobuf.Timestamp timestamp = 2;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         2, *this_._impl_.timestamp_, this_._impl_.timestamp_->GetCachedSize(), target,
@@ -11228,12 +11476,12 @@ PROTOBUF_NOINLINE void MoveUserToTimestamp::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    // .google.protobuf.Timestamp timestamp = 2 [json_name = "timestamp"];
+    // .google.protobuf.Timestamp timestamp = 2;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.timestamp_);
     }
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // int32 claim_id = 1;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (this_._internal_claim_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
@@ -11432,14 +11680,14 @@ StartTutorial::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::StartTutorial>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // string script = 1 [json_name = "script"];
+    // string script = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(StartTutorial, _impl_.script_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // string script = 1 [json_name = "script"];
+    // string script = 1;
     {PROTOBUF_FIELD_OFFSET(StartTutorial, _impl_.script_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -11483,7 +11731,7 @@ PROTOBUF_NOINLINE void StartTutorial::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string script = 1 [json_name = "script"];
+  // string script = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_script().empty()) {
       const ::std::string& _s = this_._internal_script();
@@ -11517,7 +11765,7 @@ PROTOBUF_NOINLINE void StartTutorial::Clear() {
   (void)cached_has_bits;
 
    {
-    // string script = 1 [json_name = "script"];
+    // string script = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_script().empty()) {
@@ -11707,14 +11955,14 @@ HomeTab::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::HomeTab>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // string tab = 1 [json_name = "tab"];
+    // string tab = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(HomeTab, _impl_.tab_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // string tab = 1 [json_name = "tab"];
+    // string tab = 1;
     {PROTOBUF_FIELD_OFFSET(HomeTab, _impl_.tab_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -11758,7 +12006,7 @@ PROTOBUF_NOINLINE void HomeTab::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string tab = 1 [json_name = "tab"];
+  // string tab = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_tab().empty()) {
       const ::std::string& _s = this_._internal_tab();
@@ -11792,7 +12040,7 @@ PROTOBUF_NOINLINE void HomeTab::Clear() {
   (void)cached_has_bits;
 
    {
-    // string tab = 1 [json_name = "tab"];
+    // string tab = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_tab().empty()) {
@@ -11982,14 +12230,14 @@ ExploreSearch::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::ExploreSearch>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // string query = 1 [json_name = "query"];
+    // string query = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(ExploreSearch, _impl_.query_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // string query = 1 [json_name = "query"];
+    // string query = 1;
     {PROTOBUF_FIELD_OFFSET(ExploreSearch, _impl_.query_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -12033,7 +12281,7 @@ PROTOBUF_NOINLINE void ExploreSearch::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string query = 1 [json_name = "query"];
+  // string query = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_query().empty()) {
       const ::std::string& _s = this_._internal_query();
@@ -12067,7 +12315,7 @@ PROTOBUF_NOINLINE void ExploreSearch::Clear() {
   (void)cached_has_bits;
 
    {
-    // string query = 1 [json_name = "query"];
+    // string query = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_query().empty()) {
@@ -12257,14 +12505,14 @@ ExploreOption::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::ExploreOption>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // string value = 1 [json_name = "value"];
+    // string value = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(ExploreOption, _impl_.value_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // string value = 1 [json_name = "value"];
+    // string value = 1;
     {PROTOBUF_FIELD_OFFSET(ExploreOption, _impl_.value_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -12308,7 +12556,7 @@ PROTOBUF_NOINLINE void ExploreOption::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string value = 1 [json_name = "value"];
+  // string value = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_value().empty()) {
       const ::std::string& _s = this_._internal_value();
@@ -12342,7 +12590,7 @@ PROTOBUF_NOINLINE void ExploreOption::Clear() {
   (void)cached_has_bits;
 
    {
-    // string value = 1 [json_name = "value"];
+    // string value = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_value().empty()) {
@@ -12523,20 +12771,20 @@ OpenDebateClaim::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::OpenDebateClaim>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 claim_id = 2 [json_name = "claimId"];
+    // int32 claim_id = 2;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(OpenDebateClaim, _impl_.claim_id_), 1>(),
      {16, 1, 0,
       PROTOBUF_FIELD_OFFSET(OpenDebateClaim, _impl_.claim_id_)}},
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(OpenDebateClaim, _impl_.debate_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(OpenDebateClaim, _impl_.debate_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     {PROTOBUF_FIELD_OFFSET(OpenDebateClaim, _impl_.debate_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // int32 claim_id = 2 [json_name = "claimId"];
+    // int32 claim_id = 2;
     {PROTOBUF_FIELD_OFFSET(OpenDebateClaim, _impl_.claim_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -12579,7 +12827,7 @@ PROTOBUF_NOINLINE void OpenDebateClaim::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 debate_id = 1 [json_name = "debateId"];
+  // int32 debate_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_debate_id() != 0) {
       target =
@@ -12588,7 +12836,7 @@ PROTOBUF_NOINLINE void OpenDebateClaim::Clear() {
     }
   }
 
-  // int32 claim_id = 2 [json_name = "claimId"];
+  // int32 claim_id = 2;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     if (this_._internal_claim_id() != 0) {
       target =
@@ -12623,14 +12871,14 @@ PROTOBUF_NOINLINE void OpenDebateClaim::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    // int32 debate_id = 1 [json_name = "debateId"];
+    // int32 debate_id = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_debate_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_debate_id());
       }
     }
-    // int32 claim_id = 2 [json_name = "claimId"];
+    // int32 claim_id = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (this_._internal_claim_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
@@ -12811,14 +13059,14 @@ OpenProfile::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::OpenProfile>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 user_id = 1 [json_name = "userId"];
+    // int32 user_id = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(OpenProfile, _impl_.user_id_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(OpenProfile, _impl_.user_id_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 user_id = 1 [json_name = "userId"];
+    // int32 user_id = 1;
     {PROTOBUF_FIELD_OFFSET(OpenProfile, _impl_.user_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
   }},
   // no aux_entries
@@ -12856,7 +13104,7 @@ PROTOBUF_NOINLINE void OpenProfile::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 user_id = 1 [json_name = "userId"];
+  // int32 user_id = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_user_id() != 0) {
       target =
@@ -12889,7 +13137,7 @@ PROTOBUF_NOINLINE void OpenProfile::Clear() {
   (void)cached_has_bits;
 
    {
-    // int32 user_id = 1 [json_name = "userId"];
+    // int32 user_id = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_user_id() != 0) {
@@ -13073,14 +13321,14 @@ RenameAccount::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::RenameAccount>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // string new_username = 1 [json_name = "newUsername"];
+    // string new_username = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(RenameAccount, _impl_.new_username_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // string new_username = 1 [json_name = "newUsername"];
+    // string new_username = 1;
     {PROTOBUF_FIELD_OFFSET(RenameAccount, _impl_.new_username_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -13124,7 +13372,7 @@ PROTOBUF_NOINLINE void RenameAccount::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string new_username = 1 [json_name = "newUsername"];
+  // string new_username = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_new_username().empty()) {
       const ::std::string& _s = this_._internal_new_username();
@@ -13158,7 +13406,7 @@ PROTOBUF_NOINLINE void RenameAccount::Clear() {
   (void)cached_has_bits;
 
    {
-    // string new_username = 1 [json_name = "newUsername"];
+    // string new_username = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_new_username().empty()) {
@@ -13348,14 +13596,14 @@ ImportDebate::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::ImportDebate>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // string text = 1 [json_name = "text"];
+    // string text = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(ImportDebate, _impl_.text_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // string text = 1 [json_name = "text"];
+    // string text = 1;
     {PROTOBUF_FIELD_OFFSET(ImportDebate, _impl_.text_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
@@ -13399,7 +13647,7 @@ PROTOBUF_NOINLINE void ImportDebate::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string text = 1 [json_name = "text"];
+  // string text = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_text().empty()) {
       const ::std::string& _s = this_._internal_text();
@@ -13433,7 +13681,7 @@ PROTOBUF_NOINLINE void ImportDebate::Clear() {
   (void)cached_has_bits;
 
    {
-    // string text = 1 [json_name = "text"];
+    // string text = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_text().empty()) {
@@ -13637,26 +13885,26 @@ UserAuthInfo::_table_ = {
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
     {::_pbi::TcParser::MiniParse, {}},
-    // string username = 1 [json_name = "username"];
+    // string username = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(UserAuthInfo, _impl_.username_)}},
-    // int32 user_id = 2 [json_name = "userId"];
+    // int32 user_id = 2;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(UserAuthInfo, _impl_.user_id_), 1>(),
      {16, 1, 0,
       PROTOBUF_FIELD_OFFSET(UserAuthInfo, _impl_.user_id_)}},
-    // bool is_logged_in = 3 [json_name = "isLoggedIn"];
+    // bool is_logged_in = 3;
     {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(UserAuthInfo, _impl_.is_logged_in_), 2>(),
      {24, 2, 0,
       PROTOBUF_FIELD_OFFSET(UserAuthInfo, _impl_.is_logged_in_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // string username = 1 [json_name = "username"];
+    // string username = 1;
     {PROTOBUF_FIELD_OFFSET(UserAuthInfo, _impl_.username_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // int32 user_id = 2 [json_name = "userId"];
+    // int32 user_id = 2;
     {PROTOBUF_FIELD_OFFSET(UserAuthInfo, _impl_.user_id_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // bool is_logged_in = 3 [json_name = "isLoggedIn"];
+    // bool is_logged_in = 3;
     {PROTOBUF_FIELD_OFFSET(UserAuthInfo, _impl_.is_logged_in_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
   }},
   // no aux_entries
@@ -13705,7 +13953,7 @@ PROTOBUF_NOINLINE void UserAuthInfo::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string username = 1 [json_name = "username"];
+  // string username = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_username().empty()) {
       const ::std::string& _s = this_._internal_username();
@@ -13715,7 +13963,7 @@ PROTOBUF_NOINLINE void UserAuthInfo::Clear() {
     }
   }
 
-  // int32 user_id = 2 [json_name = "userId"];
+  // int32 user_id = 2;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     if (this_._internal_user_id() != 0) {
       target =
@@ -13724,7 +13972,7 @@ PROTOBUF_NOINLINE void UserAuthInfo::Clear() {
     }
   }
 
-  // bool is_logged_in = 3 [json_name = "isLoggedIn"];
+  // bool is_logged_in = 3;
   if (CheckHasBit(cached_has_bits, 0x00000004U)) {
     if (this_._internal_is_logged_in() != 0) {
       target = stream->EnsureSpace(target);
@@ -13759,21 +14007,21 @@ PROTOBUF_NOINLINE void UserAuthInfo::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
-    // string username = 1 [json_name = "username"];
+    // string username = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_username().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_username());
       }
     }
-    // int32 user_id = 2 [json_name = "userId"];
+    // int32 user_id = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (this_._internal_user_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_user_id());
       }
     }
-    // bool is_logged_in = 3 [json_name = "isLoggedIn"];
+    // bool is_logged_in = 3;
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (this_._internal_is_logged_in() != 0) {
         total_size += 2;
@@ -14362,6 +14610,19 @@ void DebateEvent::set_allocated_import_debate(::debate_event::ImportDebate* PROT
   }
   // @@protoc_insertion_point(field_set_allocated:debate_event.DebateEvent.import_debate)
 }
+void DebateEvent::set_allocated_disagree_claim(::debate_event::DisagreeClaim* PROTOBUF_NULLABLE disagree_claim) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  clear_payload();
+  if (disagree_claim) {
+    ::google::protobuf::Arena* submessage_arena = disagree_claim->GetArena();
+    if (message_arena != submessage_arena) {
+      disagree_claim = ::google::protobuf::internal::GetOwnedMessage(message_arena, disagree_claim, submessage_arena);
+    }
+    set_has_disagree_claim();
+    _impl_.payload_.disagree_claim_ = disagree_claim;
+  }
+  // @@protoc_insertion_point(field_set_allocated:debate_event.DebateEvent.disagree_claim)
+}
 DebateEvent::DebateEvent(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
     : ::google::protobuf::Message(arena, DebateEvent_class_data_.base()) {
@@ -14517,6 +14778,9 @@ DebateEvent::DebateEvent(
         break;
       case kImportDebate:
         _impl_.payload_.import_debate_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.payload_.import_debate_);
+        break;
+      case kDisagreeClaim:
+        _impl_.payload_.disagree_claim_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.payload_.disagree_claim_);
         break;
   }
 
@@ -14865,6 +15129,14 @@ void DebateEvent::clear_payload() {
       }
       break;
     }
+    case kDisagreeClaim: {
+      if (GetArena() == nullptr) {
+        delete _impl_.payload_.disagree_claim_;
+      } else if (::google::protobuf::internal::DebugHardenClearOneofMessageOnArena()) {
+        ::google::protobuf::internal::MaybePoisonAfterClear(_impl_.payload_.disagree_claim_);
+      }
+      break;
+    }
     case PAYLOAD_NOT_SET: {
       break;
     }
@@ -14916,17 +15188,17 @@ DebateEvent::GetClassData() const {
   return DebateEvent_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 41, 40, 0, 9>
+const ::_pbi::TcParseTable<2, 42, 41, 0, 11>
 DebateEvent::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_._has_bits_),
     0, // no _extensions_
-    65, 24,  // max_field_number, fast_idx_mask
+    66, 24,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
     381117938,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    41,  // num_field_entries
-    40,  // num_aux_entries
+    42,  // num_field_entries
+    41,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     DebateEvent_class_data_.base(),
     nullptr,  // post_loop_handler
@@ -14935,107 +15207,110 @@ DebateEvent::_table_ = {
     ::_pbi::TcParser::GetTable<::debate_event::DebateEvent>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // .debate_event.EventType type = 4 [json_name = "type"];
+    // .debate_event.EventType type = 4;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebateEvent, _impl_.type_), 2>(),
      {32, 2, 0,
       PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.type_)}},
-    // .debate_event.UserAuthInfo user = 1 [json_name = "user"];
+    // .debate_event.UserAuthInfo user = 1;
     {::_pbi::TcParser::FastMtS1,
      {10, 0, 0,
       PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.user_)}},
     {::_pbi::TcParser::MiniParse, {}},
-    // .google.protobuf.Timestamp occurred_at = 3 [json_name = "occurredAt"];
+    // .google.protobuf.Timestamp occurred_at = 3;
     {::_pbi::TcParser::FastMtS1,
      {26, 1, 1,
       PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.occurred_at_)}},
   }}, {{
-    34, 0, 2,
+    34, 0, 3,
     3592, 14,
     4, 26,
+    65534, 41,
     65535, 65535
   }}, {{
-    // .debate_event.UserAuthInfo user = 1 [json_name = "user"];
+    // .debate_event.UserAuthInfo user = 1;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.user_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .google.protobuf.Timestamp occurred_at = 3 [json_name = "occurredAt"];
+    // .google.protobuf.Timestamp occurred_at = 3;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.occurred_at_), _Internal::kHasBitsOffset + 1, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.EventType type = 4 [json_name = "type"];
+    // .debate_event.EventType type = 4;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.type_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
-    // .debate_event.CreateDebate create_debate = 10 [json_name = "createDebate"];
+    // .debate_event.CreateDebate create_debate = 10;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.create_debate_), _Internal::kOneofCaseOffset + 0, 2, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.DeleteDebate delete_debate = 12 [json_name = "deleteDebate"];
+    // .debate_event.DeleteDebate delete_debate = 12;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.delete_debate_), _Internal::kOneofCaseOffset + 0, 3, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.EnterDebate enter_debate = 13 [json_name = "enterDebate"];
+    // .debate_event.EnterDebate enter_debate = 13;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.enter_debate_), _Internal::kOneofCaseOffset + 0, 4, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.AddChildClaim add_child_claim = 16 [json_name = "addChildClaim"];
+    // .debate_event.AddChildClaim add_child_claim = 16;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.add_child_claim_), _Internal::kOneofCaseOffset + 0, 5, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.GoToClaim go_to_claim = 20 [json_name = "goToClaim"];
+    // .debate_event.GoToClaim go_to_claim = 20;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.go_to_claim_), _Internal::kOneofCaseOffset + 0, 6, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.DeleteChildClaim delete_child_claim = 23 [json_name = "deleteChildClaim"];
+    // .debate_event.DeleteChildClaim delete_child_claim = 23;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.delete_child_claim_), _Internal::kOneofCaseOffset + 0, 7, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.SubmitEditClaimDescription submit_edit_claim_description = 25 [json_name = "submitEditClaimDescription"];
+    // .debate_event.SubmitEditClaimDescription submit_edit_claim_description = 25;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.submit_edit_claim_description_), _Internal::kOneofCaseOffset + 0, 8, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.SubmitEditClaim submit_edit_claim = 28 [json_name = "submitEditClaim"];
+    // .debate_event.SubmitEditClaim submit_edit_claim = 28;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.submit_edit_claim_), _Internal::kOneofCaseOffset + 0, 9, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.ConnectFromClaim connect_from_claim = 30 [json_name = "connectFromClaim"];
+    // .debate_event.ConnectFromClaim connect_from_claim = 30;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.connect_from_claim_), _Internal::kOneofCaseOffset + 0, 10, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.ConnectToClaim connect_to_claim = 31 [json_name = "connectToClaim"];
+    // .debate_event.ConnectToClaim connect_to_claim = 31;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.connect_to_claim_), _Internal::kOneofCaseOffset + 0, 11, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.SubmitConnectClaims submit_connect_claims = 32 [json_name = "submitConnectClaims"];
+    // .debate_event.SubmitConnectClaims submit_connect_claims = 32;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.submit_connect_claims_), _Internal::kOneofCaseOffset + 0, 12, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.DeleteLink delete_link = 34 [json_name = "deleteLink"];
+    // .debate_event.DeleteLink delete_link = 34;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.delete_link_), _Internal::kOneofCaseOffset + 0, 13, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.JoinDebate join_debate = 35 [json_name = "joinDebate"];
+    // .debate_event.JoinDebate join_debate = 35;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.join_debate_), _Internal::kOneofCaseOffset + 0, 14, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.Login login = 36 [json_name = "login"];
+    // .debate_event.Login login = 36;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.login_), _Internal::kOneofCaseOffset + 0, 15, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.AddClaimToBeChallenged add_claim_to_be_challenged = 38 [json_name = "addClaimToBeChallenged"];
+    // .debate_event.AddClaimToBeChallenged add_claim_to_be_challenged = 38;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.add_claim_to_be_challenged_), _Internal::kOneofCaseOffset + 0, 16, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.AddLinkToBeChallenged add_link_to_be_challenged = 39 [json_name = "addLinkToBeChallenged"];
+    // .debate_event.AddLinkToBeChallenged add_link_to_be_challenged = 39;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.add_link_to_be_challenged_), _Internal::kOneofCaseOffset + 0, 17, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.SubmitChallengeClaim submit_challenge_claim = 40 [json_name = "submitChallengeClaim"];
+    // .debate_event.SubmitChallengeClaim submit_challenge_claim = 40;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.submit_challenge_claim_), _Internal::kOneofCaseOffset + 0, 18, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.GoToChallenge go_to_challenge = 41 [json_name = "goToChallenge"];
+    // .debate_event.GoToChallenge go_to_challenge = 41;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.go_to_challenge_), _Internal::kOneofCaseOffset + 0, 19, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.ConcedeChallenge concede_challenge = 42 [json_name = "concedeChallenge"];
+    // .debate_event.ConcedeChallenge concede_challenge = 42;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.concede_challenge_), _Internal::kOneofCaseOffset + 0, 20, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.RemoveClaimToBeChallenged remove_claim_to_be_challenged = 46 [json_name = "removeClaimToBeChallenged"];
+    // .debate_event.RemoveClaimToBeChallenged remove_claim_to_be_challenged = 46;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.remove_claim_to_be_challenged_), _Internal::kOneofCaseOffset + 0, 21, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.RemoveLinkToBeChallenged remove_link_to_be_challenged = 47 [json_name = "removeLinkToBeChallenged"];
+    // .debate_event.RemoveLinkToBeChallenged remove_link_to_be_challenged = 47;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.remove_link_to_be_challenged_), _Internal::kOneofCaseOffset + 0, 22, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.DeleteChallenge delete_challenge = 48 [json_name = "deleteChallenge"];
+    // .debate_event.DeleteChallenge delete_challenge = 48;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.delete_challenge_), _Internal::kOneofCaseOffset + 0, 23, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.LeaveDebate leave_debate = 49 [json_name = "leaveDebate"];
+    // .debate_event.LeaveDebate leave_debate = 49;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.leave_debate_), _Internal::kOneofCaseOffset + 0, 24, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.MoveUserToTimestamp move_user_to_timestamp = 50 [json_name = "moveUserToTimestamp"];
+    // .debate_event.MoveUserToTimestamp move_user_to_timestamp = 50;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.move_user_to_timestamp_), _Internal::kOneofCaseOffset + 0, 25, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.SelectClaim select_claim = 51 [json_name = "selectClaim"];
+    // .debate_event.SelectClaim select_claim = 51;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.select_claim_), _Internal::kOneofCaseOffset + 0, 26, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.GenerateDebate generate_debate = 53 [json_name = "generateDebate"];
+    // .debate_event.GenerateDebate generate_debate = 53;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.generate_debate_), _Internal::kOneofCaseOffset + 0, 27, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.StartTutorial start_tutorial = 54 [json_name = "startTutorial"];
+    // .debate_event.StartTutorial start_tutorial = 54;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.start_tutorial_), _Internal::kOneofCaseOffset + 0, 28, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.SelectLink select_link = 55 [json_name = "selectLink"];
+    // .debate_event.SelectLink select_link = 55;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.select_link_), _Internal::kOneofCaseOffset + 0, 29, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.EndorseClaim endorse_claim = 56 [json_name = "endorseClaim"];
+    // .debate_event.EndorseClaim endorse_claim = 56;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.endorse_claim_), _Internal::kOneofCaseOffset + 0, 30, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.UnendorseClaim unendorse_claim = 57 [json_name = "unendorseClaim"];
+    // .debate_event.UnendorseClaim unendorse_claim = 57;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.unendorse_claim_), _Internal::kOneofCaseOffset + 0, 31, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.AskChat ask_chat = 58 [json_name = "askChat"];
+    // .debate_event.AskChat ask_chat = 58;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.ask_chat_), _Internal::kOneofCaseOffset + 0, 32, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.HomeTab home_tab = 59 [json_name = "homeTab"];
+    // .debate_event.HomeTab home_tab = 59;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.home_tab_), _Internal::kOneofCaseOffset + 0, 33, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.ExploreSearch explore_search = 60 [json_name = "exploreSearch"];
+    // .debate_event.ExploreSearch explore_search = 60;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.explore_search_), _Internal::kOneofCaseOffset + 0, 34, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.ExploreOption explore_option = 61 [json_name = "exploreOption"];
+    // .debate_event.ExploreOption explore_option = 61;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.explore_option_), _Internal::kOneofCaseOffset + 0, 35, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.OpenDebateClaim open_debate_claim = 62 [json_name = "openDebateClaim"];
+    // .debate_event.OpenDebateClaim open_debate_claim = 62;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.open_debate_claim_), _Internal::kOneofCaseOffset + 0, 36, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.OpenProfile open_profile = 63 [json_name = "openProfile"];
+    // .debate_event.OpenProfile open_profile = 63;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.open_profile_), _Internal::kOneofCaseOffset + 0, 37, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.RenameAccount rename_account = 64 [json_name = "renameAccount"];
+    // .debate_event.RenameAccount rename_account = 64;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.rename_account_), _Internal::kOneofCaseOffset + 0, 38, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate_event.ImportDebate import_debate = 65 [json_name = "importDebate"];
+    // .debate_event.ImportDebate import_debate = 65;
     {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.import_debate_), _Internal::kOneofCaseOffset + 0, 39, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .debate_event.DisagreeClaim disagree_claim = 66;
+    {PROTOBUF_FIELD_OFFSET(DebateEvent, _impl_.payload_.disagree_claim_), _Internal::kOneofCaseOffset + 0, 40, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::debate_event::UserAuthInfo>()},
@@ -15078,6 +15353,7 @@ DebateEvent::_table_ = {
       {::_pbi::TcParser::GetTable<::debate_event::OpenProfile>()},
       {::_pbi::TcParser::GetTable<::debate_event::RenameAccount>()},
       {::_pbi::TcParser::GetTable<::debate_event::ImportDebate>()},
+      {::_pbi::TcParser::GetTable<::debate_event::DisagreeClaim>()},
   }},
   {{
   }},
@@ -15125,21 +15401,21 @@ PROTOBUF_NOINLINE void DebateEvent::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // .debate_event.UserAuthInfo user = 1 [json_name = "user"];
+  // .debate_event.UserAuthInfo user = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         1, *this_._impl_.user_, this_._impl_.user_->GetCachedSize(), target,
         stream);
   }
 
-  // .google.protobuf.Timestamp occurred_at = 3 [json_name = "occurredAt"];
+  // .google.protobuf.Timestamp occurred_at = 3;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         3, *this_._impl_.occurred_at_, this_._impl_.occurred_at_->GetCachedSize(), target,
         stream);
   }
 
-  // .debate_event.EventType type = 4 [json_name = "type"];
+  // .debate_event.EventType type = 4;
   if (CheckHasBit(cached_has_bits, 0x00000004U)) {
     if (this_._internal_type() != 0) {
       target = stream->EnsureSpace(target);
@@ -15377,6 +15653,12 @@ PROTOBUF_NOINLINE void DebateEvent::Clear() {
           stream);
       break;
     }
+    case kDisagreeClaim: {
+      target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+          66, *this_._impl_.payload_.disagree_claim_, this_._impl_.payload_.disagree_claim_->GetCachedSize(), target,
+          stream);
+      break;
+    }
     default:
       break;
   }
@@ -15406,17 +15688,17 @@ PROTOBUF_NOINLINE void DebateEvent::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
-    // .debate_event.UserAuthInfo user = 1 [json_name = "user"];
+    // .debate_event.UserAuthInfo user = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.user_);
     }
-    // .google.protobuf.Timestamp occurred_at = 3 [json_name = "occurredAt"];
+    // .google.protobuf.Timestamp occurred_at = 3;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.occurred_at_);
     }
-    // .debate_event.EventType type = 4 [json_name = "type"];
+    // .debate_event.EventType type = 4;
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (this_._internal_type() != 0) {
         total_size += 1 +
@@ -15425,232 +15707,238 @@ PROTOBUF_NOINLINE void DebateEvent::Clear() {
     }
   }
   switch (this_.payload_case()) {
-    // .debate_event.CreateDebate create_debate = 10 [json_name = "createDebate"];
+    // .debate_event.CreateDebate create_debate = 10;
     case kCreateDebate: {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.create_debate_);
       break;
     }
-    // .debate_event.DeleteDebate delete_debate = 12 [json_name = "deleteDebate"];
+    // .debate_event.DeleteDebate delete_debate = 12;
     case kDeleteDebate: {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.delete_debate_);
       break;
     }
-    // .debate_event.EnterDebate enter_debate = 13 [json_name = "enterDebate"];
+    // .debate_event.EnterDebate enter_debate = 13;
     case kEnterDebate: {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.enter_debate_);
       break;
     }
-    // .debate_event.AddChildClaim add_child_claim = 16 [json_name = "addChildClaim"];
+    // .debate_event.AddChildClaim add_child_claim = 16;
     case kAddChildClaim: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.add_child_claim_);
       break;
     }
-    // .debate_event.GoToClaim go_to_claim = 20 [json_name = "goToClaim"];
+    // .debate_event.GoToClaim go_to_claim = 20;
     case kGoToClaim: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.go_to_claim_);
       break;
     }
-    // .debate_event.DeleteChildClaim delete_child_claim = 23 [json_name = "deleteChildClaim"];
+    // .debate_event.DeleteChildClaim delete_child_claim = 23;
     case kDeleteChildClaim: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.delete_child_claim_);
       break;
     }
-    // .debate_event.SubmitEditClaimDescription submit_edit_claim_description = 25 [json_name = "submitEditClaimDescription"];
+    // .debate_event.SubmitEditClaimDescription submit_edit_claim_description = 25;
     case kSubmitEditClaimDescription: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.submit_edit_claim_description_);
       break;
     }
-    // .debate_event.SubmitEditClaim submit_edit_claim = 28 [json_name = "submitEditClaim"];
+    // .debate_event.SubmitEditClaim submit_edit_claim = 28;
     case kSubmitEditClaim: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.submit_edit_claim_);
       break;
     }
-    // .debate_event.ConnectFromClaim connect_from_claim = 30 [json_name = "connectFromClaim"];
+    // .debate_event.ConnectFromClaim connect_from_claim = 30;
     case kConnectFromClaim: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.connect_from_claim_);
       break;
     }
-    // .debate_event.ConnectToClaim connect_to_claim = 31 [json_name = "connectToClaim"];
+    // .debate_event.ConnectToClaim connect_to_claim = 31;
     case kConnectToClaim: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.connect_to_claim_);
       break;
     }
-    // .debate_event.SubmitConnectClaims submit_connect_claims = 32 [json_name = "submitConnectClaims"];
+    // .debate_event.SubmitConnectClaims submit_connect_claims = 32;
     case kSubmitConnectClaims: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.submit_connect_claims_);
       break;
     }
-    // .debate_event.DeleteLink delete_link = 34 [json_name = "deleteLink"];
+    // .debate_event.DeleteLink delete_link = 34;
     case kDeleteLink: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.delete_link_);
       break;
     }
-    // .debate_event.JoinDebate join_debate = 35 [json_name = "joinDebate"];
+    // .debate_event.JoinDebate join_debate = 35;
     case kJoinDebate: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.join_debate_);
       break;
     }
-    // .debate_event.Login login = 36 [json_name = "login"];
+    // .debate_event.Login login = 36;
     case kLogin: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.login_);
       break;
     }
-    // .debate_event.AddClaimToBeChallenged add_claim_to_be_challenged = 38 [json_name = "addClaimToBeChallenged"];
+    // .debate_event.AddClaimToBeChallenged add_claim_to_be_challenged = 38;
     case kAddClaimToBeChallenged: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.add_claim_to_be_challenged_);
       break;
     }
-    // .debate_event.AddLinkToBeChallenged add_link_to_be_challenged = 39 [json_name = "addLinkToBeChallenged"];
+    // .debate_event.AddLinkToBeChallenged add_link_to_be_challenged = 39;
     case kAddLinkToBeChallenged: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.add_link_to_be_challenged_);
       break;
     }
-    // .debate_event.SubmitChallengeClaim submit_challenge_claim = 40 [json_name = "submitChallengeClaim"];
+    // .debate_event.SubmitChallengeClaim submit_challenge_claim = 40;
     case kSubmitChallengeClaim: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.submit_challenge_claim_);
       break;
     }
-    // .debate_event.GoToChallenge go_to_challenge = 41 [json_name = "goToChallenge"];
+    // .debate_event.GoToChallenge go_to_challenge = 41;
     case kGoToChallenge: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.go_to_challenge_);
       break;
     }
-    // .debate_event.ConcedeChallenge concede_challenge = 42 [json_name = "concedeChallenge"];
+    // .debate_event.ConcedeChallenge concede_challenge = 42;
     case kConcedeChallenge: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.concede_challenge_);
       break;
     }
-    // .debate_event.RemoveClaimToBeChallenged remove_claim_to_be_challenged = 46 [json_name = "removeClaimToBeChallenged"];
+    // .debate_event.RemoveClaimToBeChallenged remove_claim_to_be_challenged = 46;
     case kRemoveClaimToBeChallenged: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.remove_claim_to_be_challenged_);
       break;
     }
-    // .debate_event.RemoveLinkToBeChallenged remove_link_to_be_challenged = 47 [json_name = "removeLinkToBeChallenged"];
+    // .debate_event.RemoveLinkToBeChallenged remove_link_to_be_challenged = 47;
     case kRemoveLinkToBeChallenged: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.remove_link_to_be_challenged_);
       break;
     }
-    // .debate_event.DeleteChallenge delete_challenge = 48 [json_name = "deleteChallenge"];
+    // .debate_event.DeleteChallenge delete_challenge = 48;
     case kDeleteChallenge: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.delete_challenge_);
       break;
     }
-    // .debate_event.LeaveDebate leave_debate = 49 [json_name = "leaveDebate"];
+    // .debate_event.LeaveDebate leave_debate = 49;
     case kLeaveDebate: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.leave_debate_);
       break;
     }
-    // .debate_event.MoveUserToTimestamp move_user_to_timestamp = 50 [json_name = "moveUserToTimestamp"];
+    // .debate_event.MoveUserToTimestamp move_user_to_timestamp = 50;
     case kMoveUserToTimestamp: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.move_user_to_timestamp_);
       break;
     }
-    // .debate_event.SelectClaim select_claim = 51 [json_name = "selectClaim"];
+    // .debate_event.SelectClaim select_claim = 51;
     case kSelectClaim: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.select_claim_);
       break;
     }
-    // .debate_event.AskChat ask_chat = 58 [json_name = "askChat"];
+    // .debate_event.AskChat ask_chat = 58;
     case kAskChat: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.ask_chat_);
       break;
     }
-    // .debate_event.GenerateDebate generate_debate = 53 [json_name = "generateDebate"];
+    // .debate_event.GenerateDebate generate_debate = 53;
     case kGenerateDebate: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.generate_debate_);
       break;
     }
-    // .debate_event.StartTutorial start_tutorial = 54 [json_name = "startTutorial"];
+    // .debate_event.StartTutorial start_tutorial = 54;
     case kStartTutorial: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.start_tutorial_);
       break;
     }
-    // .debate_event.SelectLink select_link = 55 [json_name = "selectLink"];
+    // .debate_event.SelectLink select_link = 55;
     case kSelectLink: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.select_link_);
       break;
     }
-    // .debate_event.EndorseClaim endorse_claim = 56 [json_name = "endorseClaim"];
+    // .debate_event.EndorseClaim endorse_claim = 56;
     case kEndorseClaim: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.endorse_claim_);
       break;
     }
-    // .debate_event.UnendorseClaim unendorse_claim = 57 [json_name = "unendorseClaim"];
+    // .debate_event.UnendorseClaim unendorse_claim = 57;
     case kUnendorseClaim: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.unendorse_claim_);
       break;
     }
-    // .debate_event.HomeTab home_tab = 59 [json_name = "homeTab"];
+    // .debate_event.HomeTab home_tab = 59;
     case kHomeTab: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.home_tab_);
       break;
     }
-    // .debate_event.ExploreSearch explore_search = 60 [json_name = "exploreSearch"];
+    // .debate_event.ExploreSearch explore_search = 60;
     case kExploreSearch: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.explore_search_);
       break;
     }
-    // .debate_event.ExploreOption explore_option = 61 [json_name = "exploreOption"];
+    // .debate_event.ExploreOption explore_option = 61;
     case kExploreOption: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.explore_option_);
       break;
     }
-    // .debate_event.OpenDebateClaim open_debate_claim = 62 [json_name = "openDebateClaim"];
+    // .debate_event.OpenDebateClaim open_debate_claim = 62;
     case kOpenDebateClaim: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.open_debate_claim_);
       break;
     }
-    // .debate_event.OpenProfile open_profile = 63 [json_name = "openProfile"];
+    // .debate_event.OpenProfile open_profile = 63;
     case kOpenProfile: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.open_profile_);
       break;
     }
-    // .debate_event.RenameAccount rename_account = 64 [json_name = "renameAccount"];
+    // .debate_event.RenameAccount rename_account = 64;
     case kRenameAccount: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.rename_account_);
       break;
     }
-    // .debate_event.ImportDebate import_debate = 65 [json_name = "importDebate"];
+    // .debate_event.ImportDebate import_debate = 65;
     case kImportDebate: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.import_debate_);
+      break;
+    }
+    // .debate_event.DisagreeClaim disagree_claim = 66;
+    case kDisagreeClaim: {
+      total_size += 2 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.payload_.disagree_claim_);
       break;
     }
     case PAYLOAD_NOT_SET: {
@@ -16013,6 +16301,14 @@ void DebateEvent::MergeImpl(::google::protobuf::MessageLite& to_msg,
           _this->_impl_.payload_.import_debate_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.payload_.import_debate_);
         } else {
           _this->_impl_.payload_.import_debate_->MergeFrom(*from._impl_.payload_.import_debate_);
+        }
+        break;
+      }
+      case kDisagreeClaim: {
+        if (oneof_needs_init) {
+          _this->_impl_.payload_.disagree_claim_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.payload_.disagree_claim_);
+        } else {
+          _this->_impl_.payload_.disagree_claim_->MergeFrom(*from._impl_.payload_.disagree_claim_);
         }
         break;
       }

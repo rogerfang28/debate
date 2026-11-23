@@ -104,6 +104,13 @@ message UnendorseClaim {
   int32 claim_id = 1;
 }
 
+// "I disagree": the user holds the claim false without writing a challenge.
+// UnendorseClaim takes it back too. claim_id 0 means the claim the user is
+// standing on.
+message DisagreeClaim {
+  int32 claim_id = 1;
+}
+
 message SelectClaim {
     int32 claim_id      = 1;
 }
@@ -385,6 +392,8 @@ enum EventType {
     // The Concede button: opens the form for what the conceder says in
     // giving way (optional). Its submit is CONCEDE_CHALLENGE.
     OPEN_CONCEDE_CHALLENGE = 94;
+    // "I disagree" without a challenge; see DisagreeClaim.
+    DISAGREE_CLAIM = 95;
     // Summaries and the AI challenger, replaced by the chat.
     reserved 54, 55, 56, 57, 59;
 
@@ -487,5 +496,6 @@ message DebateEvent {
     OpenProfile open_profile = 63;
     RenameAccount rename_account = 64;
     ImportDebate import_debate = 65;
+    DisagreeClaim disagree_claim = 66;
   }
 }

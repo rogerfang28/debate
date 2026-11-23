@@ -100,6 +100,7 @@ bool isViewerBlockedEvent(debate_event::EventType type) {
         case debate_event::OPEN_CONCEDE_CHALLENGE:
         case debate_event::ENDORSE_CLAIM:
         case debate_event::UNENDORSE_CLAIM:
+        case debate_event::DISAGREE_CLAIM:
         case debate_event::CANCEL_CHALLENGE_CLAIM:
         case debate_event::OPEN_ADD_CHALLENGE:
         case debate_event::CLOSE_ADD_CHALLENGE:
@@ -172,6 +173,7 @@ bool isContributionEvent(debate_event::EventType type) {
         case debate_event::CONCEDE_CHALLENGE:
         case debate_event::ENDORSE_CLAIM:
         case debate_event::UNENDORSE_CLAIM:
+        case debate_event::DISAGREE_CLAIM:
         case debate_event::DELETE_CHALLENGE:
         case debate_event::SUBMIT_MODIFICATION_OF_CLAIM:
             return true;
@@ -901,6 +903,10 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
         case debate_event::UNENDORSE_CLAIM:
             Log::info("[DebateModerator] Event Type: UNENDORSE_CLAIM");
             EndorseHandler::Unendorse(user_id, event.unendorse_claim().claim_id(), debateWrapper);
+            break;
+        case debate_event::DISAGREE_CLAIM:
+            Log::info("[DebateModerator] Event Type: DISAGREE_CLAIM");
+            EndorseHandler::Disagree(user_id, event.disagree_claim().claim_id(), debateWrapper);
             break;
         case debate_event::OPEN_CONCEDE_CHALLENGE:
             Log::info("[DebateModerator] Event Type: OPEN_CONCEDE_CHALLENGE");
