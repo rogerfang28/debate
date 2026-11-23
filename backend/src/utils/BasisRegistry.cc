@@ -4,6 +4,7 @@
 #include "pathUtils.h"
 #include "google/protobuf/text_format.h"
 
+#include <chrono>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -28,6 +29,11 @@ struct Cache {
     bool loaded = false;
     bool reportedMissing = false;
     basis::BasisRegistry registry;
+    // When the file was last looked at, and how long to trust that look. A
+    // look is a handful of filesystem calls, about a millisecond on Windows,
+    // and drawing one page asks the registry hundreds of times.
+    std::chrono::steady_clock::time_point checkedAt{};
+    std::chrono::milliseconds recheck{1000};
 };
 
 Cache& cache() {
@@ -50,6 +56,11 @@ bool readFile(const std::string& path, std::string& out) {
 // last parse. Size is compared as well as mtime because a write that lands
 // within the filesystem's timestamp granularity would otherwise be missed.
 void refreshLocked(Cache& c) {
+    const auto now = std::chrono::steady_clock::now();
+    if (c.loaded && now - c.checkedAt < c.recheck) {
+        return;  // looked recently enough
+    }
+    c.checkedAt = now;
     const std::string path = bases::FilePath();
 
     std::error_code ec;
@@ -260,6 +271,12 @@ std::string GuideInline() {
         }
     }
     return out.str();
+}
+
+void SetRecheckInterval(std::chrono::milliseconds interval) {
+    Cache& c = cache();
+    std::lock_guard<std::mutex> lock(c.mutex);
+    c.recheck = interval;
 }
 
 void ResetCache() {

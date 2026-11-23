@@ -69,9 +69,12 @@ protected:
         std::filesystem::remove_all(dir_);
         std::filesystem::create_directories(dir_);
         file_ = dir_ / "bases.pbtxt";
+        // These tests rewrite the file and look straight away.
+        bases::SetRecheckInterval(std::chrono::milliseconds(0));
         use(file_);
     }
     void TearDown() override {
+        bases::SetRecheckInterval(std::chrono::milliseconds(1000));
         setEnv("DEBATE_BASES_FILE", "");
         bases::ResetCache();
         std::filesystem::remove_all(dir_);
