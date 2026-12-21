@@ -7,6 +7,7 @@
 #include "debate_event.pb.h"
 #include "google/protobuf/text_format.h"
 
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <map>
@@ -192,6 +193,74 @@ private:
         std::cout << "[STEP " << step_index << "] " << action.username()
                    << " -> " << action.event_type() << std::endl;
 
+        // Runner-level: which camp a claim's voice argues for, as the case
+        // states it (debate.Claim.voice_camp). Written straight onto the claim;
+        // it is a fact about the entry, not a move anyone makes.
+        if (action.event_type() == "SET_VOICE_CAMP") {
+            DebateWrapper& dw = moderator_.getDebateWrapper();
+            debate::Claim claim = dw.getClaimById(RealClaimId(action.claim_id()));
+            if (claim.id() == 0) {
+                std::cerr << "  ERROR: SET_VOICE_CAMP names no claim (" << action.claim_id() << ")" << std::endl;
+                return false;
+            }
+            claim.set_voice_camp(action.voice_camp());
+            dw.updateClaimInDB(claim);
+            return true;
+        }
+        // Likewise what kind of source a claim's first source is
+        // (debate.Source.kind), as the case states it.
+        if (action.event_type() == "SET_SOURCE_KIND") {
+            DebateWrapper& dw = moderator_.getDebateWrapper();
+            debate::Claim claim = dw.getClaimById(RealClaimId(action.claim_id()));
+            if (claim.id() == 0 || claim.sources_size() == 0) {
+                std::cerr << "  ERROR: SET_SOURCE_KIND names no claim with a source (" << action.claim_id() << ")" << std::endl;
+                return false;
+            }
+            claim.mutable_sources(0)->set_kind(action.source_kind());
+            dw.updateClaimInDB(claim);
+            return true;
+        }
+        // A further source for a claim, after the one it was entered with.
+        if (action.event_type() == "ADD_SOURCE") {
+            DebateWrapper& dw = moderator_.getDebateWrapper();
+            debate::Claim claim = dw.getClaimById(RealClaimId(action.claim_id()));
+            if (claim.id() == 0 || action.source_url().empty()) {
+                std::cerr << "  ERROR: ADD_SOURCE needs a claim and an address (" << action.claim_id() << ")" << std::endl;
+                return false;
+            }
+            debate::Source* source = claim.add_sources();
+            source->set_url(action.source_url());
+            source->set_excerpt(action.source_excerpt());
+            source->set_kind(action.source_kind());
+            dw.updateClaimInDB(claim);
+            return true;
+        }
+        // And a plain-language conclusion for the part a claim heads
+        // (debate.Claim.conclusion), written by whoever entered the case.
+        if (action.event_type() == "SET_CONCLUSION") {
+            DebateWrapper& dw = moderator_.getDebateWrapper();
+            debate::Claim claim = dw.getClaimById(RealClaimId(action.claim_id()));
+            if (claim.id() == 0) {
+                std::cerr << "  ERROR: SET_CONCLUSION names no claim (" << action.claim_id() << ")" << std::endl;
+                return false;
+            }
+            claim.set_conclusion(action.conclusion());
+            dw.updateClaimInDB(claim);
+            return true;
+        }
+        if (action.event_type() == "SET_LIST_LINE") {
+            DebateWrapper& dw = moderator_.getDebateWrapper();
+            debate::Claim claim = dw.getClaimById(RealClaimId(action.claim_id()));
+            if (claim.id() == 0) {
+                std::cerr << "  ERROR: SET_LIST_LINE names no claim (" << action.claim_id() << ")" << std::endl;
+                return false;
+            }
+            claim.set_list_label(action.list_label());
+            claim.set_printed_size(action.printed_size());
+            dw.updateClaimInDB(claim);
+            return true;
+        }
+
         if (action.event_type() == "CREATE_USER") {
             int id = GetUserId(action.username());
             std::cout << "  created/found user '" << action.username() << "' (id=" << id << ")" << std::endl;
@@ -246,8 +315,13 @@ private:
         // translated in ForgeEvent. Debates are numbered by creation order in
         // both worlds, which is what makes the mapping sound.
         if (type == debate_event::CREATE_DEBATE) {
-            const std::vector<int> ids =
+            std::vector<int> ids =
                 moderator_.getDebateWrapper().getUserDebateIds(user_id);
+            // Written back under an old id (import_debate_tool --into N): the
+            // highest id is not the new one, so name it.
+            if (const char* into = std::getenv("DEBATE_IMPORT_INTO_ID"); into != nullptr && std::atoi(into) > 0) {
+                ids.push_back(std::atoi(into));
+            }
             if (!ids.empty()) {
                 const int real_id = ids.back();
                 scenario_to_real_debate_[static_cast<int>(scenario_to_real_debate_.size()) + 1] =
@@ -309,6 +383,9 @@ private:
                 if (!action.source_image_url().empty()) {
                     event.mutable_create_debate()->set_source_image_url(action.source_image_url());
                 }
+                if (!action.debate_name().empty()) {
+                    event.mutable_create_debate()->set_debate_name(action.debate_name());
+                }
                 break;
             case debate_event::ENTER_DEBATE:
                 event.mutable_enter_debate()->set_debate_id(RealDebateId(action.debate_id()));
@@ -318,6 +395,11 @@ private:
                 break;
             case debate_event::GO_TO_CLAIM:
                 event.mutable_go_to_claim()->set_claim_id(RealClaimId(action.claim_id()));
+                break;
+            // A description for the claim the user stands on, e.g. the topic's
+            // note on where it sits among related debates.
+            case debate_event::SUBMIT_EDIT_CLAIM_DESCRIPTION:
+                event.mutable_submit_edit_claim_description()->set_new_description(action.claim_description());
                 break;
             // Selects a claim without leaving the graph view, where GO_TO_CLAIM
             // drops you into the single-claim page. A walkthrough needs to point
@@ -338,6 +420,14 @@ private:
                 for (int id : dw.findLinksUnder(parent)) {
                     const debate::Relationship::Link l = dw.getLinkById(id).link();
                     if (l.connect_from() == parent && l.connect_to() == child) { linkId = id; break; }
+                }
+                // The argument may itself be a challenge: `child` made against `parent`.
+                if (linkId == 0) {
+                    const debate::Relationship made = dw.findOutgoingChallengeLink(child);
+                    if (made.link().connect_to() == parent) linkId = made.link().id();
+                }
+                if (linkId == 0) {
+                    std::cerr << "  ERROR: no argument from claim " << action.link_from_claim_id() << " to claim " << action.link_to_claim_id() << std::endl;
                 }
                 event.mutable_add_link_to_be_challenged()->set_link_id(linkId);
                 break;

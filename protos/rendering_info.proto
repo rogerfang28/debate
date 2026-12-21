@@ -111,6 +111,8 @@ message FullDebateTreeNode {
 
 	// Whose claim it is when not the entrant's (debate.Claim.voice_id); 0 = creator.
 	int32 voice_id = 8;
+	// See debate.Claim.voice_camp.
+	string voice_camp = 9;
 }
 
 enum FullDebateTreeLinkType {
@@ -207,6 +209,9 @@ message HomeDebateTopicRenderInfo {
 	repeated moderator_to_vr.RecentMove recent_moves = 19;
 	bool search_match = 20;
 	repeated string matched_claims = 21;
+	string duel_line = 22;
+	bool duel_your_turn = 23;
+	bool duel_waiting = 24;
 }
 
 message ClaimRenderInfo {

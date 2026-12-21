@@ -41,15 +41,17 @@ const renderChildren = (nested: any[], parentId: string | undefined) => {
 };
 
 // A folding section: a caption and a chevron over the panel's body. Open by
-// default only for "Who owes a reply" -- the one thing a reader needs at a
+// default only for "Who has not replied yet" -- the one thing a reader needs at a
 // glance; the rest wait to be asked for.
 const SectionPanel: React.FC<{ component: any; className?: string; style?: React.CSSProperties; title: string }> = ({
   component, className, style, title,
 }) => {
   const nested = component.children || component.components || [];
   const key = `section:${title}:open`;
+  // The server can ask for a section to start folded (data-section-start).
+  const startOpen = title === "Who has not replied yet" && component.attributes?.["data-section-start"] !== "closed";
   const [open, setOpen] = useState<boolean>(
-    () => readStored(key, title === "Who owes a reply" ? "1" : "0") === "1"
+    () => readStored(key, startOpen ? "1" : "0") === "1"
   );
   const toggle = () =>
     setOpen((was) => {
@@ -83,12 +85,24 @@ const MainRegion: React.FC<{ component: any; className?: string; style?: React.C
     setView(next);
   };
   const hasText = nested.some((c: any) => c.attributes?.["data-view"] === "text");
+  // The simple layout (data-simple): the Graph | Text choice lives in the
+  // map's Options menu, which asks for a view with a "shell:view" event. The
+  // bar keeps the toggle only while the text shows, as the way back.
+  const simple = component.attributes?.["data-simple"] === "true";
+  useEffect(() => {
+    const onView = (e: Event) => {
+      const next = (e as CustomEvent).detail;
+      if (next === "graph" || next === "text") pick(next);
+    };
+    window.addEventListener("shell:view", onView);
+    return () => window.removeEventListener("shell:view", onView);
+  }, []);
   // The drawer's open state is a mark on <html>; the inspector reads it in CSS.
   useEffect(() => () => document.documentElement.removeAttribute("data-inspector-open"), []);
   return (
     <div id={component.id} className={`region main ${className || ""}`} data-region="main" data-show={view} style={style}>
       <div className="region-bar">
-        {hasText && (
+        {hasText && (!simple || view === "text") && (
           <div className="view-toggle" role="tablist">
             <button type="button" role="tab" aria-selected={view === "graph"} className={`pill${view === "graph" ? " on" : ""}`} onClick={() => pick("graph")}>
               Graph
@@ -187,6 +201,40 @@ const ContainerComponent: React.FC<BaseComponentProps> = ({ component, className
   const regionGrid = nested.some((c: any) => GRID_REGIONS.has(c.attributes?.["data-region"]));
   // Laid out by index.css: no default flex column or clipping from here.
   const placed = regionGrid || !!attributes["data-layout"] || !!attributes["data-view"] || region === "header";
+
+  // data-fold="hint": an explainer folded behind a small "?", opened in place.
+  if (fold === "hint") {
+    return (
+      <div id={component.id} className={className} style={{ ...style, overflow: "visible" }}>
+        <button
+          type="button"
+          onClick={() => setOpen((was) => !was)}
+          aria-expanded={open}
+          aria-label={open ? "Hide the explanation" : "What does this mean?"}
+          title={open ? "Hide the explanation" : "What does this mean?"}
+          style={{
+            alignSelf: "flex-start",
+            width: "20px",
+            height: "20px",
+            minWidth: "20px",
+            padding: 0,
+            borderRadius: "9999px",
+            border: "1px solid var(--line-strong)",
+            background: open ? "var(--panel-2)" : "transparent",
+            color: "var(--text-3)",
+            fontSize: "12px",
+            fontWeight: 600,
+            lineHeight: "18px",
+            textAlign: "center",
+            cursor: "pointer",
+          }}
+        >
+          ?
+        </button>
+        {open && renderChildren(nested, component.id)}
+      </div>
+    );
+  }
 
   if (fold === "open" || fold === "closed") {
     return (

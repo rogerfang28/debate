@@ -86,3 +86,14 @@ bases {
   groups: true
   description: "A debate of its own under a shared topic; it says nothing about the topic's truth."
 }
+
+# Not a kind of reason either. The claim below is the claim above said again,
+# in another voice's own words: that voice holds the claim above too. It is how
+# a quoted voice agrees with a claim it did not make, with its own source,
+# without the tool inferring anything. Nothing travels up it.
+bases {
+  name: "AGREES"
+  propagation: NONE
+  restates: true
+  description: "The same claim in another voice's own words; that voice holds the claim above too."
+}

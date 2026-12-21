@@ -108,6 +108,21 @@ TEST_F(DebateEventTest, CreateDebate_ViaHandler) {
     EXPECT_TRUE(debate_->isRoot(1));
 }
 
+// A debate can carry its own name apart from its main claim: the main claim
+// says what is claimed, the name is only what the debate is called.
+TEST_F(DebateEventTest, CreateDebate_WithItsOwnName) {
+    DebateHandler::AddDebate("People have warmed the planet.", user_id_, *debate_, 0, nullptr,
+                             "Six common arguments");
+    const debate::Claim root = debate_->getClaimById(1);
+    ASSERT_EQ(root.id(), 1);
+    EXPECT_EQ(root.sentence(), "People have warmed the planet.") << "the main claim keeps its words";
+    const std::vector<uint8_t> bytes = debate_->getDebateProtobuf(1);
+    debate::Debate d;
+    ASSERT_TRUE(d.ParseFromArray(bytes.data(), static_cast<int>(bytes.size())));
+    EXPECT_EQ(d.topic(), "Six common arguments") << "the debate is called by its name";
+    EXPECT_EQ(d.root_claim_id(), 1);
+}
+
 // -------------------------------------------------------
 // Test 2: Full event flow — create debate → enter → add child
 // -------------------------------------------------------

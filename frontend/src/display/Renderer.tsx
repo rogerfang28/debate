@@ -4,6 +4,7 @@ import { snapshotScroll, restoreScroll, type ScrollSnapshot } from "./viewMemory
 import postClientMessageToCPP from "../backendCommunicator/postClientMessageToCPP.ts";
 import { fromJson } from "@bufbuild/protobuf";
 import { PageSchema } from "../../../src/gen/ts/layout_pb.ts";
+import { claimIdIn, debateIdIn, openPath, pageMatches, pushPathOf } from "./route.ts";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 declare global {
@@ -45,11 +46,22 @@ const Renderer: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const dataRef = useRef<PageData | null>(null);
+  // An address that names a debate that doesn't exist: the page says so in
+  // place of the site, with a way home. Holds the address that failed.
+  const [notFound, setNotFound] = useState<string | null>(null);
+  // While an address is being resolved, the bar is left as the visitor typed it.
+  const holdAddress = useRef<boolean>(true);
 
   // Keep ref in sync with state for the async callback
   useEffect(() => {
     dataRef.current = data;
   }, [data]);
+
+  // Every page the server sends says where it lives; put that in the bar so
+  // the address can be copied as a link. Not while an address is resolving.
+  useEffect(() => {
+    if (data && !holdAddress.current && !notFound) pushPathOf(data);
+  }, [data, notFound]);
 
   // Every new page goes through here: where each scroller stands is noted
   // just before it is applied, and put back right after it renders (before
@@ -108,8 +120,19 @@ const Renderer: React.FC = () => {
       if (!mounted) return;
       try {
         setLoading(true);
-        const info: PageData | null = await postClientMessageToCPP({});
+        // "pageLoad": opened or reloaded, so a sign-in left unfinished on an
+        // earlier page is forgotten rather than shown again here.
+        let info: PageData | null = await postClientMessageToCPP({ data: { pageLoad: "1" } });
         if (!mounted) return;
+        // A shared /debate/<id> address: open that debate, unless the visitor
+        // is already in it (a reload keeps whichever tab they were on).
+        const path = window.location.pathname;
+        if (info && debateIdIn(path) !== null && !pageMatches(info, path)) {
+          const opened = await openPath(path, (info.pageId as string) || "home");
+          if (!mounted) return;
+          if (opened && pageMatches(opened, path)) info = opened;
+          else setNotFound(path);
+        }
         if (info) {
           setData(info);
           setError(null);
@@ -121,7 +144,10 @@ const Renderer: React.FC = () => {
           setError("Connecting to server...");
         }
       } finally {
-        if (mounted) setLoading(false);
+        if (mounted) {
+          setLoading(false);
+          holdAddress.current = false;
+        }
       }
     }
 
@@ -131,6 +157,36 @@ const Renderer: React.FC = () => {
       mounted = false;
     };
   }, []);
+
+  // Back and Forward: the bar has already moved, so fetch what it now names
+  // and show it without adding another history entry.
+  useEffect(() => {
+    const onPop = async () => {
+      const path = window.location.pathname;
+      if (pageMatches(dataRef.current, path)) return;
+      holdAddress.current = true;
+      try {
+        const page = await openPath(path, (dataRef.current?.pageId as string) || "home");
+        if (page && pageMatches(page, path)) {
+          setNotFound(null);
+          showPage(page);
+        } else if (debateIdIn(path) !== null) {
+          setNotFound(path);
+        }
+      } finally {
+        holdAddress.current = false;
+      }
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [showPage]);
+
+  const goHomeFromNotFound = useCallback(async () => {
+    const page = await openPath("/", (dataRef.current?.pageId as string) || "home");
+    setNotFound(null);
+    if (page) showPage(page);
+    window.history.replaceState(null, "", "/" + window.location.search);
+  }, [showPage]);
 
   // ── Poll while a long-running AI job is in flight ─────────────────────
   // The summary runs on a detached thread on the server, so the response that
@@ -155,6 +211,21 @@ const Renderer: React.FC = () => {
     }, 2000);
     return () => clearTimeout(timer);
   }, [data, reloadPage]);
+
+  // ── A 1v1 match, while it is the other player's move ──────────────────
+  // The server marks the page with "duelPending" only then, so a page the
+  // player is typing on is never redrawn. Asked for quietly, and not at all
+  // while the tab is hidden.
+  useEffect(() => {
+    if (!data || !JSON.stringify(data).includes('"duelPending"')) return;
+    const timer = setInterval(async () => {
+      if (document.hidden || document.documentElement.dataset.busy) return;
+      const page: PageData | null = await postClientMessageToCPP({});
+      // Not if a press was answered while this was on its way.
+      if (page && dataRef.current === data && !document.documentElement.dataset.busy) showPage(page);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, [data, showPage]);
 
   // Load from JSON file
   const handleLoadFromFile = useCallback(() => {
@@ -271,8 +342,24 @@ const Renderer: React.FC = () => {
         </div>
       )}
 
+      {/* An address that names no debate anyone can open */}
+      {notFound && (
+        <div className="flex flex-col items-center justify-center h-screen gap-4 text-center px-4">
+          <p className="text-base" style={{ color: 'var(--text-primary)' }}>
+            {claimIdIn(notFound) !== null
+              ? "That claim isn't in this debate, or the debate doesn't exist or isn't public."
+              : "This debate doesn't exist or isn't public."}
+          </p>
+          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{notFound}</p>
+          <button onClick={goHomeFromNotFound} className="text-sm px-4 py-2 rounded-md"
+            style={{ background: 'var(--surface-card)', border: '1px solid var(--border-default)', color: 'var(--text-accent)' }}>
+            Go to the home page
+          </button>
+        </div>
+      )}
+
       {/* Data loaded — render page */}
-      {data && <PageRenderer page={data} />}
+      {data && !notFound && <PageRenderer page={data} />}
 
       {/* Waiting for data — no error, no loading, no data */}
       {!loading && !error && !data && (

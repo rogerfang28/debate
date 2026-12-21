@@ -1,5 +1,6 @@
 #include "DebateBrief.h"
 #include "BasisRegistry.h"
+#include "Branch.h"
 
 #include "ClaimVoice.h"
 
@@ -23,24 +24,9 @@ const debate::Claim* claimOf(const debate::Collection& c, int id) {
     return it == c.claims_by_id().end() ? nullptr : &it->second;
 }
 
-// The claim a relation is ultimately aimed at. A challenge to an argument
-// (to_relation_id) lands on the claim that argument is for.
+// The claim a relation is ultimately aimed at: the one rule, in Branch.h.
 int targetClaimOf(const debate::Collection& c, const debate::Relationship& rel, bool* viaRelation) {
-    if (viaRelation) *viaRelation = false;
-    const debate::Relationship* cur = &rel;
-    for (int guard = 0; guard < 8; ++guard) {
-        if (cur->to_case() == debate::Relationship::kToClaimId) {
-            return cur->to_claim_id();
-        }
-        if (cur->to_case() != debate::Relationship::kToRelationId) {
-            return 0;
-        }
-        if (viaRelation) *viaRelation = true;
-        auto it = c.links_by_id().find(cur->to_relation_id());
-        if (it == c.links_by_id().end()) return 0;
-        cur = &it->second;
-    }
-    return 0;
+    return branch::TargetClaimOf(c, rel, viaRelation);
 }
 
 std::string joinNames(const std::set<std::string>& names) {
@@ -65,7 +51,7 @@ std::string joinSentences(const debate::Collection& c, const debate::Relationshi
 
 }  // namespace
 
-Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
+Facts Compute(const debate::Collection& c, const NameOf& nameOf, int rootId) {
     Facts facts;
 
     auto holderOf = [&](int claimId) -> std::string {
@@ -129,7 +115,9 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
     std::vector<int> claimIds;
     for (const auto& entry : c.claims_by_id()) claimIds.push_back(entry.first);
     std::sort(claimIds.begin(), claimIds.end());
+    if (rootId > 0 && claimOf(c, rootId)) facts.rootClaimId = rootId;
     for (int id : claimIds) {
+        if (facts.rootClaimId != 0) break;
         if (!parentOf.count(id) && !challengeClaims.count(id)) {
             facts.rootClaimId = id;
             break;
@@ -138,6 +126,7 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
     if (facts.rootClaimId == 0 && !claimIds.empty()) facts.rootClaimId = claimIds.front();
     if (const debate::Claim* root = claimOf(c, facts.rootClaimId)) {
         facts.rootText = root->sentence();
+        facts.rootDescription = root->description();
         for (const debate::Relationship* rel : supports) {
             if (targetClaimOf(c, *rel, nullptr) == facts.rootClaimId && bases::Groups(rel->basis())) {
                 facts.rootIsGroup = true;
@@ -224,6 +213,7 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
     std::vector<SiteBuild> builds;
     std::unordered_map<int, size_t> siteOf;  // target claim -> index in builds
     std::unordered_set<int> placed;
+    std::unordered_map<int, int> siteOfClaim;  // challenge claim -> its site's id
     std::function<void(SiteBuild&, const debate::Relationship*, int)> addChallengeMoves =
         [&](SiteBuild& b, const debate::Relationship* rel, int target) {
             if (rel->from_claim_ids_size() == 0) return;
@@ -240,6 +230,7 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
             m.reply = challengeClaims.count(target) > 0;
             m.againstReasoning = viaRelation;
             b.site.moves.push_back(m);
+            siteOfClaim[challengeId] = b.site.id;
 
             // Where this challenge stands with the holders of what it attacks.
             for (const std::string& holder : holdersOf(target)) {
@@ -290,6 +281,51 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
         }
         addChallengeMoves(builds[found->second], rel, target);
     }
+    // The last word on each line of each exchange: a challenge with nothing
+    // against it. Only the voice of the claim it is aimed at is waiting on it;
+    // whoever else holds that claim was answered for, or answers elsewhere.
+    std::map<int, std::set<std::string>> waitingAt;  // site id -> names
+    std::set<int> noReplyAt;  // sites where one of them answered nothing further down either
+    const branch::Tree tree = branch::TreeOf(c);
+    for (const debate::Relationship* rel : challenges) {
+        const int target = targetClaimOf(c, *rel, nullptr);
+        if (target <= 0 || rel->from_claim_ids_size() == 0) continue;
+        const int challengeId = rel->from_claim_ids(0);
+        if (challengesOn.count(challengeId) && !challengesOn[challengeId].empty()) continue;
+        const debate::Claim* challengeClaim = claimOf(c, challengeId);
+        const debate::Claim* targetClaim = claimOf(c, target);
+        if (!challengeClaim || !targetClaim) continue;
+        LastWord w;
+        auto site = siteOfClaim.find(challengeId);
+        w.siteId = site == siteOfClaim.end() ? 0 : site->second;
+        w.claimId = challengeId;
+        w.who = holderOf(challengeId);
+        w.text = joinSentences(c, *rel);
+        w.answersClaimId = target;
+        w.answers = holderOf(target);
+        w.depth = depthOf(target);
+        switch (answerOf(challengeId, target, w.answers)) {
+            case Answer::Open: w.state = LastWord::State::Waiting; break;
+            case Answer::Conceded: w.state = LastWord::State::Conceded; break;
+            case Answer::SeesFalse: w.state = LastWord::State::Rejected; break;
+            case Answer::Withdrawn: w.state = LastWord::State::Withdrew; break;
+            default: w.state = LastWord::State::Unowned; break;
+        }
+        if (w.state == LastWord::State::Waiting) {
+            w.repliedBelow = !w.answers.empty() &&
+                branch::AnsweredFurtherDown(tree, challengeId, [&](int id) { return holderOf(id) == w.answers; });
+            waitingAt[w.siteId].insert(w.answers);
+            if (!w.repliedBelow) noReplyAt.insert(w.siteId);
+        }
+        facts.lastWords.push_back(w);
+    }
+    std::stable_sort(facts.lastWords.begin(), facts.lastWords.end(), [](const LastWord& a, const LastWord& b) {
+        const bool aw = a.state == LastWord::State::Waiting, bw = b.state == LastWord::State::Waiting;
+        if (aw != bw) return aw;
+        if (a.depth != b.depth) return a.depth < b.depth;
+        return a.claimId < b.claimId;
+    });
+
     // Each subdebate under a group: everything below its top claim, and who
     // owes a reply at any site in there.
     for (const debate::Relationship* rel : supports) {
@@ -310,21 +346,35 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
                     }
                 }
             }
-            std::set<std::string> owed;
+            std::set<std::string> owed, waiting;
+            bool below = true;
             for (const SiteBuild& b : builds) {
-                if (inside.count(b.site.targetClaimId)) owed.insert(b.owed.begin(), b.owed.end());
+                if (!inside.count(b.site.targetClaimId)) continue;
+                owed.insert(b.owed.begin(), b.owed.end());
+                auto w = waitingAt.find(b.site.id);
+                if (w != waitingAt.end()) {
+                    waiting.insert(w->second.begin(), w->second.end());
+                    below = below && !noReplyAt.count(b.site.id);
+                }
             }
             Subdebate sub;
             sub.claimId = top;
             sub.who = holderOf(top);
             if (const debate::Claim* cl = claimOf(c, top)) sub.text = cl->sentence();
             sub.turn = joinNames(owed);
+            sub.waitingOn = joinNames(waiting);
+            sub.repliedBelow = below && !waiting.empty();
             sub.against = rel->role() == debate::OPPOSES;
             facts.subdebates.push_back(sub);
         }
     }
 
     for (SiteBuild& b : builds) {
+        auto w = waitingAt.find(b.site.id);
+        if (w != waitingAt.end()) {
+            b.site.waitingOn = joinNames(w->second);
+            b.site.repliedBelow = !noReplyAt.count(b.site.id);
+        }
         if (!b.owed.empty()) {
             b.site.open = true;
             b.site.turn = joinNames(b.owed);
@@ -389,6 +439,30 @@ Facts Compute(const debate::Collection& c, const NameOf& nameOf) {
     }
 
     return facts;
+}
+
+std::string WaitingNote(const Facts& facts, const std::string& who, int claimId) {
+    for (const LastWord& w : facts.lastWords) {
+        if (w.claimId == claimId && w.answers == who && w.repliedBelow) return " (no direct reply; one is further down)";
+    }
+    return "";
+}
+
+std::map<std::string, std::vector<int>> WaitingOn(const Facts& facts, const std::string& viewer) {
+    std::map<std::string, std::vector<int>> out;
+    for (const LastWord& w : facts.lastWords) {
+        if (w.state == LastWord::State::Waiting && !w.answers.empty()) out[w.answers].push_back(w.claimId);
+    }
+    if (!viewer.empty()) {
+        auto own = facts.openByHolder.find(viewer);
+        if (own != facts.openByHolder.end()) {
+            std::vector<int>& list = out[viewer];
+            for (int id : own->second) {
+                if (std::find(list.begin(), list.end(), id) == list.end()) list.push_back(id);
+            }
+        }
+    }
+    return out;
 }
 
 std::string FactsText(const Facts& facts) {

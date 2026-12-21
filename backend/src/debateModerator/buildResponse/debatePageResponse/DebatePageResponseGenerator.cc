@@ -54,6 +54,17 @@ void DebatePageResponseGenerator::BuildDebatePageResponse(
     *collection = BuildCollection::BuildForDebateAndUsers(collectionSpec.debate_id(), user_ids, debateWrapper);
     // user_ids for now is still all users
 
+    // The debate's own name, when it differs from its main claim.
+    debatingInfo.clear_debate_name();
+    {
+        const std::vector<uint8_t> bytes = debateWrapper.getDebateProtobuf(collectionSpec.debate_id());
+        debate::Debate d;
+        if (!bytes.empty() && d.ParseFromArray(bytes.data(), static_cast<int>(bytes.size())) && !d.topic().empty()) {
+            const debate::Claim root = debateWrapper.getClaimById(d.root_claim_id());
+            if (root.id() == d.root_claim_id() && root.sentence() != d.topic()) debatingInfo.set_debate_name(d.topic());
+        }
+    }
+
     *responseMessage.mutable_user()->mutable_engagement()->mutable_debating_info() = debatingInfo;
 
     // What the viewer holds by their own act, replayed from the move log in

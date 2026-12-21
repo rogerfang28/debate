@@ -62,6 +62,12 @@ extern const ::google::protobuf::internal::DescriptorTable descriptor_table_deba
 namespace debate {
 enum ClaimStatus : int;
 extern const uint32_t ClaimStatus_internal_data_[];
+enum DuelState_Ending : int;
+extern const uint32_t DuelState_Ending_internal_data_[];
+enum DuelState_Phase : int;
+extern const uint32_t DuelState_Phase_internal_data_[];
+enum DuelTurn_Kind : int;
+extern const uint32_t DuelTurn_Kind_internal_data_[];
 enum LinkType : int;
 extern const uint32_t LinkType_internal_data_[];
 enum MoveType : int;
@@ -102,6 +108,14 @@ class DebateState;
 struct DebateStateDefaultTypeInternal;
 extern DebateStateDefaultTypeInternal _DebateState_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull DebateState_class_data_;
+class DuelState;
+struct DuelStateDefaultTypeInternal;
+extern DuelStateDefaultTypeInternal _DuelState_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull DuelState_class_data_;
+class DuelTurn;
+struct DuelTurnDefaultTypeInternal;
+extern DuelTurnDefaultTypeInternal _DuelTurn_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull DuelTurn_class_data_;
 class GetStateRequest;
 struct GetStateRequestDefaultTypeInternal;
 extern GetStateRequestDefaultTypeInternal _GetStateRequest_default_instance_;
@@ -129,6 +143,15 @@ template <>
 internal::EnumTraitsT<::debate::ClaimStatus_internal_data_>
     internal::EnumTraitsImpl::value<::debate::ClaimStatus>;
 template <>
+internal::EnumTraitsT<::debate::DuelState_Ending_internal_data_>
+    internal::EnumTraitsImpl::value<::debate::DuelState_Ending>;
+template <>
+internal::EnumTraitsT<::debate::DuelState_Phase_internal_data_>
+    internal::EnumTraitsImpl::value<::debate::DuelState_Phase>;
+template <>
+internal::EnumTraitsT<::debate::DuelTurn_Kind_internal_data_>
+    internal::EnumTraitsImpl::value<::debate::DuelTurn_Kind>;
+template <>
 internal::EnumTraitsT<::debate::LinkType_internal_data_>
     internal::EnumTraitsImpl::value<::debate::LinkType>;
 template <>
@@ -150,6 +173,122 @@ internal::EnumTraitsT<::debate::TargetType_internal_data_>
 }  // namespace google
 
 namespace debate {
+enum DuelTurn_Kind : int {
+  DuelTurn_Kind_DUEL_TURN_UNSPECIFIED = 0,
+  DuelTurn_Kind_CHALLENGE_CLAIM = 1,
+  DuelTurn_Kind_CHALLENGE_STEP = 2,
+  DuelTurn_Kind_CONCEDE = 3,
+  DuelTurn_Kind_NO_MORE = 4,
+  DuelTurn_Kind_NO_ANSWER = 5,
+  DuelTurn_Kind_DuelTurn_Kind_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::min(),
+  DuelTurn_Kind_DuelTurn_Kind_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::max(),
+};
+
+extern const uint32_t DuelTurn_Kind_internal_data_[];
+inline constexpr DuelTurn_Kind DuelTurn_Kind_Kind_MIN =
+    static_cast<DuelTurn_Kind>(0);
+inline constexpr DuelTurn_Kind DuelTurn_Kind_Kind_MAX =
+    static_cast<DuelTurn_Kind>(5);
+inline bool DuelTurn_Kind_IsValid(int value) {
+  return 0 <= value && value <= 5;
+}
+inline constexpr int DuelTurn_Kind_Kind_ARRAYSIZE = 5 + 1;
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL DuelTurn_Kind_descriptor();
+template <typename T>
+const ::std::string& DuelTurn_Kind_Name(T value) {
+  static_assert(::std::is_same<T, DuelTurn_Kind>::value ||
+                    ::std::is_integral<T>::value,
+                "Incorrect type passed to Kind_Name().");
+  return DuelTurn_Kind_Name(static_cast<DuelTurn_Kind>(value));
+}
+template <>
+inline const ::std::string& DuelTurn_Kind_Name(DuelTurn_Kind value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<DuelTurn_Kind_descriptor, 0, 5>(
+      static_cast<int>(value));
+}
+inline bool DuelTurn_Kind_Parse(
+    ::absl::string_view name, DuelTurn_Kind* PROTOBUF_NONNULL value) {
+  return ::google::protobuf::internal::ParseNamedEnum<DuelTurn_Kind>(DuelTurn_Kind_descriptor(), name,
+                                           value);
+}
+enum DuelState_Phase : int {
+  DuelState_Phase_DUEL_PHASE_UNSPECIFIED = 0,
+  DuelState_Phase_WAITING = 1,
+  DuelState_Phase_ACTIVE = 2,
+  DuelState_Phase_OVER = 3,
+  DuelState_Phase_DuelState_Phase_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::min(),
+  DuelState_Phase_DuelState_Phase_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::max(),
+};
+
+extern const uint32_t DuelState_Phase_internal_data_[];
+inline constexpr DuelState_Phase DuelState_Phase_Phase_MIN =
+    static_cast<DuelState_Phase>(0);
+inline constexpr DuelState_Phase DuelState_Phase_Phase_MAX =
+    static_cast<DuelState_Phase>(3);
+inline bool DuelState_Phase_IsValid(int value) {
+  return 0 <= value && value <= 3;
+}
+inline constexpr int DuelState_Phase_Phase_ARRAYSIZE = 3 + 1;
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL DuelState_Phase_descriptor();
+template <typename T>
+const ::std::string& DuelState_Phase_Name(T value) {
+  static_assert(::std::is_same<T, DuelState_Phase>::value ||
+                    ::std::is_integral<T>::value,
+                "Incorrect type passed to Phase_Name().");
+  return DuelState_Phase_Name(static_cast<DuelState_Phase>(value));
+}
+template <>
+inline const ::std::string& DuelState_Phase_Name(DuelState_Phase value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<DuelState_Phase_descriptor, 0, 3>(
+      static_cast<int>(value));
+}
+inline bool DuelState_Phase_Parse(
+    ::absl::string_view name, DuelState_Phase* PROTOBUF_NONNULL value) {
+  return ::google::protobuf::internal::ParseNamedEnum<DuelState_Phase>(DuelState_Phase_descriptor(), name,
+                                           value);
+}
+enum DuelState_Ending : int {
+  DuelState_Ending_NOT_ENDED = 0,
+  DuelState_Ending_MAIN_CLAIM_CONCEDED = 1,
+  DuelState_Ending_NO_FURTHER_CHALLENGE = 2,
+  DuelState_Ending_DID_NOT_ANSWER = 3,
+  DuelState_Ending_DuelState_Ending_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::min(),
+  DuelState_Ending_DuelState_Ending_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::max(),
+};
+
+extern const uint32_t DuelState_Ending_internal_data_[];
+inline constexpr DuelState_Ending DuelState_Ending_Ending_MIN =
+    static_cast<DuelState_Ending>(0);
+inline constexpr DuelState_Ending DuelState_Ending_Ending_MAX =
+    static_cast<DuelState_Ending>(3);
+inline bool DuelState_Ending_IsValid(int value) {
+  return 0 <= value && value <= 3;
+}
+inline constexpr int DuelState_Ending_Ending_ARRAYSIZE = 3 + 1;
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL DuelState_Ending_descriptor();
+template <typename T>
+const ::std::string& DuelState_Ending_Name(T value) {
+  static_assert(::std::is_same<T, DuelState_Ending>::value ||
+                    ::std::is_integral<T>::value,
+                "Incorrect type passed to Ending_Name().");
+  return DuelState_Ending_Name(static_cast<DuelState_Ending>(value));
+}
+template <>
+inline const ::std::string& DuelState_Ending_Name(DuelState_Ending value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<DuelState_Ending_descriptor, 0, 3>(
+      static_cast<int>(value));
+}
+inline bool DuelState_Ending_Parse(
+    ::absl::string_view name, DuelState_Ending* PROTOBUF_NONNULL value) {
+  return ::google::protobuf::internal::ParseNamedEnum<DuelState_Ending>(DuelState_Ending_descriptor(), name,
+                                           value);
+}
 enum ClaimStatus : int {
   UNDETERMINED = 0,
   TRUE_CLAIM = 1,
@@ -584,9 +723,10 @@ class Source final : public ::google::protobuf::Message
     kExcerptFieldNumber = 2,
     kPublishedFieldNumber = 3,
     kImageUrlFieldNumber = 5,
+    kKindFieldNumber = 6,
     kFirstHandFieldNumber = 4,
   };
-  // string url = 1;
+  // string url = 1 [json_name = "url"];
   void clear_url() ;
   const ::std::string& url() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -601,7 +741,7 @@ class Source final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_url();
 
   public:
-  // string excerpt = 2;
+  // string excerpt = 2 [json_name = "excerpt"];
   void clear_excerpt() ;
   const ::std::string& excerpt() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -616,7 +756,7 @@ class Source final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_excerpt();
 
   public:
-  // string published = 3;
+  // string published = 3 [json_name = "published"];
   void clear_published() ;
   const ::std::string& published() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -631,7 +771,7 @@ class Source final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_published();
 
   public:
-  // string image_url = 5;
+  // string image_url = 5 [json_name = "imageUrl"];
   void clear_image_url() ;
   const ::std::string& image_url() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -646,7 +786,22 @@ class Source final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_image_url();
 
   public:
-  // bool first_hand = 4;
+  // string kind = 6 [json_name = "kind"];
+  void clear_kind() ;
+  const ::std::string& kind() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_kind(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_kind();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_kind();
+  void set_allocated_kind(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_kind() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_kind(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_kind();
+
+  public:
+  // bool first_hand = 4 [json_name = "firstHand"];
   void clear_first_hand() ;
   bool first_hand() const;
   void set_first_hand(bool value);
@@ -660,8 +815,8 @@ class Source final : public ::google::protobuf::Message
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 5,
-                                   0, 50,
+  static const ::google::protobuf::internal::TcParseTable<3, 6,
+                                   0, 54,
                                    2>
       _table_;
 
@@ -686,6 +841,7 @@ class Source final : public ::google::protobuf::Message
     ::google::protobuf::internal::ArenaStringPtr excerpt_;
     ::google::protobuf::internal::ArenaStringPtr published_;
     ::google::protobuf::internal::ArenaStringPtr image_url_;
+    ::google::protobuf::internal::ArenaStringPtr kind_;
     bool first_hand_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
@@ -846,7 +1002,7 @@ class Relationship_Link final : public ::google::protobuf::Message
     kLinkTypeFieldNumber = 6,
     kDebateIdFieldNumber = 7,
   };
-  // string connection = 4;
+  // string connection = 4 [json_name = "connection"];
   void clear_connection() ;
   const ::std::string& connection() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -861,7 +1017,7 @@ class Relationship_Link final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_connection();
 
   public:
-  // int32 id = 1;
+  // int32 id = 1 [json_name = "id"];
   void clear_id() ;
   ::int32_t id() const;
   void set_id(::int32_t value);
@@ -871,7 +1027,7 @@ class Relationship_Link final : public ::google::protobuf::Message
   void _internal_set_id(::int32_t value);
 
   public:
-  // int32 connect_from = 2;
+  // int32 connect_from = 2 [json_name = "connectFrom"];
   void clear_connect_from() ;
   ::int32_t connect_from() const;
   void set_connect_from(::int32_t value);
@@ -881,7 +1037,7 @@ class Relationship_Link final : public ::google::protobuf::Message
   void _internal_set_connect_from(::int32_t value);
 
   public:
-  // int32 connect_to = 3;
+  // int32 connect_to = 3 [json_name = "connectTo"];
   void clear_connect_to() ;
   ::int32_t connect_to() const;
   void set_connect_to(::int32_t value);
@@ -891,7 +1047,7 @@ class Relationship_Link final : public ::google::protobuf::Message
   void _internal_set_connect_to(::int32_t value);
 
   public:
-  // int32 creator_id = 5;
+  // int32 creator_id = 5 [json_name = "creatorId"];
   void clear_creator_id() ;
   ::int32_t creator_id() const;
   void set_creator_id(::int32_t value);
@@ -901,7 +1057,7 @@ class Relationship_Link final : public ::google::protobuf::Message
   void _internal_set_creator_id(::int32_t value);
 
   public:
-  // .debate.LinkType link_type = 6;
+  // .debate.LinkType link_type = 6 [json_name = "linkType"];
   void clear_link_type() ;
   ::debate::LinkType link_type() const;
   void set_link_type(::debate::LinkType value);
@@ -911,7 +1067,7 @@ class Relationship_Link final : public ::google::protobuf::Message
   void _internal_set_link_type(::debate::LinkType value);
 
   public:
-  // int32 debate_id = 7;
+  // int32 debate_id = 7 [json_name = "debateId"];
   void clear_debate_id() ;
   ::int32_t debate_id() const;
   void set_debate_id(::int32_t value);
@@ -1018,7 +1174,7 @@ class GetStateRequest final : public ::google::protobuf::Message
     return *reinterpret_cast<const GetStateRequest*>(
         &_GetStateRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 10;
+  static constexpr int kIndexInFileMessages = 12;
   friend void swap(GetStateRequest& a, GetStateRequest& b) { a.Swap(&b); }
   inline void Swap(GetStateRequest* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1109,7 +1265,7 @@ class GetStateRequest final : public ::google::protobuf::Message
     kDebateIdFieldNumber = 1,
     kAtSeqFieldNumber = 2,
   };
-  // repeated int32 lens_excluded_claims = 3;
+  // repeated int32 lens_excluded_claims = 3 [json_name = "lensExcludedClaims"];
   int lens_excluded_claims_size() const;
   private:
   int _internal_lens_excluded_claims_size() const;
@@ -1127,7 +1283,7 @@ class GetStateRequest final : public ::google::protobuf::Message
   ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_lens_excluded_claims();
 
   public:
-  // int32 debate_id = 1;
+  // int32 debate_id = 1 [json_name = "debateId"];
   void clear_debate_id() ;
   ::int32_t debate_id() const;
   void set_debate_id(::int32_t value);
@@ -1137,7 +1293,7 @@ class GetStateRequest final : public ::google::protobuf::Message
   void _internal_set_debate_id(::int32_t value);
 
   public:
-  // int32 at_seq = 2;
+  // int32 at_seq = 2 [json_name = "atSeq"];
   void clear_at_seq() ;
   ::int32_t at_seq() const;
   void set_at_seq(::int32_t value);
@@ -1184,6 +1340,292 @@ class GetStateRequest final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull GetStateRequest_class_data_;
+// -------------------------------------------------------------------
+
+class DuelTurn final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:debate.DuelTurn) */ {
+ public:
+  inline DuelTurn() : DuelTurn(nullptr) {}
+  ~DuelTurn() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(DuelTurn* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(DuelTurn));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR DuelTurn(::google::protobuf::internal::ConstantInitialized);
+
+  inline DuelTurn(const DuelTurn& from) : DuelTurn(nullptr, from) {}
+  inline DuelTurn(DuelTurn&& from) noexcept
+      : DuelTurn(nullptr, ::std::move(from)) {}
+  inline DuelTurn& operator=(const DuelTurn& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline DuelTurn& operator=(DuelTurn&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const DuelTurn& default_instance() {
+    return *reinterpret_cast<const DuelTurn*>(
+        &_DuelTurn_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 9;
+  friend void swap(DuelTurn& a, DuelTurn& b) { a.Swap(&b); }
+  inline void Swap(DuelTurn* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(DuelTurn* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  DuelTurn* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<DuelTurn>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const DuelTurn& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const DuelTurn& from) { DuelTurn::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(DuelTurn* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "debate.DuelTurn"; }
+
+  explicit DuelTurn(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  DuelTurn(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const DuelTurn& from);
+  DuelTurn(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, DuelTurn&& from) noexcept
+      : DuelTurn(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+  using Kind = DuelTurn_Kind;
+  static constexpr Kind DUEL_TURN_UNSPECIFIED = DuelTurn_Kind_DUEL_TURN_UNSPECIFIED;
+  static constexpr Kind CHALLENGE_CLAIM = DuelTurn_Kind_CHALLENGE_CLAIM;
+  static constexpr Kind CHALLENGE_STEP = DuelTurn_Kind_CHALLENGE_STEP;
+  static constexpr Kind CONCEDE = DuelTurn_Kind_CONCEDE;
+  static constexpr Kind NO_MORE = DuelTurn_Kind_NO_MORE;
+  static constexpr Kind NO_ANSWER = DuelTurn_Kind_NO_ANSWER;
+  static inline bool Kind_IsValid(int value) {
+    return DuelTurn_Kind_IsValid(value);
+  }
+  static constexpr Kind Kind_MIN = DuelTurn_Kind_Kind_MIN;
+  static constexpr Kind Kind_MAX = DuelTurn_Kind_Kind_MAX;
+  static constexpr int Kind_ARRAYSIZE = DuelTurn_Kind_Kind_ARRAYSIZE;
+  static inline const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Kind_descriptor() {
+    return DuelTurn_Kind_descriptor();
+  }
+  template <typename T>
+  static inline const ::std::string& Kind_Name(T value) {
+    return DuelTurn_Kind_Name(value);
+  }
+  static inline bool Kind_Parse(
+      ::absl::string_view name, Kind* PROTOBUF_NONNULL value) {
+    return DuelTurn_Kind_Parse(name, value);
+  }
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kActorIdFieldNumber = 1,
+    kKindFieldNumber = 2,
+    kAtFieldNumber = 3,
+    kClaimIdFieldNumber = 4,
+    kRelationIdFieldNumber = 5,
+    kTargetClaimIdFieldNumber = 6,
+    kOnStepFieldNumber = 7,
+  };
+  // int32 actor_id = 1 [json_name = "actorId"];
+  void clear_actor_id() ;
+  ::int32_t actor_id() const;
+  void set_actor_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_actor_id() const;
+  void _internal_set_actor_id(::int32_t value);
+
+  public:
+  // .debate.DuelTurn.Kind kind = 2 [json_name = "kind"];
+  void clear_kind() ;
+  ::debate::DuelTurn_Kind kind() const;
+  void set_kind(::debate::DuelTurn_Kind value);
+
+  private:
+  ::debate::DuelTurn_Kind _internal_kind() const;
+  void _internal_set_kind(::debate::DuelTurn_Kind value);
+
+  public:
+  // int64 at = 3 [json_name = "at"];
+  void clear_at() ;
+  ::int64_t at() const;
+  void set_at(::int64_t value);
+
+  private:
+  ::int64_t _internal_at() const;
+  void _internal_set_at(::int64_t value);
+
+  public:
+  // int32 claim_id = 4 [json_name = "claimId"];
+  void clear_claim_id() ;
+  ::int32_t claim_id() const;
+  void set_claim_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_claim_id() const;
+  void _internal_set_claim_id(::int32_t value);
+
+  public:
+  // int32 relation_id = 5 [json_name = "relationId"];
+  void clear_relation_id() ;
+  ::int32_t relation_id() const;
+  void set_relation_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_relation_id() const;
+  void _internal_set_relation_id(::int32_t value);
+
+  public:
+  // int32 target_claim_id = 6 [json_name = "targetClaimId"];
+  void clear_target_claim_id() ;
+  ::int32_t target_claim_id() const;
+  void set_target_claim_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_target_claim_id() const;
+  void _internal_set_target_claim_id(::int32_t value);
+
+  public:
+  // bool on_step = 7 [json_name = "onStep"];
+  void clear_on_step() ;
+  bool on_step() const;
+  void set_on_step(bool value);
+
+  private:
+  bool _internal_on_step() const;
+  void _internal_set_on_step(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:debate.DuelTurn)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 7,
+                                   0, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const DuelTurn& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::int32_t actor_id_;
+    int kind_;
+    ::int64_t at_;
+    ::int32_t claim_id_;
+    ::int32_t relation_id_;
+    ::int32_t target_claim_id_;
+    bool on_step_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_debate_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull DuelTurn_class_data_;
 // -------------------------------------------------------------------
 
 class ComputedRelationState final : public ::google::protobuf::Message
@@ -1331,7 +1773,7 @@ class ComputedRelationState final : public ::google::protobuf::Message
     kRelationIdFieldNumber = 1,
     kStateFieldNumber = 2,
   };
-  // int32 relation_id = 1;
+  // int32 relation_id = 1 [json_name = "relationId"];
   void clear_relation_id() ;
   ::int32_t relation_id() const;
   void set_relation_id(::int32_t value);
@@ -1341,7 +1783,7 @@ class ComputedRelationState final : public ::google::protobuf::Message
   void _internal_set_relation_id(::int32_t value);
 
   public:
-  // .debate.RelationState state = 2;
+  // .debate.RelationState state = 2 [json_name = "state"];
   void clear_state() ;
   ::debate::RelationState state() const;
   void set_state(::debate::RelationState value);
@@ -1536,7 +1978,7 @@ class ComputedClaimState final : public ::google::protobuf::Message
     kSupportingCountFieldNumber = 3,
     kOpposingCountFieldNumber = 4,
   };
-  // string label = 5;
+  // string label = 5 [json_name = "label"];
   void clear_label() ;
   const ::std::string& label() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -1551,7 +1993,7 @@ class ComputedClaimState final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_label();
 
   public:
-  // int32 claim_id = 1;
+  // int32 claim_id = 1 [json_name = "claimId"];
   void clear_claim_id() ;
   ::int32_t claim_id() const;
   void set_claim_id(::int32_t value);
@@ -1561,7 +2003,7 @@ class ComputedClaimState final : public ::google::protobuf::Message
   void _internal_set_claim_id(::int32_t value);
 
   public:
-  // .debate.Status status = 2;
+  // .debate.Status status = 2 [json_name = "status"];
   void clear_status() ;
   ::debate::Status status() const;
   void set_status(::debate::Status value);
@@ -1571,7 +2013,7 @@ class ComputedClaimState final : public ::google::protobuf::Message
   void _internal_set_status(::debate::Status value);
 
   public:
-  // int32 supporting_count = 3;
+  // int32 supporting_count = 3 [json_name = "supportingCount"];
   void clear_supporting_count() ;
   ::int32_t supporting_count() const;
   void set_supporting_count(::int32_t value);
@@ -1581,7 +2023,7 @@ class ComputedClaimState final : public ::google::protobuf::Message
   void _internal_set_supporting_count(::int32_t value);
 
   public:
-  // int32 opposing_count = 4;
+  // int32 opposing_count = 4 [json_name = "opposingCount"];
   void clear_opposing_count() ;
   ::int32_t opposing_count() const;
   void set_opposing_count(::int32_t value);
@@ -1829,7 +2271,7 @@ class Relationship final : public ::google::protobuf::Message
     kToClaimIdFieldNumber = 5,
     kToRelationIdFieldNumber = 6,
   };
-  // repeated int32 from_claim_ids = 4;
+  // repeated int32 from_claim_ids = 4 [json_name = "fromClaimIds"];
   int from_claim_ids_size() const;
   private:
   int _internal_from_claim_ids_size() const;
@@ -1847,7 +2289,7 @@ class Relationship final : public ::google::protobuf::Message
   ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_from_claim_ids();
 
   public:
-  // string basis = 8;
+  // string basis = 8 [json_name = "basis"];
   void clear_basis() ;
   const ::std::string& basis() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -1862,7 +2304,7 @@ class Relationship final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_basis();
 
   public:
-  // .debate.Relationship.Link link = 1;
+  // .debate.Relationship.Link link = 1 [json_name = "link"];
   bool has_link() const;
   void clear_link() ;
   const ::debate::Relationship_Link& link() const;
@@ -1877,7 +2319,7 @@ class Relationship final : public ::google::protobuf::Message
   ::debate::Relationship_Link* PROTOBUF_NONNULL _internal_mutable_link();
 
   public:
-  // .google.protobuf.Timestamp created_at = 10;
+  // .google.protobuf.Timestamp created_at = 10 [json_name = "createdAt"];
   bool has_created_at() const;
   void clear_created_at() ;
   const ::google::protobuf::Timestamp& created_at() const;
@@ -1892,7 +2334,7 @@ class Relationship final : public ::google::protobuf::Message
   ::google::protobuf::Timestamp* PROTOBUF_NONNULL _internal_mutable_created_at();
 
   public:
-  // int32 id = 2;
+  // int32 id = 2 [json_name = "id"];
   void clear_id() ;
   ::int32_t id() const;
   void set_id(::int32_t value);
@@ -1902,7 +2344,7 @@ class Relationship final : public ::google::protobuf::Message
   void _internal_set_id(::int32_t value);
 
   public:
-  // int32 debate_id = 3;
+  // int32 debate_id = 3 [json_name = "debateId"];
   void clear_debate_id() ;
   ::int32_t debate_id() const;
   void set_debate_id(::int32_t value);
@@ -1912,7 +2354,7 @@ class Relationship final : public ::google::protobuf::Message
   void _internal_set_debate_id(::int32_t value);
 
   public:
-  // .debate.RelationRole role = 7;
+  // .debate.RelationRole role = 7 [json_name = "role"];
   void clear_role() ;
   ::debate::RelationRole role() const;
   void set_role(::debate::RelationRole value);
@@ -1922,7 +2364,7 @@ class Relationship final : public ::google::protobuf::Message
   void _internal_set_role(::debate::RelationRole value);
 
   public:
-  // int32 creator_id = 9;
+  // int32 creator_id = 9 [json_name = "creatorId"];
   void clear_creator_id() ;
   ::int32_t creator_id() const;
   void set_creator_id(::int32_t value);
@@ -1932,7 +2374,7 @@ class Relationship final : public ::google::protobuf::Message
   void _internal_set_creator_id(::int32_t value);
 
   public:
-  // int32 to_claim_id = 5;
+  // int32 to_claim_id = 5 [json_name = "toClaimId"];
   bool has_to_claim_id() const;
   void clear_to_claim_id() ;
   ::int32_t to_claim_id() const;
@@ -1943,7 +2385,7 @@ class Relationship final : public ::google::protobuf::Message
   void _internal_set_to_claim_id(::int32_t value);
 
   public:
-  // int32 to_relation_id = 6;
+  // int32 to_relation_id = 6 [json_name = "toRelationId"];
   bool has_to_relation_id() const;
   void clear_to_relation_id() ;
   ::int32_t to_relation_id() const;
@@ -2165,7 +2607,7 @@ class Move final : public ::google::protobuf::Message
     kTargetTypeFieldNumber = 6,
     kTargetIdFieldNumber = 7,
   };
-  // repeated int32 created_claim_ids = 8;
+  // repeated int32 created_claim_ids = 8 [json_name = "createdClaimIds"];
   int created_claim_ids_size() const;
   private:
   int _internal_created_claim_ids_size() const;
@@ -2183,7 +2625,7 @@ class Move final : public ::google::protobuf::Message
   ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_created_claim_ids();
 
   public:
-  // repeated int32 created_relation_ids = 9;
+  // repeated int32 created_relation_ids = 9 [json_name = "createdRelationIds"];
   int created_relation_ids_size() const;
   private:
   int _internal_created_relation_ids_size() const;
@@ -2201,7 +2643,7 @@ class Move final : public ::google::protobuf::Message
   ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_created_relation_ids();
 
   public:
-  // string payload = 10;
+  // string payload = 10 [json_name = "payload"];
   void clear_payload() ;
   const ::std::string& payload() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2216,7 +2658,7 @@ class Move final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_payload();
 
   public:
-  // .google.protobuf.Timestamp created_at = 11;
+  // .google.protobuf.Timestamp created_at = 11 [json_name = "createdAt"];
   bool has_created_at() const;
   void clear_created_at() ;
   const ::google::protobuf::Timestamp& created_at() const;
@@ -2231,7 +2673,7 @@ class Move final : public ::google::protobuf::Message
   ::google::protobuf::Timestamp* PROTOBUF_NONNULL _internal_mutable_created_at();
 
   public:
-  // int32 id = 1;
+  // int32 id = 1 [json_name = "id"];
   void clear_id() ;
   ::int32_t id() const;
   void set_id(::int32_t value);
@@ -2241,7 +2683,7 @@ class Move final : public ::google::protobuf::Message
   void _internal_set_id(::int32_t value);
 
   public:
-  // int32 debate_id = 2;
+  // int32 debate_id = 2 [json_name = "debateId"];
   void clear_debate_id() ;
   ::int32_t debate_id() const;
   void set_debate_id(::int32_t value);
@@ -2251,7 +2693,7 @@ class Move final : public ::google::protobuf::Message
   void _internal_set_debate_id(::int32_t value);
 
   public:
-  // int32 seq = 3;
+  // int32 seq = 3 [json_name = "seq"];
   void clear_seq() ;
   ::int32_t seq() const;
   void set_seq(::int32_t value);
@@ -2261,7 +2703,7 @@ class Move final : public ::google::protobuf::Message
   void _internal_set_seq(::int32_t value);
 
   public:
-  // int32 actor_id = 4;
+  // int32 actor_id = 4 [json_name = "actorId"];
   void clear_actor_id() ;
   ::int32_t actor_id() const;
   void set_actor_id(::int32_t value);
@@ -2271,7 +2713,7 @@ class Move final : public ::google::protobuf::Message
   void _internal_set_actor_id(::int32_t value);
 
   public:
-  // .debate.MoveType type = 5;
+  // .debate.MoveType type = 5 [json_name = "type"];
   void clear_type() ;
   ::debate::MoveType type() const;
   void set_type(::debate::MoveType value);
@@ -2281,7 +2723,7 @@ class Move final : public ::google::protobuf::Message
   void _internal_set_type(::debate::MoveType value);
 
   public:
-  // .debate.TargetType target_type = 6;
+  // .debate.TargetType target_type = 6 [json_name = "targetType"];
   void clear_target_type() ;
   ::debate::TargetType target_type() const;
   void set_target_type(::debate::TargetType value);
@@ -2291,7 +2733,7 @@ class Move final : public ::google::protobuf::Message
   void _internal_set_target_type(::debate::TargetType value);
 
   public:
-  // int32 target_id = 7;
+  // int32 target_id = 7 [json_name = "targetId"];
   void clear_target_id() ;
   ::int32_t target_id() const;
   void set_target_id(::int32_t value);
@@ -2349,30 +2791,30 @@ class Move final : public ::google::protobuf::Message
 extern const ::google::protobuf::internal::ClassDataFull Move_class_data_;
 // -------------------------------------------------------------------
 
-class Debate final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:debate.Debate) */ {
+class DuelState final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:debate.DuelState) */ {
  public:
-  inline Debate() : Debate(nullptr) {}
-  ~Debate() PROTOBUF_FINAL;
+  inline DuelState() : DuelState(nullptr) {}
+  ~DuelState() PROTOBUF_FINAL;
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(Debate* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+  void operator delete(DuelState* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
     SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(Debate));
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(DuelState));
   }
 #endif
 
   template <typename = void>
-  explicit PROTOBUF_CONSTEXPR Debate(::google::protobuf::internal::ConstantInitialized);
+  explicit PROTOBUF_CONSTEXPR DuelState(::google::protobuf::internal::ConstantInitialized);
 
-  inline Debate(const Debate& from) : Debate(nullptr, from) {}
-  inline Debate(Debate&& from) noexcept
-      : Debate(nullptr, ::std::move(from)) {}
-  inline Debate& operator=(const Debate& from) {
+  inline DuelState(const DuelState& from) : DuelState(nullptr, from) {}
+  inline DuelState(DuelState&& from) noexcept
+      : DuelState(nullptr, ::std::move(from)) {}
+  inline DuelState& operator=(const DuelState& from) {
     CopyFrom(from);
     return *this;
   }
-  inline Debate& operator=(Debate&& from) noexcept {
+  inline DuelState& operator=(DuelState&& from) noexcept {
     if (this == &from) return *this;
     if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
       InternalSwap(&from);
@@ -2400,13 +2842,13 @@ class Debate final : public ::google::protobuf::Message
   static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
     return default_instance().GetMetadata().reflection;
   }
-  static const Debate& default_instance() {
-    return *reinterpret_cast<const Debate*>(
-        &_Debate_default_instance_);
+  static const DuelState& default_instance() {
+    return *reinterpret_cast<const DuelState*>(
+        &_DuelState_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 9;
-  friend void swap(Debate& a, Debate& b) { a.Swap(&b); }
-  inline void Swap(Debate* PROTOBUF_NONNULL other) {
+  static constexpr int kIndexInFileMessages = 10;
+  friend void swap(DuelState& a, DuelState& b) { a.Swap(&b); }
+  inline void Swap(DuelState* PROTOBUF_NONNULL other) {
     if (other == this) return;
     if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
       InternalSwap(other);
@@ -2414,7 +2856,7 @@ class Debate final : public ::google::protobuf::Message
       ::google::protobuf::internal::GenericSwap(this, other);
     }
   }
-  void UnsafeArenaSwap(Debate* PROTOBUF_NONNULL other) {
+  void UnsafeArenaSwap(DuelState* PROTOBUF_NONNULL other) {
     if (other == this) return;
     ABSL_DCHECK(GetArena() == other->GetArena());
     InternalSwap(other);
@@ -2422,13 +2864,13 @@ class Debate final : public ::google::protobuf::Message
 
   // implements Message ----------------------------------------------
 
-  Debate* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<Debate>(arena);
+  DuelState* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<DuelState>(arena);
   }
   using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const Debate& from);
+  void CopyFrom(const DuelState& from);
   using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const Debate& from) { Debate::MergeImpl(*this, from); }
+  void MergeFrom(const DuelState& from) { DuelState::MergeImpl(*this, from); }
 
   private:
   static void MergeImpl(::google::protobuf::MessageLite& to_msg,
@@ -2464,17 +2906,17 @@ class Debate final : public ::google::protobuf::Message
   private:
   void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
   static void SharedDtor(MessageLite& self);
-  void InternalSwap(Debate* PROTOBUF_NONNULL other);
+  void InternalSwap(DuelState* PROTOBUF_NONNULL other);
  private:
   template <typename T>
   friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "debate.Debate"; }
+  static ::absl::string_view FullMessageName() { return "debate.DuelState"; }
 
-  explicit Debate(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  Debate(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Debate& from);
-  Debate(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, Debate&& from) noexcept
-      : Debate(arena) {
+  explicit DuelState(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  DuelState(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const DuelState& from);
+  DuelState(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, DuelState&& from) noexcept
+      : DuelState(arena) {
     *this = ::std::move(from);
   }
   const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
@@ -2488,138 +2930,204 @@ class Debate final : public ::google::protobuf::Message
 
   ::google::protobuf::Metadata GetMetadata() const;
   // nested types ----------------------------------------------------
+  using Phase = DuelState_Phase;
+  static constexpr Phase DUEL_PHASE_UNSPECIFIED = DuelState_Phase_DUEL_PHASE_UNSPECIFIED;
+  static constexpr Phase WAITING = DuelState_Phase_WAITING;
+  static constexpr Phase ACTIVE = DuelState_Phase_ACTIVE;
+  static constexpr Phase OVER = DuelState_Phase_OVER;
+  static inline bool Phase_IsValid(int value) {
+    return DuelState_Phase_IsValid(value);
+  }
+  static constexpr Phase Phase_MIN = DuelState_Phase_Phase_MIN;
+  static constexpr Phase Phase_MAX = DuelState_Phase_Phase_MAX;
+  static constexpr int Phase_ARRAYSIZE = DuelState_Phase_Phase_ARRAYSIZE;
+  static inline const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Phase_descriptor() {
+    return DuelState_Phase_descriptor();
+  }
+  template <typename T>
+  static inline const ::std::string& Phase_Name(T value) {
+    return DuelState_Phase_Name(value);
+  }
+  static inline bool Phase_Parse(
+      ::absl::string_view name, Phase* PROTOBUF_NONNULL value) {
+    return DuelState_Phase_Parse(name, value);
+  }
+  using Ending = DuelState_Ending;
+  static constexpr Ending NOT_ENDED = DuelState_Ending_NOT_ENDED;
+  static constexpr Ending MAIN_CLAIM_CONCEDED = DuelState_Ending_MAIN_CLAIM_CONCEDED;
+  static constexpr Ending NO_FURTHER_CHALLENGE = DuelState_Ending_NO_FURTHER_CHALLENGE;
+  static constexpr Ending DID_NOT_ANSWER = DuelState_Ending_DID_NOT_ANSWER;
+  static inline bool Ending_IsValid(int value) {
+    return DuelState_Ending_IsValid(value);
+  }
+  static constexpr Ending Ending_MIN = DuelState_Ending_Ending_MIN;
+  static constexpr Ending Ending_MAX = DuelState_Ending_Ending_MAX;
+  static constexpr int Ending_ARRAYSIZE = DuelState_Ending_Ending_ARRAYSIZE;
+  static inline const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Ending_descriptor() {
+    return DuelState_Ending_descriptor();
+  }
+  template <typename T>
+  static inline const ::std::string& Ending_Name(T value) {
+    return DuelState_Ending_Name(value);
+  }
+  static inline bool Ending_Parse(
+      ::absl::string_view name, Ending* PROTOBUF_NONNULL value) {
+    return DuelState_Ending_Parse(name, value);
+  }
 
   // accessors -------------------------------------------------------
   enum : int {
-    kDebaterIdsFieldNumber = 4,
-    kTopicFieldNumber = 3,
-    kSettingsFieldNumber = 6,
-    kCreatedAtFieldNumber = 9,
-    kIdFieldNumber = 1,
-    kRootClaimIdFieldNumber = 2,
-    kCreatorIdFieldNumber = 5,
-    kIsChallengeFieldNumber = 7,
-    kParentChallengeIdFieldNumber = 8,
+    kTurnsFieldNumber = 12,
+    kInviteCodeFieldNumber = 3,
+    kDefenderIdFieldNumber = 1,
+    kAttackerIdFieldNumber = 2,
+    kPhaseFieldNumber = 4,
+    kTurnUserIdFieldNumber = 5,
+    kDeadlineFieldNumber = 6,
+    kOpenClaimIdFieldNumber = 7,
+    kMainClaimIdFieldNumber = 8,
+    kEndingFieldNumber = 9,
+    kEndedByFieldNumber = 10,
+    kEndedAtFieldNumber = 11,
   };
-  // repeated int32 debater_ids = 4;
-  int debater_ids_size() const;
+  // repeated .debate.DuelTurn turns = 12 [json_name = "turns"];
+  int turns_size() const;
   private:
-  int _internal_debater_ids_size() const;
+  int _internal_turns_size() const;
 
   public:
-  void clear_debater_ids() ;
-  ::int32_t debater_ids(int index) const;
-  void set_debater_ids(int index, ::int32_t value);
-  void add_debater_ids(::int32_t value);
-  const ::google::protobuf::RepeatedField<::int32_t>& debater_ids() const;
-  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_debater_ids();
+  void clear_turns() ;
+  ::debate::DuelTurn* PROTOBUF_NONNULL mutable_turns(int index);
+  ::google::protobuf::RepeatedPtrField<::debate::DuelTurn>* PROTOBUF_NONNULL mutable_turns();
 
   private:
-  const ::google::protobuf::RepeatedField<::int32_t>& _internal_debater_ids() const;
-  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_debater_ids();
-
+  const ::google::protobuf::RepeatedPtrField<::debate::DuelTurn>& _internal_turns() const;
+  ::google::protobuf::RepeatedPtrField<::debate::DuelTurn>* PROTOBUF_NONNULL _internal_mutable_turns();
   public:
-  // string topic = 3;
-  void clear_topic() ;
-  const ::std::string& topic() const;
+  const ::debate::DuelTurn& turns(int index) const;
+  ::debate::DuelTurn* PROTOBUF_NONNULL add_turns();
+  const ::google::protobuf::RepeatedPtrField<::debate::DuelTurn>& turns() const;
+  // string invite_code = 3 [json_name = "inviteCode"];
+  void clear_invite_code() ;
+  const ::std::string& invite_code() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_topic(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_topic();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_topic();
-  void set_allocated_topic(::std::string* PROTOBUF_NULLABLE value);
+  void set_invite_code(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_invite_code();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_invite_code();
+  void set_allocated_invite_code(::std::string* PROTOBUF_NULLABLE value);
 
   private:
-  const ::std::string& _internal_topic() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_topic(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_topic();
+  const ::std::string& _internal_invite_code() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_invite_code(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_invite_code();
 
   public:
-  // .debate.DebateSettings settings = 6;
-  bool has_settings() const;
-  void clear_settings() ;
-  const ::debate::DebateSettings& settings() const;
-  [[nodiscard]] ::debate::DebateSettings* PROTOBUF_NULLABLE release_settings();
-  ::debate::DebateSettings* PROTOBUF_NONNULL mutable_settings();
-  void set_allocated_settings(::debate::DebateSettings* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_settings(::debate::DebateSettings* PROTOBUF_NULLABLE value);
-  ::debate::DebateSettings* PROTOBUF_NULLABLE unsafe_arena_release_settings();
+  // int32 defender_id = 1 [json_name = "defenderId"];
+  void clear_defender_id() ;
+  ::int32_t defender_id() const;
+  void set_defender_id(::int32_t value);
 
   private:
-  const ::debate::DebateSettings& _internal_settings() const;
-  ::debate::DebateSettings* PROTOBUF_NONNULL _internal_mutable_settings();
+  ::int32_t _internal_defender_id() const;
+  void _internal_set_defender_id(::int32_t value);
 
   public:
-  // .google.protobuf.Timestamp created_at = 9;
-  bool has_created_at() const;
-  void clear_created_at() ;
-  const ::google::protobuf::Timestamp& created_at() const;
-  [[nodiscard]] ::google::protobuf::Timestamp* PROTOBUF_NULLABLE release_created_at();
-  ::google::protobuf::Timestamp* PROTOBUF_NONNULL mutable_created_at();
-  void set_allocated_created_at(::google::protobuf::Timestamp* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_created_at(::google::protobuf::Timestamp* PROTOBUF_NULLABLE value);
-  ::google::protobuf::Timestamp* PROTOBUF_NULLABLE unsafe_arena_release_created_at();
+  // int32 attacker_id = 2 [json_name = "attackerId"];
+  void clear_attacker_id() ;
+  ::int32_t attacker_id() const;
+  void set_attacker_id(::int32_t value);
 
   private:
-  const ::google::protobuf::Timestamp& _internal_created_at() const;
-  ::google::protobuf::Timestamp* PROTOBUF_NONNULL _internal_mutable_created_at();
+  ::int32_t _internal_attacker_id() const;
+  void _internal_set_attacker_id(::int32_t value);
 
   public:
-  // int32 id = 1;
-  void clear_id() ;
-  ::int32_t id() const;
-  void set_id(::int32_t value);
+  // .debate.DuelState.Phase phase = 4 [json_name = "phase"];
+  void clear_phase() ;
+  ::debate::DuelState_Phase phase() const;
+  void set_phase(::debate::DuelState_Phase value);
 
   private:
-  ::int32_t _internal_id() const;
-  void _internal_set_id(::int32_t value);
+  ::debate::DuelState_Phase _internal_phase() const;
+  void _internal_set_phase(::debate::DuelState_Phase value);
 
   public:
-  // int32 root_claim_id = 2;
-  void clear_root_claim_id() ;
-  ::int32_t root_claim_id() const;
-  void set_root_claim_id(::int32_t value);
+  // int32 turn_user_id = 5 [json_name = "turnUserId"];
+  void clear_turn_user_id() ;
+  ::int32_t turn_user_id() const;
+  void set_turn_user_id(::int32_t value);
 
   private:
-  ::int32_t _internal_root_claim_id() const;
-  void _internal_set_root_claim_id(::int32_t value);
+  ::int32_t _internal_turn_user_id() const;
+  void _internal_set_turn_user_id(::int32_t value);
 
   public:
-  // int32 creator_id = 5;
-  void clear_creator_id() ;
-  ::int32_t creator_id() const;
-  void set_creator_id(::int32_t value);
+  // int64 deadline = 6 [json_name = "deadline"];
+  void clear_deadline() ;
+  ::int64_t deadline() const;
+  void set_deadline(::int64_t value);
 
   private:
-  ::int32_t _internal_creator_id() const;
-  void _internal_set_creator_id(::int32_t value);
+  ::int64_t _internal_deadline() const;
+  void _internal_set_deadline(::int64_t value);
 
   public:
-  // bool is_challenge = 7 [deprecated = true];
-  [[deprecated]]  void clear_is_challenge() ;
-  [[deprecated]] bool is_challenge() const;
-  [[deprecated]] void set_is_challenge(bool value);
+  // int32 open_claim_id = 7 [json_name = "openClaimId"];
+  void clear_open_claim_id() ;
+  ::int32_t open_claim_id() const;
+  void set_open_claim_id(::int32_t value);
 
   private:
-  bool _internal_is_challenge() const;
-  void _internal_set_is_challenge(bool value);
+  ::int32_t _internal_open_claim_id() const;
+  void _internal_set_open_claim_id(::int32_t value);
 
   public:
-  // int32 parent_challenge_id = 8 [deprecated = true];
-  [[deprecated]]  void clear_parent_challenge_id() ;
-  [[deprecated]] ::int32_t parent_challenge_id() const;
-  [[deprecated]] void set_parent_challenge_id(::int32_t value);
+  // int32 main_claim_id = 8 [json_name = "mainClaimId"];
+  void clear_main_claim_id() ;
+  ::int32_t main_claim_id() const;
+  void set_main_claim_id(::int32_t value);
 
   private:
-  ::int32_t _internal_parent_challenge_id() const;
-  void _internal_set_parent_challenge_id(::int32_t value);
+  ::int32_t _internal_main_claim_id() const;
+  void _internal_set_main_claim_id(::int32_t value);
 
   public:
-  // @@protoc_insertion_point(class_scope:debate.Debate)
+  // .debate.DuelState.Ending ending = 9 [json_name = "ending"];
+  void clear_ending() ;
+  ::debate::DuelState_Ending ending() const;
+  void set_ending(::debate::DuelState_Ending value);
+
+  private:
+  ::debate::DuelState_Ending _internal_ending() const;
+  void _internal_set_ending(::debate::DuelState_Ending value);
+
+  public:
+  // int32 ended_by = 10 [json_name = "endedBy"];
+  void clear_ended_by() ;
+  ::int32_t ended_by() const;
+  void set_ended_by(::int32_t value);
+
+  private:
+  ::int32_t _internal_ended_by() const;
+  void _internal_set_ended_by(::int32_t value);
+
+  public:
+  // int64 ended_at = 11 [json_name = "endedAt"];
+  void clear_ended_at() ;
+  ::int64_t ended_at() const;
+  void set_ended_at(::int64_t value);
+
+  private:
+  ::int64_t _internal_ended_at() const;
+  void _internal_set_ended_at(::int64_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:debate.DuelState)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 9,
-                                   2, 35,
+  static const ::google::protobuf::internal::TcParseTable<4, 12,
+                                   1, 44,
                                    2>
       _table_;
 
@@ -2637,26 +3145,28 @@ class Debate final : public ::google::protobuf::Message
     inline explicit Impl_(
         ::google::protobuf::internal::InternalVisibility visibility,
         ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const Debate& from_msg);
+        const DuelState& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::RepeatedField<::int32_t> debater_ids_;
-    ::google::protobuf::internal::CachedSize _debater_ids_cached_byte_size_;
-    ::google::protobuf::internal::ArenaStringPtr topic_;
-    ::debate::DebateSettings* PROTOBUF_NULLABLE settings_;
-    ::google::protobuf::Timestamp* PROTOBUF_NULLABLE created_at_;
-    ::int32_t id_;
-    ::int32_t root_claim_id_;
-    ::int32_t creator_id_;
-    bool is_challenge_;
-    ::int32_t parent_challenge_id_;
+    ::google::protobuf::RepeatedPtrField< ::debate::DuelTurn > turns_;
+    ::google::protobuf::internal::ArenaStringPtr invite_code_;
+    ::int32_t defender_id_;
+    ::int32_t attacker_id_;
+    int phase_;
+    ::int32_t turn_user_id_;
+    ::int64_t deadline_;
+    ::int32_t open_claim_id_;
+    ::int32_t main_claim_id_;
+    int ending_;
+    ::int32_t ended_by_;
+    ::int64_t ended_at_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_debate_2eproto;
 };
 
-extern const ::google::protobuf::internal::ClassDataFull Debate_class_data_;
+extern const ::google::protobuf::internal::ClassDataFull DuelState_class_data_;
 // -------------------------------------------------------------------
 
 class Claim final : public ::google::protobuf::Message
@@ -2806,6 +3316,10 @@ class Claim final : public ::google::protobuf::Message
     kSourcesFieldNumber = 16,
     kSentenceFieldNumber = 2,
     kDescriptionFieldNumber = 3,
+    kVoiceCampFieldNumber = 17,
+    kConclusionFieldNumber = 18,
+    kListLabelFieldNumber = 19,
+    kPrintedSizeFieldNumber = 20,
     kCreatedAtFieldNumber = 14,
     kIdFieldNumber = 1,
     kCreatorIdFieldNumber = 8,
@@ -2814,7 +3328,7 @@ class Claim final : public ::google::protobuf::Message
     kVoiceIdFieldNumber = 15,
     kUserStatusesFieldNumber = 13,
   };
-  // repeated .debate.ClaimState history = 10 [deprecated = true];
+  // repeated .debate.ClaimState history = 10 [json_name = "history", deprecated = true];
   [[deprecated]]  int history_size() const;
   private:
   int _internal_history_size() const;
@@ -2831,7 +3345,7 @@ class Claim final : public ::google::protobuf::Message
   [[deprecated]] const ::debate::ClaimState& history(int index) const;
   [[deprecated]] ::debate::ClaimState* PROTOBUF_NONNULL add_history();
   [[deprecated]] const ::google::protobuf::RepeatedPtrField<::debate::ClaimState>& history() const;
-  // repeated int32 link_ids = 12 [deprecated = true];
+  // repeated int32 link_ids = 12 [json_name = "linkIds", deprecated = true];
   [[deprecated]]  int link_ids_size() const;
   private:
   int _internal_link_ids_size() const;
@@ -2849,7 +3363,7 @@ class Claim final : public ::google::protobuf::Message
   ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_link_ids();
 
   public:
-  // repeated .debate.Source sources = 16;
+  // repeated .debate.Source sources = 16 [json_name = "sources"];
   int sources_size() const;
   private:
   int _internal_sources_size() const;
@@ -2866,7 +3380,7 @@ class Claim final : public ::google::protobuf::Message
   const ::debate::Source& sources(int index) const;
   ::debate::Source* PROTOBUF_NONNULL add_sources();
   const ::google::protobuf::RepeatedPtrField<::debate::Source>& sources() const;
-  // string sentence = 2;
+  // string sentence = 2 [json_name = "sentence"];
   void clear_sentence() ;
   const ::std::string& sentence() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2881,7 +3395,7 @@ class Claim final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_sentence();
 
   public:
-  // string description = 3;
+  // string description = 3 [json_name = "description"];
   void clear_description() ;
   const ::std::string& description() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2896,7 +3410,67 @@ class Claim final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_description();
 
   public:
-  // .google.protobuf.Timestamp created_at = 14;
+  // string voice_camp = 17 [json_name = "voiceCamp"];
+  void clear_voice_camp() ;
+  const ::std::string& voice_camp() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_voice_camp(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_voice_camp();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_voice_camp();
+  void set_allocated_voice_camp(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_voice_camp() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_voice_camp(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_voice_camp();
+
+  public:
+  // string conclusion = 18 [json_name = "conclusion"];
+  void clear_conclusion() ;
+  const ::std::string& conclusion() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_conclusion(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_conclusion();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_conclusion();
+  void set_allocated_conclusion(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_conclusion() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_conclusion(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_conclusion();
+
+  public:
+  // string list_label = 19 [json_name = "listLabel"];
+  void clear_list_label() ;
+  const ::std::string& list_label() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_list_label(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_list_label();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_list_label();
+  void set_allocated_list_label(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_list_label() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_list_label(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_list_label();
+
+  public:
+  // string printed_size = 20 [json_name = "printedSize"];
+  void clear_printed_size() ;
+  const ::std::string& printed_size() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_printed_size(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_printed_size();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_printed_size();
+  void set_allocated_printed_size(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_printed_size() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_printed_size(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_printed_size();
+
+  public:
+  // .google.protobuf.Timestamp created_at = 14 [json_name = "createdAt"];
   bool has_created_at() const;
   void clear_created_at() ;
   const ::google::protobuf::Timestamp& created_at() const;
@@ -2911,7 +3485,7 @@ class Claim final : public ::google::protobuf::Message
   ::google::protobuf::Timestamp* PROTOBUF_NONNULL _internal_mutable_created_at();
 
   public:
-  // int32 id = 1;
+  // int32 id = 1 [json_name = "id"];
   void clear_id() ;
   ::int32_t id() const;
   void set_id(::int32_t value);
@@ -2921,7 +3495,7 @@ class Claim final : public ::google::protobuf::Message
   void _internal_set_id(::int32_t value);
 
   public:
-  // int32 creator_id = 8;
+  // int32 creator_id = 8 [json_name = "creatorId"];
   void clear_creator_id() ;
   ::int32_t creator_id() const;
   void set_creator_id(::int32_t value);
@@ -2931,7 +3505,7 @@ class Claim final : public ::google::protobuf::Message
   void _internal_set_creator_id(::int32_t value);
 
   public:
-  // int32 debate_id = 9;
+  // int32 debate_id = 9 [json_name = "debateId"];
   void clear_debate_id() ;
   ::int32_t debate_id() const;
   void set_debate_id(::int32_t value);
@@ -2941,7 +3515,7 @@ class Claim final : public ::google::protobuf::Message
   void _internal_set_debate_id(::int32_t value);
 
   public:
-  // .debate.ClaimStatus status = 11 [deprecated = true];
+  // .debate.ClaimStatus status = 11 [json_name = "status", deprecated = true];
   [[deprecated]]  void clear_status() ;
   [[deprecated]] ::debate::ClaimStatus status() const;
   [[deprecated]] void set_status(::debate::ClaimStatus value);
@@ -2951,7 +3525,7 @@ class Claim final : public ::google::protobuf::Message
   void _internal_set_status(::debate::ClaimStatus value);
 
   public:
-  // int32 voice_id = 15;
+  // int32 voice_id = 15 [json_name = "voiceId"];
   void clear_voice_id() ;
   ::int32_t voice_id() const;
   void set_voice_id(::int32_t value);
@@ -2961,7 +3535,7 @@ class Claim final : public ::google::protobuf::Message
   void _internal_set_voice_id(::int32_t value);
 
   public:
-  // map<string, .debate.ClaimStatus> user_statuses = 13 [deprecated = true];
+  // map<string, .debate.ClaimStatus> user_statuses = 13 [json_name = "userStatuses", deprecated = true];
   [[deprecated]]  int user_statuses_size() const;
   private:
   int _internal_user_statuses_size() const;
@@ -2980,8 +3554,8 @@ class Claim final : public ::google::protobuf::Message
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 12,
-                                   4, 61,
+  static const ::google::protobuf::internal::TcParseTable<5, 16,
+                                   4, 111,
                                    2>
       _table_;
 
@@ -3008,6 +3582,10 @@ class Claim final : public ::google::protobuf::Message
     ::google::protobuf::RepeatedPtrField< ::debate::Source > sources_;
     ::google::protobuf::internal::ArenaStringPtr sentence_;
     ::google::protobuf::internal::ArenaStringPtr description_;
+    ::google::protobuf::internal::ArenaStringPtr voice_camp_;
+    ::google::protobuf::internal::ArenaStringPtr conclusion_;
+    ::google::protobuf::internal::ArenaStringPtr list_label_;
+    ::google::protobuf::internal::ArenaStringPtr printed_size_;
     ::google::protobuf::Timestamp* PROTOBUF_NULLABLE created_at_;
     ::int32_t id_;
     ::int32_t creator_id_;
@@ -3172,7 +3750,7 @@ class ClaimState final : public ::google::protobuf::Message
     kClaimFieldNumber = 1,
     kTimestampFieldNumber = 2,
   };
-  // .debate.Claim claim = 1;
+  // .debate.Claim claim = 1 [json_name = "claim"];
   bool has_claim() const;
   void clear_claim() ;
   const ::debate::Claim& claim() const;
@@ -3187,7 +3765,7 @@ class ClaimState final : public ::google::protobuf::Message
   ::debate::Claim* PROTOBUF_NONNULL _internal_mutable_claim();
 
   public:
-  // .google.protobuf.Timestamp timestamp = 2;
+  // .google.protobuf.Timestamp timestamp = 2 [json_name = "timestamp"];
   bool has_timestamp() const;
   void clear_timestamp() ;
   const ::google::protobuf::Timestamp& timestamp() const;
@@ -3237,6 +3815,333 @@ class ClaimState final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull ClaimState_class_data_;
+// -------------------------------------------------------------------
+
+class Debate final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:debate.Debate) */ {
+ public:
+  inline Debate() : Debate(nullptr) {}
+  ~Debate() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(Debate* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(Debate));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR Debate(::google::protobuf::internal::ConstantInitialized);
+
+  inline Debate(const Debate& from) : Debate(nullptr, from) {}
+  inline Debate(Debate&& from) noexcept
+      : Debate(nullptr, ::std::move(from)) {}
+  inline Debate& operator=(const Debate& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline Debate& operator=(Debate&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const Debate& default_instance() {
+    return *reinterpret_cast<const Debate*>(
+        &_Debate_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 11;
+  friend void swap(Debate& a, Debate& b) { a.Swap(&b); }
+  inline void Swap(Debate* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(Debate* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  Debate* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<Debate>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const Debate& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const Debate& from) { Debate::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(Debate* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "debate.Debate"; }
+
+  explicit Debate(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  Debate(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Debate& from);
+  Debate(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, Debate&& from) noexcept
+      : Debate(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kDebaterIdsFieldNumber = 4,
+    kTopicFieldNumber = 3,
+    kSettingsFieldNumber = 6,
+    kCreatedAtFieldNumber = 9,
+    kDuelFieldNumber = 10,
+    kIdFieldNumber = 1,
+    kRootClaimIdFieldNumber = 2,
+    kCreatorIdFieldNumber = 5,
+    kIsChallengeFieldNumber = 7,
+    kParentChallengeIdFieldNumber = 8,
+  };
+  // repeated int32 debater_ids = 4 [json_name = "debaterIds"];
+  int debater_ids_size() const;
+  private:
+  int _internal_debater_ids_size() const;
+
+  public:
+  void clear_debater_ids() ;
+  ::int32_t debater_ids(int index) const;
+  void set_debater_ids(int index, ::int32_t value);
+  void add_debater_ids(::int32_t value);
+  const ::google::protobuf::RepeatedField<::int32_t>& debater_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_debater_ids();
+
+  private:
+  const ::google::protobuf::RepeatedField<::int32_t>& _internal_debater_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_debater_ids();
+
+  public:
+  // string topic = 3 [json_name = "topic"];
+  void clear_topic() ;
+  const ::std::string& topic() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_topic(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_topic();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_topic();
+  void set_allocated_topic(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_topic() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_topic(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_topic();
+
+  public:
+  // .debate.DebateSettings settings = 6 [json_name = "settings"];
+  bool has_settings() const;
+  void clear_settings() ;
+  const ::debate::DebateSettings& settings() const;
+  [[nodiscard]] ::debate::DebateSettings* PROTOBUF_NULLABLE release_settings();
+  ::debate::DebateSettings* PROTOBUF_NONNULL mutable_settings();
+  void set_allocated_settings(::debate::DebateSettings* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_settings(::debate::DebateSettings* PROTOBUF_NULLABLE value);
+  ::debate::DebateSettings* PROTOBUF_NULLABLE unsafe_arena_release_settings();
+
+  private:
+  const ::debate::DebateSettings& _internal_settings() const;
+  ::debate::DebateSettings* PROTOBUF_NONNULL _internal_mutable_settings();
+
+  public:
+  // .google.protobuf.Timestamp created_at = 9 [json_name = "createdAt"];
+  bool has_created_at() const;
+  void clear_created_at() ;
+  const ::google::protobuf::Timestamp& created_at() const;
+  [[nodiscard]] ::google::protobuf::Timestamp* PROTOBUF_NULLABLE release_created_at();
+  ::google::protobuf::Timestamp* PROTOBUF_NONNULL mutable_created_at();
+  void set_allocated_created_at(::google::protobuf::Timestamp* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_created_at(::google::protobuf::Timestamp* PROTOBUF_NULLABLE value);
+  ::google::protobuf::Timestamp* PROTOBUF_NULLABLE unsafe_arena_release_created_at();
+
+  private:
+  const ::google::protobuf::Timestamp& _internal_created_at() const;
+  ::google::protobuf::Timestamp* PROTOBUF_NONNULL _internal_mutable_created_at();
+
+  public:
+  // .debate.DuelState duel = 10 [json_name = "duel"];
+  bool has_duel() const;
+  void clear_duel() ;
+  const ::debate::DuelState& duel() const;
+  [[nodiscard]] ::debate::DuelState* PROTOBUF_NULLABLE release_duel();
+  ::debate::DuelState* PROTOBUF_NONNULL mutable_duel();
+  void set_allocated_duel(::debate::DuelState* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_duel(::debate::DuelState* PROTOBUF_NULLABLE value);
+  ::debate::DuelState* PROTOBUF_NULLABLE unsafe_arena_release_duel();
+
+  private:
+  const ::debate::DuelState& _internal_duel() const;
+  ::debate::DuelState* PROTOBUF_NONNULL _internal_mutable_duel();
+
+  public:
+  // int32 id = 1 [json_name = "id"];
+  void clear_id() ;
+  ::int32_t id() const;
+  void set_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_id() const;
+  void _internal_set_id(::int32_t value);
+
+  public:
+  // int32 root_claim_id = 2 [json_name = "rootClaimId"];
+  void clear_root_claim_id() ;
+  ::int32_t root_claim_id() const;
+  void set_root_claim_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_root_claim_id() const;
+  void _internal_set_root_claim_id(::int32_t value);
+
+  public:
+  // int32 creator_id = 5 [json_name = "creatorId"];
+  void clear_creator_id() ;
+  ::int32_t creator_id() const;
+  void set_creator_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_creator_id() const;
+  void _internal_set_creator_id(::int32_t value);
+
+  public:
+  // bool is_challenge = 7 [json_name = "isChallenge", deprecated = true];
+  [[deprecated]]  void clear_is_challenge() ;
+  [[deprecated]] bool is_challenge() const;
+  [[deprecated]] void set_is_challenge(bool value);
+
+  private:
+  bool _internal_is_challenge() const;
+  void _internal_set_is_challenge(bool value);
+
+  public:
+  // int32 parent_challenge_id = 8 [json_name = "parentChallengeId", deprecated = true];
+  [[deprecated]]  void clear_parent_challenge_id() ;
+  [[deprecated]] ::int32_t parent_challenge_id() const;
+  [[deprecated]] void set_parent_challenge_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_parent_challenge_id() const;
+  void _internal_set_parent_challenge_id(::int32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:debate.Debate)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<4, 10,
+                                   3, 35,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const Debate& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedField<::int32_t> debater_ids_;
+    ::google::protobuf::internal::CachedSize _debater_ids_cached_byte_size_;
+    ::google::protobuf::internal::ArenaStringPtr topic_;
+    ::debate::DebateSettings* PROTOBUF_NULLABLE settings_;
+    ::google::protobuf::Timestamp* PROTOBUF_NULLABLE created_at_;
+    ::debate::DuelState* PROTOBUF_NULLABLE duel_;
+    ::int32_t id_;
+    ::int32_t root_claim_id_;
+    ::int32_t creator_id_;
+    bool is_challenge_;
+    ::int32_t parent_challenge_id_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_debate_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull Debate_class_data_;
 // -------------------------------------------------------------------
 
 class DebateState final : public ::google::protobuf::Message
@@ -3294,7 +4199,7 @@ class DebateState final : public ::google::protobuf::Message
     return *reinterpret_cast<const DebateState*>(
         &_DebateState_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 11;
+  static constexpr int kIndexInFileMessages = 13;
   friend void swap(DebateState& a, DebateState& b) { a.Swap(&b); }
   inline void Swap(DebateState* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -3389,7 +4294,7 @@ class DebateState final : public ::google::protobuf::Message
     kAtSeqFieldNumber = 6,
     kHeadSeqFieldNumber = 7,
   };
-  // repeated .debate.Claim claims = 2;
+  // repeated .debate.Claim claims = 2 [json_name = "claims"];
   int claims_size() const;
   private:
   int _internal_claims_size() const;
@@ -3406,7 +4311,7 @@ class DebateState final : public ::google::protobuf::Message
   const ::debate::Claim& claims(int index) const;
   ::debate::Claim* PROTOBUF_NONNULL add_claims();
   const ::google::protobuf::RepeatedPtrField<::debate::Claim>& claims() const;
-  // repeated .debate.Relationship relations = 3;
+  // repeated .debate.Relationship relations = 3 [json_name = "relations"];
   int relations_size() const;
   private:
   int _internal_relations_size() const;
@@ -3423,7 +4328,7 @@ class DebateState final : public ::google::protobuf::Message
   const ::debate::Relationship& relations(int index) const;
   ::debate::Relationship* PROTOBUF_NONNULL add_relations();
   const ::google::protobuf::RepeatedPtrField<::debate::Relationship>& relations() const;
-  // repeated .debate.ComputedClaimState claim_states = 4;
+  // repeated .debate.ComputedClaimState claim_states = 4 [json_name = "claimStates"];
   int claim_states_size() const;
   private:
   int _internal_claim_states_size() const;
@@ -3440,7 +4345,7 @@ class DebateState final : public ::google::protobuf::Message
   const ::debate::ComputedClaimState& claim_states(int index) const;
   ::debate::ComputedClaimState* PROTOBUF_NONNULL add_claim_states();
   const ::google::protobuf::RepeatedPtrField<::debate::ComputedClaimState>& claim_states() const;
-  // repeated .debate.ComputedRelationState relation_states = 5;
+  // repeated .debate.ComputedRelationState relation_states = 5 [json_name = "relationStates"];
   int relation_states_size() const;
   private:
   int _internal_relation_states_size() const;
@@ -3457,7 +4362,7 @@ class DebateState final : public ::google::protobuf::Message
   const ::debate::ComputedRelationState& relation_states(int index) const;
   ::debate::ComputedRelationState* PROTOBUF_NONNULL add_relation_states();
   const ::google::protobuf::RepeatedPtrField<::debate::ComputedRelationState>& relation_states() const;
-  // .debate.Debate debate = 1;
+  // .debate.Debate debate = 1 [json_name = "debate"];
   bool has_debate() const;
   void clear_debate() ;
   const ::debate::Debate& debate() const;
@@ -3472,7 +4377,7 @@ class DebateState final : public ::google::protobuf::Message
   ::debate::Debate* PROTOBUF_NONNULL _internal_mutable_debate();
 
   public:
-  // int32 at_seq = 6;
+  // int32 at_seq = 6 [json_name = "atSeq"];
   void clear_at_seq() ;
   ::int32_t at_seq() const;
   void set_at_seq(::int32_t value);
@@ -3482,7 +4387,7 @@ class DebateState final : public ::google::protobuf::Message
   void _internal_set_at_seq(::int32_t value);
 
   public:
-  // int32 head_seq = 7;
+  // int32 head_seq = 7 [json_name = "headSeq"];
   void clear_head_seq() ;
   ::int32_t head_seq() const;
   void set_head_seq(::int32_t value);
@@ -3549,7 +4454,7 @@ extern const ::google::protobuf::internal::ClassDataFull DebateState_class_data_
 
 // Source
 
-// string url = 1;
+// string url = 1 [json_name = "url"];
 inline void Source::clear_url() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.url_.ClearToEmpty();
@@ -3614,7 +4519,7 @@ inline void Source::set_allocated_url(::std::string* PROTOBUF_NULLABLE value) {
   // @@protoc_insertion_point(field_set_allocated:debate.Source.url)
 }
 
-// string excerpt = 2;
+// string excerpt = 2 [json_name = "excerpt"];
 inline void Source::clear_excerpt() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.excerpt_.ClearToEmpty();
@@ -3679,7 +4584,7 @@ inline void Source::set_allocated_excerpt(::std::string* PROTOBUF_NULLABLE value
   // @@protoc_insertion_point(field_set_allocated:debate.Source.excerpt)
 }
 
-// string published = 3;
+// string published = 3 [json_name = "published"];
 inline void Source::clear_published() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.published_.ClearToEmpty();
@@ -3744,12 +4649,12 @@ inline void Source::set_allocated_published(::std::string* PROTOBUF_NULLABLE val
   // @@protoc_insertion_point(field_set_allocated:debate.Source.published)
 }
 
-// bool first_hand = 4;
+// bool first_hand = 4 [json_name = "firstHand"];
 inline void Source::clear_first_hand() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.first_hand_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000010U);
+                  0x00000020U);
 }
 inline bool Source::first_hand() const {
   // @@protoc_insertion_point(field_get:debate.Source.first_hand)
@@ -3757,7 +4662,7 @@ inline bool Source::first_hand() const {
 }
 inline void Source::set_first_hand(bool value) {
   _internal_set_first_hand(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   // @@protoc_insertion_point(field_set:debate.Source.first_hand)
 }
 inline bool Source::_internal_first_hand() const {
@@ -3769,7 +4674,7 @@ inline void Source::_internal_set_first_hand(bool value) {
   _impl_.first_hand_ = value;
 }
 
-// string image_url = 5;
+// string image_url = 5 [json_name = "imageUrl"];
 inline void Source::clear_image_url() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.image_url_.ClearToEmpty();
@@ -3834,18 +4739,83 @@ inline void Source::set_allocated_image_url(::std::string* PROTOBUF_NULLABLE val
   // @@protoc_insertion_point(field_set_allocated:debate.Source.image_url)
 }
 
+// string kind = 6 [json_name = "kind"];
+inline void Source::clear_kind() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.kind_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline const ::std::string& Source::kind() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:debate.Source.kind)
+  return _internal_kind();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Source::set_kind(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  _impl_.kind_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:debate.Source.kind)
+}
+inline ::std::string* PROTOBUF_NONNULL Source::mutable_kind()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::std::string* _s = _internal_mutable_kind();
+  // @@protoc_insertion_point(field_mutable:debate.Source.kind)
+  return _s;
+}
+inline const ::std::string& Source::_internal_kind() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.kind_.Get();
+}
+inline void Source::_internal_set_kind(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.kind_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Source::_internal_mutable_kind() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.kind_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Source::release_kind() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:debate.Source.kind)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  auto* released = _impl_.kind_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.kind_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Source::set_allocated_kind(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  }
+  _impl_.kind_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.kind_.IsDefault()) {
+    _impl_.kind_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:debate.Source.kind)
+}
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------
 
 // Claim
 
-// int32 id = 1;
+// int32 id = 1 [json_name = "id"];
 inline void Claim::clear_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000040U);
+                  0x00000400U);
 }
 inline ::int32_t Claim::id() const {
   // @@protoc_insertion_point(field_get:debate.Claim.id)
@@ -3853,7 +4823,7 @@ inline ::int32_t Claim::id() const {
 }
 inline void Claim::set_id(::int32_t value) {
   _internal_set_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
   // @@protoc_insertion_point(field_set:debate.Claim.id)
 }
 inline ::int32_t Claim::_internal_id() const {
@@ -3865,7 +4835,7 @@ inline void Claim::_internal_set_id(::int32_t value) {
   _impl_.id_ = value;
 }
 
-// string sentence = 2;
+// string sentence = 2 [json_name = "sentence"];
 inline void Claim::clear_sentence() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.sentence_.ClearToEmpty();
@@ -3930,7 +4900,7 @@ inline void Claim::set_allocated_sentence(::std::string* PROTOBUF_NULLABLE value
   // @@protoc_insertion_point(field_set_allocated:debate.Claim.sentence)
 }
 
-// string description = 3;
+// string description = 3 [json_name = "description"];
 inline void Claim::clear_description() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.description_.ClearToEmpty();
@@ -3995,12 +4965,12 @@ inline void Claim::set_allocated_description(::std::string* PROTOBUF_NULLABLE va
   // @@protoc_insertion_point(field_set_allocated:debate.Claim.description)
 }
 
-// int32 creator_id = 8;
+// int32 creator_id = 8 [json_name = "creatorId"];
 inline void Claim::clear_creator_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.creator_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000080U);
+                  0x00000800U);
 }
 inline ::int32_t Claim::creator_id() const {
   // @@protoc_insertion_point(field_get:debate.Claim.creator_id)
@@ -4008,7 +4978,7 @@ inline ::int32_t Claim::creator_id() const {
 }
 inline void Claim::set_creator_id(::int32_t value) {
   _internal_set_creator_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
   // @@protoc_insertion_point(field_set:debate.Claim.creator_id)
 }
 inline ::int32_t Claim::_internal_creator_id() const {
@@ -4020,12 +4990,12 @@ inline void Claim::_internal_set_creator_id(::int32_t value) {
   _impl_.creator_id_ = value;
 }
 
-// int32 debate_id = 9;
+// int32 debate_id = 9 [json_name = "debateId"];
 inline void Claim::clear_debate_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.debate_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000100U);
+                  0x00001000U);
 }
 inline ::int32_t Claim::debate_id() const {
   // @@protoc_insertion_point(field_get:debate.Claim.debate_id)
@@ -4033,7 +5003,7 @@ inline ::int32_t Claim::debate_id() const {
 }
 inline void Claim::set_debate_id(::int32_t value) {
   _internal_set_debate_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
   // @@protoc_insertion_point(field_set:debate.Claim.debate_id)
 }
 inline ::int32_t Claim::_internal_debate_id() const {
@@ -4045,9 +5015,9 @@ inline void Claim::_internal_set_debate_id(::int32_t value) {
   _impl_.debate_id_ = value;
 }
 
-// .google.protobuf.Timestamp created_at = 14;
+// .google.protobuf.Timestamp created_at = 14 [json_name = "createdAt"];
 inline bool Claim::has_created_at() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
   PROTOBUF_ASSUME(!value || _impl_.created_at_ != nullptr);
   return value;
 }
@@ -4068,16 +5038,16 @@ inline void Claim::unsafe_arena_set_allocated_created_at(
   }
   _impl_.created_at_ = reinterpret_cast<::google::protobuf::Timestamp*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:debate.Claim.created_at)
 }
 inline ::google::protobuf::Timestamp* PROTOBUF_NULLABLE Claim::release_created_at() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   ::google::protobuf::Timestamp* released = _impl_.created_at_;
   _impl_.created_at_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -4097,7 +5067,7 @@ inline ::google::protobuf::Timestamp* PROTOBUF_NULLABLE Claim::unsafe_arena_rele
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:debate.Claim.created_at)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   ::google::protobuf::Timestamp* temp = _impl_.created_at_;
   _impl_.created_at_ = nullptr;
   return temp;
@@ -4112,7 +5082,7 @@ inline ::google::protobuf::Timestamp* PROTOBUF_NONNULL Claim::_internal_mutable_
 }
 inline ::google::protobuf::Timestamp* PROTOBUF_NONNULL Claim::mutable_created_at()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   ::google::protobuf::Timestamp* _msg = _internal_mutable_created_at();
   // @@protoc_insertion_point(field_mutable:debate.Claim.created_at)
   return _msg;
@@ -4129,21 +5099,21 @@ inline void Claim::set_allocated_created_at(::google::protobuf::Timestamp* PROTO
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   }
 
   _impl_.created_at_ = reinterpret_cast<::google::protobuf::Timestamp*>(value);
   // @@protoc_insertion_point(field_set_allocated:debate.Claim.created_at)
 }
 
-// int32 voice_id = 15;
+// int32 voice_id = 15 [json_name = "voiceId"];
 inline void Claim::clear_voice_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.voice_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000400U);
+                  0x00004000U);
 }
 inline ::int32_t Claim::voice_id() const {
   // @@protoc_insertion_point(field_get:debate.Claim.voice_id)
@@ -4151,7 +5121,7 @@ inline ::int32_t Claim::voice_id() const {
 }
 inline void Claim::set_voice_id(::int32_t value) {
   _internal_set_voice_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
   // @@protoc_insertion_point(field_set:debate.Claim.voice_id)
 }
 inline ::int32_t Claim::_internal_voice_id() const {
@@ -4163,7 +5133,7 @@ inline void Claim::_internal_set_voice_id(::int32_t value) {
   _impl_.voice_id_ = value;
 }
 
-// repeated .debate.Source sources = 16;
+// repeated .debate.Source sources = 16 [json_name = "sources"];
 inline int Claim::_internal_sources_size() const {
   return _internal_sources().size();
 }
@@ -4219,7 +5189,267 @@ Claim::_internal_mutable_sources() {
   return &_impl_.sources_;
 }
 
-// repeated .debate.ClaimState history = 10 [deprecated = true];
+// string voice_camp = 17 [json_name = "voiceCamp"];
+inline void Claim::clear_voice_camp() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.voice_camp_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline const ::std::string& Claim::voice_camp() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:debate.Claim.voice_camp)
+  return _internal_voice_camp();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Claim::set_voice_camp(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  _impl_.voice_camp_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:debate.Claim.voice_camp)
+}
+inline ::std::string* PROTOBUF_NONNULL Claim::mutable_voice_camp()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ::std::string* _s = _internal_mutable_voice_camp();
+  // @@protoc_insertion_point(field_mutable:debate.Claim.voice_camp)
+  return _s;
+}
+inline const ::std::string& Claim::_internal_voice_camp() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.voice_camp_.Get();
+}
+inline void Claim::_internal_set_voice_camp(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.voice_camp_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Claim::_internal_mutable_voice_camp() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.voice_camp_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Claim::release_voice_camp() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:debate.Claim.voice_camp)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000020U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  auto* released = _impl_.voice_camp_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.voice_camp_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Claim::set_allocated_voice_camp(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  }
+  _impl_.voice_camp_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.voice_camp_.IsDefault()) {
+    _impl_.voice_camp_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:debate.Claim.voice_camp)
+}
+
+// string conclusion = 18 [json_name = "conclusion"];
+inline void Claim::clear_conclusion() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.conclusion_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline const ::std::string& Claim::conclusion() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:debate.Claim.conclusion)
+  return _internal_conclusion();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Claim::set_conclusion(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  _impl_.conclusion_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:debate.Claim.conclusion)
+}
+inline ::std::string* PROTOBUF_NONNULL Claim::mutable_conclusion()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ::std::string* _s = _internal_mutable_conclusion();
+  // @@protoc_insertion_point(field_mutable:debate.Claim.conclusion)
+  return _s;
+}
+inline const ::std::string& Claim::_internal_conclusion() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.conclusion_.Get();
+}
+inline void Claim::_internal_set_conclusion(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.conclusion_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Claim::_internal_mutable_conclusion() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.conclusion_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Claim::release_conclusion() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:debate.Claim.conclusion)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000040U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  auto* released = _impl_.conclusion_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.conclusion_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Claim::set_allocated_conclusion(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  }
+  _impl_.conclusion_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.conclusion_.IsDefault()) {
+    _impl_.conclusion_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:debate.Claim.conclusion)
+}
+
+// string list_label = 19 [json_name = "listLabel"];
+inline void Claim::clear_list_label() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.list_label_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline const ::std::string& Claim::list_label() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:debate.Claim.list_label)
+  return _internal_list_label();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Claim::set_list_label(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  _impl_.list_label_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:debate.Claim.list_label)
+}
+inline ::std::string* PROTOBUF_NONNULL Claim::mutable_list_label()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ::std::string* _s = _internal_mutable_list_label();
+  // @@protoc_insertion_point(field_mutable:debate.Claim.list_label)
+  return _s;
+}
+inline const ::std::string& Claim::_internal_list_label() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.list_label_.Get();
+}
+inline void Claim::_internal_set_list_label(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.list_label_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Claim::_internal_mutable_list_label() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.list_label_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Claim::release_list_label() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:debate.Claim.list_label)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000080U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  auto* released = _impl_.list_label_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.list_label_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Claim::set_allocated_list_label(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  }
+  _impl_.list_label_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.list_label_.IsDefault()) {
+    _impl_.list_label_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:debate.Claim.list_label)
+}
+
+// string printed_size = 20 [json_name = "printedSize"];
+inline void Claim::clear_printed_size() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.printed_size_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline const ::std::string& Claim::printed_size() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:debate.Claim.printed_size)
+  return _internal_printed_size();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Claim::set_printed_size(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  _impl_.printed_size_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:debate.Claim.printed_size)
+}
+inline ::std::string* PROTOBUF_NONNULL Claim::mutable_printed_size()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ::std::string* _s = _internal_mutable_printed_size();
+  // @@protoc_insertion_point(field_mutable:debate.Claim.printed_size)
+  return _s;
+}
+inline const ::std::string& Claim::_internal_printed_size() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.printed_size_.Get();
+}
+inline void Claim::_internal_set_printed_size(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.printed_size_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Claim::_internal_mutable_printed_size() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.printed_size_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Claim::release_printed_size() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:debate.Claim.printed_size)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000100U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  auto* released = _impl_.printed_size_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.printed_size_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Claim::set_allocated_printed_size(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  }
+  _impl_.printed_size_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.printed_size_.IsDefault()) {
+    _impl_.printed_size_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:debate.Claim.printed_size)
+}
+
+// repeated .debate.ClaimState history = 10 [json_name = "history", deprecated = true];
 inline int Claim::_internal_history_size() const {
   return _internal_history().size();
 }
@@ -4275,12 +5505,12 @@ Claim::_internal_mutable_history() {
   return &_impl_.history_;
 }
 
-// .debate.ClaimStatus status = 11 [deprecated = true];
+// .debate.ClaimStatus status = 11 [json_name = "status", deprecated = true];
 inline void Claim::clear_status() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.status_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000200U);
+                  0x00002000U);
 }
 inline ::debate::ClaimStatus Claim::status() const {
   // @@protoc_insertion_point(field_get:debate.Claim.status)
@@ -4288,7 +5518,7 @@ inline ::debate::ClaimStatus Claim::status() const {
 }
 inline void Claim::set_status(::debate::ClaimStatus value) {
   _internal_set_status(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
   // @@protoc_insertion_point(field_set:debate.Claim.status)
 }
 inline ::debate::ClaimStatus Claim::_internal_status() const {
@@ -4300,7 +5530,7 @@ inline void Claim::_internal_set_status(::debate::ClaimStatus value) {
   _impl_.status_ = value;
 }
 
-// repeated int32 link_ids = 12 [deprecated = true];
+// repeated int32 link_ids = 12 [json_name = "linkIds", deprecated = true];
 inline int Claim::_internal_link_ids_size() const {
   return _internal_link_ids().size();
 }
@@ -4350,7 +5580,7 @@ Claim::_internal_mutable_link_ids() {
   return &_impl_.link_ids_;
 }
 
-// map<string, .debate.ClaimStatus> user_statuses = 13 [deprecated = true];
+// map<string, .debate.ClaimStatus> user_statuses = 13 [json_name = "userStatuses", deprecated = true];
 inline int Claim::_internal_user_statuses_size() const {
   return _internal_user_statuses().size();
 }
@@ -4361,7 +5591,7 @@ inline void Claim::clear_user_statuses() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.user_statuses_.Clear();
   ClearHasBitForRepeated(_impl_._has_bits_[0],
-                  0x00000800U);
+                  0x00008000U);
 }
 inline const ::google::protobuf::Map<::std::string, ::debate::ClaimStatus>& Claim::_internal_user_statuses() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -4377,7 +5607,7 @@ inline ::google::protobuf::Map<::std::string, ::debate::ClaimStatus>* PROTOBUF_N
 }
 inline ::google::protobuf::Map<::std::string, ::debate::ClaimStatus>* PROTOBUF_NONNULL Claim::mutable_user_statuses()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000800U);
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00008000U);
   // @@protoc_insertion_point(field_mutable_map:debate.Claim.user_statuses)
   return _internal_mutable_user_statuses();
 }
@@ -4386,7 +5616,7 @@ inline ::google::protobuf::Map<::std::string, ::debate::ClaimStatus>* PROTOBUF_N
 
 // ClaimState
 
-// .google.protobuf.Timestamp timestamp = 2;
+// .google.protobuf.Timestamp timestamp = 2 [json_name = "timestamp"];
 inline bool ClaimState::has_timestamp() const {
   bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
   PROTOBUF_ASSUME(!value || _impl_.timestamp_ != nullptr);
@@ -4479,7 +5709,7 @@ inline void ClaimState::set_allocated_timestamp(::google::protobuf::Timestamp* P
   // @@protoc_insertion_point(field_set_allocated:debate.ClaimState.timestamp)
 }
 
-// .debate.Claim claim = 1;
+// .debate.Claim claim = 1 [json_name = "claim"];
 inline bool ClaimState::has_claim() const {
   bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
   PROTOBUF_ASSUME(!value || _impl_.claim_ != nullptr);
@@ -4582,7 +5812,7 @@ inline void ClaimState::set_allocated_claim(::debate::Claim* PROTOBUF_NULLABLE v
 
 // Relationship_Link
 
-// int32 id = 1;
+// int32 id = 1 [json_name = "id"];
 inline void Relationship_Link::clear_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.id_ = 0;
@@ -4607,7 +5837,7 @@ inline void Relationship_Link::_internal_set_id(::int32_t value) {
   _impl_.id_ = value;
 }
 
-// int32 connect_from = 2;
+// int32 connect_from = 2 [json_name = "connectFrom"];
 inline void Relationship_Link::clear_connect_from() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.connect_from_ = 0;
@@ -4632,7 +5862,7 @@ inline void Relationship_Link::_internal_set_connect_from(::int32_t value) {
   _impl_.connect_from_ = value;
 }
 
-// int32 connect_to = 3;
+// int32 connect_to = 3 [json_name = "connectTo"];
 inline void Relationship_Link::clear_connect_to() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.connect_to_ = 0;
@@ -4657,7 +5887,7 @@ inline void Relationship_Link::_internal_set_connect_to(::int32_t value) {
   _impl_.connect_to_ = value;
 }
 
-// string connection = 4;
+// string connection = 4 [json_name = "connection"];
 inline void Relationship_Link::clear_connection() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.connection_.ClearToEmpty();
@@ -4722,7 +5952,7 @@ inline void Relationship_Link::set_allocated_connection(::std::string* PROTOBUF_
   // @@protoc_insertion_point(field_set_allocated:debate.Relationship.Link.connection)
 }
 
-// int32 creator_id = 5;
+// int32 creator_id = 5 [json_name = "creatorId"];
 inline void Relationship_Link::clear_creator_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.creator_id_ = 0;
@@ -4747,7 +5977,7 @@ inline void Relationship_Link::_internal_set_creator_id(::int32_t value) {
   _impl_.creator_id_ = value;
 }
 
-// .debate.LinkType link_type = 6;
+// .debate.LinkType link_type = 6 [json_name = "linkType"];
 inline void Relationship_Link::clear_link_type() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.link_type_ = 0;
@@ -4772,7 +6002,7 @@ inline void Relationship_Link::_internal_set_link_type(::debate::LinkType value)
   _impl_.link_type_ = value;
 }
 
-// int32 debate_id = 7;
+// int32 debate_id = 7 [json_name = "debateId"];
 inline void Relationship_Link::clear_debate_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.debate_id_ = 0;
@@ -4801,7 +6031,7 @@ inline void Relationship_Link::_internal_set_debate_id(::int32_t value) {
 
 // Relationship
 
-// .debate.Relationship.Link link = 1;
+// .debate.Relationship.Link link = 1 [json_name = "link"];
 inline bool Relationship::has_link() const {
   bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
   PROTOBUF_ASSUME(!value || _impl_.link_ != nullptr);
@@ -4900,7 +6130,7 @@ inline void Relationship::set_allocated_link(::debate::Relationship_Link* PROTOB
   // @@protoc_insertion_point(field_set_allocated:debate.Relationship.link)
 }
 
-// int32 id = 2;
+// int32 id = 2 [json_name = "id"];
 inline void Relationship::clear_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.id_ = 0;
@@ -4925,7 +6155,7 @@ inline void Relationship::_internal_set_id(::int32_t value) {
   _impl_.id_ = value;
 }
 
-// int32 debate_id = 3;
+// int32 debate_id = 3 [json_name = "debateId"];
 inline void Relationship::clear_debate_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.debate_id_ = 0;
@@ -4950,7 +6180,7 @@ inline void Relationship::_internal_set_debate_id(::int32_t value) {
   _impl_.debate_id_ = value;
 }
 
-// repeated int32 from_claim_ids = 4;
+// repeated int32 from_claim_ids = 4 [json_name = "fromClaimIds"];
 inline int Relationship::_internal_from_claim_ids_size() const {
   return _internal_from_claim_ids().size();
 }
@@ -5000,7 +6230,7 @@ Relationship::_internal_mutable_from_claim_ids() {
   return &_impl_.from_claim_ids_;
 }
 
-// int32 to_claim_id = 5;
+// int32 to_claim_id = 5 [json_name = "toClaimId"];
 inline bool Relationship::has_to_claim_id() const {
   return to_case() == kToClaimId;
 }
@@ -5033,7 +6263,7 @@ inline ::int32_t Relationship::_internal_to_claim_id() const {
   return 0;
 }
 
-// int32 to_relation_id = 6;
+// int32 to_relation_id = 6 [json_name = "toRelationId"];
 inline bool Relationship::has_to_relation_id() const {
   return to_case() == kToRelationId;
 }
@@ -5066,7 +6296,7 @@ inline ::int32_t Relationship::_internal_to_relation_id() const {
   return 0;
 }
 
-// .debate.RelationRole role = 7;
+// .debate.RelationRole role = 7 [json_name = "role"];
 inline void Relationship::clear_role() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.role_ = 0;
@@ -5091,7 +6321,7 @@ inline void Relationship::_internal_set_role(::debate::RelationRole value) {
   _impl_.role_ = value;
 }
 
-// string basis = 8;
+// string basis = 8 [json_name = "basis"];
 inline void Relationship::clear_basis() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.basis_.ClearToEmpty();
@@ -5156,7 +6386,7 @@ inline void Relationship::set_allocated_basis(::std::string* PROTOBUF_NULLABLE v
   // @@protoc_insertion_point(field_set_allocated:debate.Relationship.basis)
 }
 
-// int32 creator_id = 9;
+// int32 creator_id = 9 [json_name = "creatorId"];
 inline void Relationship::clear_creator_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.creator_id_ = 0;
@@ -5181,7 +6411,7 @@ inline void Relationship::_internal_set_creator_id(::int32_t value) {
   _impl_.creator_id_ = value;
 }
 
-// .google.protobuf.Timestamp created_at = 10;
+// .google.protobuf.Timestamp created_at = 10 [json_name = "createdAt"];
 inline bool Relationship::has_created_at() const {
   bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
   PROTOBUF_ASSUME(!value || _impl_.created_at_ != nullptr);
@@ -5287,7 +6517,7 @@ inline Relationship::ToCase Relationship::to_case() const {
 
 // Move
 
-// int32 id = 1;
+// int32 id = 1 [json_name = "id"];
 inline void Move::clear_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.id_ = 0;
@@ -5312,7 +6542,7 @@ inline void Move::_internal_set_id(::int32_t value) {
   _impl_.id_ = value;
 }
 
-// int32 debate_id = 2;
+// int32 debate_id = 2 [json_name = "debateId"];
 inline void Move::clear_debate_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.debate_id_ = 0;
@@ -5337,7 +6567,7 @@ inline void Move::_internal_set_debate_id(::int32_t value) {
   _impl_.debate_id_ = value;
 }
 
-// int32 seq = 3;
+// int32 seq = 3 [json_name = "seq"];
 inline void Move::clear_seq() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.seq_ = 0;
@@ -5362,7 +6592,7 @@ inline void Move::_internal_set_seq(::int32_t value) {
   _impl_.seq_ = value;
 }
 
-// int32 actor_id = 4;
+// int32 actor_id = 4 [json_name = "actorId"];
 inline void Move::clear_actor_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.actor_id_ = 0;
@@ -5387,7 +6617,7 @@ inline void Move::_internal_set_actor_id(::int32_t value) {
   _impl_.actor_id_ = value;
 }
 
-// .debate.MoveType type = 5;
+// .debate.MoveType type = 5 [json_name = "type"];
 inline void Move::clear_type() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.type_ = 0;
@@ -5412,7 +6642,7 @@ inline void Move::_internal_set_type(::debate::MoveType value) {
   _impl_.type_ = value;
 }
 
-// .debate.TargetType target_type = 6;
+// .debate.TargetType target_type = 6 [json_name = "targetType"];
 inline void Move::clear_target_type() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.target_type_ = 0;
@@ -5437,7 +6667,7 @@ inline void Move::_internal_set_target_type(::debate::TargetType value) {
   _impl_.target_type_ = value;
 }
 
-// int32 target_id = 7;
+// int32 target_id = 7 [json_name = "targetId"];
 inline void Move::clear_target_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.target_id_ = 0;
@@ -5462,7 +6692,7 @@ inline void Move::_internal_set_target_id(::int32_t value) {
   _impl_.target_id_ = value;
 }
 
-// repeated int32 created_claim_ids = 8;
+// repeated int32 created_claim_ids = 8 [json_name = "createdClaimIds"];
 inline int Move::_internal_created_claim_ids_size() const {
   return _internal_created_claim_ids().size();
 }
@@ -5512,7 +6742,7 @@ Move::_internal_mutable_created_claim_ids() {
   return &_impl_.created_claim_ids_;
 }
 
-// repeated int32 created_relation_ids = 9;
+// repeated int32 created_relation_ids = 9 [json_name = "createdRelationIds"];
 inline int Move::_internal_created_relation_ids_size() const {
   return _internal_created_relation_ids().size();
 }
@@ -5562,7 +6792,7 @@ Move::_internal_mutable_created_relation_ids() {
   return &_impl_.created_relation_ids_;
 }
 
-// string payload = 10;
+// string payload = 10 [json_name = "payload"];
 inline void Move::clear_payload() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.payload_.ClearToEmpty();
@@ -5627,7 +6857,7 @@ inline void Move::set_allocated_payload(::std::string* PROTOBUF_NULLABLE value) 
   // @@protoc_insertion_point(field_set_allocated:debate.Move.payload)
 }
 
-// .google.protobuf.Timestamp created_at = 11;
+// .google.protobuf.Timestamp created_at = 11 [json_name = "createdAt"];
 inline bool Move::has_created_at() const {
   bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
   PROTOBUF_ASSUME(!value || _impl_.created_at_ != nullptr);
@@ -5724,7 +6954,7 @@ inline void Move::set_allocated_created_at(::google::protobuf::Timestamp* PROTOB
 
 // ComputedClaimState
 
-// int32 claim_id = 1;
+// int32 claim_id = 1 [json_name = "claimId"];
 inline void ComputedClaimState::clear_claim_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.claim_id_ = 0;
@@ -5749,7 +6979,7 @@ inline void ComputedClaimState::_internal_set_claim_id(::int32_t value) {
   _impl_.claim_id_ = value;
 }
 
-// .debate.Status status = 2;
+// .debate.Status status = 2 [json_name = "status"];
 inline void ComputedClaimState::clear_status() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.status_ = 0;
@@ -5774,7 +7004,7 @@ inline void ComputedClaimState::_internal_set_status(::debate::Status value) {
   _impl_.status_ = value;
 }
 
-// int32 supporting_count = 3;
+// int32 supporting_count = 3 [json_name = "supportingCount"];
 inline void ComputedClaimState::clear_supporting_count() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.supporting_count_ = 0;
@@ -5799,7 +7029,7 @@ inline void ComputedClaimState::_internal_set_supporting_count(::int32_t value) 
   _impl_.supporting_count_ = value;
 }
 
-// int32 opposing_count = 4;
+// int32 opposing_count = 4 [json_name = "opposingCount"];
 inline void ComputedClaimState::clear_opposing_count() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.opposing_count_ = 0;
@@ -5824,7 +7054,7 @@ inline void ComputedClaimState::_internal_set_opposing_count(::int32_t value) {
   _impl_.opposing_count_ = value;
 }
 
-// string label = 5;
+// string label = 5 [json_name = "label"];
 inline void ComputedClaimState::clear_label() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.label_.ClearToEmpty();
@@ -5893,7 +7123,7 @@ inline void ComputedClaimState::set_allocated_label(::std::string* PROTOBUF_NULL
 
 // ComputedRelationState
 
-// int32 relation_id = 1;
+// int32 relation_id = 1 [json_name = "relationId"];
 inline void ComputedRelationState::clear_relation_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.relation_id_ = 0;
@@ -5918,7 +7148,7 @@ inline void ComputedRelationState::_internal_set_relation_id(::int32_t value) {
   _impl_.relation_id_ = value;
 }
 
-// .debate.RelationState state = 2;
+// .debate.RelationState state = 2 [json_name = "state"];
 inline void ComputedRelationState::clear_state() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.state_ = 0;
@@ -5945,14 +7175,568 @@ inline void ComputedRelationState::_internal_set_state(::debate::RelationState v
 
 // -------------------------------------------------------------------
 
+// DuelTurn
+
+// int32 actor_id = 1 [json_name = "actorId"];
+inline void DuelTurn::clear_actor_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.actor_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline ::int32_t DuelTurn::actor_id() const {
+  // @@protoc_insertion_point(field_get:debate.DuelTurn.actor_id)
+  return _internal_actor_id();
+}
+inline void DuelTurn::set_actor_id(::int32_t value) {
+  _internal_set_actor_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_set:debate.DuelTurn.actor_id)
+}
+inline ::int32_t DuelTurn::_internal_actor_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.actor_id_;
+}
+inline void DuelTurn::_internal_set_actor_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.actor_id_ = value;
+}
+
+// .debate.DuelTurn.Kind kind = 2 [json_name = "kind"];
+inline void DuelTurn::clear_kind() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.kind_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline ::debate::DuelTurn_Kind DuelTurn::kind() const {
+  // @@protoc_insertion_point(field_get:debate.DuelTurn.kind)
+  return _internal_kind();
+}
+inline void DuelTurn::set_kind(::debate::DuelTurn_Kind value) {
+  _internal_set_kind(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:debate.DuelTurn.kind)
+}
+inline ::debate::DuelTurn_Kind DuelTurn::_internal_kind() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::debate::DuelTurn_Kind>(_impl_.kind_);
+}
+inline void DuelTurn::_internal_set_kind(::debate::DuelTurn_Kind value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.kind_ = value;
+}
+
+// int64 at = 3 [json_name = "at"];
+inline void DuelTurn::clear_at() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.at_ = ::int64_t{0};
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline ::int64_t DuelTurn::at() const {
+  // @@protoc_insertion_point(field_get:debate.DuelTurn.at)
+  return _internal_at();
+}
+inline void DuelTurn::set_at(::int64_t value) {
+  _internal_set_at(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:debate.DuelTurn.at)
+}
+inline ::int64_t DuelTurn::_internal_at() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.at_;
+}
+inline void DuelTurn::_internal_set_at(::int64_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.at_ = value;
+}
+
+// int32 claim_id = 4 [json_name = "claimId"];
+inline void DuelTurn::clear_claim_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.claim_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline ::int32_t DuelTurn::claim_id() const {
+  // @@protoc_insertion_point(field_get:debate.DuelTurn.claim_id)
+  return _internal_claim_id();
+}
+inline void DuelTurn::set_claim_id(::int32_t value) {
+  _internal_set_claim_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:debate.DuelTurn.claim_id)
+}
+inline ::int32_t DuelTurn::_internal_claim_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.claim_id_;
+}
+inline void DuelTurn::_internal_set_claim_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.claim_id_ = value;
+}
+
+// int32 relation_id = 5 [json_name = "relationId"];
+inline void DuelTurn::clear_relation_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.relation_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline ::int32_t DuelTurn::relation_id() const {
+  // @@protoc_insertion_point(field_get:debate.DuelTurn.relation_id)
+  return _internal_relation_id();
+}
+inline void DuelTurn::set_relation_id(::int32_t value) {
+  _internal_set_relation_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:debate.DuelTurn.relation_id)
+}
+inline ::int32_t DuelTurn::_internal_relation_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.relation_id_;
+}
+inline void DuelTurn::_internal_set_relation_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.relation_id_ = value;
+}
+
+// int32 target_claim_id = 6 [json_name = "targetClaimId"];
+inline void DuelTurn::clear_target_claim_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.target_claim_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline ::int32_t DuelTurn::target_claim_id() const {
+  // @@protoc_insertion_point(field_get:debate.DuelTurn.target_claim_id)
+  return _internal_target_claim_id();
+}
+inline void DuelTurn::set_target_claim_id(::int32_t value) {
+  _internal_set_target_claim_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:debate.DuelTurn.target_claim_id)
+}
+inline ::int32_t DuelTurn::_internal_target_claim_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.target_claim_id_;
+}
+inline void DuelTurn::_internal_set_target_claim_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.target_claim_id_ = value;
+}
+
+// bool on_step = 7 [json_name = "onStep"];
+inline void DuelTurn::clear_on_step() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.on_step_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline bool DuelTurn::on_step() const {
+  // @@protoc_insertion_point(field_get:debate.DuelTurn.on_step)
+  return _internal_on_step();
+}
+inline void DuelTurn::set_on_step(bool value) {
+  _internal_set_on_step(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:debate.DuelTurn.on_step)
+}
+inline bool DuelTurn::_internal_on_step() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.on_step_;
+}
+inline void DuelTurn::_internal_set_on_step(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.on_step_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// DuelState
+
+// int32 defender_id = 1 [json_name = "defenderId"];
+inline void DuelState::clear_defender_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.defender_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline ::int32_t DuelState::defender_id() const {
+  // @@protoc_insertion_point(field_get:debate.DuelState.defender_id)
+  return _internal_defender_id();
+}
+inline void DuelState::set_defender_id(::int32_t value) {
+  _internal_set_defender_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:debate.DuelState.defender_id)
+}
+inline ::int32_t DuelState::_internal_defender_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.defender_id_;
+}
+inline void DuelState::_internal_set_defender_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.defender_id_ = value;
+}
+
+// int32 attacker_id = 2 [json_name = "attackerId"];
+inline void DuelState::clear_attacker_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.attacker_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline ::int32_t DuelState::attacker_id() const {
+  // @@protoc_insertion_point(field_get:debate.DuelState.attacker_id)
+  return _internal_attacker_id();
+}
+inline void DuelState::set_attacker_id(::int32_t value) {
+  _internal_set_attacker_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:debate.DuelState.attacker_id)
+}
+inline ::int32_t DuelState::_internal_attacker_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.attacker_id_;
+}
+inline void DuelState::_internal_set_attacker_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.attacker_id_ = value;
+}
+
+// string invite_code = 3 [json_name = "inviteCode"];
+inline void DuelState::clear_invite_code() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.invite_code_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline const ::std::string& DuelState::invite_code() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:debate.DuelState.invite_code)
+  return _internal_invite_code();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void DuelState::set_invite_code(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  _impl_.invite_code_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:debate.DuelState.invite_code)
+}
+inline ::std::string* PROTOBUF_NONNULL DuelState::mutable_invite_code()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::std::string* _s = _internal_mutable_invite_code();
+  // @@protoc_insertion_point(field_mutable:debate.DuelState.invite_code)
+  return _s;
+}
+inline const ::std::string& DuelState::_internal_invite_code() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.invite_code_.Get();
+}
+inline void DuelState::_internal_set_invite_code(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.invite_code_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL DuelState::_internal_mutable_invite_code() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.invite_code_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE DuelState::release_invite_code() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:debate.DuelState.invite_code)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  auto* released = _impl_.invite_code_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.invite_code_.Set("", GetArena());
+  }
+  return released;
+}
+inline void DuelState::set_allocated_invite_code(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  _impl_.invite_code_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.invite_code_.IsDefault()) {
+    _impl_.invite_code_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:debate.DuelState.invite_code)
+}
+
+// .debate.DuelState.Phase phase = 4 [json_name = "phase"];
+inline void DuelState::clear_phase() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.phase_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline ::debate::DuelState_Phase DuelState::phase() const {
+  // @@protoc_insertion_point(field_get:debate.DuelState.phase)
+  return _internal_phase();
+}
+inline void DuelState::set_phase(::debate::DuelState_Phase value) {
+  _internal_set_phase(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:debate.DuelState.phase)
+}
+inline ::debate::DuelState_Phase DuelState::_internal_phase() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::debate::DuelState_Phase>(_impl_.phase_);
+}
+inline void DuelState::_internal_set_phase(::debate::DuelState_Phase value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.phase_ = value;
+}
+
+// int32 turn_user_id = 5 [json_name = "turnUserId"];
+inline void DuelState::clear_turn_user_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.turn_user_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline ::int32_t DuelState::turn_user_id() const {
+  // @@protoc_insertion_point(field_get:debate.DuelState.turn_user_id)
+  return _internal_turn_user_id();
+}
+inline void DuelState::set_turn_user_id(::int32_t value) {
+  _internal_set_turn_user_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:debate.DuelState.turn_user_id)
+}
+inline ::int32_t DuelState::_internal_turn_user_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.turn_user_id_;
+}
+inline void DuelState::_internal_set_turn_user_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.turn_user_id_ = value;
+}
+
+// int64 deadline = 6 [json_name = "deadline"];
+inline void DuelState::clear_deadline() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.deadline_ = ::int64_t{0};
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline ::int64_t DuelState::deadline() const {
+  // @@protoc_insertion_point(field_get:debate.DuelState.deadline)
+  return _internal_deadline();
+}
+inline void DuelState::set_deadline(::int64_t value) {
+  _internal_set_deadline(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:debate.DuelState.deadline)
+}
+inline ::int64_t DuelState::_internal_deadline() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.deadline_;
+}
+inline void DuelState::_internal_set_deadline(::int64_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.deadline_ = value;
+}
+
+// int32 open_claim_id = 7 [json_name = "openClaimId"];
+inline void DuelState::clear_open_claim_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.open_claim_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline ::int32_t DuelState::open_claim_id() const {
+  // @@protoc_insertion_point(field_get:debate.DuelState.open_claim_id)
+  return _internal_open_claim_id();
+}
+inline void DuelState::set_open_claim_id(::int32_t value) {
+  _internal_set_open_claim_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:debate.DuelState.open_claim_id)
+}
+inline ::int32_t DuelState::_internal_open_claim_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.open_claim_id_;
+}
+inline void DuelState::_internal_set_open_claim_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.open_claim_id_ = value;
+}
+
+// int32 main_claim_id = 8 [json_name = "mainClaimId"];
+inline void DuelState::clear_main_claim_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.main_claim_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline ::int32_t DuelState::main_claim_id() const {
+  // @@protoc_insertion_point(field_get:debate.DuelState.main_claim_id)
+  return _internal_main_claim_id();
+}
+inline void DuelState::set_main_claim_id(::int32_t value) {
+  _internal_set_main_claim_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:debate.DuelState.main_claim_id)
+}
+inline ::int32_t DuelState::_internal_main_claim_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.main_claim_id_;
+}
+inline void DuelState::_internal_set_main_claim_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.main_claim_id_ = value;
+}
+
+// .debate.DuelState.Ending ending = 9 [json_name = "ending"];
+inline void DuelState::clear_ending() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ending_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline ::debate::DuelState_Ending DuelState::ending() const {
+  // @@protoc_insertion_point(field_get:debate.DuelState.ending)
+  return _internal_ending();
+}
+inline void DuelState::set_ending(::debate::DuelState_Ending value) {
+  _internal_set_ending(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:debate.DuelState.ending)
+}
+inline ::debate::DuelState_Ending DuelState::_internal_ending() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::debate::DuelState_Ending>(_impl_.ending_);
+}
+inline void DuelState::_internal_set_ending(::debate::DuelState_Ending value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ending_ = value;
+}
+
+// int32 ended_by = 10 [json_name = "endedBy"];
+inline void DuelState::clear_ended_by() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ended_by_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000400U);
+}
+inline ::int32_t DuelState::ended_by() const {
+  // @@protoc_insertion_point(field_get:debate.DuelState.ended_by)
+  return _internal_ended_by();
+}
+inline void DuelState::set_ended_by(::int32_t value) {
+  _internal_set_ended_by(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  // @@protoc_insertion_point(field_set:debate.DuelState.ended_by)
+}
+inline ::int32_t DuelState::_internal_ended_by() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.ended_by_;
+}
+inline void DuelState::_internal_set_ended_by(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ended_by_ = value;
+}
+
+// int64 ended_at = 11 [json_name = "endedAt"];
+inline void DuelState::clear_ended_at() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ended_at_ = ::int64_t{0};
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000800U);
+}
+inline ::int64_t DuelState::ended_at() const {
+  // @@protoc_insertion_point(field_get:debate.DuelState.ended_at)
+  return _internal_ended_at();
+}
+inline void DuelState::set_ended_at(::int64_t value) {
+  _internal_set_ended_at(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  // @@protoc_insertion_point(field_set:debate.DuelState.ended_at)
+}
+inline ::int64_t DuelState::_internal_ended_at() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.ended_at_;
+}
+inline void DuelState::_internal_set_ended_at(::int64_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ended_at_ = value;
+}
+
+// repeated .debate.DuelTurn turns = 12 [json_name = "turns"];
+inline int DuelState::_internal_turns_size() const {
+  return _internal_turns().size();
+}
+inline int DuelState::turns_size() const {
+  return _internal_turns_size();
+}
+inline void DuelState::clear_turns() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.turns_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline ::debate::DuelTurn* PROTOBUF_NONNULL DuelState::mutable_turns(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:debate.DuelState.turns)
+  return _internal_mutable_turns()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::debate::DuelTurn>* PROTOBUF_NONNULL DuelState::mutable_turns()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:debate.DuelState.turns)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_turns();
+}
+inline const ::debate::DuelTurn& DuelState::turns(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:debate.DuelState.turns)
+  return _internal_turns().Get(index);
+}
+inline ::debate::DuelTurn* PROTOBUF_NONNULL DuelState::add_turns()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::debate::DuelTurn* _add =
+      _internal_mutable_turns()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:debate.DuelState.turns)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::debate::DuelTurn>& DuelState::turns() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:debate.DuelState.turns)
+  return _internal_turns();
+}
+inline const ::google::protobuf::RepeatedPtrField<::debate::DuelTurn>&
+DuelState::_internal_turns() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.turns_;
+}
+inline ::google::protobuf::RepeatedPtrField<::debate::DuelTurn>* PROTOBUF_NONNULL
+DuelState::_internal_mutable_turns() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.turns_;
+}
+
+// -------------------------------------------------------------------
+
 // Debate
 
-// int32 id = 1;
+// int32 id = 1 [json_name = "id"];
 inline void Debate::clear_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000010U);
+                  0x00000020U);
 }
 inline ::int32_t Debate::id() const {
   // @@protoc_insertion_point(field_get:debate.Debate.id)
@@ -5960,7 +7744,7 @@ inline ::int32_t Debate::id() const {
 }
 inline void Debate::set_id(::int32_t value) {
   _internal_set_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   // @@protoc_insertion_point(field_set:debate.Debate.id)
 }
 inline ::int32_t Debate::_internal_id() const {
@@ -5972,12 +7756,12 @@ inline void Debate::_internal_set_id(::int32_t value) {
   _impl_.id_ = value;
 }
 
-// int32 root_claim_id = 2;
+// int32 root_claim_id = 2 [json_name = "rootClaimId"];
 inline void Debate::clear_root_claim_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.root_claim_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000020U);
+                  0x00000040U);
 }
 inline ::int32_t Debate::root_claim_id() const {
   // @@protoc_insertion_point(field_get:debate.Debate.root_claim_id)
@@ -5985,7 +7769,7 @@ inline ::int32_t Debate::root_claim_id() const {
 }
 inline void Debate::set_root_claim_id(::int32_t value) {
   _internal_set_root_claim_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   // @@protoc_insertion_point(field_set:debate.Debate.root_claim_id)
 }
 inline ::int32_t Debate::_internal_root_claim_id() const {
@@ -5997,7 +7781,7 @@ inline void Debate::_internal_set_root_claim_id(::int32_t value) {
   _impl_.root_claim_id_ = value;
 }
 
-// string topic = 3;
+// string topic = 3 [json_name = "topic"];
 inline void Debate::clear_topic() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.topic_.ClearToEmpty();
@@ -6062,7 +7846,7 @@ inline void Debate::set_allocated_topic(::std::string* PROTOBUF_NULLABLE value) 
   // @@protoc_insertion_point(field_set_allocated:debate.Debate.topic)
 }
 
-// repeated int32 debater_ids = 4;
+// repeated int32 debater_ids = 4 [json_name = "debaterIds"];
 inline int Debate::_internal_debater_ids_size() const {
   return _internal_debater_ids().size();
 }
@@ -6112,12 +7896,12 @@ Debate::_internal_mutable_debater_ids() {
   return &_impl_.debater_ids_;
 }
 
-// int32 creator_id = 5;
+// int32 creator_id = 5 [json_name = "creatorId"];
 inline void Debate::clear_creator_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.creator_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000040U);
+                  0x00000080U);
 }
 inline ::int32_t Debate::creator_id() const {
   // @@protoc_insertion_point(field_get:debate.Debate.creator_id)
@@ -6125,7 +7909,7 @@ inline ::int32_t Debate::creator_id() const {
 }
 inline void Debate::set_creator_id(::int32_t value) {
   _internal_set_creator_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   // @@protoc_insertion_point(field_set:debate.Debate.creator_id)
 }
 inline ::int32_t Debate::_internal_creator_id() const {
@@ -6137,7 +7921,7 @@ inline void Debate::_internal_set_creator_id(::int32_t value) {
   _impl_.creator_id_ = value;
 }
 
-// .debate.DebateSettings settings = 6;
+// .debate.DebateSettings settings = 6 [json_name = "settings"];
 inline bool Debate::has_settings() const {
   bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
   PROTOBUF_ASSUME(!value || _impl_.settings_ != nullptr);
@@ -6230,7 +8014,7 @@ inline void Debate::set_allocated_settings(::debate::DebateSettings* PROTOBUF_NU
   // @@protoc_insertion_point(field_set_allocated:debate.Debate.settings)
 }
 
-// .google.protobuf.Timestamp created_at = 9;
+// .google.protobuf.Timestamp created_at = 9 [json_name = "createdAt"];
 inline bool Debate::has_created_at() const {
   bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
   PROTOBUF_ASSUME(!value || _impl_.created_at_ != nullptr);
@@ -6323,12 +8107,111 @@ inline void Debate::set_allocated_created_at(::google::protobuf::Timestamp* PROT
   // @@protoc_insertion_point(field_set_allocated:debate.Debate.created_at)
 }
 
-// bool is_challenge = 7 [deprecated = true];
+// .debate.DuelState duel = 10 [json_name = "duel"];
+inline bool Debate::has_duel() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  PROTOBUF_ASSUME(!value || _impl_.duel_ != nullptr);
+  return value;
+}
+inline void Debate::clear_duel() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.duel_ != nullptr) _impl_.duel_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline const ::debate::DuelState& Debate::_internal_duel() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::debate::DuelState* p = _impl_.duel_;
+  return p != nullptr ? *p : reinterpret_cast<const ::debate::DuelState&>(::debate::_DuelState_default_instance_);
+}
+inline const ::debate::DuelState& Debate::duel() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:debate.Debate.duel)
+  return _internal_duel();
+}
+inline void Debate::unsafe_arena_set_allocated_duel(
+    ::debate::DuelState* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.duel_);
+  }
+  _impl_.duel_ = reinterpret_cast<::debate::DuelState*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:debate.Debate.duel)
+}
+inline ::debate::DuelState* PROTOBUF_NULLABLE Debate::release_duel() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::debate::DuelState* released = _impl_.duel_;
+  _impl_.duel_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::debate::DuelState* PROTOBUF_NULLABLE Debate::unsafe_arena_release_duel() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:debate.Debate.duel)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::debate::DuelState* temp = _impl_.duel_;
+  _impl_.duel_ = nullptr;
+  return temp;
+}
+inline ::debate::DuelState* PROTOBUF_NONNULL Debate::_internal_mutable_duel() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.duel_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::debate::DuelState>(GetArena());
+    _impl_.duel_ = reinterpret_cast<::debate::DuelState*>(p);
+  }
+  return _impl_.duel_;
+}
+inline ::debate::DuelState* PROTOBUF_NONNULL Debate::mutable_duel()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::debate::DuelState* _msg = _internal_mutable_duel();
+  // @@protoc_insertion_point(field_mutable:debate.Debate.duel)
+  return _msg;
+}
+inline void Debate::set_allocated_duel(::debate::DuelState* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.duel_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  }
+
+  _impl_.duel_ = reinterpret_cast<::debate::DuelState*>(value);
+  // @@protoc_insertion_point(field_set_allocated:debate.Debate.duel)
+}
+
+// bool is_challenge = 7 [json_name = "isChallenge", deprecated = true];
 inline void Debate::clear_is_challenge() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.is_challenge_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000080U);
+                  0x00000100U);
 }
 inline bool Debate::is_challenge() const {
   // @@protoc_insertion_point(field_get:debate.Debate.is_challenge)
@@ -6336,7 +8219,7 @@ inline bool Debate::is_challenge() const {
 }
 inline void Debate::set_is_challenge(bool value) {
   _internal_set_is_challenge(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   // @@protoc_insertion_point(field_set:debate.Debate.is_challenge)
 }
 inline bool Debate::_internal_is_challenge() const {
@@ -6348,12 +8231,12 @@ inline void Debate::_internal_set_is_challenge(bool value) {
   _impl_.is_challenge_ = value;
 }
 
-// int32 parent_challenge_id = 8 [deprecated = true];
+// int32 parent_challenge_id = 8 [json_name = "parentChallengeId", deprecated = true];
 inline void Debate::clear_parent_challenge_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.parent_challenge_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000100U);
+                  0x00000200U);
 }
 inline ::int32_t Debate::parent_challenge_id() const {
   // @@protoc_insertion_point(field_get:debate.Debate.parent_challenge_id)
@@ -6361,7 +8244,7 @@ inline ::int32_t Debate::parent_challenge_id() const {
 }
 inline void Debate::set_parent_challenge_id(::int32_t value) {
   _internal_set_parent_challenge_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   // @@protoc_insertion_point(field_set:debate.Debate.parent_challenge_id)
 }
 inline ::int32_t Debate::_internal_parent_challenge_id() const {
@@ -6377,7 +8260,7 @@ inline void Debate::_internal_set_parent_challenge_id(::int32_t value) {
 
 // GetStateRequest
 
-// int32 debate_id = 1;
+// int32 debate_id = 1 [json_name = "debateId"];
 inline void GetStateRequest::clear_debate_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.debate_id_ = 0;
@@ -6402,7 +8285,7 @@ inline void GetStateRequest::_internal_set_debate_id(::int32_t value) {
   _impl_.debate_id_ = value;
 }
 
-// int32 at_seq = 2;
+// int32 at_seq = 2 [json_name = "atSeq"];
 inline void GetStateRequest::clear_at_seq() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.at_seq_ = 0;
@@ -6427,7 +8310,7 @@ inline void GetStateRequest::_internal_set_at_seq(::int32_t value) {
   _impl_.at_seq_ = value;
 }
 
-// repeated int32 lens_excluded_claims = 3;
+// repeated int32 lens_excluded_claims = 3 [json_name = "lensExcludedClaims"];
 inline int GetStateRequest::_internal_lens_excluded_claims_size() const {
   return _internal_lens_excluded_claims().size();
 }
@@ -6481,7 +8364,7 @@ GetStateRequest::_internal_mutable_lens_excluded_claims() {
 
 // DebateState
 
-// .debate.Debate debate = 1;
+// .debate.Debate debate = 1 [json_name = "debate"];
 inline bool DebateState::has_debate() const {
   bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
   PROTOBUF_ASSUME(!value || _impl_.debate_ != nullptr);
@@ -6580,7 +8463,7 @@ inline void DebateState::set_allocated_debate(::debate::Debate* PROTOBUF_NULLABL
   // @@protoc_insertion_point(field_set_allocated:debate.DebateState.debate)
 }
 
-// repeated .debate.Claim claims = 2;
+// repeated .debate.Claim claims = 2 [json_name = "claims"];
 inline int DebateState::_internal_claims_size() const {
   return _internal_claims().size();
 }
@@ -6636,7 +8519,7 @@ DebateState::_internal_mutable_claims() {
   return &_impl_.claims_;
 }
 
-// repeated .debate.Relationship relations = 3;
+// repeated .debate.Relationship relations = 3 [json_name = "relations"];
 inline int DebateState::_internal_relations_size() const {
   return _internal_relations().size();
 }
@@ -6692,7 +8575,7 @@ DebateState::_internal_mutable_relations() {
   return &_impl_.relations_;
 }
 
-// repeated .debate.ComputedClaimState claim_states = 4;
+// repeated .debate.ComputedClaimState claim_states = 4 [json_name = "claimStates"];
 inline int DebateState::_internal_claim_states_size() const {
   return _internal_claim_states().size();
 }
@@ -6748,7 +8631,7 @@ DebateState::_internal_mutable_claim_states() {
   return &_impl_.claim_states_;
 }
 
-// repeated .debate.ComputedRelationState relation_states = 5;
+// repeated .debate.ComputedRelationState relation_states = 5 [json_name = "relationStates"];
 inline int DebateState::_internal_relation_states_size() const {
   return _internal_relation_states().size();
 }
@@ -6804,7 +8687,7 @@ DebateState::_internal_mutable_relation_states() {
   return &_impl_.relation_states_;
 }
 
-// int32 at_seq = 6;
+// int32 at_seq = 6 [json_name = "atSeq"];
 inline void DebateState::clear_at_seq() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.at_seq_ = 0;
@@ -6829,7 +8712,7 @@ inline void DebateState::_internal_set_at_seq(::int32_t value) {
   _impl_.at_seq_ = value;
 }
 
-// int32 head_seq = 7;
+// int32 head_seq = 7 [json_name = "headSeq"];
 inline void DebateState::clear_head_seq() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.head_seq_ = 0;
@@ -6865,6 +8748,24 @@ inline void DebateState::_internal_set_head_seq(::int32_t value) {
 namespace google {
 namespace protobuf {
 
+template <>
+struct is_proto_enum<::debate::DuelTurn_Kind> : std::true_type {};
+template <>
+inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::debate::DuelTurn_Kind>() {
+  return ::debate::DuelTurn_Kind_descriptor();
+}
+template <>
+struct is_proto_enum<::debate::DuelState_Phase> : std::true_type {};
+template <>
+inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::debate::DuelState_Phase>() {
+  return ::debate::DuelState_Phase_descriptor();
+}
+template <>
+struct is_proto_enum<::debate::DuelState_Ending> : std::true_type {};
+template <>
+inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::debate::DuelState_Ending>() {
+  return ::debate::DuelState_Ending_descriptor();
+}
 template <>
 struct is_proto_enum<::debate::ClaimStatus> : std::true_type {};
 template <>

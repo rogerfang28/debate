@@ -69,6 +69,10 @@ message Basis {
   // is a subdebate for it and a challenge one against it. Left out of Names()
   // and the prompts' guides.
   bool groups = 7;
+  // Not a kind of reason either: the claim below says the claim above again,
+  // in another voice's own words, so that voice holds it too. Nothing travels
+  // up it. Left out of Names() and the prompts' guides, like groups.
+  bool restates = 8;
 }
 
 message BasisRegistry {

@@ -42,6 +42,37 @@ void BriefHandler::Open(const int& user_id, DebateWrapper& debateWrapper) {
     MoveUserHandler::GoToOverview(user_id, debateWrapper);
     user::User userProto = debateWrapper.getUserProtobuf(user_id);
     userProto.mutable_current_scope()->mutable_full_debate()->set_brief_view(true);
+    // A focus carries over from the Debate tab: the same part of the debate,
+    // read as a Brief. The "Part of" line's first link is the way back to the
+    // whole debate.
+    debateWrapper.updateUserProtobuf(user_id, userProto);
+}
+
+bool BriefHandler::Focus(const int& claim_id, const int& user_id, DebateWrapper& debateWrapper) {
+    user::User userProto = debateWrapper.getUserProtobuf(user_id);
+    const int debateId = userProto.engagement().debating_info().debate_id();
+    if (claim_id > 0) {
+        // Claim ids are site-wide, so a link naming another debate's claim
+        // must not open it here.
+        const debate::Claim claim = debateWrapper.getClaimById(claim_id);
+        if (claim.id() != claim_id || claim.debate_id() != debateId || debateId <= 0) {
+            Log::warn("[BriefHandler] Claim " + std::to_string(claim_id) + " is not in debate " +
+                      std::to_string(debateId) + "; focus unchanged");
+            return false;
+        }
+    }
+    userProto.mutable_current_scope()->mutable_full_debate()->set_focus_claim_id(claim_id > 0 ? claim_id : 0);
+    userProto.mutable_current_scope()->mutable_full_debate()->set_focus_show_all(false);
+    debateWrapper.updateUserProtobuf(user_id, userProto);
+    // The claim asked for is also the selected one, so the map and the claim
+    // panel show it (a claim with nothing under it is picked out there too).
+    if (claim_id > 0) MoveUserHandler::SelectClaim(claim_id, user_id, debateWrapper);
+    return true;
+}
+
+void BriefHandler::ShowAllUnderFocus(const int& user_id, DebateWrapper& debateWrapper) {
+    user::User userProto = debateWrapper.getUserProtobuf(user_id);
+    userProto.mutable_current_scope()->mutable_full_debate()->set_focus_show_all(true);
     debateWrapper.updateUserProtobuf(user_id, userProto);
 }
 

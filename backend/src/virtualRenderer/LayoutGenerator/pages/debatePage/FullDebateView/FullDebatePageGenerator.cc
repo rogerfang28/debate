@@ -8,6 +8,7 @@
 #include "../../../../../utils/AnonymousUser.h"
 #include "../../../../../utils/ClaimVoice.h"
 #include "../../../../../utils/SubdebateTally.h"
+#include "../../../../../utils/CommonGround.h"
 #include "../../../../../database/virtualrenderer/VRUserDatabase.h"
 #include "user.pb.h"
 #include "user_engagement.pb.h"
@@ -2508,9 +2509,14 @@ ui::Component FullDebatePageGenerator::GenerateMapSection(const rendering_info::
         }
         ComponentGenerator::addAttribute(&graphComp, "data-subdebates", json + "}");
 
-        // How each subdebate is going, for its box and its card.
+        // How each subdebate is going, for its box and its card. One whose own
+        // claim both camps hold says so instead of "Not challenged" or "Open".
+        std::map<int, SubdebateScore> scores = ScoreSubdebates(fullDebateInfo);
+        MarkAgreed(scores, FindAgreements(fullDebateInfo, [&](int id) {
+            return userDb != nullptr && id > 0 ? userDb->getUsername(id) : std::string();
+        }));
         json = "{";
-        for (const auto& [claimId, score] : ScoreSubdebates(fullDebateInfo)) {
+        for (const auto& [claimId, score] : scores) {
             json += (json.size() > 1 ? "," : "") + ("\"" + std::to_string(claimId) + "\":" + score.json());
         }
         ComponentGenerator::addAttribute(&graphComp, "data-subdebate-scores", json + "}");

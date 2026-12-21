@@ -95,7 +95,8 @@ void ActivityLog::recordEvent(const debate_event::DebateEvent& event, int userId
     try {
         const debate_event::EventType type = event.type();
         if (type != debate_event::ENTER_DEBATE && type != debate_event::OPEN_DEBATE_BRIEF &&
-            type != debate_event::OPEN_DEBATE_CLAIM && type != debate_event::GO_TO_BRIEF &&
+            type != debate_event::OPEN_DEBATE_CLAIM && type != debate_event::OPEN_DEBATE_FOCUS &&
+            type != debate_event::GO_TO_BRIEF &&
             type != debate_event::ASK_CHAT) {
             return;
         }
@@ -116,6 +117,10 @@ void ActivityLog::recordEvent(const debate_event::DebateEvent& event, int userId
             case debate_event::OPEN_DEBATE_CLAIM:
                 if (event.open_debate_claim().debate_id() != debateId) return;
                 record("open_debate", userId, u.username(), debateId, event.open_debate_claim().claim_id(), "answer");
+                break;
+            case debate_event::OPEN_DEBATE_FOCUS:
+                if (event.open_debate_claim().debate_id() != debateId) return;
+                record("open_debate", userId, u.username(), debateId, event.open_debate_claim().claim_id(), "focus");
                 break;
             case debate_event::GO_TO_BRIEF:
                 record("brief", userId, u.username(), debateId);

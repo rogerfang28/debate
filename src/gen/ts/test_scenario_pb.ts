@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file test_scenario.proto.
  */
 export const file_test_scenario: GenFile = /*@__PURE__*/
-  fileDesc("ChN0ZXN0X3NjZW5hcmlvLnByb3RvEgtkZWJhdGVfdGVzdCJCCgxUZXN0U2NlbmFyaW8SDAoEbmFtZRgBIAEoCRIkCgVzdGVwcxgCIAMoCzIVLmRlYmF0ZV90ZXN0LlRlc3RTdGVwImcKCFRlc3RTdGVwEicKBmFjdGlvbhgBIAEoCzIXLmRlYmF0ZV90ZXN0LlRlc3RBY3Rpb24SMgoMZXhwZWN0YXRpb25zGAIgAygLMhwuZGViYXRlX3Rlc3QuVGVzdEV4cGVjdGF0aW9uIvACCgpUZXN0QWN0aW9uEhAKCHVzZXJuYW1lGAEgASgJEhIKCmV2ZW50X3R5cGUYAiABKAkSFAoMZGViYXRlX3RvcGljGAMgASgJEhEKCWRlYmF0ZV9pZBgEIAEoBRIQCghjbGFpbV9pZBgFIAEoBRISCgpjbGFpbV90ZXh0GAYgASgJEhkKEWNsYWltX2Rlc2NyaXB0aW9uGAcgASgJEh0KFWNoYWxsZW5nZV9kZXNjcmlwdGlvbhgIIAEoCRIZChFleHRyYV9jbGFpbV90ZXh0cxgJIAMoCRINCgViYXNpcxgKIAEoCRIYChBsaW5rX3RvX2NsYWltX2lkGAsgASgFEhoKEmxpbmtfZnJvbV9jbGFpbV9pZBgMIAEoBRINCgV2b2ljZRgNIAEoCRISCgpzb3VyY2VfdXJsGA4gASgJEhYKDnNvdXJjZV9leGNlcnB0GA8gASgJEhgKEHNvdXJjZV9pbWFnZV91cmwYECABKAki8wEKD1Rlc3RFeHBlY3RhdGlvbhISCgpjaGVja190eXBlGAEgASgJEhAKCHVzZXJuYW1lGAIgASgJEhAKCGNsYWltX2lkGAMgASgFEhUKDWZyb21fY2xhaW1faWQYBCABKAUSEwoLdG9fY2xhaW1faWQYBSABKAUSEQoJbGlua190eXBlGAYgASgJEh8KF2V4cGVjdGVkX2NsYWltX3NlbnRlbmNlGAcgASgJEhcKD2V4cGVjdGVkX3N0YXR1cxgIIAEoCRIWCg5leHBlY3RlZF9jb3VudBgJIAEoBRIXCg9leHBlY3RlZF9hY3Rpb24YCiABKAliBnByb3RvMw");
+  fileDesc("ChN0ZXN0X3NjZW5hcmlvLnByb3RvEgtkZWJhdGVfdGVzdCJCCgxUZXN0U2NlbmFyaW8SDAoEbmFtZRgBIAEoCRIkCgVzdGVwcxgCIAMoCzIVLmRlYmF0ZV90ZXN0LlRlc3RTdGVwImcKCFRlc3RTdGVwEicKBmFjdGlvbhgBIAEoCzIXLmRlYmF0ZV90ZXN0LlRlc3RBY3Rpb24SMgoMZXhwZWN0YXRpb25zGAIgAygLMhwuZGViYXRlX3Rlc3QuVGVzdEV4cGVjdGF0aW9uIuwDCgpUZXN0QWN0aW9uEhAKCHVzZXJuYW1lGAEgASgJEhIKCmV2ZW50X3R5cGUYAiABKAkSFAoMZGViYXRlX3RvcGljGAMgASgJEhEKCWRlYmF0ZV9pZBgEIAEoBRIQCghjbGFpbV9pZBgFIAEoBRISCgpjbGFpbV90ZXh0GAYgASgJEhkKEWNsYWltX2Rlc2NyaXB0aW9uGAcgASgJEh0KFWNoYWxsZW5nZV9kZXNjcmlwdGlvbhgIIAEoCRIZChFleHRyYV9jbGFpbV90ZXh0cxgJIAMoCRINCgViYXNpcxgKIAEoCRIYChBsaW5rX3RvX2NsYWltX2lkGAsgASgFEhoKEmxpbmtfZnJvbV9jbGFpbV9pZBgMIAEoBRINCgV2b2ljZRgNIAEoCRISCgpzb3VyY2VfdXJsGA4gASgJEhYKDnNvdXJjZV9leGNlcnB0GA8gASgJEhgKEHNvdXJjZV9pbWFnZV91cmwYECABKAkSEgoKdm9pY2VfY2FtcBgRIAEoCRITCgtkZWJhdGVfbmFtZRgSIAEoCRITCgtzb3VyY2Vfa2luZBgTIAEoCRISCgpjb25jbHVzaW9uGBQgASgJEhIKCmxpc3RfbGFiZWwYFSABKAkSFAoMcHJpbnRlZF9zaXplGBYgASgJIvMBCg9UZXN0RXhwZWN0YXRpb24SEgoKY2hlY2tfdHlwZRgBIAEoCRIQCgh1c2VybmFtZRgCIAEoCRIQCghjbGFpbV9pZBgDIAEoBRIVCg1mcm9tX2NsYWltX2lkGAQgASgFEhMKC3RvX2NsYWltX2lkGAUgASgFEhEKCWxpbmtfdHlwZRgGIAEoCRIfChdleHBlY3RlZF9jbGFpbV9zZW50ZW5jZRgHIAEoCRIXCg9leHBlY3RlZF9zdGF0dXMYCCABKAkSFgoOZXhwZWN0ZWRfY291bnQYCSABKAUSFwoPZXhwZWN0ZWRfYWN0aW9uGAogASgJYgZwcm90bzM");
 
 /**
  * A complete test scenario: an ordered list of steps
@@ -188,6 +188,51 @@ export type TestAction = Message<"debate_test.TestAction"> & {
    * @generated from field: string source_image_url = 16;
    */
   sourceImageUrl: string;
+
+  /**
+   * For the runner-level SET_VOICE_CAMP step: the camp of claim_id's voice.
+   * See debate.Claim.voice_camp.
+   *
+   * @generated from field: string voice_camp = 17;
+   */
+  voiceCamp: string;
+
+  /**
+   * For CREATE_DEBATE: the debate's own name, when it differs from its main
+   * claim. See debate_event.CreateDebate.debate_name.
+   *
+   * @generated from field: string debate_name = 18;
+   */
+  debateName: string;
+
+  /**
+   * For the runner-level SET_SOURCE_KIND step: the kind of claim_id's first
+   * source. See debate.Source.kind.
+   *
+   * @generated from field: string source_kind = 19;
+   */
+  sourceKind: string;
+
+  /**
+   * For the runner-level SET_CONCLUSION step: claim_id's conclusion. See
+   * debate.Claim.conclusion.
+   *
+   * @generated from field: string conclusion = 20;
+   */
+  conclusion: string;
+
+  /**
+   * For the runner-level SET_LIST_LINE step: claim_id's line in the list of
+   * parts. See debate.Claim.list_label and printed_size.
+   *
+   * @generated from field: string list_label = 21;
+   */
+  listLabel: string;
+
+  /**
+   * @generated from field: string printed_size = 22;
+   */
+  printedSize: string;
 };
 
 /**

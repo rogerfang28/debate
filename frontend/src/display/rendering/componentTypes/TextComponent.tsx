@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { ComponentType } from "../../../../../src/gen/ts/layout_pb.ts";
 import handleEvent from "../../events/handleEvent";
 
@@ -74,6 +74,11 @@ const TextComponent: React.FC<BaseComponentProps> = ({ component, className, sty
     );
   }
 
+  // A path on this site to hand to somebody (a match's invite). The server
+  // knows only the path; the full address is this page's.
+  const copyPath: string | undefined = ((component as any).attributes || {})["data-copy-path"];
+  if (copyPath) return <CopyLink id={component.id} path={copyPath} />;
+
   const Tag = heading ? "h2" : "p";
   return (
     <Tag
@@ -83,6 +88,28 @@ const TextComponent: React.FC<BaseComponentProps> = ({ component, className, sty
     >
       {withClaimLinks(text, ((component as any).attributes || {})["data-claim-links"])}
     </Tag>
+  );
+};
+
+const CopyLink: React.FC<{ id?: string; path: string }> = ({ id, path }) => {
+  const [copied, setCopied] = useState(false);
+  const url = window.location.origin + path;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // No clipboard here: the address is on the page to select by hand.
+    }
+  };
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
+      <code id={id} style={{ flex: "1 1 14rem", minWidth: 0, overflowWrap: "anywhere", userSelect: "all",
+        fontSize: "13px", color: "var(--text)", background: "var(--panel-2)", border: "1px solid var(--line)",
+        borderRadius: "var(--radius-sm)", padding: "8px 10px" }}>{url}</code>
+      <button type="button" className="btn" onClick={copy}>{copied ? "Copied" : "Copy link"}</button>
+    </div>
   );
 };
 

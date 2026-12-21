@@ -1,0 +1,819 @@
+name: "Stress_EconomicPolicy"
+
+# ENGINE FINDING (recorded when first replayed): while a voice's supports
+# are the ONLY children under a claim, that voice holds the claim TRUE (rule
+# B) -- the White House held Trump's root, Prasad held claim 15 -- until
+# someone else's reason arrives and the view goes back to UNDETERMINED. A
+# reader's view of a claim changes when an unrelated reason is added by
+# someone else. Expectations record that; see stress-notes/FINDINGS.
+# =============================================================================
+# Trump's July 2026 tariffs, as a reader would enter them.
+#
+# Source: NPR, "Trump is hellbent on tariffs. Here are 5 implications", by
+# Rafael Nam, July 25, 2026, together with the All Things Considered segment
+# (Ailsa Chang with Danielle Kurtzleben and Rafael Nam) transcribed on the
+# same page.
+#   https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation
+#
+# One person -- "guest", the reader -- types everything in. Nothing is the
+# reader's own claim: every claim is said by someone in the article and is
+# entered in that voice with the article as its source. The voices never log
+# in; the reader is a member, they are not.
+#
+# Voices: Trump, White House, NPR (the reporters' own reporting), Budget Lab
+# (the Budget Lab at Yale), Sarin (Natasha Sarin, its president), Prasad
+# (Eswar Prasad, Cornell), Neal (Rep. Richard Neal), many economists (the
+# consensus the piece attributes to "many economists").
+#
+# Claim ids, in creation order:
+#
+#   1  Trump           The new tariffs will pay off for the United States over time (root)
+#   2  White House     Tariffs give the U.S. leverage to obtain concessions in trade agreements
+#   3  NPR             The 50% Canada tariffs start in under a month, before the USMCA renegotiation   (under 2)
+#   4  Trump           Tariffs will pressure U.S. manufacturers to stop importing and create jobs here
+#   5  NPR             There are fewer manufacturing jobs now than when Trump took office   (challenges 4)
+#   6  White House     Trade deals stemming from the tariffs have brought trillions in new investment  (joint with 7, under 4)
+#   7  White House     New investment could result in more jobs                              (joint with 6, under 4)
+#   8  NPR             The investment numbers are unclear and may never materialize          (challenges 6)
+#   9  Budget Lab      Tariffs will raise $1.9 trillion in revenue for the U.S.
+#  10  Sarin           Revenue gains must be weighed against inflation and lost growth       (undercuts 9 -> 1) [INFERENTIAL]
+#  11  Sarin           The economy grows slower than it would without tariffs, and that is never made up  (under 10)
+#  12  White House     The new tariffs are designed to be more legally durable than the 10% tariff they replace
+#  13  Neal            The forced-labor rationale is too convenient to be taken seriously    (challenges 12) [DEFINITIONAL]
+#  14  Prasad          More court fights over the new tariffs are still likely               (challenges 12)
+#  15  many economists Tariffs are a bad policy for the U.S. economy                         (challenges 1) [NORMATIVE]
+#  16  Prasad          If tariffs are imposed and stick, they raise import prices and add to inflation  (under 15)
+#  17  Sarin           Inflation rises because of tariffs                                    (joint 17-19, under 15)
+#  18  Sarin           People therefore spend less                                           (joint 17-19, under 15)
+#  19  Sarin           The end result is a hit to the economy                                (joint 17-19, under 15)
+#  20  Budget Lab      Continued tariffs cost households about $1,100 per year               (under 15)
+#  21  Budget Lab      The current average tariff rate is 11%, above the start of the term  (under 20)
+#  22  Budget Lab      The latest tariffs add a little under a percentage point to inflation (under 20)
+#  23  Prasad          Tariff uncertainty will dampen business investment and hiring         (under 15)
+#  24  Sarin           Sudden tariff actions make it very hard for businesses to plan        (under 23)
+#  25  NPR             Tariffs make a Fed rate rise this year more likely                    (under 15)
+#
+# What the replay must show at the end:
+#   - Trump holds the root. "many economists" hold it false by direct challenge.
+#   - NPR, Neal and Prasad hold it false without ever challenging it: each
+#     refuted an EVIDENTIAL supporter (4, 12) and the collapse climbs to the root.
+#   - Sarin's undercut of the revenue argument (10) removes 9 as a reason for
+#     her without making 9 or the root false: root UNDETERMINED for Sarin.
+#   - Rule B side effect: White House holds 4 TRUE without saying it, because
+#     its own joint pair (6, 7) is every counted child of 4; NPR likewise holds
+#     2 TRUE because 3 is the only child of 2.
+#   - Nobody but the reader is a member, yet every voice has a view.
+# =============================================================================
+
+steps {
+  action {
+    username: "guest"
+    event_type: "CREATE_USER"
+  }
+}
+
+# claim 1 -- the root
+steps {
+  action {
+    username: "guest"
+    event_type: "CREATE_DEBATE"
+    debate_topic: "The new tariffs will pay off for the United States over time."
+    voice: "Trump"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "Trump's pro tariff argument is essentially, I'm using these now to make great deals. They can bring in some revenue, but the biggest economic effects will show up eventually."
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "JOIN_DEBATE"
+    debate_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ENTER_DEBATE"
+    debate_id: 1
+  }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Trump" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "guest" expected_status: "UNDETERMINED" }
+}
+
+# claim 2 -- White House: leverage
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Tariffs give the United States leverage to obtain concessions from other countries in trade agreements."
+    voice: "White House"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "the Trump administration has argued tariffs are vital as leverage to obtain key concessions from other countries on trade agreements."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 2 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 2 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "White House" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "White House" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 3 -- NPR: the Canada tariffs land before the USMCA talks
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 2
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The new 50% tariffs on Canadian goods take effect in just under a month, before the U.S. and Canada renegotiate the USMCA trade pact."
+    voice: "NPR"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "there's almost a month until they go into effect, and the U.S. and Canada still need to sit down and renegotiate the USMCA trade pact. So these tariffs could change or disappear during those negotiations."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 3 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 2 to_claim_id: 3 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "NPR" expected_status: "TRUE_CLAIM" }
+  # Rule B: 3 is the only counted child of 2 and NPR holds it, so NPR holds 2.
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "NPR" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 4 -- Trump: manufacturing jobs
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Tariffs will pressure American manufacturers to stop importing goods and instead create jobs in the U.S."
+    voice: "Trump"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "Trump has also argued tariffs will put pressure on American manufacturers to stop importing goods from other countries and instead start creating jobs in the U.S."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 4 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 4 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Trump" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 5 -- NPR challenges 4: the jobs are not there
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 4
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 4
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "There are fewer manufacturing jobs now than when Trump took office."
+    voice: "NPR"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "That boom has not materialized yet in jobs. In fact, there are fewer manufacturing jobs now than when Trump took office."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 5 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 5 to_claim_id: 4 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 5 username: "NPR" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "NPR" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Trump" expected_status: "TRUE_CLAIM" }
+  # 4 is an EVIDENTIAL child of the root, so its collapse climbs for NPR.
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "NPR" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Trump" expected_status: "TRUE_CLAIM" }
+}
+
+# claims 6, 7 -- White House: ONE joint argument under 4 (investment, and investment brings jobs)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 4
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Trade deals stemming from the tariffs have brought trillions of dollars in new investment."
+    extra_claim_texts: "New investment could result in more jobs."
+    voice: "White House"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "the White House has also claimed trillions of dollars in new investment as a result of trade deals stemming from his tariffs. New investment could result in more jobs"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 6 }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 7 }
+  expectations { check_type: "RELATION_FROM_EXISTS" from_claim_id: 6 to_claim_id: 4 }
+  expectations { check_type: "RELATION_FROM_EXISTS" from_claim_id: 7 to_claim_id: 4 }
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "White House" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 7 username: "White House" expected_status: "TRUE_CLAIM" }
+  # Rule B: both counted children of 4 are TRUE for the White House, so it
+  # holds 4 -- a claim it never made in the article.
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "White House" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 8 -- NPR challenges 6: the investment numbers are unclear
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 6
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 6
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The investment numbers have been unclear and it remains to be seen when or if the money materializes."
+    voice: "NPR"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "the numbers have been unclear and we still have to see when or if all of that money materializes."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 8 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 8 to_claim_id: 6 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 8 username: "NPR" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "NPR" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "White House" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 7 username: "NPR" expected_status: "UNDETERMINED" }
+}
+
+# claim 9 -- Budget Lab: the revenue projection, offered for the root
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Tariffs will raise $1.9 trillion in revenue for the U.S."
+    voice: "Budget Lab"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "The Budget Lab projects that tariffs will raise $1.9 trillion in revenue for the U.S."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 9 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 9 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 9 username: "Budget Lab" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Budget Lab" expected_status: "UNDETERMINED" }
+}
+
+# claim 10 -- Sarin UNDERCUTS the argument 9 -> 1: the revenue is real, but it
+# has to be weighed against the costs. Nothing is called false.
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_LINK_TO_BE_CHALLENGED"
+    link_to_claim_id: 1
+    link_from_claim_id: 9
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The revenue gains from tariffs must be weighed against the projected economic costs of higher inflation and lower growth."
+    voice: "Sarin"
+    basis: "INFERENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "Natasha Sarin, president of the Budget Lab argues, that revenue gains need to be weighed against the projected economic costs, including the uptick in inflation and a decline in economic growth."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 10 }
+  expectations { check_type: "USER_VIEW" claim_id: 10 username: "Sarin" expected_status: "TRUE_CLAIM" }
+  # An undercut refutes nothing: not the number, not the root.
+  expectations { check_type: "USER_VIEW" claim_id: 9 username: "Sarin" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Sarin" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 9 username: "Budget Lab" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Trump" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 11 -- Sarin: the permanent growth loss, under 10
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 10
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The economy is not growing as fast as it would without tariffs at these levels, and that lost growth is never made up."
+    voice: "Sarin"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "The fact that the economy isn't growing as fast as it would be in a counterfactual world without tariffs levied at these levels, you never make up that. It's sort of a permanent decline in the economic strength as a result of this type of policy."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 11 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 10 to_claim_id: 11 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 11 username: "Sarin" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 12 -- White House: the new tariffs are built to be legally durable
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The new tariffs are designed to be more legally durable than the temporary 10% tariff they replace."
+    voice: "White House"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "The new levies, which kicked in on Friday after midnight, range from 10% to 12.5%, and they are meant to be more legally durable"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 12 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 12 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "White House" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 13 -- Neal challenges 12: the legal rationale does not fit the rule
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 12
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 12
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The forced-labor rationale for the new tariffs is a legal justification too convenient to be taken seriously."
+    voice: "Neal"
+    basis: "DEFINITIONAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "Democratic representative Richard Neal from Massachusetts said in a statement that Trump is just hunting for legal justifications, and that the new tariffs are, quote, \"too convenient to be taken seriously.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 13 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 13 to_claim_id: 12 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 13 username: "Neal" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Neal" expected_status: "FALSE_CLAIM" }
+  # 12 is an EVIDENTIAL child of the root: Neal sinks the root without touching it.
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Neal" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "White House" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 14 -- Prasad challenges 12: more court fights are coming
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 12
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 12
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "More court fights over the new tariffs are still likely."
+    voice: "Prasad"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "Nonetheless more court fights could still be coming, meaning the question of whether tariffs will ultimately remain could continue to cast a shadow on businesses, warns Prasad."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 14 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 14 to_claim_id: 12 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 14 username: "Prasad" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Prasad" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Prasad" expected_status: "FALSE_CLAIM" }
+}
+
+# claim 15 -- "many economists" challenge the root
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "Tariffs are a bad policy for the U.S. economy."
+    voice: "many economists"
+    basis: "NORMATIVE"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "And that's why many economists think tariffs are a really bad idea."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 15 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 15 to_claim_id: 1 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "many economists" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "many economists" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Trump" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 16 -- Prasad: the conditional inflation claim, under 15
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 15
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "If tariffs are imposed and stick, they will drive up import prices and add to inflation."
+    voice: "Prasad"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "If there are tariffs imposed and if they stick, that is certainly going to drive up the prices of imports, which is going to add to inflation,"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 16 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 15 to_claim_id: 16 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 16 username: "Prasad" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "Prasad" expected_status: "TRUE_CLAIM" }
+}
+
+# claims 17, 18, 19 -- Sarin: ONE joint causal chain under 15
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 15
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Inflation rises because of tariffs."
+    extra_claim_texts: "People therefore spend less."
+    extra_claim_texts: "The end result is a hit to the economy."
+    voice: "Sarin"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "Inflation rises because of tariffs, people therefore spend less, and the end result is a hit to the economy."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 17 }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 18 }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 19 }
+  expectations { check_type: "RELATION_FROM_EXISTS" from_claim_id: 17 to_claim_id: 15 }
+  expectations { check_type: "RELATION_FROM_EXISTS" from_claim_id: 18 to_claim_id: 15 }
+  expectations { check_type: "RELATION_FROM_EXISTS" from_claim_id: 19 to_claim_id: 15 }
+  expectations { check_type: "USER_VIEW" claim_id: 17 username: "Sarin" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 18 username: "Sarin" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 19 username: "Sarin" expected_status: "TRUE_CLAIM" }
+  # 16 is a counted child of 15 that Sarin does not hold, so Rule B does not fire.
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "Sarin" expected_status: "UNDETERMINED" }
+}
+
+# claim 20 -- Budget Lab: $1,100 per household, under 15
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 15
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Continued tariffs impose an additional cost of about $1,100 per household per year."
+    voice: "Budget Lab"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "imposing an additional cost of about $1,100 on households, according to Budget Lab."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 20 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 15 to_claim_id: 20 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 20 username: "Budget Lab" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 21 -- Budget Lab: the 11% average rate, under 20
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 20
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The current average tariff rate is 11%, higher than when Trump's second term started."
+    voice: "Budget Lab"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "But they are still higher than when Trump's second term started, with a current average rate of 11%, according to the Budget Lab at Yale University."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 21 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 20 to_claim_id: 21 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 21 username: "Budget Lab" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 22 -- Budget Lab: a little under a percentage point of inflation, under 20
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 20
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The latest tariffs will add a little under a percentage point to consumer inflation."
+    voice: "Budget Lab"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "The Budget Lab at Yale University says the latest tariffs will add a little under a percentage point to consumer inflation."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 22 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 20 to_claim_id: 22 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 22 username: "Budget Lab" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "Budget Lab" expected_status: "UNDETERMINED" }
+}
+
+# claim 23 -- Prasad: uncertainty dampens investment and hiring, under 15
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 15
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Tariff uncertainty will dampen business investment, with implications for hiring."
+    voice: "Prasad"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "Businesses crave certainty and this is going to introduce a whole lot of uncertainty which could potentially lead them to holding back from investment, which will [then] have some implications [on hiring],"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 23 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 15 to_claim_id: 23 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 23 username: "Prasad" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 24 -- Sarin: businesses cannot plan, under 23
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 23
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Sudden tariff actions make it very hard for businesses to plan their costs and the prices they will charge consumers."
+    voice: "Sarin"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "I think that makes it, like, really challenging from the perspective of businesses who are trying to plan to understand, like, what their costs are going to be, and also then what prices they're going to have to charge consumers for these goods"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 24 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 23 to_claim_id: 24 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 24 username: "Sarin" expected_status: "TRUE_CLAIM" }
+  # Rule B: 24 is the only counted child of 23, so Sarin now holds Prasad's claim.
+  expectations { check_type: "USER_VIEW" claim_id: 23 username: "Sarin" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 25 -- NPR: a Fed rate rise becomes more likely, under 15
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 15
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Tariffs make it more likely that the Fed will have to raise interest rates this year."
+    voice: "NPR"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.npr.org/2026/07/25/nx-s1-5905692/trump-tariffs-economy-inflation"
+    source_excerpt: "All of this could make it more likely the Fed will have to raise interest rates this year, which goes against the president that has been arguing that the Fed should be lowering rates."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 25 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 15 to_claim_id: 25 link_type: "PARENT_CHILD" }
+  expectations { check_type: "COLLECTION_SIZE" expected_count: 25 }
+  expectations { check_type: "USER_VIEW" claim_id: 25 username: "NPR" expected_status: "TRUE_CLAIM" }
+
+  # ---- Final views ----
+  # The root.
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Trump" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "many economists" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "NPR" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Neal" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Prasad" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "White House" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Budget Lab" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Sarin" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "guest" expected_status: "UNDETERMINED" }
+  # The manufacturing argument.
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Trump" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "White House" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "NPR" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "NPR" expected_status: "FALSE_CLAIM" }
+  # The revenue argument, undercut but not refuted.
+  expectations { check_type: "USER_VIEW" claim_id: 9 username: "Budget Lab" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 9 username: "Sarin" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 10 username: "Sarin" expected_status: "TRUE_CLAIM" }
+  # Legal durability, refuted by two voices.
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "White House" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Neal" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Prasad" expected_status: "FALSE_CLAIM" }
+  # The economists' case: each supporter holds only their own piece of it.
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "many economists" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "Prasad" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "Sarin" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "Budget Lab" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "NPR" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "Trump" expected_status: "UNDETERMINED" }
+}

@@ -2320,6 +2320,7 @@ class Page final : public ::google::protobuf::Message
     kComponentsFieldNumber = 3,
     kPageIdFieldNumber = 1,
     kTitleFieldNumber = 2,
+    kUrlPathFieldNumber = 4,
   };
   // repeated .ui.Component components = 3 [json_name = "components"];
   int components_size() const;
@@ -2368,12 +2369,27 @@ class Page final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_title();
 
   public:
+  // string url_path = 4 [json_name = "urlPath"];
+  void clear_url_path() ;
+  const ::std::string& url_path() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_url_path(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_url_path();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_url_path();
+  void set_allocated_url_path(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_url_path() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_url_path(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_url_path();
+
+  public:
   // @@protoc_insertion_point(class_scope:ui.Page)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<2, 3,
-                                   1, 28,
+  static const ::google::protobuf::internal::TcParseTable<2, 4,
+                                   1, 36,
                                    2>
       _table_;
 
@@ -2397,6 +2413,7 @@ class Page final : public ::google::protobuf::Message
     ::google::protobuf::RepeatedPtrField< ::ui::Component > components_;
     ::google::protobuf::internal::ArenaStringPtr page_id_;
     ::google::protobuf::internal::ArenaStringPtr title_;
+    ::google::protobuf::internal::ArenaStringPtr url_path_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -2605,6 +2622,71 @@ inline ::google::protobuf::RepeatedPtrField<::ui::Component>* PROTOBUF_NONNULL
 Page::_internal_mutable_components() {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return &_impl_.components_;
+}
+
+// string url_path = 4 [json_name = "urlPath"];
+inline void Page::clear_url_path() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.url_path_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline const ::std::string& Page::url_path() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:ui.Page.url_path)
+  return _internal_url_path();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Page::set_url_path(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  _impl_.url_path_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:ui.Page.url_path)
+}
+inline ::std::string* PROTOBUF_NONNULL Page::mutable_url_path()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::std::string* _s = _internal_mutable_url_path();
+  // @@protoc_insertion_point(field_mutable:ui.Page.url_path)
+  return _s;
+}
+inline const ::std::string& Page::_internal_url_path() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.url_path_.Get();
+}
+inline void Page::_internal_set_url_path(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.url_path_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Page::_internal_mutable_url_path() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.url_path_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Page::release_url_path() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:ui.Page.url_path)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  auto* released = _impl_.url_path_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.url_path_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Page::set_allocated_url_path(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+  _impl_.url_path_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.url_path_.IsDefault()) {
+    _impl_.url_path_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:ui.Page.url_path)
 }
 
 // -------------------------------------------------------------------

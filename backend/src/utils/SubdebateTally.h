@@ -5,6 +5,7 @@
 #include "rendering_info.pb.h"
 
 #include <array>
+#include <cctype>
 #include <cmath>
 #include <functional>
 #include <map>
@@ -128,46 +129,58 @@ struct SubdebateScore {
     // The group it belongs to, and whether it is a subdebate against it.
     int group = 0;
     bool against = false;
+    // Challenges in it that nobody has replied to at all, counted one by one
+    // (a claim with two such challenges counts two).
+    int unansweredChallenges = 0;
+    // Set from CommonGround.h when both camps hold the subdebate's own claim:
+    // "Agreed by both sides" (", except X" for a lone challenger). Empty otherwise.
+    std::string agreed;
 
     bool touched() const {
         return forTopic.defended + forTopic.challenged + forTopic.conceded + againstTopic.defended +
                    againstTopic.challenged + againstTopic.conceded > 0;
     }
-    // How far apart the two sides are; a side's size doesn't come into it.
-    double gap() const { return std::abs(forTopic.underFire() - againstTopic.underFire()); }
-
-    // Which way it leans, counted against the topic: 1 for it, -1 against it,
-    // 0 even. It leans toward the side with a smaller share of that side's claims is under a
-    // standing challenge or conceded. Only a concession of the subdebate's own
-    // claim settles it: then the other side has won.
+    // Who has won, counted against the topic: 1 for it, -1 against it, 0 nobody.
+    // Only a concession of the subdebate's own claim settles it. Nothing else
+    // leans it either way: an unanswered challenge mostly means the conversation
+    // stopped there, so counting it would favour whoever spoke last.
     int lead() const {
         if (top == ClaimOutcome::Conceded) return against ? 1 : -1;
-        if (!touched() || gap() < 0.1) return 0;
-        return forTopic.underFire() < againstTopic.underFire() ? 1 : -1;
+        return 0;
     }
     bool won() const { return top == ClaimOutcome::Conceded; }
 
-    // The map's pill.
+    // The map's pill: what state it is in, never a score. No count: the
+    // unanswered challenges are mostly the last reply in each chain, from
+    // either side, so a number there reads as objections and mostly measures
+    // size. The counts are in the bars and the Brief, which say whose they are.
     std::string leadWords() const {
-        if (!touched() && !won()) return "Not challenged";
-        if (lead() == 0) return "Even";
         if (won()) return lead() > 0 ? "For wins" : "Against wins";
-        return lead() > 0 ? "Leaning for" : "Leaning against";
+        if (!agreed.empty()) return agreed;
+        if (!touched()) return "Not challenged";
+        return "Open";
     }
 
+    // The Brief's line for it.
     std::string label() const {
         if (top == ClaimOutcome::Conceded) return "Conceded";
+        if (!agreed.empty()) return agreed;
         if (!touched()) return "Not challenged";
-        if (lead() == 0) return "Contested, even";
-        const std::string toward = lead() > 0 ? "toward the topic" : "against the topic";
-        return gap() >= 0.5 ? "One-sided " + toward : "Contested, leaning " + toward;
+        if (unansweredChallenges > 0) {
+            return "Open: " + std::to_string(unansweredChallenges) +
+                   (unansweredChallenges == 1 ? " challenge has" : " challenges have") + " no reply yet";
+        }
+        return "Open: every challenge has a reply";
     }
 
-    // Most telling first.
+    // Most telling first: settled, then open with challenges nobody has
+    // answered (most first, by unansweredChallenges), then all answered, then
+    // agreed by both sides, then never challenged.
     int rank() const {
         if (top == ClaimOutcome::Conceded) return 0;
-        if (!touched()) return 3;
-        return gap() >= 0.5 ? 1 : 2;
+        if (!agreed.empty()) return 3;
+        if (!touched()) return 4;
+        return unansweredChallenges > 0 ? 1 : 2;
     }
 
     std::string topWords() const {
@@ -206,90 +219,79 @@ struct SubdebateScore {
     }
 };
 
-// Every subdebate in the tree by its top claim. One that is itself a group has
-// no score: it has its own tally.
-inline std::map<int, SubdebateScore> ScoreSubdebates(const rendering_info::FullDebateViewInfo& info) {
-    const rendering_info::FullDebateTree& tree = info.full_debate_tree();
-    const std::set<int> concessionBoxes(info.concession_claim_ids().begin(), info.concession_claim_ids().end());
-
-    // Giving way on a challenge gives up the claim it hits.
-    std::map<int, int> relationTarget;
-    for (const auto& link : tree.links()) {
-        if (link.link_type() == rendering_info::FULL_DEBATE_TREE_CHALLENGE) relationTarget[link.link_id()] = link.to_claim_id();
-    }
-    std::map<int, int> concederOf;
-    for (int i = 0; i < info.conceded_relation_ids_size() && i < info.conceder_ids_size(); ++i) {
-        auto target = relationTarget.find(info.conceded_relation_ids(i));
-        if (target != relationTarget.end()) concederOf.emplace(target->second, info.conceder_ids(i));
-    }
-
-    struct Under {
-        int claim;
-        bool challenge;
-        // A concession box isn't a point of its own, but the argument goes on
-        // under it, and it speaks for whoever gave way: the other side from the
-        // challenge it hangs under.
-        bool box;
-    };
-    std::map<int, std::vector<Under>> below;
-    std::set<int> groups;
-    for (const auto& link : tree.links()) {
-        const bool challenge = link.link_type() == rendering_info::FULL_DEBATE_TREE_CHALLENGE;
-        if (bases::Groups(link.connection())) {
-            groups.insert(challenge ? link.to_claim_id() : link.from_claim_id());
-            continue;
+/// The walk under a claim: what has become of each claim, and how the claims
+// under any one of them stand. Built once per page from the tree; shared by
+// the subdebate scores and by a focused branch (ScoreFrom).
+class OutcomeWalk {
+public:
+    explicit OutcomeWalk(const rendering_info::FullDebateViewInfo& info) {
+        const rendering_info::FullDebateTree& tree = info.full_debate_tree();
+        const std::set<int> concessionBoxes(info.concession_claim_ids().begin(), info.concession_claim_ids().end());
+        // Giving way on a challenge gives up the claim it hits.
+        std::map<int, int> relationTarget;
+        for (const auto& link : tree.links()) {
+            if (link.link_type() == rendering_info::FULL_DEBATE_TREE_CHALLENGE) relationTarget[link.link_id()] = link.to_claim_id();
         }
-        const int above = challenge ? link.to_claim_id() : link.from_claim_id();
-        const int under = challenge ? link.from_claim_id() : link.to_claim_id();
-        below[above].push_back({under, challenge, concessionBoxes.count(under) > 0});
+        for (int i = 0; i < info.conceded_relation_ids_size() && i < info.conceder_ids_size(); ++i) {
+            auto target = relationTarget.find(info.conceded_relation_ids(i));
+            if (target != relationTarget.end()) concederOf_.emplace(target->second, info.conceder_ids(i));
+        }
+        for (const auto& link : tree.links()) {
+            const bool challenge = link.link_type() == rendering_info::FULL_DEBATE_TREE_CHALLENGE;
+            if (bases::Groups(link.connection())) {
+                groups_.insert(challenge ? link.to_claim_id() : link.from_claim_id());
+                continue;
+            }
+            const int above = challenge ? link.to_claim_id() : link.from_claim_id();
+            const int under = challenge ? link.from_claim_id() : link.to_claim_id();
+            below_[above].push_back({under, challenge, concessionBoxes.count(under) > 0});
+        }
     }
 
-    std::map<int, ClaimOutcome> outcomes;
-    std::function<ClaimOutcome(int)> outcomeOf = [&](int claim) {
-        auto known = outcomes.find(claim);
-        if (known != outcomes.end()) return known->second;
-        outcomes[claim] = ClaimOutcome::Untouched;  // In case a loop leads back here.
+    bool isGroup(int claim) const { return groups_.count(claim) > 0; }
+    int concederOf(int claim) const {
+        auto it = concederOf_.find(claim);
+        return it == concederOf_.end() ? 0 : it->second;
+    }
+
+    ClaimOutcome outcomeOf(int claim) {
+        auto known = outcomes_.find(claim);
+        if (known != outcomes_.end()) return known->second;
+        outcomes_[claim] = ClaimOutcome::Untouched;  // In case a loop leads back here.
         ClaimOutcome outcome = ClaimOutcome::Untouched;
-        for (const Under& under : below[claim]) {
+        for (const Under& under : below_[claim]) {
             if (!under.challenge) continue;
             if (outcome == ClaimOutcome::Untouched) outcome = ClaimOutcome::Defended;
             const ClaimOutcome challenger = outcomeOf(under.claim);
             if (challenger == ClaimOutcome::Untouched || challenger == ClaimOutcome::Defended) outcome = ClaimOutcome::Challenged;
         }
-        if (concederOf.count(claim) > 0) outcome = ClaimOutcome::Conceded;
-        outcomes[claim] = outcome;
+        if (concederOf_.count(claim) > 0) outcome = ClaimOutcome::Conceded;
+        outcomes_[claim] = outcome;
         return outcome;
-    };
+    }
+
     // Being challenged by something nobody has replied to at all.
-    auto unanswered = [&](int claim) {
+    bool unanswered(int claim) {
         if (outcomeOf(claim) != ClaimOutcome::Challenged) return false;
-        for (const Under& under : below[claim]) {
+        for (const Under& under : below_[claim]) {
             if (under.challenge && outcomeOf(under.claim) == ClaimOutcome::Untouched) return true;
         }
         return false;
-    };
+    }
 
-    std::map<int, SubdebateScore> scores;
-    for (const auto& link : tree.links()) {
-        if (!bases::Groups(link.connection())) continue;
-        const bool against = link.link_type() == rendering_info::FULL_DEBATE_TREE_CHALLENGE;
-        const int top = against ? link.from_claim_id() : link.to_claim_id();
-        if (groups.count(top) > 0) continue;
-
-        SubdebateScore& score = scores[top];
+    // Everything under `top`, counted by side: `forTop` says which side `top`
+    // itself is on.
+    SubdebateScore score(int top, bool forTop) {
+        SubdebateScore score;
         score.top = outcomeOf(top);
-        score.group = against ? link.to_claim_id() : link.from_claim_id();
-        score.against = against;
-        auto conceder = concederOf.find(top);
-        if (conceder != concederOf.end()) score.concederId = conceder->second;
-
+        score.concederId = concederOf(top);
         std::set<int> seen{top};
         struct Step {
             int claim;
             bool forTopic;
             bool box;
         };
-        std::vector<Step> todo{{top, !against, false}};
+        std::vector<Step> todo{{top, forTop, false}};
         while (!todo.empty()) {
             const Step step = todo.back();
             todo.pop_back();
@@ -301,37 +303,94 @@ inline std::map<int, SubdebateScore> ScoreSubdebates(const rendering_info::FullD
                     case ClaimOutcome::Challenged:
                         ++side.challenged;
                         if (unanswered(step.claim)) ++side.unanswered;
+                        for (const Under& under : below_[step.claim]) {
+                            if (under.challenge && outcomeOf(under.claim) == ClaimOutcome::Untouched) {
+                                ++score.unansweredChallenges;
+                            }
+                        }
                         break;
                     case ClaimOutcome::Conceded: ++side.conceded; break;
                     default: ++side.untouched; break;
                 }
             }
-            for (const Under& under : below[step.claim]) {
+            for (const Under& under : below_[step.claim]) {
                 if (seen.insert(under.claim).second) {
                     todo.push_back({under.claim, under.challenge || under.box ? !step.forTopic : step.forTopic, under.box});
                 }
             }
         }
+        return score;
+    }
+
+private:
+    struct Under {
+        int claim;
+        bool challenge;
+        // A concession box isn't a point of its own, but the argument goes on
+        // under it, and it speaks for whoever gave way: the other side from the
+        // challenge it hangs under.
+        bool box;
+    };
+    std::map<int, std::vector<Under>> below_;
+    std::set<int> groups_;
+    std::map<int, int> concederOf_;
+    std::map<int, ClaimOutcome> outcomes_;
+};
+
+// Every subdebate in the tree by its top claim. One that is itself a group has
+// no score: it has its own tally.
+inline std::map<int, SubdebateScore> ScoreSubdebates(const rendering_info::FullDebateViewInfo& info) {
+    OutcomeWalk walk(info);
+    std::map<int, SubdebateScore> scores;
+    for (const auto& link : info.full_debate_tree().links()) {
+        if (!bases::Groups(link.connection())) continue;
+        const bool against = link.link_type() == rendering_info::FULL_DEBATE_TREE_CHALLENGE;
+        const int top = against ? link.from_claim_id() : link.to_claim_id();
+        if (walk.isGroup(top)) continue;
+        SubdebateScore score = walk.score(top, !against);
+        score.group = against ? link.to_claim_id() : link.from_claim_id();
+        score.against = against;
+        scores[top] = score;
     }
     return scores;
 }
 
-// Which way a group's subdebates are going, counted against the topic.
+// One claim and everything under it, as if it were the topic: "for" is for
+// this claim. What a focused branch of the Brief shows.
+inline SubdebateScore ScoreFrom(const rendering_info::FullDebateViewInfo& info, int top) {
+    OutcomeWalk walk(info);
+    return walk.score(top, true);
+}
+
+// Where a group's subdebates stand, counted against the topic: won by a
+// concession, still open, or never challenged.
 struct GroupLeads {
-    int forTopic = 0;
-    int againstTopic = 0;
-    int even = 0;
+    int forTopic = 0;      // won by the side for the topic
+    int againstTopic = 0;  // won by the side against it
+    int open = 0;
+    int agreed = 0;        // held by both camps; see CommonGround.h
     int untouched = 0;
 
     // For the Brief's verdict.
     std::string words() const {
-        auto n = [](int count) { return std::to_string(count); };
-        auto lean = [&](int count) { return n(count) + (count == 1 ? " leans" : " lean"); };
-        std::string out = lean(forTopic) + " toward the topic and " + lean(againstTopic) + " against it";
-        std::string rest;
-        if (even > 0) rest += n(even) + (even == 1 ? " is even" : " are even");
-        if (untouched > 0) rest += (rest.empty() ? "" : " and ") + n(untouched) + (untouched == 1 ? " is" : " are") + " not challenged";
-        return out + (rest.empty() ? "." : "; " + rest + ".");
+        const int total = forTopic + againstTopic + open + agreed + untouched;
+        if (total == 0) return "";
+        if (open == total) return total == 1 ? "It is still open." : (total == 2 ? "Both" : "All " + std::to_string(total)) + std::string(" are still open.");
+        std::vector<std::string> parts;
+        auto add = [&](int count, const std::string& one, const std::string& many) {
+            if (count > 0) parts.push_back(std::to_string(count) + " " + (count == 1 ? one : many));
+        };
+        add(forTopic, "has been won by the side for the topic", "have been won by the side for the topic");
+        add(againstTopic, "has been won by the side against it", "have been won by the side against it");
+        add(open, "is still open", "are still open");
+        add(agreed, "is agreed by both sides", "are agreed by both sides");
+        add(untouched, "is not challenged", "are not challenged");
+        std::string out;
+        for (size_t i = 0; i < parts.size(); ++i) {
+            out += (i == 0 ? "" : i + 1 == parts.size() ? " and " : ", ") + parts[i];
+        }
+        out[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(out[0])));
+        return out + ".";
     }
 };
 
@@ -339,10 +398,11 @@ inline std::map<int, GroupLeads> LeadsByGroup(const std::map<int, SubdebateScore
     std::map<int, GroupLeads> leads;
     for (const auto& [claimId, score] : scores) {
         GroupLeads& group = leads[score.group];
-        if (!score.touched() && !score.won()) ++group.untouched;
+        if (!score.won() && !score.agreed.empty()) ++group.agreed;
+        else if (!score.touched() && !score.won()) ++group.untouched;
         else if (score.lead() > 0) ++group.forTopic;
         else if (score.lead() < 0) ++group.againstTopic;
-        else ++group.even;
+        else ++group.open;
     }
     return leads;
 }

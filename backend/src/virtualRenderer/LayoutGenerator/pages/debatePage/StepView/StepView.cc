@@ -8,6 +8,14 @@
 #include "../../../../../utils/DebateChat.h"
 #include "../../../../../utils/Ordered.h"
 #include "../../../../../utils/SubdebateTally.h"
+#include "../../../../../utils/Branch.h"
+#include "../../../../../utils/OneSided.h"
+#include "../../../../../utils/DebateBrief.h"
+#include "../../../../../utils/BriefLayout.h"
+#include "../../../../../utils/PartState.h"
+#include "../../../../../utils/ClaimState.h"
+#include "../LayoutSwitch.h"
+#include "../../../../../utils/SiteSwitches.h"
 #include "StepView.h"
 #include "../../../ComponentGenerator.h"
 #include "../FullDebateView/FullDebatePageGenerator.h"
@@ -15,6 +23,7 @@
 #include "../../../../utils/UserNameResolver.h"
 #include "../../../../../utils/TutorialLibrary.h"
 #include "../../../../../utils/UsernamePolicy.h"
+#include <functional>
 #include <map>
 #include <set>
 #include <sstream>
@@ -309,7 +318,8 @@ static ui::Component BuildSelectedClaimPanel(
     const debate::Collection& collectionProto,
     VRUserDatabase& userDb,
     int viewerUserId,
-    const std::string& viewerUsername
+    const std::string& viewerUsername,
+    bool simple = false
 ) {
     ui::Component panel = ComponentGenerator::createContainer(
         "selectedClaimPanel",
@@ -339,6 +349,17 @@ static ui::Component BuildSelectedClaimPanel(
         return panel;
     }
     const debate::Claim& claim = claimIt->second;
+
+    // The simple layout (BriefLayout.h): the claim, who said it, its quote and
+    // source, and its part's Conclusion first; everything else folded under
+    // "More about this claim". Fields go to `into`, the panel or the fold.
+    ui::Component more = ComponentGenerator::createContainer("selectedClaimMore", "w-full", "", "", "", "", "", "");
+    ComponentGenerator::addAttribute(&more, "data-fold", "closed");
+    ComponentGenerator::addAttribute(&more, "data-fold-title", "More about this claim");
+    (*more.mutable_css())["display"] = "flex";
+    (*more.mutable_css())["flex-direction"] = "column";
+    (*more.mutable_css())["gap"] = "0.5rem";
+    ui::Component* into = &panel;
 
     // `href`: the value is a link (a source's page), opened in a new tab.
     auto addField = [&](const std::string& idSuffix, const std::string& label, const std::string& value, bool italic,
@@ -392,10 +413,144 @@ static ui::Component BuildSelectedClaimPanel(
         }
         ComponentGenerator::addChild(&row, valueText);
 
-        ComponentGenerator::addChild(&panel, row);
+        ComponentGenerator::addChild(into, row);
     };
 
-    addField("Sentence", "Selected Claim:", claim.sentence(), false);
+    // Where the claim was taken from, when it was. Shown only when there is
+    // one: most claims are said directly and a "(no source)" line on each
+    // would be noise. The simple layout puts the quote before the link.
+    auto addSources = [&]() {
+        for (int i = 0; i < claim.sources_size(); ++i) {
+            const debate::Source& source = claim.sources(i);
+            const std::string suffix = i == 0 ? std::string() : std::to_string(i + 1);
+            if (simple && !source.excerpt().empty()) {
+                addField("SourceExcerpt" + suffix, "It says:", "\u201c" + source.excerpt() + "\u201d", true);
+            }
+            if (!source.url().empty()) {
+                addField("Source" + suffix, "Source:", source.url(), false, source.url());
+            }
+            if (!simple && !source.excerpt().empty()) {
+                addField("SourceExcerpt" + suffix, "It says:", "\u201c" + source.excerpt() + "\u201d", true);
+            }
+            // A picture of the source, under its words, so it can be read at a
+            // glance; clicking opens it full size in a new tab.
+            if (!source.image_url().empty()) {
+                ui::Component image;
+                image.set_id("selectedClaimSourceImage" + suffix);
+                image.set_type(ui::ComponentType::IMAGE);
+                ComponentGenerator::addAttribute(&image, "src", source.image_url());
+                image.set_text("A picture of the source");
+                ComponentGenerator::addAttribute(&image, "data-href", source.image_url());
+                (*image.mutable_css())["display"] = "block";
+                (*image.mutable_css())["max-width"] = "100%";
+                (*image.mutable_css())["max-height"] = "260px";
+                (*image.mutable_css())["object-fit"] = "contain";
+                (*image.mutable_css())["border"] = "1px solid var(--line)";
+                (*image.mutable_css())["border-radius"] = "6px";
+                (*image.mutable_css())["margin"] = "0.25rem 0 0.5rem";
+                (*image.mutable_css())["cursor"] = "zoom-in";
+                ComponentGenerator::addChild(into, image);
+            }
+        }
+    };
+
+    addField("Sentence", simple ? "Claim:" : "Selected Claim:", claim.sentence(), false);
+    if (simple) {
+        const int voice = ClaimVoiceId(claim);
+        const std::string name = userDb.getUsername(voice);
+        ComponentGenerator::addChild(&panel, BuildPeopleField("selectedClaim", "SaidBy", "Said by:",
+            {{name.empty() ? "User " + std::to_string(voice) : name, name.empty() ? 0 : voice}}));
+        // A challenge to a step says which step, so it isn't read as a challenge
+        // to the claim the step starts from.
+        {
+            const branch::Tree steps = branch::TreeOf(collectionProto);
+            auto up = steps.parentStep.find(claimId);
+            if (up != steps.parentStep.end() && up->second.against && up->second.attackedRelationId > 0) {
+                auto attacked = collectionProto.links_by_id().find(up->second.attackedRelationId);
+                auto sentenceOf = [&](int id) {
+                    auto it = collectionProto.claims_by_id().find(id);
+                    return it == collectionProto.claims_by_id().end() ? std::string() : it->second.sentence();
+                };
+                if (attacked != collectionProto.links_by_id().end() && attacked->second.from_claim_ids_size() > 0) {
+                    const std::string from = sentenceOf(attacked->second.from_claim_ids(0));
+                    const std::string to = sentenceOf(branch::TargetClaimOf(collectionProto, attacked->second));
+                    if (!from.empty() && !to.empty()) {
+                        addField("Challenges", "What it challenges:",
+                                 std::string("The step, not the claim. It disputes that \u201c") + from + "\u201d " +
+                                     (attacked->second.role() == debate::OPPOSES ? "answers" : "leads to") +
+                                     " \u201c" + to + "\u201d", false);
+                    }
+                }
+            }
+        }
+        // FULL CLAIM TRIAL: no short label, so the claim is the short form and
+        // the description is its detail: shown here, not folded away below.
+        if (claim.list_label().empty() && !claim.description().empty()) {
+            addField("Description", "Description:", claim.description(), false);
+        }
+        addSources();
+        // The part's written Conclusion, when it has one and passes the guard.
+        if (!claim.conclusion().empty()) {
+            auto nameOf = [&](int id) -> std::string { return id > 0 ? userDb.getUsername(id) : std::string(); };
+            const auto parts = onesided::FindParts(collectionProto, onesided::ConcessionsOf(fullDebateInfo), nameOf);
+            auto part = parts.find(claimId);
+            if (onesided::detail::ConclusionAllowed(claim.conclusion(), part == parts.end() ? nullptr : &part->second)) {
+                ui::Component box = ComponentGenerator::createContainer("selectedClaimConclusion", "w-full", "", "", "", "", "", "");
+                auto& css = *box.mutable_css();
+                css["display"] = "flex";
+                css["flex-direction"] = "column";
+                css["gap"] = "6px";
+                css["background"] = "var(--panel-2, var(--panel))";
+                css["border-radius"] = "var(--radius)";
+                css["border-top"] = "1px solid var(--line)";
+                css["border-right"] = "1px solid var(--line)";
+                css["border-bottom"] = "1px solid var(--line)";
+                css["border-left"] = "3px solid var(--line-strong)";
+                css["padding"] = "10px 12px";
+                auto line = [&](const std::string& id, const std::string& words, const std::string& color,
+                                const std::string& size, bool caption) {
+                    ui::Component t = ComponentGenerator::createText(id, words, "", "", "", "");
+                    (*t.mutable_css())["color"] = color;
+                    (*t.mutable_css())["font-size"] = size;
+                    (*t.mutable_css())["margin"] = "0";
+                    (*t.mutable_css())["line-height"] = "1.5";
+                    if (caption) {
+                        (*t.mutable_css())["font-weight"] = "600";
+                        (*t.mutable_css())["text-transform"] = "uppercase";
+                        (*t.mutable_css())["letter-spacing"] = "0.05em";
+                    }
+                    ComponentGenerator::addChild(&box, t);
+                };
+                line("selectedClaimConclusionCaption", "Conclusion", "var(--text-3)", "11px", true);
+                line("selectedClaimConclusionLabel",
+                     "Plain-language summary of where this stands. It reports the record, not who is right.",
+                     "var(--text-3)", "12px", false);
+                const std::string& words = claim.conclusion();
+                size_t start = 0;
+                int n = 0;
+                while (start <= words.size()) {
+                    size_t end = words.find('\n', start);
+                    if (end == std::string::npos) end = words.size();
+                    if (end > start) {
+                        line("selectedClaimConclusionLine_" + std::to_string(n++), words.substr(start, end - start),
+                             "var(--text-2)", "13px", false);
+                    }
+                    start = end + 1;
+                }
+                ComponentGenerator::addChild(&panel, box);
+            }
+        }
+        into = &more;
+        // How it hangs from the claim above: the basis, taken off the map's lines.
+        const branch::Tree tree = branch::TreeOf(collectionProto);
+        auto up = tree.parentStep.find(claimId);
+        if (up != tree.parentStep.end() && !up->second.basis.empty()) {
+            std::string basis = up->second.basis;
+            for (size_t i = 1; i < basis.size(); ++i) basis[i] = static_cast<char>(std::tolower(static_cast<unsigned char>(basis[i])));
+            addField("Basis", "Connection to the claim above:",
+                     basis + (up->second.againstItsStep ? ", against the step from it" : up->second.againstReasoning ? ", against a reason for it" : up->second.against ? ", against it" : ", for it"), false);
+        }
+    }
     debate::ClaimStatus viewerStatus = StepViewMapClaimStatusForUser(claim, viewerUserId, viewerUsername);
     // A group has no truth of its own: it shows how its subdebates stand.
     const std::map<int, SubdebateTally> tallies = TallySubdebates(fullDebateInfo.full_debate_tree());
@@ -424,7 +579,7 @@ static ui::Component BuildSelectedClaimPanel(
             agreed.emplace_back(entry->first, userDb.getUserId(entry->first));
         }
         if (!agreed.empty()) {
-            ComponentGenerator::addChild(&panel, BuildPeopleField("selectedClaim", "AgreedBy", "Agreed by:", agreed));
+            ComponentGenerator::addChild(into, BuildPeopleField("selectedClaim", "AgreedBy", "Agreed by:", agreed));
         }
     }
     // A name, or "User <id>" for an account that is gone; linked when it is
@@ -436,7 +591,11 @@ static ui::Component BuildSelectedClaimPanel(
     };
     // A claim entered on someone else's behalf shows both: whose claim it is,
     // and who typed it in. One entered by its own author shows one line.
-    if (claim.voice_id() > 0 && claim.voice_id() != claim.creator_id()) {
+    if (simple) {
+        // Who said it is already up top.
+        ComponentGenerator::addChild(into, BuildPeopleField("selectedClaim", "Creator", "Entered by:",
+                                                            {person(claim.creator_id())}));
+    } else if (claim.voice_id() > 0 && claim.voice_id() != claim.creator_id()) {
         ComponentGenerator::addChild(&panel, BuildPeopleField("selectedClaim", "Voice", "Said by:",
                                                               {person(claim.voice_id())}));
         ComponentGenerator::addChild(&panel, BuildPeopleField("selectedClaim", "Creator", "Entered by:",
@@ -491,44 +650,14 @@ static ui::Component BuildSelectedClaimPanel(
                      false, std::string(), "var(--concede)", true);
         }
     }
-    addField(
+    // FULL CLAIM TRIAL: already shown up top.
+    if (!(simple && claim.list_label().empty() && !claim.description().empty())) addField(
         "Description",
         "Description:",
         claim.description().empty() ? "(no description)" : claim.description(),
         claim.description().empty()
     );
-    // Where the claim was taken from, when it was. Shown only when there is
-    // one: most claims are said directly and a "(no source)" line on each
-    // would be noise.
-    for (int i = 0; i < claim.sources_size(); ++i) {
-        const debate::Source& source = claim.sources(i);
-        const std::string suffix = i == 0 ? std::string() : std::to_string(i + 1);
-        if (!source.url().empty()) {
-            addField("Source" + suffix, "Source:", source.url(), false, source.url());
-        }
-        if (!source.excerpt().empty()) {
-            addField("SourceExcerpt" + suffix, "It says:", "\u201c" + source.excerpt() + "\u201d", true);
-        }
-        // A picture of the source, under its words, so it can be read at a
-        // glance; clicking opens it full size in a new tab.
-        if (!source.image_url().empty()) {
-            ui::Component image;
-            image.set_id("selectedClaimSourceImage" + suffix);
-            image.set_type(ui::ComponentType::IMAGE);
-            ComponentGenerator::addAttribute(&image, "src", source.image_url());
-            image.set_text("A picture of the source");
-            ComponentGenerator::addAttribute(&image, "data-href", source.image_url());
-            (*image.mutable_css())["display"] = "block";
-            (*image.mutable_css())["max-width"] = "100%";
-            (*image.mutable_css())["max-height"] = "260px";
-            (*image.mutable_css())["object-fit"] = "contain";
-            (*image.mutable_css())["border"] = "1px solid var(--line)";
-            (*image.mutable_css())["border-radius"] = "6px";
-            (*image.mutable_css())["margin"] = "0.25rem 0 0.5rem";
-            (*image.mutable_css())["cursor"] = "zoom-in";
-            ComponentGenerator::addChild(&panel, image);
-        }
-    }
+    if (!simple) addSources();
 
     ui::Component buttonRow = ComponentGenerator::createContainer(
         "selectedClaimButtonRow",
@@ -560,9 +689,10 @@ static ui::Component BuildSelectedClaimPanel(
             // A share means little from one or two votes.
             if (total >= 3) words += " (" + std::to_string((agree * 100 + total / 2) / total) + "% agree)";
         }
-        ComponentGenerator::addChild(&panel, ComponentGenerator::createText(
+        ComponentGenerator::addChild(into, ComponentGenerator::createText(
             "claimVotes_" + std::to_string(claimId), words, "text-sm", "text-gray-400", "", "mt-2"));
     }
+    if (simple && more.children_size() > 0) ComponentGenerator::addChild(&panel, more);
 
     // A read-only demo build, and an anonymous visitor, see the claim and
     // none of the buttons that change it: a visitor can read, and signs in
@@ -859,84 +989,17 @@ static ui::Component BuildSelectedRelationPanel(
     return panel;
 }
 
-// Open challenges, by person.
+// Who has not replied yet: the same list as the Brief's (DebateBrief::WaitingOn).
 //
-// A challenge on a claim is a challenge to EVERYONE who holds that claim
-// true: whoever asserted it, whoever it was entered in the voice of, and
-// whoever agreed with it. Each holder answers for themselves. So the report
-// is per holder: the challenges on claims they hold that they have not
-// answered. A holder has answered when they no longer hold the claim (they
-// conceded, or withdrew their agreement), or when they have challenged the
-// challenge back.
-//
-// A voice never logs in, so its list only shrinks when the reader records
-// something the voice actually did -- which is the point: the list shows
-// where each person has gone quiet.
-struct OpenChallenge {
-    int challengeClaimId = 0;
-    int targetClaimId = 0;
-};
-
-// People by name (case-insensitive); each person's challenges in the order
-// the tree's links come, which is relation id, i.e. the order they were made.
-using OpenByHolder = std::map<std::string, std::vector<OpenChallenge>, ordered::NameLessFn>;
-
-static OpenByHolder OpenChallengesByHolder(
-    const rendering_info::FullDebateViewInfo& fullDebateInfo,
-    const debate::Collection& collectionProto,
-    VRUserDatabase& userDb
-) {
-    OpenByHolder open;
-    if (!fullDebateInfo.has_full_debate_tree()) return open;
-    const auto& tree = fullDebateInfo.full_debate_tree();
-
-    // Whose claim a challenge is, by name: the voice if one was named.
-    auto holderOf = [&](int claimId) -> std::string {
-        auto it = collectionProto.claims_by_id().find(claimId);
-        if (it == collectionProto.claims_by_id().end()) return std::string();
-        return userDb.getUsername(ClaimVoiceId(it->second));
-    };
-
-    // Who has challenged each claim back, by name.
-    std::unordered_map<int, std::set<std::string>> counteredBy;
-    for (const auto& link : tree.links()) {
-        if (!link.is_challenge()) continue;
-        const std::string by = holderOf(link.from_claim_id());
-        if (!by.empty()) counteredBy[link.to_claim_id()].insert(by);
-    }
-
-    for (const auto& link : tree.links()) {
-        // A subdebate against a topic is owed no reply: nobody holds the topic.
-        if (!link.is_challenge() || bases::Groups(link.connection())) continue;
-        const int challengeClaimId = link.from_claim_id();
-        const int targetClaimId = link.to_claim_id();
-        auto targetIt = collectionProto.claims_by_id().find(targetClaimId);
-        auto challengeIt = collectionProto.claims_by_id().find(challengeClaimId);
-        if (targetIt == collectionProto.claims_by_id().end() ||
-            challengeIt == collectionProto.claims_by_id().end()) continue;
-
-        for (const auto& entry : targetIt->second.user_statuses()) {
-            const std::string& holder = entry.first;
-            if (entry.second != debate::ClaimStatus::TRUE_CLAIM) continue;
-            if (holder == holderOf(challengeClaimId)) continue;  // their own challenge
-            auto c = counteredBy.find(challengeClaimId);
-            if (c != counteredBy.end() && c->second.count(holder)) continue;  // answered
-            // A challenge the holder already sees as false is answered too:
-            // their own counter, held true, made it so.
-            auto view = challengeIt->second.user_statuses().find(holder);
-            if (view != challengeIt->second.user_statuses().end() &&
-                view->second == debate::ClaimStatus::FALSE_CLAIM) continue;
-            open[holder].push_back({challengeClaimId, targetClaimId});
-        }
-    }
-    return open;
-}
-
+// Underneath, a challenge on a claim is a challenge to EVERYONE who holds that
+// claim true, and each holder answers for themselves (DebateBrief's
+// openByHolder). A reader is told less: only the voice of the claim each
+// unanswered last reply answers, so someone whose point another voice
+// defended is not named. The viewer's own list keeps every challenge waiting
+// on them as a holder, since those are theirs to answer.
 static ui::Component BuildDebateStatusPanel(
-    const rendering_info::FullDebateViewInfo& fullDebateInfo,
     const debate::Collection& collectionProto,
     VRUserDatabase& userDb,
-    int viewerUserId,
     const std::string& viewerUsername
 ) {
     ui::Component panel = ComponentGenerator::createContainer(
@@ -953,49 +1016,55 @@ static ui::Component BuildDebateStatusPanel(
     (*panel.mutable_css())["flex-direction"] = "column";
     (*panel.mutable_css())["gap"] = "0.4rem";
     // A folding section of the inspector, titled by the client from this.
-    ComponentGenerator::addAttribute(&panel, "data-section", "Who owes a reply");
+    ComponentGenerator::addAttribute(&panel, "data-section", "Who has not replied yet");
 
-    const auto open = OpenChallengesByHolder(fullDebateInfo, collectionProto, userDb);
+    auto nameOf = [&](int id) -> std::string { return id > 0 ? userDb.getUsername(id) : std::string(); };
+    const DebateBrief::Facts facts = DebateBrief::Compute(collectionProto, nameOf);
+    const std::map<std::string, std::vector<int>> waiting = DebateBrief::WaitingOn(facts, viewerUsername);
 
-    if (open.empty()) {
+    if (waiting.empty()) {
         ui::Component none = ComponentGenerator::createText(
-            "debateStatusText", "No open challenges.", "text-sm", "", "", "");
+            "debateStatusText", "Nobody. Every reply has an answer.", "text-sm", "", "", "");
         ComponentGenerator::addChild(&panel, none);
         return panel;
     }
 
     // The viewer first, then everyone else by name.
     std::vector<std::string> order;
-    if (open.count(viewerUsername)) order.push_back(viewerUsername);
-    for (const auto& entry : open) {
-        if (entry.first != viewerUsername) order.push_back(entry.first);
+    if (waiting.count(viewerUsername)) order.push_back(viewerUsername);
+    for (const std::string& name : ordered::SortedNames(waiting)) {
+        if (name != viewerUsername) order.push_back(name);
     }
 
     for (const std::string& holder : order) {
-        const auto& list = open.at(holder);
+        const auto& list = waiting.at(holder);
         const bool isViewer = holder == viewerUsername;
         const std::string who = isViewer ? "You" : holder;
         ui::Component line = ComponentGenerator::createText(
             "debateStatusPerson_" + holder,
-            who + ": " + std::to_string(list.size()) + " unanswered" +
-                (isViewer ? " (counter-challenge, concede, or withdraw your agreement)" : ""),
+            who + ": " + std::to_string(list.size()) + (list.size() == 1 ? " reply waiting" : " replies waiting") +
+                (isViewer ? " for your answer (counter-challenge, concede, or withdraw your agreement)" : ""),
             "text-sm",
             "text-white",
             "font-medium",
             ""
         );
-        // Red: this person owes a reply (theme.html .owe).
+        // Red: this person has a reply waiting on them (theme.html .owe).
         (*line.mutable_css())["color"] = "var(--open)";
         (*line.mutable_css())["margin-top"] = "0.35rem";
         ComponentGenerator::addChild(&panel, line);
 
-        for (const OpenChallenge& oc : list) {
-            std::string sentence;
-            auto it = collectionProto.claims_by_id().find(oc.challengeClaimId);
-            if (it != collectionProto.claims_by_id().end()) sentence = it->second.sentence();
+        for (int challengeId : list) {
+            std::string words;
+            auto it = collectionProto.claims_by_id().find(challengeId);
+            if (it != collectionProto.claims_by_id().end()) {
+                const std::string by = userDb.getUsername(ClaimVoiceId(it->second));
+                words = (by.empty() ? std::string() : by + ": ") + it->second.sentence() +
+                        DebateBrief::WaitingNote(facts, holder, challengeId);
+            }
             ui::Component item = ComponentGenerator::createText(
-                "debateStatusChallenge_" + holder + "_" + std::to_string(oc.challengeClaimId),
-                sentence,
+                "debateStatusChallenge_" + holder + "_" + std::to_string(challengeId),
+                words,
                 "text-xs",
                 "text-gray-400",
                 "",
@@ -1624,6 +1693,13 @@ ui::Page StepView::GenerateStepViewPage(
 	// which; the client lays them out (index.css, ContainerComponent).
 	ComponentGenerator::addAttribute(&container, "data-layout", "shell");
 
+	// The simple layout (BriefLayout.h), a trial on the debates switched on.
+	const int layoutDebateId = [&] {
+		auto rootIt = collectionProto.claims_by_id().find(rootClaimId);
+		return rootIt == collectionProto.claims_by_id().end() ? 0 : rootIt->second.debate_id();
+	}();
+	const bool simple = brief_layout::Simple(layoutDebateId);
+
 	ui::Component topBar = ComponentGenerator::createContainer(
 		"stepViewTopBar",
 		"w-full",
@@ -1643,6 +1719,9 @@ ui::Page StepView::GenerateStepViewPage(
 	// The tabs sit directly under the site header (LayoutGenerator adds it
 	// above everything, with the way home and the account on it).
 	ComponentGenerator::addChild(&topBar, BuildDebateTabs(false));
+	if (brief_layout::SwitchedOn(layoutDebateId) && site_switches::LayoutSwitchOn()) {
+		ComponentGenerator::addChild(&topBar, layout_switch::Build("mapLayoutSwitch", simple));
+	}
 	ComponentGenerator::addChild(&container, topBar);
 
 	// Above the argument rather than beside it: the guide box is what the
@@ -1692,6 +1771,8 @@ ui::Page StepView::GenerateStepViewPage(
 	// The argument itself, two ways: the map (data-view="graph") and the
 	// paragraph tree (data-view="text"). The client shows one at a time.
 	ComponentGenerator::addAttribute(&rightColumn, "data-region", "main");
+	// The simple layout keeps the Graph | Text choice in the map's Options.
+	if (simple) ComponentGenerator::addAttribute(&rightColumn, "data-simple", "true");
 
 
 	/* Step list -- replaced by the "Selected Claim" panel below. Kept here
@@ -1774,7 +1855,7 @@ ui::Page StepView::GenerateStepViewPage(
 	*/
 
 	ui::Component debateStatusPanel = BuildDebateStatusPanel(
-		fullDebateInfo, collectionProto, userDb, fullDebateInfo.viewer_user_id(), fullDebateInfo.viewer_username()
+		collectionProto, userDb, fullDebateInfo.viewer_username()
 	);
 
 
@@ -1788,9 +1869,12 @@ ui::Page StepView::GenerateStepViewPage(
 		? BuildSelectedRelationPanel(
 			selectedLinkId, collectionProto, userDb, fullDebateInfo.viewer_user_id(), fullDebateInfo.viewer_username())
 		: BuildSelectedClaimPanel(
-			currentClaimId, fullDebateInfo, collectionProto, userDb, fullDebateInfo.viewer_user_id(), fullDebateInfo.viewer_username());
+			currentClaimId, fullDebateInfo, collectionProto, userDb, fullDebateInfo.viewer_user_id(), fullDebateInfo.viewer_username(),
+			simple);
 	// The selected claim first (the client pins it), then the sections.
 	ComponentGenerator::addChild(&leftColumn, selectedClaimPanel);
+	// Folded to start with in the simple layout, under the selected claim.
+	if (simple) ComponentGenerator::addAttribute(&debateStatusPanel, "data-section-start", "closed");
 	ComponentGenerator::addChild(&leftColumn, debateStatusPanel);
 
 	// A single interactive paragraph tree for the entire debate: the Text
@@ -1857,6 +1941,81 @@ ui::Page StepView::GenerateStepViewPage(
 		if (mapSection.children(childIndex).id() == "mapTitle") {
 			mapSection.mutable_children()->DeleteSubrange(childIndex, 1);
 		}
+	}
+	// The map opens folded and the reader opens claims in place. What opening
+	// each claim shows (data-unfold) comes from the focus Brief's own rule, so
+	// the two unfold alike. A focused claim (a /debate/N/claim/M address) names
+	// the path down to it (data-focus), which the map opens on arrival.
+	{
+		const branch::Tree tree = branch::TreeOf(collectionProto);
+		auto idList = [](const std::vector<int>& ids) {
+			std::string out;
+			for (int id : ids) out += (out.empty() ? "\"" : ",\"") + std::to_string(id) + "\"";
+			return "[" + out + "]";
+		};
+		std::string unfold = "{";
+		for (const auto& [claimId, ids] : branch::OpensOf(tree, branch::UnfoldCap())) {
+			unfold += (unfold.size() > 1 ? ",\"" : "\"") + std::to_string(claimId) + "\":" + idList(ids);
+		}
+		unfold += "}";
+		std::string focusJson;
+		const int asked = viewerUser.current_scope().full_debate().focus_claim_id();
+		const branch::FocusPick focus = branch::PickFocus(tree, asked);
+		if (focus.top > 0) {
+			focusJson = "{\"top\":\"" + std::to_string(focus.top) + "\",\"highlight\":\"" +
+				(focus.highlight > 0 ? std::to_string(focus.highlight) : std::string()) + "\",\"path\":" +
+				idList(branch::PathTo(tree, asked)) + "}";
+		}
+		// Where the record runs one way and the reply that does the work, by
+		// OneSided.h: the same lists the Brief shows.
+		auto nameOf = [&](int id) -> std::string { return id > 0 ? userDb.getUsername(id) : std::string(); };
+		const auto parts = onesided::FindParts(collectionProto, onesided::ConcessionsOf(fullDebateInfo), nameOf);
+		const std::string oneSidedJson = onesided::Json(parts, onesided::ListsOf(parts, tree));
+		// The simple layout's cards: each claim's short label, and for the top
+		// of a part its state word (PartState.h) and size as printed. Labels are
+		// written by hand (debate.Claim.list_label); none means the sentence.
+		std::string simpleJson;
+		if (simple) {
+			auto quote = [](const std::string& text) {
+				std::string out = "\"";
+				for (char ch : text) {
+					if (ch == '"' || ch == '\\') out += '\\';
+					if (static_cast<unsigned char>(ch) >= 0x20) out += ch;
+				}
+				return out + "\"";
+			};
+			std::string labels, partsJson, statesJson;
+			// STATUS TRIAL: one word per claim; the top of a part keeps its part's.
+			std::map<int, std::string> states = claim_state::WordsFor(fullDebateInfo, nameOf);
+			for (const auto& [id, claim] : collectionProto.claims_by_id()) {
+				if (!claim.list_label().empty()) {
+					labels += (labels.empty() ? "" : ",") + quote(std::to_string(id)) + ":" + quote(claim.list_label());
+				}
+				auto up = tree.parentStep.find(id);
+				if (up == tree.parentStep.end() || !bases::Groups(up->second.basis)) continue;
+				states[id] = part_state::WordFor(id, parts, fullDebateInfo);
+				partsJson += (partsJson.empty() ? "" : ",") + quote(std::to_string(id)) + ":{\"state\":" +
+					quote(part_state::WordFor(id, parts, fullDebateInfo)) + ",\"size\":" + quote(claim.printed_size()) + "}";
+			}
+			for (const auto& [id, word] : states) {
+				statesJson += (statesJson.empty() ? "" : ",") + quote(std::to_string(id)) + ":" + quote(word);
+			}
+			simpleJson = "{\"labels\":{" + labels + "},\"parts\":{" + partsJson + "},\"states\":{" + statesJson + "}}";
+		}
+		std::function<bool(ui::Component*)> mark = [&](ui::Component* c) {
+			if (c->id() == "debateGraph") {
+				ComponentGenerator::addAttribute(c, "data-onesided", oneSidedJson);
+				ComponentGenerator::addAttribute(c, "data-unfold", unfold);
+				if (!focusJson.empty()) ComponentGenerator::addAttribute(c, "data-focus", focusJson);
+				if (!simpleJson.empty()) ComponentGenerator::addAttribute(c, "data-simple", simpleJson);
+				return true;
+			}
+			for (auto& child : *c->mutable_children()) {
+				if (mark(&child)) return true;
+			}
+			return false;
+		};
+		mark(&mapSection);
 	}
 	(*mapSection.mutable_css())["margin-top"] = "0";
 	(*mapSection.mutable_css())["width"] = "100%";

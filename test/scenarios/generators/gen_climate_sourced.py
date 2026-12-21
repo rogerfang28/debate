@@ -71,10 +71,12 @@ S("r_ecs", "root", "IPCC",
   "The AR6 assessed best estimate is 3°C with a likely range of 2.5°C to 4°C (high confidence), compared to 1.5°C to 4.5°C in AR5, which did not provide a best estimate.",
   "Statement A.4.4, August 2021: the 'climate sensitivity', the warming from doubled CO2 once the climate settles.")
 S("r_ext", "root", "IPCC",
-  "Human-caused warming is already affecting weather and climate extremes in every region.",
+  "Human-caused warming is already affecting weather extremes in every region; the evidence on heatwaves, heavy rain, droughts and tropical cyclones has strengthened.",
   "SUBDEBATE", IPCC_SPM,
   "Human-induced climate change is already affecting many weather and climate extremes in every region across the globe.",
-  "Statement A.3, August 2021.")
+  "The Intergovernmental Panel on Climate Change, Sixth Assessment Report, Working Group I ('Climate Change 2021: The Physical Science Basis'), Summary for Policymakers, statement A.3, August 2021. "
+  "It goes on: 'Evidence of observed changes in extremes such as heatwaves, heavy precipitation, droughts, and tropical cyclones, and, in particular, their attribution to human influence, has strengthened since AR5', "
+  "its previous assessment. Pielke challenges the tropical-cyclone part below.")
 
 # ---- 1. The consensus counts (2013 - 2021) ------------------------------------
 S("cons", "root", "John Cook",
@@ -88,10 +90,12 @@ C("cons_legates", "cons", "David Legates",
   "shows just 0.3 % endorsement of the standard definition of consensus: that most warming since 1950 is anthropogenic.",
   "Legates, Soon, Briggs and Monckton, Science & Education, online August 2013: 'A Rejoinder to Agnotology, Scientific Consensus, and the Teaching and Learning of Climate Change', answering Bedford and Cook's June 2013 reply to their earlier paper. Willie Soon reappears below on the Sun.")
 C("cons_tol", "cons", "Richard Tol",
-  "The 97% claim, so often repeated in policy debates, does not stand.",
+  "Cook's 97% doesn't stand: his sample of papers isn't representative and includes many irrelevant ones, and his reported results are inconsistent and biased.",
   "INFERENTIAL", "https://econpapers.repec.org/RePEc:eee:enepol:v:73:y:2014:i:c:p:701-705",
-  "This claim, frequently repeated in debates about climate policy, does not stand.",
-  "Energy Policy, October 2014. Tol, an economist, accepts human-caused warming; his quarrel is with the count.")
+  "The sample is not representative and contains many irrelevant papers.",
+  "Energy Policy, October 2014: Tol's re-analysis of Cook's 2013 survey. Tol, an economist, accepts human-caused warming; his quarrel is with the count. "
+  "The abstract calls the 97% claim, 'frequently repeated in debates about climate policy', one that 'does not stand', and adds that 'data quality is low' "
+  "and that key results 'cannot be reproduced or tested'. It gives no corrected figure of its own; Cook's reply below speaks of Tol's 'slightly lower consensus'.")
 C("cons_tol_r", "cons_tol", "John Cook",
   "Tol's lower figure comes from a calculation error that invents about 300 rejection papers.",
   "EVIDENTIAL", "https://digitalcommons.mtu.edu/chemistry-fp/69",
@@ -120,10 +124,12 @@ C("sun", "r_attr", "Ronan Connolly",
   "It appears that previous studies (including the most recent IPCC reports) which had prematurely concluded the former, had done so because they failed to adequately consider all the relevant estimates of TSI",
   "Connolly, Soon et al. (23 authors), Research in Astronomy and Astrophysics, April 2021, on Northern Hemisphere land. 'The former' is 'mostly human-caused'; TSI is total solar irradiance. It concedes 'it is currently warmer than the late 19th century'.")
 C("sun_rb", "sun", "Richardson & Benestad",
-  "Connolly et al. made a basic statistical error that overstated the Sun's effect.",
+  "Connolly et al. fitted the Sun to the warming first and humans to what was left; fitted together, the Sun's share of 1970-2005 warming is about -7% to +5%, not up to 64%.",
   "EVIDENTIAL", "https://iopscience.iop.org/article/10.1088/1674-4527/ac981c",
   "Connolly et al. committed a basic error in the choice of statistical methods and so overreported the effect of the Sun.",
-  "Mark Richardson (NASA JPL) and Rasmus Benestad (Norwegian Meteorological Institute), same journal, November 2022: fitted together with human factors, the Sun's share of 1970-2005 warming is about -7% to +5%, not up to 64%.")
+  "Mark Richardson (NASA JPL) and Rasmus Benestad (Norwegian Meteorological Institute), Research in Astronomy and Astrophysics, November 2022, answering Connolly, Soon et al. (2021) in the same journal. "
+  "The error, in their words, is 'sequential rather than simultaneous regression': Connolly et al. 'first regress' temperature against the Sun's output alone, and either order 'is well-known to give inaccurate results'. "
+  "The figures are for Northern Hemisphere land.")
 S("sun_rb_order", "sun_rb", "Mark Richardson",
   "The error is the order: they credited the Sun with everything it could explain first; fitting humans first leaves the Sun near zero.",
   "INFERENTIAL", "https://www.realclimate.org/index.php/archives/2022/11/serious-mistakes-found-in-recent-paper-by-connolly-et-al/",
@@ -246,15 +252,19 @@ C("rec_soon", "rec_uhi", "Willie Soon",
   "The rural and urban blend indicates a long-term warming of 0.89 °C/century since 1850, while the rural-only indicates 0.55 °C/century.",
   "Soon, Connolly, Connolly et al. (37 authors), Climate, August 2023 (abstract): 'urbanization bias remains a substantial problem', and with solar records it is unclear whether warming is mostly human. Its solar fits draw the next reply.")
 C("rec_schmidt", "sun", "Gavin Schmidt",
-  "The Connolly-Soon group's solar fit revives a correlation that was bogus thirty years ago.",
+  "The Connolly-Soon group's solar fit revives a thirty-year-old match between the Sun's cycle length and temperature that was bogus from the start.",
   "INFERENTIAL", SCHMIDT_SOON,
-  "A correlation that was bogus when it was proposed three decades ago keeps being reanimated",
-  "RealClimate, 'As Soon as possible', 6 September 2023 (the first words of a longer sentence), on Soon, Connolly et al. 2023, which redid the solar fit with rural-only temperature records.")
+  "A correlation that was bogus when it was proposed three decades ago keeps being reanimated by ever more desperate arithmetical gymnastics and sold as something else entirely.",
+  "Gavin Schmidt on RealClimate, 'As Soon as possible', 6 September 2023, on Soon, Connolly et al. 2023, which redid the solar fit with rural-only temperature records. "
+  "Earlier in the post he describes Friis-Christensen and Lassen's 1991 correlation 'between solar cycle length' and global temperatures, 'marred by an unreported shift in the smoothing method', "
+  "and says one of the group's solar records (Hoyt and Schatten's) 'relied on the SCL' (solar cycle length). Later reassessments, he writes, 'find no relationship between SCL and the modern rise in temperatures'.")
 C("rec_ceres", "rec_schmidt", "CERES team",
-  "Schmidt's post adds nothing to the science.",
+  "Schmidt's post adds nothing: its claims are false, misleading or already answered in our paper, which tried 27 records of the Sun's output and got similar results.",
   "NORMATIVE", CERES_REPLY,
-  "Therefore, scientifically speaking, his post doesn’t contribute in any productive or meaningful way.",
-  "The Connolly-Soon group's blog, 8 September 2023.")
+  "Anybody with scientific training (or even just a careful reader) who actually reads our paper will be able to see that each of the claims in Dr. Schmidt’s recent blog-post are either false, misleading or already clearly addressed by our paper.",
+  "The CERES team, the authors Schmidt criticised (Willie Soon, Ronan Connolly and Michael Connolly), on their group's blog, 8 September 2023. "
+  "They write that their 2023 paper 'considered a total of 27 different TSI reconstructions and we still reached similar conclusions' (TSI: the Sun's total output), "
+  "and call Schmidt's use of their rural stations 'a rather clever, but deceptive, misrepresentation of the data'. Their next sentence: his post 'doesn’t contribute in any productive or meaningful way'.")
 C("rec_schmidt2", "rec_ceres", "Gavin Schmidt",
   "Cherry-picked fits like theirs usually fail as soon as new data arrives.",
   "INFERENTIAL", SCHMIDT_SOON,
@@ -273,15 +283,19 @@ C("doe", "r_ext", "DOE Climate Working Group",
   "The Energy Department's 'A Critical Review of Impacts of Greenhouse Gas Emissions on the U.S. Climate', July 2025, by John Christy, Judith Curry, Steven Koonin, Ross McKitrick and Roy Spencer, released with EPA's proposal to repeal the 2009 endangerment finding. "
   "What followed: the group was disbanded in September 2025, a federal court ruled in January 2026 that it had violated the Federal Advisory Committee Act, and EPA's final repeal (February 2026) said it 'does not rest on insufficiency of the climate change science'.")
 S("doe_mck", "doe", "Ross McKitrick",
-  "That chapter rests on the IPCC itself: 12 pages of its extracts contradict the alarm over extremes.",
+  "The report's extreme-weather chapter rests on the IPCC itself: it carries 12 pages of IPCC extracts that contradict media alarm about extreme-weather trends.",
   "EVIDENTIAL", "https://judithcurry.com/2026/02/21/clearing-up-some-misconceptions-about-the-doe-report/",
   "I had inserted into our extreme weather chapter 12 pages of extracts from IPCC reports that contradict media hysteria about extreme weather trends.",
-  "Climate Etc., February 2026. He adds that the court's conditions bar the group from responding to the comments it received.")
+  "Ross McKitrick, one of the five who wrote the DOE report (with Judith Curry, John Christy, Steve Koonin and Roy Spencer), on Climate Etc., 21 February 2026. "
+  "He is answering a newsletter that quoted his email 'The extreme weather alarmism angle has been non-stop for years': he says the omitted part changes its meaning, "
+  "because what he wanted repeated 'was material from the IPCC'. He adds that the court's conditions bar the group from responding to the comments it received.")
 C("doe_dessler", "doe", "Andrew Dessler",
-  "The report's key claims, including no trends in extreme weather, are misleading or fundamentally wrong.",
+  "The report's key claims, including no trends in extreme weather, are misleading or wrong, reached by cherry-picking evidence, overstating uncertainty and misquoting research.",
   "EVIDENTIAL", "https://sites.google.com/tamu.edu/doeresponse",
   "Our review reveals that the DOE report's key assertions—including claims of no trends in extreme weather and the supposed broad benefits of carbon dioxide—are either misleading or fundamentally incorrect.",
-  "A review by more than 85 scientists, edited by Dessler and Robert Kopp, submitted 2 September 2025. NPR's example: the report's drought claim ignores heat and evaporation, which also drive drought.")
+  "'Climate Experts’ Review of the DOE Climate Working Group Report', by over 85 scientists, edited by Andrew Dessler and Robert Kopp, submitted 2 September 2025. "
+  "Its summary page names the faults: 'selective filtering of evidence', 'overemphasis of uncertainties' and 'misquoting peer-reviewed research'; the worked examples are in the review's chapters. "
+  "NPR's example: the report's drought claim ignores heat and evaporation, which also drive drought.")
 C("doe_curry", "doe_dessler", "Judith Curry",
   "The review landed no strong punches; she wouldn't change any of the report's conclusions.",
   "NORMATIVE", CURRY_SEP,
@@ -383,7 +397,19 @@ C("cr_svens17", "cr_cloud", "Henrik Svensmark",
   "Ions also speed the growth of small particles to cloud-seeding size, a mechanism the earlier models left out.",
   "EVIDENTIAL", "https://www.nature.com/articles/s41467-017-02082-2",
   "We show that the mass-flux of small ions can constitute an important addition to the growth caused by condensation of neutral molecules.",
-  "Svensmark, Enghoff, Shaviv and Svensmark, Nature Communications, December 2017. It grants: 'Under atmospheric conditions the growth from ions can constitute several percent of the neutral growth.' No substantive reply was found.")
+  "Svensmark, Enghoff, Shaviv and Svensmark, Nature Communications, December 2017. It grants: 'Under atmospheric conditions the growth from ions can constitute several percent of the neutral growth.'")
+# answers cr_svens17 (Svensmark et al., Dec 2017)
+C("cr_gordon17", "cr_svens17", "Hamish Gordon",
+  "The ion effect is real but small, about 5% of growth, and ions barely change over decades, so it still makes no appreciable difference to clouds.",
+  "INFERENTIAL", "https://www.sciencemediacentre.org/expert-reaction-to-study-looking-at-cosmic-rays-cloud-formation-and-climate/",
+  "this article is still unlikely to change the conclusion of previous studies, that the effects of changing ion concentrations on cloud seeds are negligibly small in the present day atmosphere.",
+  "Postdoctoral researcher at the University of Leeds and a co-author of the CLOUD paper in cr_cloud. Expert reaction for the UK Science Media Centre, 19 December 2017, the day the paper came out; not peer-reviewed. He calls the result 'interesting and plausible' and says it 'may prove an important contribution to aerosol microphysics'; his point is that the authors did not model how it would change particle numbers in the air. No peer-reviewed reply to the paper was found.")
+# answers cr_svens_reply (Svensmark & Friis-Christensen, DNSC report 3/2007)
+C("cr_benestad07", "cr_svens_reply", "Rasmus Benestad",
+  "Their ocean data look local, not global, and the global surface record already covers the oceans; a signal stronger higher up points to the Sun's UV, not cosmic-ray clouds.",
+  "INFERENTIAL", "https://www.realclimate.org/index.php/wp-json/wp/v2/posts/476",
+  "Svensmark and Friis-Christensen do not disclose the geographical coverage of the ocean temperature they use to correlate with GCR, but the strong annual cycle and inter-annual variations are typical characteristics of local observations rather than global fluctuations.",
+  "Climate scientist at the Norwegian Meteorological Institute. 'Cosmic rays don't die so easily', RealClimate, 4 October 2007 (blog, not peer-reviewed; byline 'rasmus' on the archived page). The post's normal address now returns 404, so the link is RealClimate's own copy of the post. He grants 'we cannot rule out that solar activity influences our climate in ways that do not involve GCR and clouds'. No reply from Lockwood or Frohlich to the report itself was found.")
 
 # ---- 2d. Is the CO2 rise ours? (2017 - 2019) -------------------------------------
 C("co2_harde", "r_attr", "Hermann Harde",
@@ -531,10 +557,12 @@ S("rec_adj_cherry", "rec_adj_cb", "Zeke Hausfather",
   "The same explainer, with NOAA's histogram of adjustments outside the U.S. No skeptic reply to it was found.")
 # ---- 6b. Extremes: replies ----------------------------------------------------------
 C("doe_pielke", "doe_dessler", "Roger Pielke Jr.",
-  "On extreme weather the DOE report is fairly strong and the scientists' rebuttal is weak, even making false claims.",
+  "On extreme weather the DOE report is fairly strong and the rebuttal weak: it treats trends nobody has detected as possibly real, and makes false claims.",
   "INFERENTIAL", "https://rogerpielkejr.substack.com/p/science-is-not-team-sport",
   "In my areas of expertise — notably scenarios and extreme weather — the DOE CWG is pretty strong (but could be better) and DK25 is pretty weak.",
-  "'Science is Not Team Sport', The Honest Broker, 2 September 2025. Pielke (AEI) is not a DOE author but defends its extremes chapter.")
+  "'Science is Not Team Sport', The Honest Broker, 2 September 2025, the day the review appeared; DK25 is the Dessler-Kopp review. Pielke (AEI) is not a DOE author but defends its extremes chapter. "
+  "He objects to the review's line that 'the absence of statistically significant trends in the historical records does not mean that changes are not occurring': "
+  "'Actually, that is exactly what the absence of detection means'. Among its 'numerous statements that were simply false' he lists 'that World Weather Attribution was not created with litigation in mind'.")
 C("doe_mck_bull", "doe_curry_r", "Ross McKitrick",
   "We have a revised report and answers to the critics, but the court case forbids us to publish them.",
   "EVIDENTIAL", "https://thebulletin.org/2026/10/scientists-say-authors-of-a-controversial-government-climate-report-made-basic-error/",
@@ -694,10 +722,12 @@ C("ecs_hansen", "r_ecs", "James Hansen",
   "which is 4.8°C ± 1.2°C for doubled CO2",
   "Hansen, Sato and 16 others, 'Global warming in the pipeline', Oxford Open Climate Change, November 2023 (abstract). A challenge to the IPCC's number from above.")
 C("ecs_mann", "ecs_hansen", "Michael Mann",
-  "Past climates say today's models have sensitivity about right for the warming we face.",
+  "Read together, past climates (the long Cenozoic cooling, the Pliocene, the Holocene) say today's models have sensitivity about right for the under-3°C warming we face.",
   "INFERENTIAL", "https://michaelmann.net/comments-on-new-article-by-james-hansen/",
-  "climate models have the climate sensitivity (how much warming we can expect for a specified increase in carbon dioxide concentrations) about right",
-  "His blog, 1 November 2023.")
+  "The collective evidence from the paleoclimate record tells us that climate models have the climate sensitivity (how much warming we can expect for a specified increase in carbon dioxide concentrations) about right, at least for the range of warming we are likely facing (less than 3C/5F given policies already in place).",
+  "Michael Mann on his blog, 1 November 2023, answering Hansen et al.'s 'Global warming in the pipeline'; he sets out the past-climate case in his book 'Our Fragile Moment'. "
+  "He grants that if greenhouse gases stay high for centuries more warming can come 'as longer-term climate responses kick in'. "
+  "His other points against Hansen: ocean heat content rises steadily, so the planet's energy imbalance isn't growing, and surface warming shows no statistically significant acceleration.")
 C("ecs_cooper", "ecs_hansen", "Vince Cooper & Kyle Armour",
   "Ice-age cooling was boosted by ice sheets' effect on clouds, which modern warming won't have; allowing for it, sensitivity is lower, about 2.9°C.",
   "INFERENTIAL", "https://www.carbonbrief.org/guest-post-ice-age-analysis-suggests-worst-case-global-warming-is-less-likely/",
@@ -848,7 +878,7 @@ C("pz_wh_spec", "pz_karl", "David Whitehouse",
   "Hausfather's new check only erases the pause thanks to the 2015-16 El Niño spike, which is already fading.",
   "INFERENTIAL", "https://spectator.com/article/the-death-of-the-global-warming-pause-has-been-greatly-exaggerated/",
   "This means that their case rests on the El Nino temperature increase and will be destroyed when the El Nino subsides, as it is currently doing.",
-  "The Spectator, 6 January 2017; Whitehouse is the GWPF's science editor. He accepts that most warming since the 1950s is human-caused.")
+  "The Spectator, 6 January 2017; Whitehouse is the GWPF's science editor. He notes the IPCC's view that most warming since the 1950s is human-caused, without disputing it.")
 C("pz_fyfe", "pz_karl", "John Fyfe",
   "The early-2000s slowdown was real; claims that it was overstated or unsupported by observations are wrong.",
   "EVIDENTIAL", "https://ideas.repec.org/a/nat/natcli/v6y2016i3d10.1038_nclimate2938.html",
@@ -1001,10 +1031,12 @@ C("cf_sb11", "r_ecs", "Roy Spencer",
   "Spencer and William Braswell (University of Alabama in Huntsville), Remote Sensing, July 2011 (abstract via Crossref). It grants that 'it is not possible to accurately quantify this discrepancy' with traditional methods, and concludes that feedback diagnosis 'remains an unsolved problem'.")
 # answers cf_sb11 (Spencer & Braswell, Jul 2011)
 C("cf_wagner", "cf_sb11", "Wolfgang Wagner",
-  "The journal's editor sides with the critics: the paper is most likely flawed, should not have been published, and he resigns.",
+  "The journal's editor sides with the critics: the paper ignored the published arguments against it, should not have been published, and he resigns over it.",
   "NORMATIVE", "https://doi.org/10.3390/rs3092002",
-  "After having become aware of the situation, and studying the various pro and contra arguments, I agree with the critics of the paper.",
-  "Editor-in-chief's statement on resigning, Remote Sensing, 2 September 2011 (abstract via Crossref). He faults the paper not for its minority view but because it 'essentially ignored the scientific arguments of its opponents'. The paper was not retracted.")
+  "In other words, the problem I see with the paper by Spencer and Braswell is not that it declared a minority view (which was later unfortunately much exaggerated by the public media) but that it essentially ignored the scientific arguments of its opponents.",
+  "Wolfgang Wagner, editor-in-chief of Remote Sensing, resigning on 2 September 2011. "
+  "He says comparable studies 'have already been refuted in open discussions and to some extend also in the literature', citing Trenberth et al. (2010), and that the reviewers missed it. "
+  "He also protests that the authors and 'like-minded climate sceptics' much exaggerated the paper's conclusions in public. The paper was not retracted.")
 # answers cf_wagner (Wagner, 2 Sep 2011)
 C("cf_wagner_spencer", "cf_wagner", "Roy Spencer",
   "Answering the critics' arguments was the whole point of the paper, and the editor never asked us for our side.",
@@ -1107,10 +1139,13 @@ C("hsp_mck_amp", "hsp_santer17", "Ross McKitrick",
 # ---- 2f. How the human share is computed: optimal fingerprinting (2021 - 2022) --
 # answers r_attr (IPCC, August 2021)
 C("fp_mck", "r_attr", "Ross McKitrick",
-  "The IPCC's main method for pinning warming on greenhouse gases, 'optimal fingerprinting', is seriously flawed and its results unreliable.",
+  "The IPCC's main method for pinning warming on greenhouse gases, 'optimal fingerprinting', rests on a 1999 paper that left out a condition its statistics need, so its results are unreliable.",
   "INFERENTIAL", "https://judithcurry.com/2021/08/18/the-ipccs-attribution-methodology-is-fundamentally-flawed/",
   "One day after the IPCC released the AR6 I published a paper in Climate Dynamics showing that their “Optimal Fingerprinting” methodology on which they have long relied for attributing climate change to greenhouse gases is seriously flawed and its results are unreliable and largely meaningless.",
-  "Climate Etc., 18 August 2021, on his comment in Climate Dynamics (doi 10.1007/s00382-021-05913-7) about Allen and Tett (1999). The abstract: 'AT99 stated the GM Theorem incorrectly, omitting a critical condition altogether', the condition that the noise is independent of the signals. It shows the method's claimed guarantees aren't established; it doesn't re-run any attribution or give a different human share.")
+  "Climate Etc., 18 August 2021, on his comment in Climate Dynamics (doi 10.1007/s00382-021-05913-7) about Allen and Tett (1999), 'AT99'. "
+  "The method 'works by regressing observed climate data onto simulated analogues from climate models', run with and without each cause of warming. "
+  "His point: AT99 'left out the conditional independence assumption' of the Gauss-Markov theorem (that the errors must be independent of the explanatory variables), "
+  "so 'there is no basis for treating past attribution results based on the AT99 method as robust or valid'. He doesn't re-run any attribution or give a different human share.")
 # answers fp_mck (McKitrick, Aug 2021)
 C("fp_allen", "fp_mck", "Myles Allen",
   "Even if the points mattered in 1999, they don't now: the human signal is so strong that a simple regression gives much the same answer.",
@@ -1119,10 +1154,10 @@ C("fp_allen", "fp_mck", "Myles Allen",
   "Allen (Oxford), first author of AT99, comments given to the press and published by the Global Warming Policy Foundation with McKitrick's paper, 18 October 2021. He says AT99 was superseded by Total Least Squares (Allen and Stott 2003) and newer methods, and that the main issue would make it 'overly conservative'. He grants McKitrick 'raises some helpful theoretical points'.")
 # answers fp_allen (Allen, Oct 2021)
 C("fp_mck_allen", "fp_allen", "Ross McKitrick",
-  "AT99 still underpins attribution; its successor is basically the same method with a different last step, and inherits the same problems.",
+  "Allen and Tett's 1999 method still underpins attribution; its 2003 successor is the same method with a different last step, and inherits the same problems.",
   "INFERENTIAL", "https://thegwpf.org/content/uploads/2021/10/Response-from-McK.pdf",
   "Allen and Stott (2003) is basically the same as AT99, just with a different last step (called Total Least Squares instead of Ordinary Least Squares).",
-  "His reply in the same GWPF release, 18 October 2021. He adds that 'high school-level regression', as in Allen's simple check, isn't adequate for robust findings, and asks Allen and Tett 'either to refute or concede'. His May 2022 Climate Dynamics note (doi 10.1007/s00382-022-06315-z) argues Total Least Squares can be biased upward. No formal reply from Allen or Tett was found.")
+  "His reply in the same GWPF release, 18 October 2021. AT99 is Allen and Tett (1999); he writes that it 'has underpinned 20 years of climate attribution, and is still central, not only to IPCC reports and the climate literature, but to some claims at issue in climate litigation'. He adds that 'high school-level regression', as in Allen's simple check, isn't adequate for robust findings, and asks Allen and Tett 'either to refute or concede'. His May 2022 Climate Dynamics note (doi 10.1007/s00382-022-06315-z) argues Total Least Squares can be biased upward. No formal reply from Allen or Tett was found.")
 # answers fp_mck (McKitrick, Aug 2021)
 C("fp_chen", "fp_mck", "Chen, Chen & Mu",
   "Statisticians' review: under two conditions on the models' unforced runs, the method survives most of McKitrick's critique, and its consistency test works.",

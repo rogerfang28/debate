@@ -6,6 +6,10 @@ message Page {
   string page_id = 1;                 // Unique page identifier
   string title = 2;                   // Page title (optional)
   repeated Component components = 3;  // Top-level components
+  // The address this page lives at, for the browser's address bar: "/" for
+  // home, "/debate/<id>" inside a debate, empty where there is none. The
+  // frontend keeps the bar in step, so a copied address opens the same debate.
+  string url_path = 4;
 }
 
 message Component {

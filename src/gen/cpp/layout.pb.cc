@@ -323,6 +323,9 @@ inline constexpr Page::Impl_::Impl_(
             ::_pbi::ConstantInitialized()),
         title_(
             &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        url_path_(
+            &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()) {}
 
 template <typename>
@@ -354,13 +357,15 @@ const ::uint32_t
         protodesc_cold) = {
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::ui::Page, _impl_._has_bits_),
-        6, // hasbit index offset
+        7, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::ui::Page, _impl_.page_id_),
         PROTOBUF_FIELD_OFFSET(::ui::Page, _impl_.title_),
         PROTOBUF_FIELD_OFFSET(::ui::Page, _impl_.components_),
+        PROTOBUF_FIELD_OFFSET(::ui::Page, _impl_.url_path_),
         1,
         2,
         0,
+        3,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::ui::Component_CssEntry_DoNotUse, _impl_._has_bits_),
         5, // hasbit index offset
@@ -481,15 +486,15 @@ const ::uint32_t
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
         {0, sizeof(::ui::Page)},
-        {9, sizeof(::ui::Component_CssEntry_DoNotUse)},
-        {16, sizeof(::ui::Component_AttributesEntry_DoNotUse)},
-        {23, sizeof(::ui::Component)},
-        {50, sizeof(::ui::Style)},
-        {55, sizeof(::ui::Position)},
-        {64, sizeof(::ui::Size)},
-        {71, sizeof(::ui::GraphNode)},
-        {94, sizeof(::ui::GraphEdge)},
-        {111, sizeof(::ui::GraphComponent)},
+        {11, sizeof(::ui::Component_CssEntry_DoNotUse)},
+        {18, sizeof(::ui::Component_AttributesEntry_DoNotUse)},
+        {25, sizeof(::ui::Component)},
+        {52, sizeof(::ui::Style)},
+        {57, sizeof(::ui::Position)},
+        {66, sizeof(::ui::Size)},
+        {73, sizeof(::ui::GraphNode)},
+        {96, sizeof(::ui::GraphEdge)},
+        {113, sizeof(::ui::GraphComponent)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::ui::_Page_default_instance_._instance,
@@ -505,56 +510,57 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
 };
 const char descriptor_table_protodef_layout_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
-    "\n\014layout.proto\022\002ui\"d\n\004Page\022\027\n\007page_id\030\001 "
+    "\n\014layout.proto\022\002ui\"\177\n\004Page\022\027\n\007page_id\030\001 "
     "\001(\tR\006pageId\022\024\n\005title\030\002 \001(\tR\005title\022-\n\ncom"
     "ponents\030\003 \003(\0132\r.ui.ComponentR\ncomponents"
-    "\"\264\004\n\tComponent\022\016\n\002id\030\001 \001(\tR\002id\022\022\n\004name\030\002"
-    " \001(\tR\004name\022%\n\004type\030\003 \001(\0162\021.ui.ComponentT"
-    "ypeR\004type\022\022\n\004text\030\004 \001(\tR\004text\022)\n\010childre"
-    "n\030\005 \003(\0132\r.ui.ComponentR\010children\022\037\n\005styl"
-    "e\030\006 \001(\0132\t.ui.StyleR\005style\022(\n\003css\030\010 \003(\0132\026"
-    ".ui.Component.CssEntryR\003css\022=\n\nattribute"
-    "s\030\007 \003(\0132\035.ui.Component.AttributesEntryR\n"
-    "attributes\022#\n\005nodes\030\n \003(\0132\r.ui.GraphNode"
-    "R\005nodes\022#\n\005edges\030\013 \003(\0132\r.ui.GraphEdgeR\005e"
-    "dges\022(\n\020selected_node_id\030\014 \001(\tR\016selected"
-    "NodeId\022(\n\020selected_edge_id\030\r \001(\tR\016select"
-    "edEdgeId\0326\n\010CssEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024"
-    "\n\005value\030\002 \001(\tR\005value:\0028\001\032=\n\017AttributesEn"
-    "try\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005va"
-    "lue:\0028\001\"*\n\005Style\022!\n\014custom_class\030\001 \001(\tR\013"
-    "customClass\":\n\010Position\022\014\n\001x\030\001 \001(\002R\001x\022\014\n"
-    "\001y\030\002 \001(\002R\001y\022\022\n\004unit\030\003 \001(\tR\004unit\"4\n\004Size\022"
-    "\024\n\005width\030\001 \001(\tR\005width\022\026\n\006height\030\002 \001(\tR\006h"
-    "eight\"\371\001\n\tGraphNode\022\016\n\002id\030\001 \001(\tR\002id\022\022\n\004t"
-    "ext\030\002 \001(\tR\004text\022\014\n\001x\030\003 \001(\001R\001x\022\014\n\001y\030\004 \001(\001"
-    "R\001y\022\022\n\004type\030\005 \001(\tR\004type\022\026\n\006status\030\006 \001(\tR"
-    "\006status\022\035\n\ncreator_id\030\007 \001(\005R\tcreatorId\022\027"
-    "\n\007is_root\030\010 \001(\010R\006isRoot\022\035\n\nis_current\030\t "
-    "\001(\010R\tisCurrent\022)\n\020creator_username\030\n \001(\t"
-    "R\017creatorUsername\"\304\001\n\tGraphEdge\022\016\n\002id\030\001 "
-    "\001(\tR\002id\022\026\n\006source\030\002 \001(\tR\006source\022\026\n\006targe"
-    "t\030\003 \001(\tR\006target\022\022\n\004type\030\004 \001(\tR\004type\022\024\n\005b"
-    "asis\030\005 \001(\tR\005basis\022\037\n\013relation_id\030\006 \001(\005R\n"
-    "relationId\022,\n\022target_relation_id\030\007 \001(\005R\020"
-    "targetRelationId\"\276\001\n\016GraphComponent\022\016\n\002i"
-    "d\030\001 \001(\tR\002id\022#\n\005nodes\030\002 \003(\0132\r.ui.GraphNod"
-    "eR\005nodes\022#\n\005edges\030\003 \003(\0132\r.ui.GraphEdgeR\005"
-    "edges\022(\n\020selected_node_id\030\004 \001(\tR\016selecte"
-    "dNodeId\022(\n\020selected_edge_id\030\005 \001(\tR\016selec"
-    "tedEdgeId*\241\001\n\rComponentType\022\013\n\007UNKNOWN\020\000"
-    "\022\010\n\004TEXT\020\001\022\n\n\006BUTTON\020\002\022\t\n\005INPUT\020\003\022\t\n\005GRA"
-    "PH\020\004\022\r\n\tCONTAINER\020\014\022\020\n\014CLAIM_PARSER\020\016\022\014\n"
-    "\010DROPDOWN\020\017\022\017\n\013MULTI_INPUT\020\020\022\014\n\010TEXTAREA"
-    "\020\021\022\t\n\005IMAGE\020\022*I\n\nLayoutType\022\t\n\005ABSLT\020\000\022\014"
-    "\n\010FLEX_ROW\020\001\022\014\n\010FLEX_COL\020\002\022\010\n\004GRID\020\003\022\n\n\006"
-    "INLINE\020\004b\006proto3"
+    "\022\031\n\010url_path\030\004 \001(\tR\007urlPath\"\264\004\n\tComponen"
+    "t\022\016\n\002id\030\001 \001(\tR\002id\022\022\n\004name\030\002 \001(\tR\004name\022%\n"
+    "\004type\030\003 \001(\0162\021.ui.ComponentTypeR\004type\022\022\n\004"
+    "text\030\004 \001(\tR\004text\022)\n\010children\030\005 \003(\0132\r.ui."
+    "ComponentR\010children\022\037\n\005style\030\006 \001(\0132\t.ui."
+    "StyleR\005style\022(\n\003css\030\010 \003(\0132\026.ui.Component"
+    ".CssEntryR\003css\022=\n\nattributes\030\007 \003(\0132\035.ui."
+    "Component.AttributesEntryR\nattributes\022#\n"
+    "\005nodes\030\n \003(\0132\r.ui.GraphNodeR\005nodes\022#\n\005ed"
+    "ges\030\013 \003(\0132\r.ui.GraphEdgeR\005edges\022(\n\020selec"
+    "ted_node_id\030\014 \001(\tR\016selectedNodeId\022(\n\020sel"
+    "ected_edge_id\030\r \001(\tR\016selectedEdgeId\0326\n\010C"
+    "ssEntry\022\020\n\003key\030\001 \001(\tR\003key\022\024\n\005value\030\002 \001(\t"
+    "R\005value:\0028\001\032=\n\017AttributesEntry\022\020\n\003key\030\001 "
+    "\001(\tR\003key\022\024\n\005value\030\002 \001(\tR\005value:\0028\001\"*\n\005St"
+    "yle\022!\n\014custom_class\030\001 \001(\tR\013customClass\":"
+    "\n\010Position\022\014\n\001x\030\001 \001(\002R\001x\022\014\n\001y\030\002 \001(\002R\001y\022\022"
+    "\n\004unit\030\003 \001(\tR\004unit\"4\n\004Size\022\024\n\005width\030\001 \001("
+    "\tR\005width\022\026\n\006height\030\002 \001(\tR\006height\"\371\001\n\tGra"
+    "phNode\022\016\n\002id\030\001 \001(\tR\002id\022\022\n\004text\030\002 \001(\tR\004te"
+    "xt\022\014\n\001x\030\003 \001(\001R\001x\022\014\n\001y\030\004 \001(\001R\001y\022\022\n\004type\030\005"
+    " \001(\tR\004type\022\026\n\006status\030\006 \001(\tR\006status\022\035\n\ncr"
+    "eator_id\030\007 \001(\005R\tcreatorId\022\027\n\007is_root\030\010 \001"
+    "(\010R\006isRoot\022\035\n\nis_current\030\t \001(\010R\tisCurren"
+    "t\022)\n\020creator_username\030\n \001(\tR\017creatorUser"
+    "name\"\304\001\n\tGraphEdge\022\016\n\002id\030\001 \001(\tR\002id\022\026\n\006so"
+    "urce\030\002 \001(\tR\006source\022\026\n\006target\030\003 \001(\tR\006targ"
+    "et\022\022\n\004type\030\004 \001(\tR\004type\022\024\n\005basis\030\005 \001(\tR\005b"
+    "asis\022\037\n\013relation_id\030\006 \001(\005R\nrelationId\022,\n"
+    "\022target_relation_id\030\007 \001(\005R\020targetRelatio"
+    "nId\"\276\001\n\016GraphComponent\022\016\n\002id\030\001 \001(\tR\002id\022#"
+    "\n\005nodes\030\002 \003(\0132\r.ui.GraphNodeR\005nodes\022#\n\005e"
+    "dges\030\003 \003(\0132\r.ui.GraphEdgeR\005edges\022(\n\020sele"
+    "cted_node_id\030\004 \001(\tR\016selectedNodeId\022(\n\020se"
+    "lected_edge_id\030\005 \001(\tR\016selectedEdgeId*\241\001\n"
+    "\rComponentType\022\013\n\007UNKNOWN\020\000\022\010\n\004TEXT\020\001\022\n\n"
+    "\006BUTTON\020\002\022\t\n\005INPUT\020\003\022\t\n\005GRAPH\020\004\022\r\n\tCONTA"
+    "INER\020\014\022\020\n\014CLAIM_PARSER\020\016\022\014\n\010DROPDOWN\020\017\022\017"
+    "\n\013MULTI_INPUT\020\020\022\014\n\010TEXTAREA\020\021\022\t\n\005IMAGE\020\022"
+    "*I\n\nLayoutType\022\t\n\005ABSLT\020\000\022\014\n\010FLEX_ROW\020\001\022"
+    "\014\n\010FLEX_COL\020\002\022\010\n\004GRID\020\003\022\n\n\006INLINE\020\004b\006pro"
+    "to3"
 };
 static ::absl::once_flag descriptor_table_layout_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_layout_2eproto = {
     false,
     false,
-    1736,
+    1763,
     descriptor_table_protodef_layout_2eproto,
     "layout.proto",
     &descriptor_table_layout_2eproto_once,
@@ -607,7 +613,8 @@ PROTOBUF_NDEBUG_INLINE Page::Impl_::Impl_(
         _cached_size_{0},
         components_{visibility, arena, from.components_},
         page_id_(arena, from.page_id_),
-        title_(arena, from.title_) {}
+        title_(arena, from.title_),
+        url_path_(arena, from.url_path_) {}
 
 Page::Page(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
@@ -631,7 +638,8 @@ PROTOBUF_NDEBUG_INLINE Page::Impl_::Impl_(
       : _cached_size_{0},
         components_{visibility, arena},
         page_id_(arena),
-        title_(arena) {}
+        title_(arena),
+        url_path_(arena) {}
 
 inline void Page::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
@@ -649,6 +657,7 @@ inline void Page::SharedDtor(MessageLite& self) {
   ABSL_DCHECK(this_.GetArena() == nullptr);
   this_._impl_.page_id_.Destroy();
   this_._impl_.title_.Destroy();
+  this_._impl_.url_path_.Destroy();
   this_._impl_.~Impl_();
 }
 
@@ -707,16 +716,16 @@ Page::GetClassData() const {
   return Page_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 3, 1, 28, 2>
+const ::_pbi::TcParseTable<2, 4, 1, 36, 2>
 Page::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(Page, _impl_._has_bits_),
     0, // no _extensions_
-    3, 24,  // max_field_number, fast_idx_mask
+    4, 24,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967288,  // skipmap
+    4294967280,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    3,  // num_field_entries
+    4,  // num_field_entries
     1,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     Page_class_data_.base(),
@@ -726,7 +735,10 @@ Page::_table_ = {
     ::_pbi::TcParser::GetTable<::ui::Page>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    {::_pbi::TcParser::MiniParse, {}},
+    // string url_path = 4 [json_name = "urlPath"];
+    {::_pbi::TcParser::FastUS1,
+     {34, 3, 0,
+      PROTOBUF_FIELD_OFFSET(Page, _impl_.url_path_)}},
     // string page_id = 1 [json_name = "pageId"];
     {::_pbi::TcParser::FastUS1,
      {10, 1, 0,
@@ -748,15 +760,18 @@ Page::_table_ = {
     {PROTOBUF_FIELD_OFFSET(Page, _impl_.title_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // repeated .ui.Component components = 3 [json_name = "components"];
     {PROTOBUF_FIELD_OFFSET(Page, _impl_.components_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // string url_path = 4 [json_name = "urlPath"];
+    {PROTOBUF_FIELD_OFFSET(Page, _impl_.url_path_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::ui::Component>()},
   }},
   {{
-    "\7\7\5\0\0\0\0\0"
+    "\7\7\5\0\10\0\0\0"
     "ui.Page"
     "page_id"
     "title"
+    "url_path"
   }},
 };
 PROTOBUF_NOINLINE void Page::Clear() {
@@ -767,7 +782,7 @@ PROTOBUF_NOINLINE void Page::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
       _impl_.components_.Clear();
     }
@@ -776,6 +791,9 @@ PROTOBUF_NOINLINE void Page::Clear() {
     }
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       _impl_.title_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _impl_.url_path_.ClearNonDefaultToEmpty();
     }
   }
   _impl_._has_bits_.Clear();
@@ -834,6 +852,16 @@ PROTOBUF_NOINLINE void Page::Clear() {
     }
   }
 
+  // string url_path = 4 [json_name = "urlPath"];
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (!this_._internal_url_path().empty()) {
+      const ::std::string& _s = this_._internal_url_path();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "ui.Page.url_path");
+      target = stream->WriteStringMaybeAliased(4, _s, target);
+    }
+  }
+
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
     target =
         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -859,7 +887,7 @@ PROTOBUF_NOINLINE void Page::Clear() {
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
     // repeated .ui.Component components = 3 [json_name = "components"];
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
       total_size += 1UL * this_._internal_components_size();
@@ -879,6 +907,13 @@ PROTOBUF_NOINLINE void Page::Clear() {
       if (!this_._internal_title().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_title());
+      }
+    }
+    // string url_path = 4 [json_name = "urlPath"];
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (!this_._internal_url_path().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_url_path());
       }
     }
   }
@@ -901,7 +936,7 @@ void Page::MergeImpl(::google::protobuf::MessageLite& to_msg,
   (void)cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
       _this->_internal_mutable_components()->InternalMergeFromWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), arena,
@@ -922,6 +957,15 @@ void Page::MergeImpl(::google::protobuf::MessageLite& to_msg,
       } else {
         if (_this->_impl_.title_.IsDefault()) {
           _this->_internal_set_title("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (!from._internal_url_path().empty()) {
+        _this->_internal_set_url_path(from._internal_url_path());
+      } else {
+        if (_this->_impl_.url_path_.IsDefault()) {
+          _this->_internal_set_url_path("");
         }
       }
     }
@@ -948,6 +992,7 @@ void Page::InternalSwap(Page* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
   _impl_.components_.InternalSwap(&other->_impl_.components_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.page_id_, &other->_impl_.page_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.title_, &other->_impl_.title_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.url_path_, &other->_impl_.url_path_, arena);
 }
 
 ::google::protobuf::Metadata Page::GetMetadata() const {

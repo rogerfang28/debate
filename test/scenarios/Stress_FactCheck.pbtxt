@@ -1,0 +1,666 @@
+name: "Stress_FactCheck"
+
+# ENGINE FINDING (recorded when this scenario was first replayed): a cited
+# RECORD entered as a voice takes a side. Bloomberg's figure is the only
+# support under Warren's citation, so Bloomberg holds the citation and the
+# root TRUE; the EIA's figure is the only support under PolitiFact's
+# challenge, so the EIA holds the challenge TRUE and the root FALSE. A
+# document does not hold opinions; the model has no other place to put it.
+# The expectations below record that behaviour; see stress-notes/FINDINGS.
+# =============================================================================
+# A PolitiFact fact-check, as a reader would enter it.
+#
+# Article: "How much have data centers increased electricity prices?"
+#          PolitiFact, Caleb McCullough, June 12, 2026. Ruling: Mostly False.
+#          https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/
+#
+# One person -- "guest", the reader -- types everything in. Nothing is the
+# reader's own claim: the root is Warren's June 5 X post; her office's defence,
+# the fact-checker's findings, the two experts and the four records the
+# fact-checker cites are each entered in that voice with the article as source.
+#
+# The fact-checker is a voice like any other. Its verdict is entered twice:
+#   - as CHALLENGES/UNDERCUTS on the specific steps it found wanting (6, 9, 10)
+#   - as one summary challenge on the root (11), the "Mostly False" itself
+# and its "element of truth" is entered as a SUPPORT of the root (15), so
+# PolitiFact both supports and challenges the same claim.  That is the
+# nearest the model comes to a graded verdict; the notes say how it went.
+#
+# Claim ids, in creation order:
+#
+#   1  Warren            Bills near large data centers rose by as much as 267% over five years (root)
+#   2  Warren            A September 2025 Bloomberg analysis found prices near data centers rose as much as 267%   [AUTHORITY -> 1]
+#   3  Bloomberg         Wholesale prices at some grid nodes near data centers rose 267%, April 2020 to April 2025 [EVIDENTIAL -> 2]
+#   4  Warren's office   CBS News and Fortune reporting shows consumer bills near data centers rose as much as 267% [AUTHORITY -> 1]
+#   5  Warren's office   Virginia and Maryland residents saw bills double or triple last winter                    [EVIDENTIAL -> 1]
+#   6  PolitiFact        The 267% is the rate utilities pay producers, not the rate residents pay   (undercuts 2 -> 1) [DEFINITIONAL]
+#   7  Gillingham        Wholesale nodal prices raise only the supply component, 30% to 50% of a bill               [EVIDENTIAL -> 6]
+#   8  Gillingham        Utilities often need regulator approval before passing wholesale costs on                  [EVIDENTIAL -> 6]
+#   9  PolitiFact        The CBS News and Fortune reports mischaracterized the Bloomberg analysis     (challenges 4) [EVIDENTIAL]
+#  10  PolitiFact        The winter spikes were month-over-month and partly due to abnormally cold weather (undercuts 5 -> 1) [INFERENTIAL]
+#  11  PolitiFact        Warren's statement gives the wrong impression about the effect on consumers' bills (challenges 1) [EVIDENTIAL]  -- the verdict
+#  12  EIA               Residential prices rose 94% in D.C., 74% Maryland, 73% Maine, 58% New York, Mar 2021 to Mar 2026 [EVIDENTIAL -> 11]
+#  13  EIA               Average U.S. residential electricity costs rose 42% in five years                          [EVIDENTIAL -> 11]
+#  14  LBNL              Equipment costs, an aging grid and clean energy requirements also drive prices             [EVIDENTIAL -> 11]
+#  15  PolitiFact        Data center demand has driven up utilities' costs, passed on to consumers                  [EVIDENTIAL -> 1]  -- the element of truth
+#  16  PJM Market Monitor  Data center load growth is the primary reason for PJM capacity market conditions         [AUTHORITY -> 15]
+#  17  PJM Market Monitor  Data center demand raised PJM capacity costs by $9.3 billion, or 174%, for 2025-26       [EVIDENTIAL -> 15]
+#  18  Peskoe            Data centers cause tens of billions in wholesale price increases, spread to all ratepayers [AUTHORITY -> 15]
+#  19  SSRN study        Without new capacity, data center demand could raise Virginia rates by as much as 70% in a decade [EVIDENTIAL -> 15]
+#
+# What the replay must show at the end:
+#   - Warren holds the root; PolitiFact holds it false; every record and expert
+#     voice holds only its own sentence and has no view of the root.
+#   - The two undercuts (6, 10) refute nothing: claims 2 and 5 stay UNDETERMINED
+#     for PolitiFact, and the root is untouched by them alone.
+#   - The root goes FALSE for PolitiFact at claim 9, before the verdict is
+#     entered: refuting the AUTHORITY child 4 collapses its parent.  Claim 11,
+#     the actual ruling, changes nothing the engine can see.
+#   - Claim 15 does not soften that.  There is no "Mostly".
+# =============================================================================
+
+steps {
+  action {
+    username: "guest"
+    event_type: "CREATE_USER"
+  }
+}
+
+# claim 1 -- the root, Warren's X post of June 5, 2026
+steps {
+  action {
+    username: "guest"
+    event_type: "CREATE_DEBATE"
+    debate_topic: "Electricity bills for people who live near large data centers have gone up by as much as 267% over the last five years."
+    voice: "Warren"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "\"If you live near one of these large data centers, your electricity bills over the last five years have gone up by as much as 267%,\" Warren said in a June 5 X post."
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "JOIN_DEBATE"
+    debate_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ENTER_DEBATE"
+    debate_id: 1
+  }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Warren" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "guest" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "PolitiFact" expected_status: "UNDETERMINED" }
+}
+
+# claim 2 -- Warren's source for the number (her Dec. 2025 letter cited Bloomberg)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "A September 2025 Bloomberg analysis found that electricity prices near data centers have risen by as much as 267% compared with five years ago."
+    voice: "Warren"
+    basis: "AUTHORITY"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "Warren used that same figure in a December 2025 letter she and other senators sent to tech firms when announcing an investigation into their effect on utilities costs. The letter cited a September 2025 Bloomberg article analyzing data centers' effects on electricity prices."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 2 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 2 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "Warren" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 3 -- what the record actually says, in the record's own voice
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 2
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Wholesale electricity prices at some grid nodes near data centers rose by 267% between April 2020 and April 2025."
+    voice: "Bloomberg"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "The Bloomberg article analyzed local pricing points, called nodes, on the power grid, and found wholesale prices at some nodes near data centers increased by 267% between April 2020 and April 2025."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 3 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 2 to_claim_id: 3 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Bloomberg" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Bloomberg" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 4 -- Warren's office, asked by PolitiFact, points to other reporting
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Reporting by CBS News and Fortune shows that consumer electricity bills near data centers have risen by as much as 267%."
+    voice: "Warren's office"
+    basis: "AUTHORITY"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "Warren's office pointed us to reporting from CBS News and Fortune that also mischaracterized the Bloomberg analysis as an increase in consumer bills."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 4 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 4 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Warren's office" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 5 -- Warren's office, the winter bills
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Residents in Virginia and Maryland saw electricity bills double or triple last winter compared with the previous year."
+    voice: "Warren's office"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "Warren's office also provided examples of reporting on residents' energy bills in states like Virginia and Maryland with sizable month-over-month increases last winter, in some cases doubling or tripling compared with the previous year or months."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 5 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 5 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 5 username: "Warren's office" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Warren's office" expected_status: "UNDETERMINED" }
+}
+
+# claim 6 -- PolitiFact undercuts the Bloomberg step (2 -> 1): the number is
+# real, it is just not a number about bills.  A category mistake: DEFINITIONAL.
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_LINK_TO_BE_CHALLENGED"
+    link_to_claim_id: 1
+    link_from_claim_id: 2
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The 267% figure is the rate utility companies pay producers, not the rate residents pay on their monthly electricity bills."
+    voice: "PolitiFact"
+    basis: "DEFINITIONAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "But that figure was referring to the rate utility companies pay producers, not the rates people pay to the utility companies for their monthly residential electric bills."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 6 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 6 to_claim_id: 1 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "PolitiFact" expected_status: "TRUE_CLAIM" }
+  # An undercut calls nothing false: not the Bloomberg citation, not the root.
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "PolitiFact" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "PolitiFact" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Warren" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 7 -- Gillingham on the supply component
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 6
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Wholesale nodal electricity prices raise only the supply component of a residential bill, which makes up about 30% to 50% of the bill."
+    voice: "Gillingham"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "\"There are other parts of the electricity bills, and the wholesale nodal electricity prices only raise the 'supply' component of electricity bills,\" he said in an email to PolitiFact. The supply cost makes up about 30% to 50% of a consumer's electricity bill, Gillingham said."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 7 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 6 to_claim_id: 7 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 7 username: "Gillingham" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 8 -- Gillingham on regulators
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 6
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Utility companies often need state regulators to approve a rate increase before passing wholesale costs on to customers."
+    voice: "Gillingham"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "Utility companies often need to get rate increases approved by state regulators before passing that cost on, Gillingham said."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 8 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 6 to_claim_id: 8 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 8 username: "Gillingham" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Gillingham" expected_status: "UNDETERMINED" }
+}
+
+# claim 9 -- PolitiFact challenges the office's reading of CBS/Fortune (claim 4)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 4
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 4
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The CBS News and Fortune reports mischaracterized the Bloomberg wholesale analysis as an increase in consumer bills."
+    voice: "PolitiFact"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "reporting from CBS News and Fortune that also mischaracterized the Bloomberg analysis as an increase in consumer bills"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 9 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 9 to_claim_id: 4 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 9 username: "PolitiFact" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "PolitiFact" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Warren's office" expected_status: "TRUE_CLAIM" }
+  # 4 is an AUTHORITY support of the root.  A FALSE child on an AUTHORITY
+  # support collapses the parent: the root is already FALSE for PolitiFact,
+  # two claims before the verdict is entered.  See the notes.
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "PolitiFact" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Warren" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 10 -- PolitiFact undercuts the winter-bills step (5 -> 1)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_LINK_TO_BE_CHALLENGED"
+    link_to_claim_id: 1
+    link_from_claim_id: 5
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The winter bill increases were month-over-month spikes that reporting attributed to abnormally cold weather as well as data center demand."
+    voice: "PolitiFact"
+    basis: "INFERENTIAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "Some articles cited data center demand, along with abnormally cold weather, as causes of the increases."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 10 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 10 to_claim_id: 1 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 10 username: "PolitiFact" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 5 username: "PolitiFact" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 5 username: "Warren's office" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 11 -- the ruling itself, as a challenge to the root
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "Warren's statement gives the wrong impression about the effect data centers have had on consumers' utility bills so far."
+    voice: "PolitiFact"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "But her statement gives the wrong impression about the precise effect on consumers' utility bills so far. We rate it Mostly False."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 11 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 11 to_claim_id: 1 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 11 username: "PolitiFact" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "PolitiFact" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Warren" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 12 -- EIA, the state figures (a record, nobody "says" it)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 11
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Between March 2021 and March 2026 average residential retail electricity prices rose 94% in Washington, D.C., 74% in Maryland, 73% in Maine and 58% in New York."
+    voice: "EIA"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "Between March 2021 and March 2026, average residential retail electricity prices rose 94% in Washington, D.C., 74% in Maryland, 73% in Maine, and 58% in New York, according to the federal energy data."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 12 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 11 to_claim_id: 12 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "EIA" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 13 -- EIA, the national average
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 11
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Average residential electricity costs across the U.S. rose 42% in the last five years."
+    voice: "EIA"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "On average, residential electricity costs across the U.S. have risen by 42% in the last five years, according to data from the U.S. Energy Information Administration."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 13 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 11 to_claim_id: 13 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 13 username: "EIA" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "EIA" expected_status: "FALSE_CLAIM" }
+}
+
+# claim 14 -- LBNL: other causes.  Context, not refutation; forced under 11.
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 11
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Equipment costs, an aging energy grid and clean energy requirements also drive rising electricity prices."
+    voice: "LBNL"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "Data centers aren't the sole cause of rising electricity prices. Other factors include equipment costs, an aging energy grid and clean energy requirements, according to a 2026 report from the Lawrence Berkeley National Laboratory"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 14 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 11 to_claim_id: 14 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 14 username: "LBNL" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 15 -- the "element of truth": PolitiFact SUPPORTS the root it just
+# challenged.  This is the "Mostly" in "Mostly False".
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Data center demand has driven up utility companies' costs, which have been passed on to consumers, especially in areas with high data center activity."
+    voice: "PolitiFact"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "Data center demand, both current and anticipated, has driven up operating costs for utility companies. That cost has been passed on to consumers, especially in areas with high data center activity."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 15 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 15 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "PolitiFact" expected_status: "TRUE_CLAIM" }
+  # Supporting the root does not soften the challenge.  Still plain FALSE.
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "PolitiFact" expected_status: "FALSE_CLAIM" }
+}
+
+# claim 16 -- PJM's Independent Market Monitor, quoted from its 2025 report
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 15
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Data center load growth is the primary reason for recent and expected PJM capacity market conditions, including high prices."
+    voice: "PJM Market Monitor"
+    basis: "AUTHORITY"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "The Independent Market Monitor for PJM reported in 2025 that \"data center load growth is the primary reason for recent and expected capacity market conditions, including total forecast load growth, the tight supply and demand balance, and high prices.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 16 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 15 to_claim_id: 16 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 16 username: "PJM Market Monitor" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 17 -- PJM Market Monitor, the dollar figure
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 15
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Current and projected data center demand increased PJM capacity costs by $9.3 billion, or 174%, for the 2025-26 delivery year."
+    voice: "PJM Market Monitor"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "The report found that current and projected data center demand increased capacity costs by $9.3 billion, or 174% for the 2025-26 delivery year, compared with a scenario with no data center demand."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 17 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 15 to_claim_id: 17 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 17 username: "PJM Market Monitor" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 18 -- Peskoe.  Note "spread to all ratepayers" quietly cuts against
+# Warren's "if you live near", but he is offered as her supporter.
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 15
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Data centers are causing tens of billions of dollars of price increases in wholesale power markets, and utilities spread those costs to all ratepayers."
+    voice: "Peskoe"
+    basis: "AUTHORITY"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "\"Data centers are causing tens of billions of dollars of price increases in wholesale power markets and driving utilities to spend tens of billions of dollars on delivery infrastructure,\" Peskoe said. \"In general, these cost increases are spread to all ratepayers by the utility.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 18 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 15 to_claim_id: 18 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 18 username: "Peskoe" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Peskoe" expected_status: "UNDETERMINED" }
+}
+
+# claim 19 -- a projection, entered as if it were a fact
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 15
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Without investment in generation and transmission capacity, data center demand growth could raise electricity rates in Virginia by as much as 70% in the next decade."
+    voice: "SSRN study"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.politifact.com/factchecks/2026/jun/12/elizabeth-warren/data-centers-rising-electricity-costs/"
+    source_excerpt: "One 2024 study found that data center demand increases without investment in generation and transmission capacity could increase electricity rates in Virginia by as much as 70% in the next decade."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 19 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 15 to_claim_id: 19 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 19 username: "SSRN study" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "COLLECTION_SIZE" expected_count: 19 }
+}
+
+# Final picture.
+steps {
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Warren" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "PolitiFact" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Warren's office" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Bloomberg" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Gillingham" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "EIA" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Peskoe" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "guest" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "Warren" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "PolitiFact" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Bloomberg" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "PolitiFact" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Warren's office" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 5 username: "PolitiFact" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 11 username: "PolitiFact" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "PolitiFact" expected_status: "TRUE_CLAIM" }
+}

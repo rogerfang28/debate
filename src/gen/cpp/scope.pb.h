@@ -467,6 +467,8 @@ class FullDebateScope final : public ::google::protobuf::Message
     kDebateIdFieldNumber = 1,
     kTopViewFieldNumber = 2,
     kBriefViewFieldNumber = 3,
+    kFocusShowAllFieldNumber = 5,
+    kFocusClaimIdFieldNumber = 4,
   };
   // int32 debate_id = 1 [json_name = "debateId"];
   void clear_debate_id() ;
@@ -498,11 +500,31 @@ class FullDebateScope final : public ::google::protobuf::Message
   void _internal_set_brief_view(bool value);
 
   public:
+  // bool focus_show_all = 5 [json_name = "focusShowAll"];
+  void clear_focus_show_all() ;
+  bool focus_show_all() const;
+  void set_focus_show_all(bool value);
+
+  private:
+  bool _internal_focus_show_all() const;
+  void _internal_set_focus_show_all(bool value);
+
+  public:
+  // int32 focus_claim_id = 4 [json_name = "focusClaimId"];
+  void clear_focus_claim_id() ;
+  ::int32_t focus_claim_id() const;
+  void set_focus_claim_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_focus_claim_id() const;
+  void _internal_set_focus_claim_id(::int32_t value);
+
+  public:
   // @@protoc_insertion_point(class_scope:debate.FullDebateScope)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<2, 3,
+  static const ::google::protobuf::internal::TcParseTable<3, 5,
                                    0, 0,
                                    2>
       _table_;
@@ -527,6 +549,8 @@ class FullDebateScope final : public ::google::protobuf::Message
     ::int32_t debate_id_;
     bool top_view_;
     bool brief_view_;
+    bool focus_show_all_;
+    ::int32_t focus_claim_id_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -926,6 +950,56 @@ inline bool FullDebateScope::_internal_brief_view() const {
 inline void FullDebateScope::_internal_set_brief_view(bool value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.brief_view_ = value;
+}
+
+// int32 focus_claim_id = 4 [json_name = "focusClaimId"];
+inline void FullDebateScope::clear_focus_claim_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.focus_claim_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline ::int32_t FullDebateScope::focus_claim_id() const {
+  // @@protoc_insertion_point(field_get:debate.FullDebateScope.focus_claim_id)
+  return _internal_focus_claim_id();
+}
+inline void FullDebateScope::set_focus_claim_id(::int32_t value) {
+  _internal_set_focus_claim_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:debate.FullDebateScope.focus_claim_id)
+}
+inline ::int32_t FullDebateScope::_internal_focus_claim_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.focus_claim_id_;
+}
+inline void FullDebateScope::_internal_set_focus_claim_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.focus_claim_id_ = value;
+}
+
+// bool focus_show_all = 5 [json_name = "focusShowAll"];
+inline void FullDebateScope::clear_focus_show_all() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.focus_show_all_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline bool FullDebateScope::focus_show_all() const {
+  // @@protoc_insertion_point(field_get:debate.FullDebateScope.focus_show_all)
+  return _internal_focus_show_all();
+}
+inline void FullDebateScope::set_focus_show_all(bool value) {
+  _internal_set_focus_show_all(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:debate.FullDebateScope.focus_show_all)
+}
+inline bool FullDebateScope::_internal_focus_show_all() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.focus_show_all_;
+}
+inline void FullDebateScope::_internal_set_focus_show_all(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.focus_show_all_ = value;
 }
 
 // -------------------------------------------------------------------

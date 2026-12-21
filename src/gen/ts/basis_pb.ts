@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file basis.proto.
  */
 export const file_basis: GenFile = /*@__PURE__*/
-  fileDesc("CgtiYXNpcy5wcm90bxIFYmFzaXMioQEKBUJhc2lzEgwKBG5hbWUYASABKAkSJwoLcHJvcGFnYXRpb24YAiABKA4yEi5iYXNpcy5Qcm9wYWdhdGlvbhITCgtkZXNjcmlwdGlvbhgDIAEoCRISCgphc19zdXBwb3J0GAQgASgJEhQKDGFzX2NoYWxsZW5nZRgFIAEoCRISCgppc19kZWZhdWx0GAYgASgIEg4KBmdyb3VwcxgHIAEoCCIsCg1CYXNpc1JlZ2lzdHJ5EhsKBWJhc2VzGAEgAygLMgwuYmFzaXMuQmFzaXMqUQoLUHJvcGFnYXRpb24SGwoXUFJPUEFHQVRJT05fVU5TUEVDSUZJRUQQABIMCghDT0xMQVBTRRABEg0KCVVOU1VQUE9SVBACEggKBE5PTkUQA2IGcHJvdG8z");
+  fileDesc("CgtiYXNpcy5wcm90bxIFYmFzaXMiswEKBUJhc2lzEgwKBG5hbWUYASABKAkSJwoLcHJvcGFnYXRpb24YAiABKA4yEi5iYXNpcy5Qcm9wYWdhdGlvbhITCgtkZXNjcmlwdGlvbhgDIAEoCRISCgphc19zdXBwb3J0GAQgASgJEhQKDGFzX2NoYWxsZW5nZRgFIAEoCRISCgppc19kZWZhdWx0GAYgASgIEg4KBmdyb3VwcxgHIAEoCBIQCghyZXN0YXRlcxgIIAEoCCIsCg1CYXNpc1JlZ2lzdHJ5EhsKBWJhc2VzGAEgAygLMgwuYmFzaXMuQmFzaXMqUQoLUHJvcGFnYXRpb24SGwoXUFJPUEFHQVRJT05fVU5TUEVDSUZJRUQQABIMCghDT0xMQVBTRRABEg0KCVVOU1VQUE9SVBACEggKBE5PTkUQA2IGcHJvdG8z");
 
 /**
  * @generated from message basis.Basis
@@ -72,6 +72,15 @@ export type Basis = Message<"basis.Basis"> & {
    * @generated from field: bool groups = 7;
    */
   groups: boolean;
+
+  /**
+   * Not a kind of reason either: the claim below says the claim above again,
+   * in another voice's own words, so that voice holds it too. Nothing travels
+   * up it. Left out of Names() and the prompts' guides, like groups.
+   *
+   * @generated from field: bool restates = 8;
+   */
+  restates: boolean;
 };
 
 /**

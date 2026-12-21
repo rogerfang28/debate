@@ -1,3 +1,4 @@
+#include "PagePath.h"
 #include "LayoutGenerator.h"
 
 #include "moderator_to_vr.pb.h"
@@ -11,6 +12,7 @@
 #include "./pages/debatePage/FullDebateView/FullDebatePageInfoParser.h"
 #include "./pages/debatePage/StepView/StepView.h"
 #include "./pages/debatePage/BriefView/BriefView.h"
+#include "./pages/debatePage/DuelView/DuelView.h"
 #include "./pages/loginPage/LoginPageGenerator.h"
 #include "./pages/errorPage/ErrorPageGenerator.h"
 #include "./ComponentGenerator.h"
@@ -48,6 +50,9 @@ ui::Component BuildSiteHeader(const user::User& user) {
     (*left.mutable_css())["align-items"] = "center";
     (*left.mutable_css())["flex-wrap"] = "wrap";
     (*left.mutable_css())["gap"] = "0.25rem";
+    // It may narrow to the screen; the client lets it scroll sideways (index.css).
+    (*left.mutable_css())["flex"] = "1 1 auto";
+    (*left.mutable_css())["min-width"] = "0";
 
     ui::Component home = ComponentGenerator::createButton(
         "goHomeButton", "Debate Hub", "", "bg-transparent", "", "", "", "", "");
@@ -170,6 +175,16 @@ void AddHeaderAndSignIn(ui::Page& page, const user::User& user, const std::strin
         root->mutable_children()->DeleteSubrange(i, 1);
         break;
     }
+    // Each word in the header keeps its width, and the tabs scroll sideways
+    // instead (index.css): a squeezed button clips its text, which on a phone
+    // cut "Debate Hub" to "bate H".
+    for (auto& part : *header.mutable_children()) {
+        if (part.id() != "siteHeaderNav" && part.id() != "siteHeaderAccount") continue;
+        for (auto& item : *part.mutable_children()) {
+            (*item.mutable_css())["flex-shrink"] = "0";
+            (*item.mutable_css())["white-space"] = "nowrap";
+        }
+    }
     *root->add_children() = header;
     for (int i = root->children_size() - 1; i > 0; --i) {
         root->mutable_children()->SwapElements(i, i - 1);
@@ -220,6 +235,9 @@ ui::Page LayoutGenerator::generateLayout(const moderator_to_vr::ModeratorToVRMes
     if (page.page_id() == "home" || page.page_id() == "debate") {
         AddHeaderAndSignIn(page, info.user(), signInError, signInUsername);
     }
+    // Where this page lives, so the address bar can be copied as a link.
+    page.set_url_path(PagePath(page.page_id(), info.user().engagement().debating_info().debate_id(),
+                               info.user().current_scope().full_debate().focus_claim_id()));
     for (auto& component : *page.mutable_components()) {
         ScrubDeletedNames(&component);
     }
@@ -240,6 +258,10 @@ ui::Page GeneratePage(const moderator_to_vr::ModeratorToVRMessage& info, VRUserD
     }
 
     if (action == user_engagement::ACTION_DEBATING) {
+        // A 1v1 match has a page of its own, whichever tab or address led here.
+        if (info.has_duel()) {
+            return DuelView::GenerateDuelPage(info.duel(), info.collection(), info.user());
+        }
         // generate debate page
         Log::info("[LayoutGenerator] Generating Debate Page");
         debate::ScopeType scopeType = info.user().current_scope().scopetype();

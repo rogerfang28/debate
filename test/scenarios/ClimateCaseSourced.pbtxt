@@ -82,8 +82,8 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CHILD_CLAIM"
-    claim_text: "Human-caused warming is already affecting weather and climate extremes in every region."
-    claim_description: "Statement A.3, August 2021."
+    claim_text: "Human-caused warming is already affecting weather extremes in every region; the evidence on heatwaves, heavy rain, droughts and tropical cyclones has strengthened."
+    claim_description: "The Intergovernmental Panel on Climate Change, Sixth Assessment Report, Working Group I ('Climate Change 2021: The Physical Science Basis'), Summary for Policymakers, statement A.3, August 2021. It goes on: 'Evidence of observed changes in extremes such as heatwaves, heavy precipitation, droughts, and tropical cyclones, and, in particular, their attribution to human influence, has strengthened since AR5', its previous assessment. Pielke challenges the tropical-cyclone part below."
     voice: "IPCC"
     basis: "SUBDEBATE"
     source_url: "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf"
@@ -177,12 +177,12 @@ steps {
   action {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
-    claim_text: "The 97% claim, so often repeated in policy debates, does not stand."
-    challenge_description: "Energy Policy, October 2014. Tol, an economist, accepts human-caused warming; his quarrel is with the count."
+    claim_text: "Cook's 97% doesn't stand: his sample of papers isn't representative and includes many irrelevant ones, and his reported results are inconsistent and biased."
+    challenge_description: "Energy Policy, October 2014: Tol's re-analysis of Cook's 2013 survey. Tol, an economist, accepts human-caused warming; his quarrel is with the count. The abstract calls the 97% claim, 'frequently repeated in debates about climate policy', one that 'does not stand', and adds that 'data quality is low' and that key results 'cannot be reproduced or tested'. It gives no corrected figure of its own; Cook's reply below speaks of Tol's 'slightly lower consensus'."
     voice: "Richard Tol"
     basis: "INFERENTIAL"
     source_url: "https://econpapers.repec.org/RePEc:eee:enepol:v:73:y:2014:i:c:p:701-705"
-    source_excerpt: "This claim, frequently repeated in debates about climate policy, does not stand."
+    source_excerpt: "The sample is not representative and contains many irrelevant papers."
   }
 }
 steps {
@@ -367,8 +367,8 @@ steps {
   action {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
-    claim_text: "Connolly et al. made a basic statistical error that overstated the Sun's effect."
-    challenge_description: "Mark Richardson (NASA JPL) and Rasmus Benestad (Norwegian Meteorological Institute), same journal, November 2022: fitted together with human factors, the Sun's share of 1970-2005 warming is about -7% to +5%, not up to 64%."
+    claim_text: "Connolly et al. fitted the Sun to the warming first and humans to what was left; fitted together, the Sun's share of 1970-2005 warming is about -7% to +5%, not up to 64%."
+    challenge_description: "Mark Richardson (NASA JPL) and Rasmus Benestad (Norwegian Meteorological Institute), Research in Astronomy and Astrophysics, November 2022, answering Connolly, Soon et al. (2021) in the same journal. The error, in their words, is 'sequential rather than simultaneous regression': Connolly et al. 'first regress' temperature against the Sun's output alone, and either order 'is well-known to give inaccurate results'. The figures are for Northern Hemisphere land."
     voice: "Richardson & Benestad"
     basis: "EVIDENTIAL"
     source_url: "https://iopscience.iop.org/article/10.1088/1674-4527/ac981c"
@@ -1146,12 +1146,12 @@ steps {
   action {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
-    claim_text: "The Connolly-Soon group's solar fit revives a correlation that was bogus thirty years ago."
-    challenge_description: "RealClimate, 'As Soon as possible', 6 September 2023 (the first words of a longer sentence), on Soon, Connolly et al. 2023, which redid the solar fit with rural-only temperature records."
+    claim_text: "The Connolly-Soon group's solar fit revives a thirty-year-old match between the Sun's cycle length and temperature that was bogus from the start."
+    challenge_description: "Gavin Schmidt on RealClimate, 'As Soon as possible', 6 September 2023, on Soon, Connolly et al. 2023, which redid the solar fit with rural-only temperature records. Earlier in the post he describes Friis-Christensen and Lassen's 1991 correlation 'between solar cycle length' and global temperatures, 'marred by an unreported shift in the smoothing method', and says one of the group's solar records (Hoyt and Schatten's) 'relied on the SCL' (solar cycle length). Later reassessments, he writes, 'find no relationship between SCL and the modern rise in temperatures'."
     voice: "Gavin Schmidt"
     basis: "INFERENTIAL"
     source_url: "https://www.realclimate.org/index.php/archives/2023/09/as-soon-as-possible/"
-    source_excerpt: "A correlation that was bogus when it was proposed three decades ago keeps being reanimated"
+    source_excerpt: "A correlation that was bogus when it was proposed three decades ago keeps being reanimated by ever more desperate arithmetical gymnastics and sold as something else entirely."
   }
 }
 steps {
@@ -1184,12 +1184,12 @@ steps {
   action {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
-    claim_text: "Schmidt's post adds nothing to the science."
-    challenge_description: "The Connolly-Soon group's blog, 8 September 2023."
+    claim_text: "Schmidt's post adds nothing: its claims are false, misleading or already answered in our paper, which tried 27 records of the Sun's output and got similar results."
+    challenge_description: "The CERES team, the authors Schmidt criticised (Willie Soon, Ronan Connolly and Michael Connolly), on their group's blog, 8 September 2023. They write that their 2023 paper 'considered a total of 27 different TSI reconstructions and we still reached similar conclusions' (TSI: the Sun's total output), and call Schmidt's use of their rural stations 'a rather clever, but deceptive, misrepresentation of the data'. Their next sentence: his post 'doesn’t contribute in any productive or meaningful way'."
     voice: "CERES team"
     basis: "NORMATIVE"
     source_url: "https://www.ceres-science.com/post/reply-to-erroneous-claims-by-realclimate-org-on-our-research-into-the-sun-s-role-in-climate-change"
-    source_excerpt: "Therefore, scientifically speaking, his post doesn’t contribute in any productive or meaningful way."
+    source_excerpt: "Anybody with scientific training (or even just a careful reader) who actually reads our paper will be able to see that each of the claims in Dr. Schmidt’s recent blog-post are either false, misleading or already clearly addressed by our paper."
   }
 }
 steps {
@@ -1298,8 +1298,8 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CHILD_CLAIM"
-    claim_text: "That chapter rests on the IPCC itself: 12 pages of its extracts contradict the alarm over extremes."
-    claim_description: "Climate Etc., February 2026. He adds that the court's conditions bar the group from responding to the comments it received."
+    claim_text: "The report's extreme-weather chapter rests on the IPCC itself: it carries 12 pages of IPCC extracts that contradict media alarm about extreme-weather trends."
+    claim_description: "Ross McKitrick, one of the five who wrote the DOE report (with Judith Curry, John Christy, Steve Koonin and Roy Spencer), on Climate Etc., 21 February 2026. He is answering a newsletter that quoted his email 'The extreme weather alarmism angle has been non-stop for years': he says the omitted part changes its meaning, because what he wanted repeated 'was material from the IPCC'. He adds that the court's conditions bar the group from responding to the comments it received."
     voice: "Ross McKitrick"
     basis: "EVIDENTIAL"
     source_url: "https://judithcurry.com/2026/02/21/clearing-up-some-misconceptions-about-the-doe-report/"
@@ -1336,8 +1336,8 @@ steps {
   action {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
-    claim_text: "The report's key claims, including no trends in extreme weather, are misleading or fundamentally wrong."
-    challenge_description: "A review by more than 85 scientists, edited by Dessler and Robert Kopp, submitted 2 September 2025. NPR's example: the report's drought claim ignores heat and evaporation, which also drive drought."
+    claim_text: "The report's key claims, including no trends in extreme weather, are misleading or wrong, reached by cherry-picking evidence, overstating uncertainty and misquoting research."
+    challenge_description: "'Climate Experts’ Review of the DOE Climate Working Group Report', by over 85 scientists, edited by Andrew Dessler and Robert Kopp, submitted 2 September 2025. Its summary page names the faults: 'selective filtering of evidence', 'overemphasis of uncertainties' and 'misquoting peer-reviewed research'; the worked examples are in the review's chapters. NPR's example: the report's drought claim ignores heat and evaporation, which also drive drought."
     voice: "Andrew Dessler"
     basis: "EVIDENTIAL"
     source_url: "https://sites.google.com/tamu.edu/doeresponse"
@@ -1964,11 +1964,87 @@ steps {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
     claim_text: "Ions also speed the growth of small particles to cloud-seeding size, a mechanism the earlier models left out."
-    challenge_description: "Svensmark, Enghoff, Shaviv and Svensmark, Nature Communications, December 2017. It grants: 'Under atmospheric conditions the growth from ions can constitute several percent of the neutral growth.' No substantive reply was found."
+    challenge_description: "Svensmark, Enghoff, Shaviv and Svensmark, Nature Communications, December 2017. It grants: 'Under atmospheric conditions the growth from ions can constitute several percent of the neutral growth.'"
     voice: "Henrik Svensmark"
     basis: "EVIDENTIAL"
     source_url: "https://www.nature.com/articles/s41467-017-02082-2"
     source_excerpt: "We show that the mass-flux of small ions can constitute an important addition to the growth caused by condensation of neutral molecules."
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 61
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 61
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The ion effect is real but small, about 5% of growth, and ions barely change over decades, so it still makes no appreciable difference to clouds."
+    challenge_description: "Postdoctoral researcher at the University of Leeds and a co-author of the CLOUD paper in cr_cloud. Expert reaction for the UK Science Media Centre, 19 December 2017, the day the paper came out; not peer-reviewed. He calls the result 'interesting and plausible' and says it 'may prove an important contribution to aerosol microphysics'; his point is that the authors did not model how it would change particle numbers in the air. No peer-reviewed reply to the paper was found."
+    voice: "Hamish Gordon"
+    basis: "INFERENTIAL"
+    source_url: "https://www.sciencemediacentre.org/expert-reaction-to-study-looking-at-cosmic-rays-cloud-formation-and-climate/"
+    source_excerpt: "this article is still unlikely to change the conclusion of previous studies, that the effects of changing ion concentrations on cloud seeds are negligibly small in the present day atmosphere."
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 59
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 59
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "Their ocean data look local, not global, and the global surface record already covers the oceans; a signal stronger higher up points to the Sun's UV, not cosmic-ray clouds."
+    challenge_description: "Climate scientist at the Norwegian Meteorological Institute. 'Cosmic rays don't die so easily', RealClimate, 4 October 2007 (blog, not peer-reviewed; byline 'rasmus' on the archived page). The post's normal address now returns 404, so the link is RealClimate's own copy of the post. He grants 'we cannot rule out that solar activity influences our climate in ways that do not involve GCR and clouds'. No reply from Lockwood or Frohlich to the report itself was found."
+    voice: "Rasmus Benestad"
+    basis: "INFERENTIAL"
+    source_url: "https://www.realclimate.org/index.php/wp-json/wp/v2/posts/476"
+    source_excerpt: "Svensmark and Friis-Christensen do not disclose the geographical coverage of the ocean temperature they use to correlate with GCR, but the strong annual cycle and inter-annual variations are typical characteristics of local observations rather than global fluctuations."
   }
 }
 steps {
@@ -2013,7 +2089,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 62
+    claim_id: 64
   }
 }
 steps {
@@ -2026,7 +2102,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 62
+    claim_id: 64
   }
 }
 steps {
@@ -2051,7 +2127,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 63
+    claim_id: 65
   }
 }
 steps {
@@ -2064,7 +2140,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 63
+    claim_id: 65
   }
 }
 steps {
@@ -2089,7 +2165,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 64
+    claim_id: 66
   }
 }
 steps {
@@ -2102,7 +2178,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 64
+    claim_id: 66
   }
 }
 steps {
@@ -2165,7 +2241,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 66
+    claim_id: 68
   }
 }
 steps {
@@ -2178,7 +2254,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 66
+    claim_id: 68
   }
 }
 steps {
@@ -2355,7 +2431,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 71
+    claim_id: 73
   }
 }
 steps {
@@ -2368,7 +2444,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 71
+    claim_id: 73
   }
 }
 steps {
@@ -2431,7 +2507,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 73
+    claim_id: 75
   }
 }
 steps {
@@ -2444,7 +2520,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 73
+    claim_id: 75
   }
 }
 steps {
@@ -2469,7 +2545,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 74
+    claim_id: 76
   }
 }
 steps {
@@ -2482,7 +2558,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 74
+    claim_id: 76
   }
 }
 steps {
@@ -2697,7 +2773,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 80
+    claim_id: 82
   }
 }
 steps {
@@ -2710,7 +2786,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 80
+    claim_id: 82
   }
 }
 steps {
@@ -2773,7 +2849,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 82
+    claim_id: 84
   }
 }
 steps {
@@ -2786,7 +2862,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 82
+    claim_id: 84
   }
 }
 steps {
@@ -2849,7 +2925,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 84
+    claim_id: 86
   }
 }
 steps {
@@ -2862,7 +2938,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 84
+    claim_id: 86
   }
 }
 steps {
@@ -2906,7 +2982,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 86
+    claim_id: 88
   }
 }
 steps {
@@ -2919,7 +2995,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 86
+    claim_id: 88
   }
 }
 steps {
@@ -2944,7 +3020,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 87
+    claim_id: 89
   }
 }
 steps {
@@ -2989,8 +3065,8 @@ steps {
   action {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
-    claim_text: "On extreme weather the DOE report is fairly strong and the scientists' rebuttal is weak, even making false claims."
-    challenge_description: "'Science is Not Team Sport', The Honest Broker, 2 September 2025. Pielke (AEI) is not a DOE author but defends its extremes chapter."
+    claim_text: "On extreme weather the DOE report is fairly strong and the rebuttal weak: it treats trends nobody has detected as possibly real, and makes false claims."
+    challenge_description: "'Science is Not Team Sport', The Honest Broker, 2 September 2025, the day the review appeared; DK25 is the Dessler-Kopp review. Pielke (AEI) is not a DOE author but defends its extremes chapter. He objects to the review's line that 'the absence of statistically significant trends in the historical records does not mean that changes are not occurring': 'Actually, that is exactly what the absence of detection means'. Among its 'numerous statements that were simply false' he lists 'that World Weather Attribution was not created with litigation in mind'."
     voice: "Roger Pielke Jr."
     basis: "INFERENTIAL"
     source_url: "https://rogerpielkejr.substack.com/p/science-is-not-team-sport"
@@ -3039,7 +3115,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 90
+    claim_id: 92
   }
 }
 steps {
@@ -3052,7 +3128,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 90
+    claim_id: 92
   }
 }
 steps {
@@ -3153,7 +3229,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 93
+    claim_id: 95
   }
 }
 steps {
@@ -3172,7 +3248,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 93
+    claim_id: 95
   }
 }
 steps {
@@ -3185,7 +3261,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 93
+    claim_id: 95
   }
 }
 steps {
@@ -3210,7 +3286,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 95
+    claim_id: 97
   }
 }
 steps {
@@ -3223,7 +3299,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 95
+    claim_id: 97
   }
 }
 steps {
@@ -3286,7 +3362,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 97
+    claim_id: 99
   }
 }
 steps {
@@ -3305,7 +3381,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 98
+    claim_id: 100
   }
 }
 steps {
@@ -3318,7 +3394,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 98
+    claim_id: 100
   }
 }
 steps {
@@ -3343,7 +3419,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 99
+    claim_id: 101
   }
 }
 steps {
@@ -3356,7 +3432,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 99
+    claim_id: 101
   }
 }
 steps {
@@ -3381,7 +3457,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 100
+    claim_id: 102
   }
 }
 steps {
@@ -3394,7 +3470,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 100
+    claim_id: 102
   }
 }
 steps {
@@ -3419,7 +3495,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 100
+    claim_id: 102
   }
 }
 steps {
@@ -3432,7 +3508,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 100
+    claim_id: 102
   }
 }
 steps {
@@ -3514,7 +3590,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 104
+    claim_id: 106
   }
 }
 steps {
@@ -3527,7 +3603,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 104
+    claim_id: 106
   }
 }
 steps {
@@ -3552,7 +3628,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 104
+    claim_id: 106
   }
 }
 steps {
@@ -3565,7 +3641,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 104
+    claim_id: 106
   }
 }
 steps {
@@ -3590,7 +3666,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 106
+    claim_id: 108
   }
 }
 steps {
@@ -3603,7 +3679,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 106
+    claim_id: 108
   }
 }
 steps {
@@ -3628,7 +3704,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 107
+    claim_id: 109
   }
 }
 steps {
@@ -3641,7 +3717,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 107
+    claim_id: 109
   }
 }
 steps {
@@ -3704,7 +3780,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 109
+    claim_id: 111
   }
 }
 steps {
@@ -3717,7 +3793,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 109
+    claim_id: 111
   }
 }
 steps {
@@ -3742,7 +3818,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 110
+    claim_id: 112
   }
 }
 steps {
@@ -3755,7 +3831,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 110
+    claim_id: 112
   }
 }
 steps {
@@ -3780,7 +3856,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 111
+    claim_id: 113
   }
 }
 steps {
@@ -3793,7 +3869,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 111
+    claim_id: 113
   }
 }
 steps {
@@ -3818,7 +3894,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 109
+    claim_id: 111
   }
 }
 steps {
@@ -3831,7 +3907,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 109
+    claim_id: 111
   }
 }
 steps {
@@ -3856,7 +3932,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 113
+    claim_id: 115
   }
 }
 steps {
@@ -3869,7 +3945,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 113
+    claim_id: 115
   }
 }
 steps {
@@ -3894,7 +3970,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 114
+    claim_id: 116
   }
 }
 steps {
@@ -3907,7 +3983,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 114
+    claim_id: 116
   }
 }
 steps {
@@ -3932,7 +4008,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 115
+    claim_id: 117
   }
 }
 steps {
@@ -3945,7 +4021,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 115
+    claim_id: 117
   }
 }
 steps {
@@ -3970,7 +4046,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 116
+    claim_id: 118
   }
 }
 steps {
@@ -3983,7 +4059,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 116
+    claim_id: 118
   }
 }
 steps {
@@ -4008,7 +4084,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 117
+    claim_id: 119
   }
 }
 steps {
@@ -4021,7 +4097,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 117
+    claim_id: 119
   }
 }
 steps {
@@ -4084,7 +4160,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 119
+    claim_id: 121
   }
 }
 steps {
@@ -4097,7 +4173,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 119
+    claim_id: 121
   }
 }
 steps {
@@ -4110,19 +4186,19 @@ steps {
   action {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
-    claim_text: "Past climates say today's models have sensitivity about right for the warming we face."
-    challenge_description: "His blog, 1 November 2023."
+    claim_text: "Read together, past climates (the long Cenozoic cooling, the Pliocene, the Holocene) say today's models have sensitivity about right for the under-3°C warming we face."
+    challenge_description: "Michael Mann on his blog, 1 November 2023, answering Hansen et al.'s 'Global warming in the pipeline'; he sets out the past-climate case in his book 'Our Fragile Moment'. He grants that if greenhouse gases stay high for centuries more warming can come 'as longer-term climate responses kick in'. His other points against Hansen: ocean heat content rises steadily, so the planet's energy imbalance isn't growing, and surface warming shows no statistically significant acceleration."
     voice: "Michael Mann"
     basis: "INFERENTIAL"
     source_url: "https://michaelmann.net/comments-on-new-article-by-james-hansen/"
-    source_excerpt: "climate models have the climate sensitivity (how much warming we can expect for a specified increase in carbon dioxide concentrations) about right"
+    source_excerpt: "The collective evidence from the paleoclimate record tells us that climate models have the climate sensitivity (how much warming we can expect for a specified increase in carbon dioxide concentrations) about right, at least for the range of warming we are likely facing (less than 3C/5F given policies already in place)."
   }
 }
 steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 119
+    claim_id: 121
   }
 }
 steps {
@@ -4135,7 +4211,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 119
+    claim_id: 121
   }
 }
 steps {
@@ -4198,7 +4274,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 122
+    claim_id: 124
   }
 }
 steps {
@@ -4217,7 +4293,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 122
+    claim_id: 124
   }
 }
 steps {
@@ -4230,7 +4306,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 122
+    claim_id: 124
   }
 }
 steps {
@@ -4255,7 +4331,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 124
+    claim_id: 126
   }
 }
 steps {
@@ -4274,7 +4350,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 124
+    claim_id: 126
   }
 }
 steps {
@@ -4293,7 +4369,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 122
+    claim_id: 124
   }
 }
 steps {
@@ -4306,7 +4382,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 122
+    claim_id: 124
   }
 }
 steps {
@@ -4331,7 +4407,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 122
+    claim_id: 124
   }
 }
 steps {
@@ -4344,7 +4420,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 122
+    claim_id: 124
   }
 }
 steps {
@@ -4369,7 +4445,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 123
+    claim_id: 125
   }
 }
 steps {
@@ -4382,7 +4458,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 123
+    claim_id: 125
   }
 }
 steps {
@@ -4445,7 +4521,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 130
+    claim_id: 132
   }
 }
 steps {
@@ -4464,7 +4540,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 130
+    claim_id: 132
   }
 }
 steps {
@@ -4477,7 +4553,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 130
+    claim_id: 132
   }
 }
 steps {
@@ -4502,7 +4578,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 130
+    claim_id: 132
   }
 }
 steps {
@@ -4521,7 +4597,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 133
+    claim_id: 135
   }
 }
 steps {
@@ -4540,7 +4616,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 134
+    claim_id: 136
   }
 }
 steps {
@@ -4559,7 +4635,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 133
+    claim_id: 135
   }
 }
 steps {
@@ -4572,7 +4648,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 133
+    claim_id: 135
   }
 }
 steps {
@@ -4597,7 +4673,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 133
+    claim_id: 135
   }
 }
 steps {
@@ -4610,7 +4686,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 133
+    claim_id: 135
   }
 }
 steps {
@@ -4635,7 +4711,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 137
+    claim_id: 139
   }
 }
 steps {
@@ -4648,7 +4724,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 137
+    claim_id: 139
   }
 }
 steps {
@@ -4673,7 +4749,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 130
+    claim_id: 132
   }
 }
 steps {
@@ -4686,7 +4762,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 130
+    claim_id: 132
   }
 }
 steps {
@@ -4711,7 +4787,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 139
+    claim_id: 141
   }
 }
 steps {
@@ -4724,7 +4800,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 139
+    claim_id: 141
   }
 }
 steps {
@@ -4787,7 +4863,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 141
+    claim_id: 143
   }
 }
 steps {
@@ -4806,7 +4882,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 141
+    claim_id: 143
   }
 }
 steps {
@@ -4819,7 +4895,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 141
+    claim_id: 143
   }
 }
 steps {
@@ -4844,7 +4920,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 143
+    claim_id: 145
   }
 }
 steps {
@@ -4863,7 +4939,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 144
+    claim_id: 146
   }
 }
 steps {
@@ -4876,7 +4952,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 144
+    claim_id: 146
   }
 }
 steps {
@@ -4901,7 +4977,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 141
+    claim_id: 143
   }
 }
 steps {
@@ -4914,7 +4990,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 141
+    claim_id: 143
   }
 }
 steps {
@@ -4939,7 +5015,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 146
+    claim_id: 148
   }
 }
 steps {
@@ -4952,7 +5028,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 146
+    claim_id: 148
   }
 }
 steps {
@@ -4977,7 +5053,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 147
+    claim_id: 149
   }
 }
 steps {
@@ -4990,7 +5066,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 147
+    claim_id: 149
   }
 }
 steps {
@@ -5015,7 +5091,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 146
+    claim_id: 148
   }
 }
 steps {
@@ -5028,7 +5104,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 146
+    claim_id: 148
   }
 }
 steps {
@@ -5042,7 +5118,7 @@ steps {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
     claim_text: "Hausfather's new check only erases the pause thanks to the 2015-16 El Niño spike, which is already fading."
-    challenge_description: "The Spectator, 6 January 2017; Whitehouse is the GWPF's science editor. He accepts that most warming since the 1950s is human-caused."
+    challenge_description: "The Spectator, 6 January 2017; Whitehouse is the GWPF's science editor. He notes the IPCC's view that most warming since the 1950s is human-caused, without disputing it."
     voice: "David Whitehouse"
     basis: "INFERENTIAL"
     source_url: "https://spectator.com/article/the-death-of-the-global-warming-pause-has-been-greatly-exaggerated/"
@@ -5053,7 +5129,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 146
+    claim_id: 148
   }
 }
 steps {
@@ -5066,7 +5142,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 146
+    claim_id: 148
   }
 }
 steps {
@@ -5091,7 +5167,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 150
+    claim_id: 152
   }
 }
 steps {
@@ -5104,7 +5180,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 150
+    claim_id: 152
   }
 }
 steps {
@@ -5129,7 +5205,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 141
+    claim_id: 143
   }
 }
 steps {
@@ -5142,7 +5218,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 141
+    claim_id: 143
   }
 }
 steps {
@@ -5167,7 +5243,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 152
+    claim_id: 154
   }
 }
 steps {
@@ -5180,7 +5256,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 152
+    claim_id: 154
   }
 }
 steps {
@@ -5205,7 +5281,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 141
+    claim_id: 143
   }
 }
 steps {
@@ -5218,7 +5294,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 141
+    claim_id: 143
   }
 }
 steps {
@@ -5243,7 +5319,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 154
+    claim_id: 156
   }
 }
 steps {
@@ -5262,7 +5338,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 154
+    claim_id: 156
   }
 }
 steps {
@@ -5275,7 +5351,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 154
+    claim_id: 156
   }
 }
 steps {
@@ -5300,7 +5376,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 156
+    claim_id: 158
   }
 }
 steps {
@@ -5313,7 +5389,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 156
+    claim_id: 158
   }
 }
 steps {
@@ -5338,7 +5414,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 157
+    claim_id: 159
   }
 }
 steps {
@@ -5351,7 +5427,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 157
+    claim_id: 159
   }
 }
 steps {
@@ -5376,7 +5452,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 146
+    claim_id: 148
   }
 }
 steps {
@@ -5389,7 +5465,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 146
+    claim_id: 148
   }
 }
 steps {
@@ -5414,7 +5490,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 159
+    claim_id: 161
   }
 }
 steps {
@@ -5433,7 +5509,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 159
+    claim_id: 161
   }
 }
 steps {
@@ -5446,7 +5522,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 159
+    claim_id: 161
   }
 }
 steps {
@@ -5471,7 +5547,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 159
+    claim_id: 161
   }
 }
 steps {
@@ -5484,7 +5560,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 159
+    claim_id: 161
   }
 }
 steps {
@@ -5509,7 +5585,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 159
+    claim_id: 161
   }
 }
 steps {
@@ -5522,7 +5598,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 159
+    claim_id: 161
   }
 }
 steps {
@@ -5585,7 +5661,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 164
+    claim_id: 166
   }
 }
 steps {
@@ -5598,7 +5674,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 164
+    claim_id: 166
   }
 }
 steps {
@@ -5623,7 +5699,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 164
+    claim_id: 166
   }
 }
 steps {
@@ -5636,7 +5712,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 164
+    claim_id: 166
   }
 }
 steps {
@@ -5661,7 +5737,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 166
+    claim_id: 168
   }
 }
 steps {
@@ -5674,7 +5750,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 166
+    claim_id: 168
   }
 }
 steps {
@@ -5699,7 +5775,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 167
+    claim_id: 169
   }
 }
 steps {
@@ -5712,7 +5788,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 167
+    claim_id: 169
   }
 }
 steps {
@@ -5737,7 +5813,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 164
+    claim_id: 166
   }
 }
 steps {
@@ -5756,7 +5832,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 169
+    claim_id: 171
   }
 }
 steps {
@@ -5769,7 +5845,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 169
+    claim_id: 171
   }
 }
 steps {
@@ -5794,7 +5870,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 166
+    claim_id: 168
   }
 }
 steps {
@@ -5807,7 +5883,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 166
+    claim_id: 168
   }
 }
 steps {
@@ -5870,7 +5946,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 172
+    claim_id: 174
   }
 }
 steps {
@@ -5883,7 +5959,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 172
+    claim_id: 174
   }
 }
 steps {
@@ -5908,7 +5984,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 173
+    claim_id: 175
   }
 }
 steps {
@@ -5921,7 +5997,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 173
+    claim_id: 175
   }
 }
 steps {
@@ -5984,7 +6060,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 175
+    claim_id: 177
   }
 }
 steps {
@@ -5997,7 +6073,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 175
+    claim_id: 177
   }
 }
 steps {
@@ -6010,19 +6086,19 @@ steps {
   action {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
-    claim_text: "The journal's editor sides with the critics: the paper is most likely flawed, should not have been published, and he resigns."
-    challenge_description: "Editor-in-chief's statement on resigning, Remote Sensing, 2 September 2011 (abstract via Crossref). He faults the paper not for its minority view but because it 'essentially ignored the scientific arguments of its opponents'. The paper was not retracted."
+    claim_text: "The journal's editor sides with the critics: the paper ignored the published arguments against it, should not have been published, and he resigns over it."
+    challenge_description: "Wolfgang Wagner, editor-in-chief of Remote Sensing, resigning on 2 September 2011. He says comparable studies 'have already been refuted in open discussions and to some extend also in the literature', citing Trenberth et al. (2010), and that the reviewers missed it. He also protests that the authors and 'like-minded climate sceptics' much exaggerated the paper's conclusions in public. The paper was not retracted."
     voice: "Wolfgang Wagner"
     basis: "NORMATIVE"
     source_url: "https://doi.org/10.3390/rs3092002"
-    source_excerpt: "After having become aware of the situation, and studying the various pro and contra arguments, I agree with the critics of the paper."
+    source_excerpt: "In other words, the problem I see with the paper by Spencer and Braswell is not that it declared a minority view (which was later unfortunately much exaggerated by the public media) but that it essentially ignored the scientific arguments of its opponents."
   }
 }
 steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 176
+    claim_id: 178
   }
 }
 steps {
@@ -6035,7 +6111,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 176
+    claim_id: 178
   }
 }
 steps {
@@ -6060,7 +6136,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 175
+    claim_id: 177
   }
 }
 steps {
@@ -6073,7 +6149,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 175
+    claim_id: 177
   }
 }
 steps {
@@ -6098,7 +6174,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 178
+    claim_id: 180
   }
 }
 steps {
@@ -6111,7 +6187,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 178
+    claim_id: 180
   }
 }
 steps {
@@ -6155,7 +6231,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 180
+    claim_id: 182
   }
 }
 steps {
@@ -6174,7 +6250,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 180
+    claim_id: 182
   }
 }
 steps {
@@ -6187,7 +6263,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 180
+    claim_id: 182
   }
 }
 steps {
@@ -6250,7 +6326,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 183
+    claim_id: 185
   }
 }
 steps {
@@ -6269,7 +6345,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 183
+    claim_id: 185
   }
 }
 steps {
@@ -6288,7 +6364,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 185
+    claim_id: 187
   }
 }
 steps {
@@ -6301,7 +6377,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 185
+    claim_id: 187
   }
 }
 steps {
@@ -6326,7 +6402,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 186
+    claim_id: 188
   }
 }
 steps {
@@ -6339,7 +6415,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 186
+    claim_id: 188
   }
 }
 steps {
@@ -6364,7 +6440,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 184
+    claim_id: 186
   }
 }
 steps {
@@ -6377,7 +6453,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 184
+    claim_id: 186
   }
 }
 steps {
@@ -6402,7 +6478,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 188
+    claim_id: 190
   }
 }
 steps {
@@ -6415,7 +6491,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 188
+    claim_id: 190
   }
 }
 steps {
@@ -6440,7 +6516,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 184
+    claim_id: 186
   }
 }
 steps {
@@ -6453,7 +6529,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 184
+    claim_id: 186
   }
 }
 steps {
@@ -6478,7 +6554,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 184
+    claim_id: 186
   }
 }
 steps {
@@ -6491,7 +6567,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 184
+    claim_id: 186
   }
 }
 steps {
@@ -6516,7 +6592,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 191
+    claim_id: 193
   }
 }
 steps {
@@ -6529,7 +6605,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 191
+    claim_id: 193
   }
 }
 steps {
@@ -6580,8 +6656,8 @@ steps {
   action {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
-    claim_text: "The IPCC's main method for pinning warming on greenhouse gases, 'optimal fingerprinting', is seriously flawed and its results unreliable."
-    challenge_description: "Climate Etc., 18 August 2021, on his comment in Climate Dynamics (doi 10.1007/s00382-021-05913-7) about Allen and Tett (1999). The abstract: 'AT99 stated the GM Theorem incorrectly, omitting a critical condition altogether', the condition that the noise is independent of the signals. It shows the method's claimed guarantees aren't established; it doesn't re-run any attribution or give a different human share."
+    claim_text: "The IPCC's main method for pinning warming on greenhouse gases, 'optimal fingerprinting', rests on a 1999 paper that left out a condition its statistics need, so its results are unreliable."
+    challenge_description: "Climate Etc., 18 August 2021, on his comment in Climate Dynamics (doi 10.1007/s00382-021-05913-7) about Allen and Tett (1999), 'AT99'. The method 'works by regressing observed climate data onto simulated analogues from climate models', run with and without each cause of warming. His point: AT99 'left out the conditional independence assumption' of the Gauss-Markov theorem (that the errors must be independent of the explanatory variables), so 'there is no basis for treating past attribution results based on the AT99 method as robust or valid'. He doesn't re-run any attribution or give a different human share."
     voice: "Ross McKitrick"
     basis: "INFERENTIAL"
     source_url: "https://judithcurry.com/2021/08/18/the-ipccs-attribution-methodology-is-fundamentally-flawed/"
@@ -6592,7 +6668,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 193
+    claim_id: 195
   }
 }
 steps {
@@ -6605,7 +6681,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 193
+    claim_id: 195
   }
 }
 steps {
@@ -6630,7 +6706,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 194
+    claim_id: 196
   }
 }
 steps {
@@ -6643,7 +6719,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 194
+    claim_id: 196
   }
 }
 steps {
@@ -6656,8 +6732,8 @@ steps {
   action {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
-    claim_text: "AT99 still underpins attribution; its successor is basically the same method with a different last step, and inherits the same problems."
-    challenge_description: "His reply in the same GWPF release, 18 October 2021. He adds that 'high school-level regression', as in Allen's simple check, isn't adequate for robust findings, and asks Allen and Tett 'either to refute or concede'. His May 2022 Climate Dynamics note (doi 10.1007/s00382-022-06315-z) argues Total Least Squares can be biased upward. No formal reply from Allen or Tett was found."
+    claim_text: "Allen and Tett's 1999 method still underpins attribution; its 2003 successor is the same method with a different last step, and inherits the same problems."
+    challenge_description: "His reply in the same GWPF release, 18 October 2021. AT99 is Allen and Tett (1999); he writes that it 'has underpinned 20 years of climate attribution, and is still central, not only to IPCC reports and the climate literature, but to some claims at issue in climate litigation'. He adds that 'high school-level regression', as in Allen's simple check, isn't adequate for robust findings, and asks Allen and Tett 'either to refute or concede'. His May 2022 Climate Dynamics note (doi 10.1007/s00382-022-06315-z) argues Total Least Squares can be biased upward. No formal reply from Allen or Tett was found."
     voice: "Ross McKitrick"
     basis: "INFERENTIAL"
     source_url: "https://thegwpf.org/content/uploads/2021/10/Response-from-McK.pdf"
@@ -6668,7 +6744,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 193
+    claim_id: 195
   }
 }
 steps {
@@ -6681,7 +6757,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 193
+    claim_id: 195
   }
 }
 steps {
@@ -6706,7 +6782,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 196
+    claim_id: 198
   }
 }
 steps {
@@ -6719,7 +6795,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 196
+    claim_id: 198
   }
 }
 steps {
@@ -6801,7 +6877,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 199
+    claim_id: 201
   }
 }
 steps {
@@ -6820,7 +6896,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 199
+    claim_id: 201
   }
 }
 steps {
@@ -6839,7 +6915,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 199
+    claim_id: 201
   }
 }
 steps {
@@ -6858,7 +6934,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 202
+    claim_id: 204
   }
 }
 steps {
@@ -6871,7 +6947,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 202
+    claim_id: 204
   }
 }
 steps {
@@ -6896,7 +6972,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 203
+    claim_id: 205
   }
 }
 steps {
@@ -6909,7 +6985,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 203
+    claim_id: 205
   }
 }
 steps {
@@ -6972,7 +7048,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 205
+    claim_id: 207
   }
 }
 steps {
@@ -6985,7 +7061,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 205
+    claim_id: 207
   }
 }
 steps {
@@ -7010,7 +7086,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 206
+    claim_id: 208
   }
 }
 steps {
@@ -7023,7 +7099,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 206
+    claim_id: 208
   }
 }
 steps {
@@ -7048,7 +7124,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 199
+    claim_id: 201
   }
 }
 steps {
@@ -7061,7 +7137,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 199
+    claim_id: 201
   }
 }
 steps {
@@ -7086,7 +7162,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 208
+    claim_id: 210
   }
 }
 steps {
@@ -7099,7 +7175,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 208
+    claim_id: 210
   }
 }
 steps {
@@ -7162,7 +7238,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 210
+    claim_id: 212
   }
 }
 steps {
@@ -7175,7 +7251,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 210
+    claim_id: 212
   }
 }
 steps {
@@ -7200,7 +7276,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 211
+    claim_id: 213
   }
 }
 steps {
@@ -7213,7 +7289,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 211
+    claim_id: 213
   }
 }
 steps {
@@ -7238,7 +7314,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 212
+    claim_id: 214
   }
 }
 steps {
@@ -7251,7 +7327,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 212
+    claim_id: 214
   }
 }
 steps {
@@ -7314,7 +7390,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 214
+    claim_id: 216
   }
 }
 steps {
@@ -7327,7 +7403,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 214
+    claim_id: 216
   }
 }
 steps {
@@ -7352,7 +7428,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 215
+    claim_id: 217
   }
 }
 steps {
@@ -7365,7 +7441,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 215
+    claim_id: 217
   }
 }
 steps {
@@ -7390,7 +7466,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 216
+    claim_id: 218
   }
 }
 steps {
@@ -7403,7 +7479,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 216
+    claim_id: 218
   }
 }
 steps {
@@ -7466,7 +7542,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 218
+    claim_id: 220
   }
 }
 steps {
@@ -7479,7 +7555,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 218
+    claim_id: 220
   }
 }
 steps {
@@ -7504,7 +7580,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 219
+    claim_id: 221
   }
 }
 steps {
@@ -7517,7 +7593,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 219
+    claim_id: 221
   }
 }
 steps {
@@ -7542,7 +7618,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 218
+    claim_id: 220
   }
 }
 steps {
@@ -7555,7 +7631,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 218
+    claim_id: 220
   }
 }
 steps {
@@ -7618,7 +7694,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 222
+    claim_id: 224
   }
 }
 steps {
@@ -7631,7 +7707,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 222
+    claim_id: 224
   }
 }
 steps {
@@ -7656,7 +7732,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 223
+    claim_id: 225
   }
 }
 steps {
@@ -7675,7 +7751,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 224
+    claim_id: 226
   }
 }
 steps {
@@ -7688,7 +7764,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 224
+    claim_id: 226
   }
 }
 steps {
@@ -7713,7 +7789,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 223
+    claim_id: 225
   }
 }
 steps {
@@ -7726,7 +7802,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 223
+    claim_id: 225
   }
 }
 steps {
@@ -7751,7 +7827,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 222
+    claim_id: 224
   }
 }
 steps {
@@ -7770,7 +7846,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 227
+    claim_id: 229
   }
 }
 steps {
@@ -7783,7 +7859,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 227
+    claim_id: 229
   }
 }
 steps {
@@ -7808,7 +7884,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 228
+    claim_id: 230
   }
 }
 steps {
@@ -7821,7 +7897,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 228
+    claim_id: 230
   }
 }
 steps {
@@ -7846,7 +7922,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 228
+    claim_id: 230
   }
 }
 steps {
@@ -7859,7 +7935,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 228
+    claim_id: 230
   }
 }
 steps {
@@ -7884,7 +7960,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 222
+    claim_id: 224
   }
 }
 steps {
@@ -7903,7 +7979,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 231
+    claim_id: 233
   }
 }
 steps {
@@ -7916,7 +7992,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 231
+    claim_id: 233
   }
 }
 steps {
@@ -7941,7 +8017,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 222
+    claim_id: 224
   }
 }
 steps {
@@ -7954,7 +8030,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 222
+    claim_id: 224
   }
 }
 steps {
@@ -7979,7 +8055,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 222
+    claim_id: 224
   }
 }
 steps {
@@ -7992,7 +8068,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 222
+    claim_id: 224
   }
 }
 steps {
@@ -8017,7 +8093,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 234
+    claim_id: 236
   }
 }
 steps {
@@ -8030,7 +8106,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 234
+    claim_id: 236
   }
 }
 steps {
@@ -8055,7 +8131,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 235
+    claim_id: 237
   }
 }
 steps {
@@ -8068,7 +8144,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 235
+    claim_id: 237
   }
 }
 steps {
@@ -8093,7 +8169,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 236
+    claim_id: 238
   }
 }
 steps {
@@ -8106,7 +8182,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 236
+    claim_id: 238
   }
 }
 steps {
@@ -8131,7 +8207,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 222
+    claim_id: 224
   }
 }
 steps {
@@ -8144,7 +8220,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 222
+    claim_id: 224
   }
 }
 steps {
@@ -8169,7 +8245,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 238
+    claim_id: 240
   }
 }
 steps {
@@ -8182,7 +8258,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 238
+    claim_id: 240
   }
 }
 steps {
@@ -8264,7 +8340,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 241
+    claim_id: 243
   }
 }
 steps {
@@ -8283,7 +8359,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 241
+    claim_id: 243
   }
 }
 steps {
@@ -8296,7 +8372,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 241
+    claim_id: 243
   }
 }
 steps {
@@ -8321,7 +8397,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 242
+    claim_id: 244
   }
 }
 steps {
@@ -8334,7 +8410,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 242
+    claim_id: 244
   }
 }
 steps {
@@ -8359,7 +8435,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 244
+    claim_id: 246
   }
 }
 steps {
@@ -8372,7 +8448,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 244
+    claim_id: 246
   }
 }
 steps {
@@ -8397,7 +8473,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 242
+    claim_id: 244
   }
 }
 steps {
@@ -8410,7 +8486,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 242
+    claim_id: 244
   }
 }
 steps {
@@ -8435,7 +8511,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 246
+    claim_id: 248
   }
 }
 steps {
@@ -8448,7 +8524,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 246
+    claim_id: 248
   }
 }
 steps {
@@ -8473,7 +8549,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 242
+    claim_id: 244
   }
 }
 steps {
@@ -8486,7 +8562,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 242
+    claim_id: 244
   }
 }
 steps {
@@ -8549,7 +8625,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 249
+    claim_id: 251
   }
 }
 steps {
@@ -8562,7 +8638,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 249
+    claim_id: 251
   }
 }
 steps {
@@ -8587,7 +8663,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 249
+    claim_id: 251
   }
 }
 steps {
@@ -8600,7 +8676,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 249
+    claim_id: 251
   }
 }
 steps {
@@ -8625,7 +8701,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 250
+    claim_id: 252
   }
 }
 steps {
@@ -8638,7 +8714,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 250
+    claim_id: 252
   }
 }
 steps {
@@ -8663,7 +8739,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 252
+    claim_id: 254
   }
 }
 steps {
@@ -8682,7 +8758,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 252
+    claim_id: 254
   }
 }
 steps {
@@ -8695,7 +8771,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 252
+    claim_id: 254
   }
 }
 steps {
@@ -8758,7 +8834,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 255
+    claim_id: 257
   }
 }
 steps {
@@ -8771,7 +8847,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 255
+    claim_id: 257
   }
 }
 steps {
@@ -8796,7 +8872,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 256
+    claim_id: 258
   }
 }
 steps {
@@ -8809,7 +8885,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 256
+    claim_id: 258
   }
 }
 steps {
@@ -8834,7 +8910,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 257
+    claim_id: 259
   }
 }
 steps {
@@ -8847,7 +8923,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 257
+    claim_id: 259
   }
 }
 steps {
@@ -8872,7 +8948,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 119
+    claim_id: 121
   }
 }
 steps {
@@ -8891,7 +8967,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 259
+    claim_id: 261
   }
 }
 steps {
@@ -8904,7 +8980,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 259
+    claim_id: 261
   }
 }
 steps {
@@ -8929,7 +9005,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 260
+    claim_id: 262
   }
 }
 steps {
@@ -8942,7 +9018,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 260
+    claim_id: 262
   }
 }
 steps {
@@ -8967,7 +9043,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 261
+    claim_id: 263
   }
 }
 steps {
@@ -8980,7 +9056,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 261
+    claim_id: 263
   }
 }
 steps {
@@ -9005,7 +9081,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 262
+    claim_id: 264
   }
 }
 steps {
@@ -9018,7 +9094,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 262
+    claim_id: 264
   }
 }
 steps {
@@ -9043,7 +9119,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 136
+    claim_id: 138
   }
 }
 steps {
@@ -9056,7 +9132,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 136
+    claim_id: 138
   }
 }
 steps {
@@ -9081,7 +9157,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 264
+    claim_id: 266
   }
 }
 steps {
@@ -9094,7 +9170,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 264
+    claim_id: 266
   }
 }
 steps {
@@ -9119,7 +9195,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 264
+    claim_id: 266
   }
 }
 steps {
@@ -9132,7 +9208,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 264
+    claim_id: 266
   }
 }
 steps {
@@ -9157,7 +9233,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 266
+    claim_id: 268
   }
 }
 steps {
@@ -9170,7 +9246,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 266
+    claim_id: 268
   }
 }
 steps {
@@ -9195,7 +9271,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 264
+    claim_id: 266
   }
 }
 steps {
@@ -9208,7 +9284,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 264
+    claim_id: 266
   }
 }
 steps {
@@ -9233,7 +9309,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 268
+    claim_id: 270
   }
 }
 steps {
@@ -9246,7 +9322,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 268
+    claim_id: 270
   }
 }
 steps {
@@ -9271,7 +9347,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 269
+    claim_id: 271
   }
 }
 steps {
@@ -9284,7 +9360,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 269
+    claim_id: 271
   }
 }
 steps {
@@ -9309,7 +9385,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 268
+    claim_id: 270
   }
 }
 steps {
@@ -9322,7 +9398,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 268
+    claim_id: 270
   }
 }
 steps {
@@ -9347,7 +9423,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 271
+    claim_id: 273
   }
 }
 steps {
@@ -9360,7 +9436,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 271
+    claim_id: 273
   }
 }
 steps {
@@ -9423,7 +9499,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 273
+    claim_id: 275
   }
 }
 steps {
@@ -9436,7 +9512,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 273
+    claim_id: 275
   }
 }
 steps {
@@ -9461,7 +9537,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 274
+    claim_id: 276
   }
 }
 steps {
@@ -9474,7 +9550,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 274
+    claim_id: 276
   }
 }
 steps {
@@ -9499,7 +9575,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 275
+    claim_id: 277
   }
 }
 steps {
@@ -9512,7 +9588,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 275
+    claim_id: 277
   }
 }
 steps {
@@ -9537,7 +9613,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 273
+    claim_id: 275
   }
 }
 steps {
@@ -9550,7 +9626,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 273
+    claim_id: 275
   }
 }
 steps {
@@ -9613,7 +9689,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 278
+    claim_id: 280
   }
 }
 steps {
@@ -9626,7 +9702,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 278
+    claim_id: 280
   }
 }
 steps {
@@ -9648,5 +9724,5 @@ steps {
   }
 }
 steps {
-  expectations { check_type: "COLLECTION_SIZE" expected_count: 279 }
+  expectations { check_type: "COLLECTION_SIZE" expected_count: 281 }
 }

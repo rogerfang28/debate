@@ -354,16 +354,21 @@ inline constexpr DebateTopic::Impl_::Impl_(
         hinge_text_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
+        duel_line_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
         id_{0},
         creator_id_{0},
         claim_count_{0},
         stance_count_{0},
+        last_moved_at_{::int64_t{0}},
+        open_challenge_count_{0},
         is_challenge_{false},
         unresolved_{false},
         search_match_{false},
-        open_challenge_count_{0},
-        last_moved_at_{::int64_t{0}},
-        people_count_{0} {}
+        duel_your_turn_{false},
+        people_count_{0},
+        duel_waiting_{false} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR DebateTopic::DebateTopic(::_pbi::ConstantInitialized)
@@ -418,6 +423,40 @@ struct ActivityReportDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ActivityReportDefaultTypeInternal _ActivityReport_default_instance_;
 
+inline constexpr DuelPage::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        defender_name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        attacker_name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        state_{nullptr},
+        debate_id_{0},
+        invited_{false},
+        now_{::int64_t{0}} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR DuelPage::DuelPage(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(DuelPage_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct DuelPageDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR DuelPageDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~DuelPageDefaultTypeInternal() {}
+  union {
+    DuelPage _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 DuelPageDefaultTypeInternal _DuelPage_default_instance_;
+
 inline constexpr DebateList::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -450,7 +489,8 @@ inline constexpr ModeratorToVRMessage::Impl_::Impl_(
         collection_{nullptr},
         debate_list_{nullptr},
         profile_{nullptr},
-        activity_{nullptr} {}
+        activity_{nullptr},
+        duel_{nullptr} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR ModeratorToVRMessage::ModeratorToVRMessage(::_pbi::ConstantInitialized)
@@ -481,17 +521,34 @@ const ::uint32_t
         protodesc_cold) = {
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::ModeratorToVRMessage, _impl_._has_bits_),
-        8, // hasbit index offset
+        9, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::ModeratorToVRMessage, _impl_.user_),
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::ModeratorToVRMessage, _impl_.collection_),
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::ModeratorToVRMessage, _impl_.debate_list_),
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::ModeratorToVRMessage, _impl_.profile_),
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::ModeratorToVRMessage, _impl_.activity_),
+        PROTOBUF_FIELD_OFFSET(::moderator_to_vr::ModeratorToVRMessage, _impl_.duel_),
         0,
         1,
         2,
         3,
         4,
+        5,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DuelPage, _impl_._has_bits_),
+        9, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DuelPage, _impl_.debate_id_),
+        PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DuelPage, _impl_.state_),
+        PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DuelPage, _impl_.defender_name_),
+        PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DuelPage, _impl_.attacker_name_),
+        PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DuelPage, _impl_.invited_),
+        PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DuelPage, _impl_.now_),
+        3,
+        2,
+        0,
+        1,
+        4,
+        5,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::ActivityReport, _impl_._has_bits_),
         10, // hasbit index offset
@@ -623,7 +680,7 @@ const ::uint32_t
         5,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DebateTopic, _impl_._has_bits_),
-        26, // hasbit index offset
+        29, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DebateTopic, _impl_.id_),
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DebateTopic, _impl_.topic_),
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DebateTopic, _impl_.creator_id_),
@@ -647,29 +704,35 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DebateTopic, _impl_.search_match_),
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DebateTopic, _impl_.matched_claims_),
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DebateTopic, _impl_.tallies_),
-        13,
-        8,
+        PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DebateTopic, _impl_.duel_line_),
+        PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DebateTopic, _impl_.duel_your_turn_),
+        PROTOBUF_FIELD_OFFSET(::moderator_to_vr::DebateTopic, _impl_.duel_waiting_),
         14,
-        17,
+        8,
+        15,
+        20,
         9,
         10,
         11,
-        18,
-        12,
-        15,
-        16,
-        20,
-        0,
         21,
-        22,
+        12,
+        16,
+        17,
+        19,
+        0,
+        18,
+        24,
         1,
         2,
         3,
         4,
         5,
-        19,
+        22,
         6,
         7,
+        13,
+        23,
+        25,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::moderator_to_vr::OwingParty, _impl_._has_bits_),
         5, // hasbit index offset
@@ -707,21 +770,23 @@ const ::uint32_t
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
         {0, sizeof(::moderator_to_vr::ModeratorToVRMessage)},
-        {13, sizeof(::moderator_to_vr::ActivityReport)},
-        {30, sizeof(::moderator_to_vr::ActivitySummary)},
-        {51, sizeof(::moderator_to_vr::ActivityDay)},
-        {66, sizeof(::moderator_to_vr::ActivityTopDebate)},
-        {77, sizeof(::moderator_to_vr::ActivityEntry)},
-        {100, sizeof(::moderator_to_vr::Profile)},
-        {127, sizeof(::moderator_to_vr::PersonTally)},
-        {142, sizeof(::moderator_to_vr::DebateTopic)},
-        {191, sizeof(::moderator_to_vr::OwingParty)},
-        {198, sizeof(::moderator_to_vr::OwedReply)},
-        {207, sizeof(::moderator_to_vr::RecentMove)},
-        {218, sizeof(::moderator_to_vr::DebateList)},
+        {15, sizeof(::moderator_to_vr::DuelPage)},
+        {30, sizeof(::moderator_to_vr::ActivityReport)},
+        {47, sizeof(::moderator_to_vr::ActivitySummary)},
+        {68, sizeof(::moderator_to_vr::ActivityDay)},
+        {83, sizeof(::moderator_to_vr::ActivityTopDebate)},
+        {94, sizeof(::moderator_to_vr::ActivityEntry)},
+        {117, sizeof(::moderator_to_vr::Profile)},
+        {144, sizeof(::moderator_to_vr::PersonTally)},
+        {159, sizeof(::moderator_to_vr::DebateTopic)},
+        {214, sizeof(::moderator_to_vr::OwingParty)},
+        {221, sizeof(::moderator_to_vr::OwedReply)},
+        {230, sizeof(::moderator_to_vr::RecentMove)},
+        {241, sizeof(::moderator_to_vr::DebateList)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::moderator_to_vr::_ModeratorToVRMessage_default_instance_._instance,
+    &::moderator_to_vr::_DuelPage_default_instance_._instance,
     &::moderator_to_vr::_ActivityReport_default_instance_._instance,
     &::moderator_to_vr::_ActivitySummary_default_instance_._instance,
     &::moderator_to_vr::_ActivityDay_default_instance_._instance,
@@ -738,105 +803,115 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
 const char descriptor_table_protodef_moderator_5fto_5fvr_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
     "\n\025moderator_to_vr.proto\022\017moderator_to_vr"
-    "\032\nuser.proto\032\020collection.proto\"\231\002\n\024Moder"
-    "atorToVRMessage\022\036\n\004user\030\001 \001(\0132\n.user.Use"
-    "rR\004user\0222\n\ncollection\030\002 \001(\0132\022.debate.Col"
-    "lectionR\ncollection\022<\n\013debate_list\030\003 \001(\013"
-    "2\033.moderator_to_vr.DebateListR\ndebateLis"
-    "t\0222\n\007profile\030\004 \001(\0132\030.moderator_to_vr.Pro"
-    "fileR\007profile\022;\n\010activity\030\005 \001(\0132\037.modera"
-    "tor_to_vr.ActivityReportR\010activity\"\373\002\n\016A"
-    "ctivityReport\022&\n\017generated_at_ms\030\001 \001(\003R\r"
-    "generatedAtMs\022;\n\010last_day\030\002 \001(\0132 .modera"
-    "tor_to_vr.ActivitySummaryR\007lastDay\022=\n\tla"
-    "st_week\030\003 \001(\0132 .moderator_to_vr.Activity"
-    "SummaryR\010lastWeek\0220\n\004days\030\004 \003(\0132\034.modera"
-    "tor_to_vr.ActivityDayR\004days\022C\n\013top_debat"
-    "es\030\005 \003(\0132\".moderator_to_vr.ActivityTopDe"
-    "bateR\ntopDebates\0226\n\006recent\030\006 \003(\0132\036.moder"
-    "ator_to_vr.ActivityEntryR\006recent\022\026\n\006filt"
-    "er\030\007 \001(\tR\006filter\"\226\002\n\017ActivitySummary\022\032\n\010"
-    "visitors\030\001 \001(\005R\010visitors\022\030\n\007members\030\002 \001("
-    "\005R\007members\022\031\n\010sign_ins\030\003 \001(\005R\007signIns\022!\n"
-    "\014new_accounts\030\004 \001(\005R\013newAccounts\022\030\n\007acti"
-    "ons\030\005 \001(\005R\007actions\022\026\n\006agrees\030\006 \001(\005R\006agre"
-    "es\022\036\n\nchallenges\030\007 \001(\005R\nchallenges\022\026\n\006cl"
-    "aims\030\010 \001(\005R\006claims\022%\n\016debates_opened\030\t \001"
-    "(\005R\rdebatesOpened\"\257\001\n\013ActivityDay\022\022\n\004dat"
-    "e\030\001 \001(\tR\004date\022\032\n\010visitors\030\002 \001(\005R\010visitor"
-    "s\022\030\n\007members\030\003 \001(\005R\007members\022\031\n\010sign_ins\030"
-    "\004 \001(\005R\007signIns\022!\n\014new_accounts\030\005 \001(\005R\013ne"
-    "wAccounts\022\030\n\007actions\030\006 \001(\005R\007actions\"t\n\021A"
-    "ctivityTopDebate\022\033\n\tdebate_id\030\001 \001(\005R\010deb"
-    "ateId\022\024\n\005title\030\002 \001(\tR\005title\022\024\n\005opens\030\003 \001"
-    "(\005R\005opens\022\026\n\006people\030\004 \001(\005R\006people\"\227\002\n\rAc"
-    "tivityEntry\022\023\n\005at_ms\030\001 \001(\003R\004atMs\022\027\n\007user"
-    "_id\030\002 \001(\005R\006userId\022\032\n\010username\030\003 \001(\tR\010use"
-    "rname\022\026\n\006member\030\004 \001(\010R\006member\022\022\n\004kind\030\005 "
-    "\001(\tR\004kind\022\033\n\tdebate_id\030\006 \001(\005R\010debateId\022!"
-    "\n\014debate_title\030\007 \001(\tR\013debateTitle\022\031\n\010cla"
-    "im_id\030\010 \001(\005R\007claimId\022\035\n\nclaim_text\030\t \001(\t"
-    "R\tclaimText\022\026\n\006detail\030\n \001(\tR\006detail\"\335\002\n\007"
-    "Profile\022\027\n\007user_id\030\001 \001(\005R\006userId\022\032\n\010user"
-    "name\030\002 \001(\tR\010username\022\022\n\004kind\030\003 \001(\tR\004kind"
-    "\022\033\n\tjoined_at\030\004 \001(\003R\010joinedAt\022\030\n\007debates"
-    "\030\005 \001(\005R\007debates\022\026\n\006claims\030\006 \001(\005R\006claims\022"
-    "\036\n\nchallenges\030\007 \001(\005R\nchallenges\022\036\n\nagree"
-    "ments\030\010 \001(\005R\nagreements\022 \n\013concessions\030\t"
-    " \001(\005R\013concessions\022\'\n\017open_challenges\030\n \001"
-    "(\005R\016openChallenges\022\035\n\ndebate_ids\030\013 \003(\005R\t"
-    "debateIds\022\020\n\003own\030\014 \001(\010R\003own\"\270\001\n\013PersonTa"
-    "lly\022\027\n\007user_id\030\001 \001(\005R\006userId\022\026\n\006claims\030\002"
-    " \001(\005R\006claims\022\036\n\nchallenges\030\003 \001(\005R\nchalle"
-    "nges\022\036\n\nagreements\030\004 \001(\005R\nagreements\022 \n\013"
-    "concessions\030\005 \001(\005R\013concessions\022\026\n\006voiced"
-    "\030\006 \001(\005R\006voiced\"\344\006\n\013DebateTopic\022\016\n\002id\030\001 \001"
-    "(\005R\002id\022\024\n\005topic\030\002 \001(\tR\005topic\022\035\n\ncreator_"
-    "id\030\003 \001(\005R\tcreatorId\022!\n\014is_challenge\030\004 \001("
-    "\010R\013isChallenge\0222\n\025claim_its_challenging\030"
-    "\005 \001(\tR\023claimItsChallenging\022\033\n\troot_text\030"
-    "\006 \001(\tR\010rootText\022\037\n\013root_holder\030\007 \001(\tR\nro"
-    "otHolder\022\036\n\nunresolved\030\010 \001(\010R\nunresolved"
-    "\022\035\n\nhinge_text\030\t \001(\tR\thingeText\022\037\n\013claim"
-    "_count\030\n \001(\005R\nclaimCount\022!\n\014stance_count"
-    "\030\013 \001(\005R\013stanceCount\0220\n\024open_challenge_co"
-    "unt\030\014 \001(\005R\022openChallengeCount\022\032\n\010involve"
-    "d\030\r \003(\tR\010involved\022\"\n\rlast_moved_at\030\016 \001(\003"
-    "R\013lastMovedAt\022!\n\014people_count\030\017 \001(\005R\013peo"
-    "pleCount\0221\n\005owing\030\020 \003(\0132\033.moderator_to_v"
-    "r.OwingPartyR\005owing\022.\n\004owed\030\021 \003(\0132\032.mode"
-    "rator_to_vr.OwedReplyR\004owed\022\035\n\nmember_id"
-    "s\030\022 \003(\005R\tmemberIds\022>\n\014recent_moves\030\023 \003(\013"
-    "2\033.moderator_to_vr.RecentMoveR\013recentMov"
-    "es\022\037\n\013claim_texts\030\024 \003(\tR\nclaimTexts\022!\n\014s"
-    "earch_match\030\025 \001(\010R\013searchMatch\022%\n\016matche"
-    "d_claims\030\026 \003(\tR\rmatchedClaims\0226\n\007tallies"
-    "\030\027 \003(\0132\034.moderator_to_vr.PersonTallyR\007ta"
-    "llies\"4\n\nOwingParty\022\020\n\003who\030\001 \001(\tR\003who\022\024\n"
-    "\005count\030\002 \001(\005R\005count\"L\n\tOwedReply\022\020\n\003who\030"
-    "\001 \001(\tR\003who\022\031\n\010claim_id\030\002 \001(\005R\007claimId\022\022\n"
-    "\004text\030\003 \001(\tR\004text\"T\n\nRecentMove\022\020\n\003who\030\001"
-    " \001(\tR\003who\022\022\n\004verb\030\002 \001(\tR\004verb\022\016\n\002at\030\003 \001("
-    "\003R\002at\022\020\n\003seq\030\004 \001(\005R\003seq\"B\n\nDebateList\0224\n"
-    "\006topics\030\001 \003(\0132\034.moderator_to_vr.DebateTo"
-    "picR\006topicsb\006proto3"
+    "\032\nuser.proto\032\020collection.proto\032\014debate.p"
+    "roto\"\310\002\n\024ModeratorToVRMessage\022\036\n\004user\030\001 "
+    "\001(\0132\n.user.UserR\004user\0222\n\ncollection\030\002 \001("
+    "\0132\022.debate.CollectionR\ncollection\022<\n\013deb"
+    "ate_list\030\003 \001(\0132\033.moderator_to_vr.DebateL"
+    "istR\ndebateList\0222\n\007profile\030\004 \001(\0132\030.moder"
+    "ator_to_vr.ProfileR\007profile\022;\n\010activity\030"
+    "\005 \001(\0132\037.moderator_to_vr.ActivityReportR\010"
+    "activity\022-\n\004duel\030\006 \001(\0132\031.moderator_to_vr"
+    ".DuelPageR\004duel\"\306\001\n\010DuelPage\022\033\n\tdebate_i"
+    "d\030\001 \001(\005R\010debateId\022\'\n\005state\030\002 \001(\0132\021.debat"
+    "e.DuelStateR\005state\022#\n\rdefender_name\030\003 \001("
+    "\tR\014defenderName\022#\n\rattacker_name\030\004 \001(\tR\014"
+    "attackerName\022\030\n\007invited\030\005 \001(\010R\007invited\022\020"
+    "\n\003now\030\006 \001(\003R\003now\"\373\002\n\016ActivityReport\022&\n\017g"
+    "enerated_at_ms\030\001 \001(\003R\rgeneratedAtMs\022;\n\010l"
+    "ast_day\030\002 \001(\0132 .moderator_to_vr.Activity"
+    "SummaryR\007lastDay\022=\n\tlast_week\030\003 \001(\0132 .mo"
+    "derator_to_vr.ActivitySummaryR\010lastWeek\022"
+    "0\n\004days\030\004 \003(\0132\034.moderator_to_vr.Activity"
+    "DayR\004days\022C\n\013top_debates\030\005 \003(\0132\".moderat"
+    "or_to_vr.ActivityTopDebateR\ntopDebates\0226"
+    "\n\006recent\030\006 \003(\0132\036.moderator_to_vr.Activit"
+    "yEntryR\006recent\022\026\n\006filter\030\007 \001(\tR\006filter\"\226"
+    "\002\n\017ActivitySummary\022\032\n\010visitors\030\001 \001(\005R\010vi"
+    "sitors\022\030\n\007members\030\002 \001(\005R\007members\022\031\n\010sign"
+    "_ins\030\003 \001(\005R\007signIns\022!\n\014new_accounts\030\004 \001("
+    "\005R\013newAccounts\022\030\n\007actions\030\005 \001(\005R\007actions"
+    "\022\026\n\006agrees\030\006 \001(\005R\006agrees\022\036\n\nchallenges\030\007"
+    " \001(\005R\nchallenges\022\026\n\006claims\030\010 \001(\005R\006claims"
+    "\022%\n\016debates_opened\030\t \001(\005R\rdebatesOpened\""
+    "\257\001\n\013ActivityDay\022\022\n\004date\030\001 \001(\tR\004date\022\032\n\010v"
+    "isitors\030\002 \001(\005R\010visitors\022\030\n\007members\030\003 \001(\005"
+    "R\007members\022\031\n\010sign_ins\030\004 \001(\005R\007signIns\022!\n\014"
+    "new_accounts\030\005 \001(\005R\013newAccounts\022\030\n\007actio"
+    "ns\030\006 \001(\005R\007actions\"t\n\021ActivityTopDebate\022\033"
+    "\n\tdebate_id\030\001 \001(\005R\010debateId\022\024\n\005title\030\002 \001"
+    "(\tR\005title\022\024\n\005opens\030\003 \001(\005R\005opens\022\026\n\006peopl"
+    "e\030\004 \001(\005R\006people\"\227\002\n\rActivityEntry\022\023\n\005at_"
+    "ms\030\001 \001(\003R\004atMs\022\027\n\007user_id\030\002 \001(\005R\006userId\022"
+    "\032\n\010username\030\003 \001(\tR\010username\022\026\n\006member\030\004 "
+    "\001(\010R\006member\022\022\n\004kind\030\005 \001(\tR\004kind\022\033\n\tdebat"
+    "e_id\030\006 \001(\005R\010debateId\022!\n\014debate_title\030\007 \001"
+    "(\tR\013debateTitle\022\031\n\010claim_id\030\010 \001(\005R\007claim"
+    "Id\022\035\n\nclaim_text\030\t \001(\tR\tclaimText\022\026\n\006det"
+    "ail\030\n \001(\tR\006detail\"\335\002\n\007Profile\022\027\n\007user_id"
+    "\030\001 \001(\005R\006userId\022\032\n\010username\030\002 \001(\tR\010userna"
+    "me\022\022\n\004kind\030\003 \001(\tR\004kind\022\033\n\tjoined_at\030\004 \001("
+    "\003R\010joinedAt\022\030\n\007debates\030\005 \001(\005R\007debates\022\026\n"
+    "\006claims\030\006 \001(\005R\006claims\022\036\n\nchallenges\030\007 \001("
+    "\005R\nchallenges\022\036\n\nagreements\030\010 \001(\005R\nagree"
+    "ments\022 \n\013concessions\030\t \001(\005R\013concessions\022"
+    "\'\n\017open_challenges\030\n \001(\005R\016openChallenges"
+    "\022\035\n\ndebate_ids\030\013 \003(\005R\tdebateIds\022\020\n\003own\030\014"
+    " \001(\010R\003own\"\270\001\n\013PersonTally\022\027\n\007user_id\030\001 \001"
+    "(\005R\006userId\022\026\n\006claims\030\002 \001(\005R\006claims\022\036\n\nch"
+    "allenges\030\003 \001(\005R\nchallenges\022\036\n\nagreements"
+    "\030\004 \001(\005R\nagreements\022 \n\013concessions\030\005 \001(\005R"
+    "\013concessions\022\026\n\006voiced\030\006 \001(\005R\006voiced\"\312\007\n"
+    "\013DebateTopic\022\016\n\002id\030\001 \001(\005R\002id\022\024\n\005topic\030\002 "
+    "\001(\tR\005topic\022\035\n\ncreator_id\030\003 \001(\005R\tcreatorI"
+    "d\022!\n\014is_challenge\030\004 \001(\010R\013isChallenge\0222\n\025"
+    "claim_its_challenging\030\005 \001(\tR\023claimItsCha"
+    "llenging\022\033\n\troot_text\030\006 \001(\tR\010rootText\022\037\n"
+    "\013root_holder\030\007 \001(\tR\nrootHolder\022\036\n\nunreso"
+    "lved\030\010 \001(\010R\nunresolved\022\035\n\nhinge_text\030\t \001"
+    "(\tR\thingeText\022\037\n\013claim_count\030\n \001(\005R\nclai"
+    "mCount\022!\n\014stance_count\030\013 \001(\005R\013stanceCoun"
+    "t\0220\n\024open_challenge_count\030\014 \001(\005R\022openCha"
+    "llengeCount\022\032\n\010involved\030\r \003(\tR\010involved\022"
+    "\"\n\rlast_moved_at\030\016 \001(\003R\013lastMovedAt\022!\n\014p"
+    "eople_count\030\017 \001(\005R\013peopleCount\0221\n\005owing\030"
+    "\020 \003(\0132\033.moderator_to_vr.OwingPartyR\005owin"
+    "g\022.\n\004owed\030\021 \003(\0132\032.moderator_to_vr.OwedRe"
+    "plyR\004owed\022\035\n\nmember_ids\030\022 \003(\005R\tmemberIds"
+    "\022>\n\014recent_moves\030\023 \003(\0132\033.moderator_to_vr"
+    ".RecentMoveR\013recentMoves\022\037\n\013claim_texts\030"
+    "\024 \003(\tR\nclaimTexts\022!\n\014search_match\030\025 \001(\010R"
+    "\013searchMatch\022%\n\016matched_claims\030\026 \003(\tR\rma"
+    "tchedClaims\0226\n\007tallies\030\027 \003(\0132\034.moderator"
+    "_to_vr.PersonTallyR\007tallies\022\033\n\tduel_line"
+    "\030\030 \001(\tR\010duelLine\022$\n\016duel_your_turn\030\031 \001(\010"
+    "R\014duelYourTurn\022!\n\014duel_waiting\030\032 \001(\010R\013du"
+    "elWaiting\"4\n\nOwingParty\022\020\n\003who\030\001 \001(\tR\003wh"
+    "o\022\024\n\005count\030\002 \001(\005R\005count\"L\n\tOwedReply\022\020\n\003"
+    "who\030\001 \001(\tR\003who\022\031\n\010claim_id\030\002 \001(\005R\007claimI"
+    "d\022\022\n\004text\030\003 \001(\tR\004text\"T\n\nRecentMove\022\020\n\003w"
+    "ho\030\001 \001(\tR\003who\022\022\n\004verb\030\002 \001(\tR\004verb\022\016\n\002at\030"
+    "\003 \001(\003R\002at\022\020\n\003seq\030\004 \001(\005R\003seq\"B\n\nDebateLis"
+    "t\0224\n\006topics\030\001 \003(\0132\034.moderator_to_vr.Deba"
+    "teTopicR\006topicsb\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
-    descriptor_table_moderator_5fto_5fvr_2eproto_deps[2] = {
+    descriptor_table_moderator_5fto_5fvr_2eproto_deps[3] = {
         &::descriptor_table_collection_2eproto,
+        &::descriptor_table_debate_2eproto,
         &::descriptor_table_user_2eproto,
 };
 static ::absl::once_flag descriptor_table_moderator_5fto_5fvr_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_moderator_5fto_5fvr_2eproto = {
     false,
     false,
-    3299,
+    3663,
     descriptor_table_protodef_moderator_5fto_5fvr_2eproto,
     "moderator_to_vr.proto",
     &descriptor_table_moderator_5fto_5fvr_2eproto_once,
     descriptor_table_moderator_5fto_5fvr_2eproto_deps,
-    2,
-    13,
+    3,
+    14,
     schemas,
     file_default_instances,
     TableStruct_moderator_5fto_5fvr_2eproto::offsets,
@@ -911,6 +986,9 @@ ModeratorToVRMessage::ModeratorToVRMessage(
   _impl_.activity_ = (CheckHasBit(cached_has_bits, 0x00000010U))
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.activity_)
                 : nullptr;
+  _impl_.duel_ = (CheckHasBit(cached_has_bits, 0x00000020U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.duel_)
+                : nullptr;
 
   // @@protoc_insertion_point(copy_constructor:moderator_to_vr.ModeratorToVRMessage)
 }
@@ -924,9 +1002,9 @@ inline void ModeratorToVRMessage::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE are
   ::memset(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, user_),
            0,
-           offsetof(Impl_, activity_) -
+           offsetof(Impl_, duel_) -
                offsetof(Impl_, user_) +
-               sizeof(Impl_::activity_));
+               sizeof(Impl_::duel_));
 }
 ModeratorToVRMessage::~ModeratorToVRMessage() {
   // @@protoc_insertion_point(destructor:moderator_to_vr.ModeratorToVRMessage)
@@ -944,6 +1022,7 @@ inline void ModeratorToVRMessage::SharedDtor(MessageLite& self) {
   delete this_._impl_.debate_list_;
   delete this_._impl_.profile_;
   delete this_._impl_.activity_;
+  delete this_._impl_.duel_;
   this_._impl_.~Impl_();
 }
 
@@ -990,17 +1069,17 @@ ModeratorToVRMessage::GetClassData() const {
   return ModeratorToVRMessage_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<3, 5, 5, 0, 2>
+const ::_pbi::TcParseTable<3, 6, 6, 0, 2>
 ModeratorToVRMessage::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(ModeratorToVRMessage, _impl_._has_bits_),
     0, // no _extensions_
-    5, 56,  // max_field_number, fast_idx_mask
+    6, 56,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967264,  // skipmap
+    4294967232,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    5,  // num_field_entries
-    5,  // num_aux_entries
+    6,  // num_field_entries
+    6,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     ModeratorToVRMessage_class_data_.base(),
     nullptr,  // post_loop_handler
@@ -1030,7 +1109,10 @@ ModeratorToVRMessage::_table_ = {
     {::_pbi::TcParser::FastMtS1,
      {42, 4, 4,
       PROTOBUF_FIELD_OFFSET(ModeratorToVRMessage, _impl_.activity_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // .moderator_to_vr.DuelPage duel = 6 [json_name = "duel"];
+    {::_pbi::TcParser::FastMtS1,
+     {50, 5, 5,
+      PROTOBUF_FIELD_OFFSET(ModeratorToVRMessage, _impl_.duel_)}},
     {::_pbi::TcParser::MiniParse, {}},
   }}, {{
     65535, 65535
@@ -1045,6 +1127,8 @@ ModeratorToVRMessage::_table_ = {
     {PROTOBUF_FIELD_OFFSET(ModeratorToVRMessage, _impl_.profile_), _Internal::kHasBitsOffset + 3, 3, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // .moderator_to_vr.ActivityReport activity = 5 [json_name = "activity"];
     {PROTOBUF_FIELD_OFFSET(ModeratorToVRMessage, _impl_.activity_), _Internal::kHasBitsOffset + 4, 4, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .moderator_to_vr.DuelPage duel = 6 [json_name = "duel"];
+    {PROTOBUF_FIELD_OFFSET(ModeratorToVRMessage, _impl_.duel_), _Internal::kHasBitsOffset + 5, 5, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::user::User>()},
@@ -1052,6 +1136,7 @@ ModeratorToVRMessage::_table_ = {
       {::_pbi::TcParser::GetTable<::moderator_to_vr::DebateList>()},
       {::_pbi::TcParser::GetTable<::moderator_to_vr::Profile>()},
       {::_pbi::TcParser::GetTable<::moderator_to_vr::ActivityReport>()},
+      {::_pbi::TcParser::GetTable<::moderator_to_vr::DuelPage>()},
   }},
   {{
   }},
@@ -1064,7 +1149,7 @@ PROTOBUF_NOINLINE void ModeratorToVRMessage::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       ABSL_DCHECK(_impl_.user_ != nullptr);
       _impl_.user_->Clear();
@@ -1084,6 +1169,10 @@ PROTOBUF_NOINLINE void ModeratorToVRMessage::Clear() {
     if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       ABSL_DCHECK(_impl_.activity_ != nullptr);
       _impl_.activity_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      ABSL_DCHECK(_impl_.duel_ != nullptr);
+      _impl_.duel_->Clear();
     }
   }
   _impl_._has_bits_.Clear();
@@ -1144,6 +1233,13 @@ PROTOBUF_NOINLINE void ModeratorToVRMessage::Clear() {
         stream);
   }
 
+  // .moderator_to_vr.DuelPage duel = 6 [json_name = "duel"];
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        6, *this_._impl_.duel_, this_._impl_.duel_->GetCachedSize(), target,
+        stream);
+  }
+
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
     target =
         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -1169,7 +1265,7 @@ PROTOBUF_NOINLINE void ModeratorToVRMessage::Clear() {
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
     // .user.User user = 1 [json_name = "user"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       total_size += 1 +
@@ -1195,6 +1291,11 @@ PROTOBUF_NOINLINE void ModeratorToVRMessage::Clear() {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.activity_);
     }
+    // .moderator_to_vr.DuelPage duel = 6 [json_name = "duel"];
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.duel_);
+    }
   }
   return this_.MaybeComputeUnknownFieldsSize(total_size,
                                              &this_._impl_._cached_size_);
@@ -1215,7 +1316,7 @@ void ModeratorToVRMessage::MergeImpl(::google::protobuf::MessageLite& to_msg,
   (void)cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       ABSL_DCHECK(from._impl_.user_ != nullptr);
       if (_this->_impl_.user_ == nullptr) {
@@ -1256,6 +1357,14 @@ void ModeratorToVRMessage::MergeImpl(::google::protobuf::MessageLite& to_msg,
         _this->_impl_.activity_->MergeFrom(*from._impl_.activity_);
       }
     }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      ABSL_DCHECK(from._impl_.duel_ != nullptr);
+      if (_this->_impl_.duel_ == nullptr) {
+        _this->_impl_.duel_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.duel_);
+      } else {
+        _this->_impl_.duel_->MergeFrom(*from._impl_.duel_);
+      }
+    }
   }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
   _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
@@ -1275,14 +1384,484 @@ void ModeratorToVRMessage::InternalSwap(ModeratorToVRMessage* PROTOBUF_RESTRICT 
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(ModeratorToVRMessage, _impl_.activity_)
-      + sizeof(ModeratorToVRMessage::_impl_.activity_)
+      PROTOBUF_FIELD_OFFSET(ModeratorToVRMessage, _impl_.duel_)
+      + sizeof(ModeratorToVRMessage::_impl_.duel_)
       - PROTOBUF_FIELD_OFFSET(ModeratorToVRMessage, _impl_.user_)>(
           reinterpret_cast<char*>(&_impl_.user_),
           reinterpret_cast<char*>(&other->_impl_.user_));
 }
 
 ::google::protobuf::Metadata ModeratorToVRMessage::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class DuelPage::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<DuelPage>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(DuelPage, _impl_._has_bits_);
+};
+
+void DuelPage::clear_state() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.state_ != nullptr) _impl_.state_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+DuelPage::DuelPage(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, DuelPage_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:moderator_to_vr.DuelPage)
+}
+PROTOBUF_NDEBUG_INLINE DuelPage::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::moderator_to_vr::DuelPage& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        defender_name_(arena, from.defender_name_),
+        attacker_name_(arena, from.attacker_name_) {}
+
+DuelPage::DuelPage(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const DuelPage& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, DuelPage_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  DuelPage* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.state_ = (CheckHasBit(cached_has_bits, 0x00000004U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.state_)
+                : nullptr;
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, debate_id_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, debate_id_),
+           offsetof(Impl_, now_) -
+               offsetof(Impl_, debate_id_) +
+               sizeof(Impl_::now_));
+
+  // @@protoc_insertion_point(copy_constructor:moderator_to_vr.DuelPage)
+}
+PROTOBUF_NDEBUG_INLINE DuelPage::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        defender_name_(arena),
+        attacker_name_(arena) {}
+
+inline void DuelPage::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, state_),
+           0,
+           offsetof(Impl_, now_) -
+               offsetof(Impl_, state_) +
+               sizeof(Impl_::now_));
+}
+DuelPage::~DuelPage() {
+  // @@protoc_insertion_point(destructor:moderator_to_vr.DuelPage)
+  SharedDtor(*this);
+}
+inline void DuelPage::SharedDtor(MessageLite& self) {
+  DuelPage& this_ = static_cast<DuelPage&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.defender_name_.Destroy();
+  this_._impl_.attacker_name_.Destroy();
+  delete this_._impl_.state_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL DuelPage::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) DuelPage(arena);
+}
+constexpr auto DuelPage::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(DuelPage),
+                                            alignof(DuelPage));
+}
+constexpr auto DuelPage::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_DuelPage_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &DuelPage::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<DuelPage>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &DuelPage::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<DuelPage>(), &DuelPage::ByteSizeLong,
+              &DuelPage::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(DuelPage, _impl_._cached_size_),
+          false,
+      },
+      &DuelPage::kDescriptorMethods,
+      &descriptor_table_moderator_5fto_5fvr_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull DuelPage_class_data_ =
+        DuelPage::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+DuelPage::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&DuelPage_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(DuelPage_class_data_.tc_table);
+  return DuelPage_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<3, 6, 1, 59, 2>
+DuelPage::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(DuelPage, _impl_._has_bits_),
+    0, // no _extensions_
+    6, 56,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967232,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    6,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    DuelPage_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::moderator_to_vr::DuelPage>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // int32 debate_id = 1 [json_name = "debateId"];
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DuelPage, _impl_.debate_id_), 3>(),
+     {8, 3, 0,
+      PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.debate_id_)}},
+    // .debate.DuelState state = 2 [json_name = "state"];
+    {::_pbi::TcParser::FastMtS1,
+     {18, 2, 0,
+      PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.state_)}},
+    // string defender_name = 3 [json_name = "defenderName"];
+    {::_pbi::TcParser::FastUS1,
+     {26, 0, 0,
+      PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.defender_name_)}},
+    // string attacker_name = 4 [json_name = "attackerName"];
+    {::_pbi::TcParser::FastUS1,
+     {34, 1, 0,
+      PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.attacker_name_)}},
+    // bool invited = 5 [json_name = "invited"];
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(DuelPage, _impl_.invited_), 4>(),
+     {40, 4, 0,
+      PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.invited_)}},
+    // int64 now = 6 [json_name = "now"];
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(DuelPage, _impl_.now_), 5>(),
+     {48, 5, 0,
+      PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.now_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // int32 debate_id = 1 [json_name = "debateId"];
+    {PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.debate_id_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // .debate.DuelState state = 2 [json_name = "state"];
+    {PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.state_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // string defender_name = 3 [json_name = "defenderName"];
+    {PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.defender_name_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // string attacker_name = 4 [json_name = "attackerName"];
+    {PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.attacker_name_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // bool invited = 5 [json_name = "invited"];
+    {PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.invited_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // int64 now = 6 [json_name = "now"];
+    {PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.now_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::debate::DuelState>()},
+  }},
+  {{
+    "\30\0\0\15\15\0\0\0"
+    "moderator_to_vr.DuelPage"
+    "defender_name"
+    "attacker_name"
+  }},
+};
+PROTOBUF_NOINLINE void DuelPage::Clear() {
+// @@protoc_insertion_point(message_clear_start:moderator_to_vr.DuelPage)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _impl_.defender_name_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _impl_.attacker_name_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(_impl_.state_ != nullptr);
+      _impl_.state_->Clear();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000038U)) {
+    ::memset(&_impl_.debate_id_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.now_) -
+        reinterpret_cast<char*>(&_impl_.debate_id_)) + sizeof(_impl_.now_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL DuelPage::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const DuelPage& this_ = static_cast<const DuelPage&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL DuelPage::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const DuelPage& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:moderator_to_vr.DuelPage)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // int32 debate_id = 1 [json_name = "debateId"];
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (this_._internal_debate_id() != 0) {
+      target =
+          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
+              stream, this_._internal_debate_id(), target);
+    }
+  }
+
+  // .debate.DuelState state = 2 [json_name = "state"];
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        2, *this_._impl_.state_, this_._impl_.state_->GetCachedSize(), target,
+        stream);
+  }
+
+  // string defender_name = 3 [json_name = "defenderName"];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (!this_._internal_defender_name().empty()) {
+      const ::std::string& _s = this_._internal_defender_name();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "moderator_to_vr.DuelPage.defender_name");
+      target = stream->WriteStringMaybeAliased(3, _s, target);
+    }
+  }
+
+  // string attacker_name = 4 [json_name = "attackerName"];
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (!this_._internal_attacker_name().empty()) {
+      const ::std::string& _s = this_._internal_attacker_name();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "moderator_to_vr.DuelPage.attacker_name");
+      target = stream->WriteStringMaybeAliased(4, _s, target);
+    }
+  }
+
+  // bool invited = 5 [json_name = "invited"];
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (this_._internal_invited() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          5, this_._internal_invited(), target);
+    }
+  }
+
+  // int64 now = 6 [json_name = "now"];
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (this_._internal_now() != 0) {
+      target =
+          ::google::protobuf::internal::WireFormatLite::WriteInt64ToArrayWithField<6>(
+              stream, this_._internal_now(), target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:moderator_to_vr.DuelPage)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t DuelPage::ByteSizeLong(const MessageLite& base) {
+  const DuelPage& this_ = static_cast<const DuelPage&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t DuelPage::ByteSizeLong() const {
+  const DuelPage& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:moderator_to_vr.DuelPage)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
+    // string defender_name = 3 [json_name = "defenderName"];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!this_._internal_defender_name().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_defender_name());
+      }
+    }
+    // string attacker_name = 4 [json_name = "attackerName"];
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_attacker_name().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_attacker_name());
+      }
+    }
+    // .debate.DuelState state = 2 [json_name = "state"];
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.state_);
+    }
+    // int32 debate_id = 1 [json_name = "debateId"];
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (this_._internal_debate_id() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_debate_id());
+      }
+    }
+    // bool invited = 5 [json_name = "invited"];
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (this_._internal_invited() != 0) {
+        total_size += 2;
+      }
+    }
+    // int64 now = 6 [json_name = "now"];
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (this_._internal_now() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
+            this_._internal_now());
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void DuelPage::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<DuelPage*>(&to_msg);
+  auto& from = static_cast<const DuelPage&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:moderator_to_vr.DuelPage)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!from._internal_defender_name().empty()) {
+        _this->_internal_set_defender_name(from._internal_defender_name());
+      } else {
+        if (_this->_impl_.defender_name_.IsDefault()) {
+          _this->_internal_set_defender_name("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!from._internal_attacker_name().empty()) {
+        _this->_internal_set_attacker_name(from._internal_attacker_name());
+      } else {
+        if (_this->_impl_.attacker_name_.IsDefault()) {
+          _this->_internal_set_attacker_name("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(from._impl_.state_ != nullptr);
+      if (_this->_impl_.state_ == nullptr) {
+        _this->_impl_.state_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.state_);
+      } else {
+        _this->_impl_.state_->MergeFrom(*from._impl_.state_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (from._internal_debate_id() != 0) {
+        _this->_impl_.debate_id_ = from._impl_.debate_id_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (from._internal_invited() != 0) {
+        _this->_impl_.invited_ = from._impl_.invited_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (from._internal_now() != 0) {
+        _this->_impl_.now_ = from._impl_.now_;
+      }
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void DuelPage::CopyFrom(const DuelPage& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:moderator_to_vr.DuelPage)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void DuelPage::InternalSwap(DuelPage* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.defender_name_, &other->_impl_.defender_name_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.attacker_name_, &other->_impl_.attacker_name_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.now_)
+      + sizeof(DuelPage::_impl_.now_)
+      - PROTOBUF_FIELD_OFFSET(DuelPage, _impl_.state_)>(
+          reinterpret_cast<char*>(&_impl_.state_),
+          reinterpret_cast<char*>(&other->_impl_.state_));
+}
+
+::google::protobuf::Metadata DuelPage::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // ===================================================================
@@ -4828,7 +5407,8 @@ PROTOBUF_NDEBUG_INLINE DebateTopic::Impl_::Impl_(
         claim_its_challenging_(arena, from.claim_its_challenging_),
         root_text_(arena, from.root_text_),
         root_holder_(arena, from.root_holder_),
-        hinge_text_(arena, from.hinge_text_) {}
+        hinge_text_(arena, from.hinge_text_),
+        duel_line_(arena, from.duel_line_) {}
 
 DebateTopic::DebateTopic(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
@@ -4847,9 +5427,9 @@ DebateTopic::DebateTopic(
                offsetof(Impl_, id_),
            reinterpret_cast<const char*>(&from._impl_) +
                offsetof(Impl_, id_),
-           offsetof(Impl_, people_count_) -
+           offsetof(Impl_, duel_waiting_) -
                offsetof(Impl_, id_) +
-               sizeof(Impl_::people_count_));
+               sizeof(Impl_::duel_waiting_));
 
   // @@protoc_insertion_point(copy_constructor:moderator_to_vr.DebateTopic)
 }
@@ -4870,16 +5450,17 @@ PROTOBUF_NDEBUG_INLINE DebateTopic::Impl_::Impl_(
         claim_its_challenging_(arena),
         root_text_(arena),
         root_holder_(arena),
-        hinge_text_(arena) {}
+        hinge_text_(arena),
+        duel_line_(arena) {}
 
 inline void DebateTopic::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
   ::memset(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, id_),
            0,
-           offsetof(Impl_, people_count_) -
+           offsetof(Impl_, duel_waiting_) -
                offsetof(Impl_, id_) +
-               sizeof(Impl_::people_count_));
+               sizeof(Impl_::duel_waiting_));
 }
 DebateTopic::~DebateTopic() {
   // @@protoc_insertion_point(destructor:moderator_to_vr.DebateTopic)
@@ -4897,6 +5478,7 @@ inline void DebateTopic::SharedDtor(MessageLite& self) {
   this_._impl_.root_text_.Destroy();
   this_._impl_.root_holder_.Destroy();
   this_._impl_.hinge_text_.Destroy();
+  this_._impl_.duel_line_.Destroy();
   this_._impl_.~Impl_();
 }
 
@@ -4983,16 +5565,16 @@ DebateTopic::GetClassData() const {
   return DebateTopic_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<5, 23, 4, 141, 2>
+const ::_pbi::TcParseTable<5, 26, 4, 158, 2>
 DebateTopic::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_._has_bits_),
     0, // no _extensions_
-    23, 248,  // max_field_number, fast_idx_mask
+    26, 248,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4286578688,  // skipmap
+    4227858432,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    23,  // num_field_entries
+    26,  // num_field_entries
     4,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     DebateTopic_class_data_.base(),
@@ -5004,20 +5586,20 @@ DebateTopic::_table_ = {
   }, {{
     {::_pbi::TcParser::MiniParse, {}},
     // int32 id = 1 [json_name = "id"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebateTopic, _impl_.id_), 13>(),
-     {8, 13, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebateTopic, _impl_.id_), 14>(),
+     {8, 14, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.id_)}},
     // string topic = 2 [json_name = "topic"];
     {::_pbi::TcParser::FastUS1,
      {18, 8, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.topic_)}},
     // int32 creator_id = 3 [json_name = "creatorId"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebateTopic, _impl_.creator_id_), 14>(),
-     {24, 14, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebateTopic, _impl_.creator_id_), 15>(),
+     {24, 15, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.creator_id_)}},
     // bool is_challenge = 4 [json_name = "isChallenge"];
-    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(DebateTopic, _impl_.is_challenge_), 17>(),
-     {32, 17, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(DebateTopic, _impl_.is_challenge_), 20>(),
+     {32, 20, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.is_challenge_)}},
     // string claim_its_challenging = 5 [json_name = "claimItsChallenging"];
     {::_pbi::TcParser::FastUS1,
@@ -5032,36 +5614,36 @@ DebateTopic::_table_ = {
      {58, 11, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.root_holder_)}},
     // bool unresolved = 8 [json_name = "unresolved"];
-    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(DebateTopic, _impl_.unresolved_), 18>(),
-     {64, 18, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(DebateTopic, _impl_.unresolved_), 21>(),
+     {64, 21, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.unresolved_)}},
     // string hinge_text = 9 [json_name = "hingeText"];
     {::_pbi::TcParser::FastUS1,
      {74, 12, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.hinge_text_)}},
     // int32 claim_count = 10 [json_name = "claimCount"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebateTopic, _impl_.claim_count_), 15>(),
-     {80, 15, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebateTopic, _impl_.claim_count_), 16>(),
+     {80, 16, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.claim_count_)}},
     // int32 stance_count = 11 [json_name = "stanceCount"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebateTopic, _impl_.stance_count_), 16>(),
-     {88, 16, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebateTopic, _impl_.stance_count_), 17>(),
+     {88, 17, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.stance_count_)}},
     // int32 open_challenge_count = 12 [json_name = "openChallengeCount"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebateTopic, _impl_.open_challenge_count_), 20>(),
-     {96, 20, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebateTopic, _impl_.open_challenge_count_), 19>(),
+     {96, 19, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.open_challenge_count_)}},
     // repeated string involved = 13 [json_name = "involved"];
     {::_pbi::TcParser::FastUR1,
      {106, 0, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.involved_)}},
     // int64 last_moved_at = 14 [json_name = "lastMovedAt"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(DebateTopic, _impl_.last_moved_at_), 21>(),
-     {112, 21, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(DebateTopic, _impl_.last_moved_at_), 18>(),
+     {112, 18, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.last_moved_at_)}},
     // int32 people_count = 15 [json_name = "peopleCount"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebateTopic, _impl_.people_count_), 22>(),
-     {120, 22, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebateTopic, _impl_.people_count_), 24>(),
+     {120, 24, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.people_count_)}},
     // repeated .moderator_to_vr.OwingParty owing = 16 [json_name = "owing"];
     {::_pbi::TcParser::FastMtR2,
@@ -5085,7 +5667,7 @@ DebateTopic::_table_ = {
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.claim_texts_)}},
     // bool search_match = 21 [json_name = "searchMatch"];
     {::_pbi::TcParser::FastV8S2,
-     {424, 19, 0,
+     {424, 22, 0,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.search_match_)}},
     // repeated string matched_claims = 22 [json_name = "matchedClaims"];
     {::_pbi::TcParser::FastUR2,
@@ -5095,9 +5677,18 @@ DebateTopic::_table_ = {
     {::_pbi::TcParser::FastMtR2,
      {442, 7, 3,
       PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.tallies_)}},
-    {::_pbi::TcParser::MiniParse, {}},
-    {::_pbi::TcParser::MiniParse, {}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // string duel_line = 24 [json_name = "duelLine"];
+    {::_pbi::TcParser::FastUS2,
+     {450, 13, 0,
+      PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.duel_line_)}},
+    // bool duel_your_turn = 25 [json_name = "duelYourTurn"];
+    {::_pbi::TcParser::FastV8S2,
+     {456, 23, 0,
+      PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.duel_your_turn_)}},
+    // bool duel_waiting = 26 [json_name = "duelWaiting"];
+    {::_pbi::TcParser::FastV8S2,
+     {464, 25, 0,
+      PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.duel_waiting_)}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
@@ -5107,13 +5698,13 @@ DebateTopic::_table_ = {
     65535, 65535
   }}, {{
     // int32 id = 1 [json_name = "id"];
-    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.id_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.id_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // string topic = 2 [json_name = "topic"];
     {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.topic_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // int32 creator_id = 3 [json_name = "creatorId"];
-    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.creator_id_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.creator_id_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // bool is_challenge = 4 [json_name = "isChallenge"];
-    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.is_challenge_), _Internal::kHasBitsOffset + 17, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.is_challenge_), _Internal::kHasBitsOffset + 20, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // string claim_its_challenging = 5 [json_name = "claimItsChallenging"];
     {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.claim_its_challenging_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // string root_text = 6 [json_name = "rootText"];
@@ -5121,21 +5712,21 @@ DebateTopic::_table_ = {
     // string root_holder = 7 [json_name = "rootHolder"];
     {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.root_holder_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // bool unresolved = 8 [json_name = "unresolved"];
-    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.unresolved_), _Internal::kHasBitsOffset + 18, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.unresolved_), _Internal::kHasBitsOffset + 21, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // string hinge_text = 9 [json_name = "hingeText"];
     {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.hinge_text_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // int32 claim_count = 10 [json_name = "claimCount"];
-    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.claim_count_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.claim_count_), _Internal::kHasBitsOffset + 16, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // int32 stance_count = 11 [json_name = "stanceCount"];
-    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.stance_count_), _Internal::kHasBitsOffset + 16, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.stance_count_), _Internal::kHasBitsOffset + 17, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // int32 open_challenge_count = 12 [json_name = "openChallengeCount"];
-    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.open_challenge_count_), _Internal::kHasBitsOffset + 20, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.open_challenge_count_), _Internal::kHasBitsOffset + 19, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // repeated string involved = 13 [json_name = "involved"];
     {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.involved_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
     // int64 last_moved_at = 14 [json_name = "lastMovedAt"];
-    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.last_moved_at_), _Internal::kHasBitsOffset + 21, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
+    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.last_moved_at_), _Internal::kHasBitsOffset + 18, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
     // int32 people_count = 15 [json_name = "peopleCount"];
-    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.people_count_), _Internal::kHasBitsOffset + 22, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.people_count_), _Internal::kHasBitsOffset + 24, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // repeated .moderator_to_vr.OwingParty owing = 16 [json_name = "owing"];
     {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.owing_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
     // repeated .moderator_to_vr.OwedReply owed = 17 [json_name = "owed"];
@@ -5147,11 +5738,17 @@ DebateTopic::_table_ = {
     // repeated string claim_texts = 20 [json_name = "claimTexts"];
     {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.claim_texts_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
     // bool search_match = 21 [json_name = "searchMatch"];
-    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.search_match_), _Internal::kHasBitsOffset + 19, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.search_match_), _Internal::kHasBitsOffset + 22, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // repeated string matched_claims = 22 [json_name = "matchedClaims"];
     {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.matched_claims_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
     // repeated .moderator_to_vr.PersonTally tallies = 23 [json_name = "tallies"];
     {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.tallies_), _Internal::kHasBitsOffset + 7, 3, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // string duel_line = 24 [json_name = "duelLine"];
+    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.duel_line_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // bool duel_your_turn = 25 [json_name = "duelYourTurn"];
+    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.duel_your_turn_), _Internal::kHasBitsOffset + 23, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool duel_waiting = 26 [json_name = "duelWaiting"];
+    {PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.duel_waiting_), _Internal::kHasBitsOffset + 25, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::moderator_to_vr::OwingParty>()},
@@ -5160,7 +5757,7 @@ DebateTopic::_table_ = {
       {::_pbi::TcParser::GetTable<::moderator_to_vr::PersonTally>()},
   }},
   {{
-    "\33\0\5\0\0\25\11\13\0\12\0\0\0\10\0\0\0\0\0\0\13\0\16\0"
+    "\33\0\5\0\0\25\11\13\0\12\0\0\0\10\0\0\0\0\0\0\13\0\16\0\11\0\0\0\0\0\0\0"
     "moderator_to_vr.DebateTopic"
     "topic"
     "claim_its_challenging"
@@ -5170,6 +5767,7 @@ DebateTopic::_table_ = {
     "involved"
     "claim_texts"
     "matched_claims"
+    "duel_line"
   }},
 };
 PROTOBUF_NOINLINE void DebateTopic::Clear() {
@@ -5206,7 +5804,7 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
       _impl_.tallies_.Clear();
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00001f00U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x00003f00U)) {
     if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       _impl_.topic_.ClearNonDefaultToEmpty();
     }
@@ -5222,16 +5820,24 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
     if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       _impl_.hinge_text_.ClearNonDefaultToEmpty();
     }
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      _impl_.duel_line_.ClearNonDefaultToEmpty();
+    }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x0000e000U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000c000U)) {
     ::memset(&_impl_.id_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.claim_count_) -
-        reinterpret_cast<char*>(&_impl_.id_)) + sizeof(_impl_.claim_count_));
+        reinterpret_cast<char*>(&_impl_.creator_id_) -
+        reinterpret_cast<char*>(&_impl_.id_)) + sizeof(_impl_.creator_id_));
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x007f0000U)) {
-    ::memset(&_impl_.stance_count_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.people_count_) -
-        reinterpret_cast<char*>(&_impl_.stance_count_)) + sizeof(_impl_.people_count_));
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
+    ::memset(&_impl_.claim_count_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.duel_your_turn_) -
+        reinterpret_cast<char*>(&_impl_.claim_count_)) + sizeof(_impl_.duel_your_turn_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x03000000U)) {
+    ::memset(&_impl_.people_count_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.duel_waiting_) -
+        reinterpret_cast<char*>(&_impl_.people_count_)) + sizeof(_impl_.duel_waiting_));
   }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
@@ -5257,7 +5863,7 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
 
   cached_has_bits = this_._impl_._has_bits_[0];
   // int32 id = 1 [json_name = "id"];
-  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
     if (this_._internal_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
@@ -5276,7 +5882,7 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
   }
 
   // int32 creator_id = 3 [json_name = "creatorId"];
-  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00008000U)) {
     if (this_._internal_creator_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<3>(
@@ -5285,7 +5891,7 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
   }
 
   // bool is_challenge = 4 [json_name = "isChallenge"];
-  if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00100000U)) {
     if (this_._internal_is_challenge() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteBoolToArray(
@@ -5324,7 +5930,7 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
   }
 
   // bool unresolved = 8 [json_name = "unresolved"];
-  if (CheckHasBit(cached_has_bits, 0x00040000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00200000U)) {
     if (this_._internal_unresolved() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteBoolToArray(
@@ -5343,7 +5949,7 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
   }
 
   // int32 claim_count = 10 [json_name = "claimCount"];
-  if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
     if (this_._internal_claim_count() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<10>(
@@ -5352,7 +5958,7 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
   }
 
   // int32 stance_count = 11 [json_name = "stanceCount"];
-  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00020000U)) {
     if (this_._internal_stance_count() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<11>(
@@ -5361,7 +5967,7 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
   }
 
   // int32 open_challenge_count = 12 [json_name = "openChallengeCount"];
-  if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00080000U)) {
     if (this_._internal_open_challenge_count() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<12>(
@@ -5380,7 +5986,7 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
   }
 
   // int64 last_moved_at = 14 [json_name = "lastMovedAt"];
-  if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00040000U)) {
     if (this_._internal_last_moved_at() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt64ToArrayWithField<14>(
@@ -5389,7 +5995,7 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
   }
 
   // int32 people_count = 15 [json_name = "peopleCount"];
-  if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+  if (CheckHasBit(cached_has_bits, 0x01000000U)) {
     if (this_._internal_people_count() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<15>(
@@ -5458,7 +6064,7 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
   }
 
   // bool search_match = 21 [json_name = "searchMatch"];
-  if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00400000U)) {
     if (this_._internal_search_match() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteBoolToArray(
@@ -5486,6 +6092,34 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
           ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
               23, repfield, repfield.GetCachedSize(),
               target, stream);
+    }
+  }
+
+  // string duel_line = 24 [json_name = "duelLine"];
+  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (!this_._internal_duel_line().empty()) {
+      const ::std::string& _s = this_._internal_duel_line();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "moderator_to_vr.DebateTopic.duel_line");
+      target = stream->WriteStringMaybeAliased(24, _s, target);
+    }
+  }
+
+  // bool duel_your_turn = 25 [json_name = "duelYourTurn"];
+  if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+    if (this_._internal_duel_your_turn() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          25, this_._internal_duel_your_turn(), target);
+    }
+  }
+
+  // bool duel_waiting = 26 [json_name = "duelWaiting"];
+  if (CheckHasBit(cached_has_bits, 0x02000000U)) {
+    if (this_._internal_duel_waiting() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          26, this_._internal_duel_waiting(), target);
     }
   }
 
@@ -5614,73 +6248,94 @@ PROTOBUF_NOINLINE void DebateTopic::Clear() {
                                         this_._internal_hinge_text());
       }
     }
-    // int32 id = 1 [json_name = "id"];
+    // string duel_line = 24 [json_name = "duelLine"];
     if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (!this_._internal_duel_line().empty()) {
+        total_size += 2 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_duel_line());
+      }
+    }
+    // int32 id = 1 [json_name = "id"];
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       if (this_._internal_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_id());
       }
     }
     // int32 creator_id = 3 [json_name = "creatorId"];
-    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
       if (this_._internal_creator_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_creator_id());
       }
     }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
     // int32 claim_count = 10 [json_name = "claimCount"];
-    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
       if (this_._internal_claim_count() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_claim_count());
       }
     }
-  }
-  if (BatchCheckHasBit(cached_has_bits, 0x007f0000U)) {
     // int32 stance_count = 11 [json_name = "stanceCount"];
-    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
       if (this_._internal_stance_count() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_stance_count());
       }
     }
-    // bool is_challenge = 4 [json_name = "isChallenge"];
-    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
-      if (this_._internal_is_challenge() != 0) {
-        total_size += 2;
-      }
-    }
-    // bool unresolved = 8 [json_name = "unresolved"];
-    if (CheckHasBit(cached_has_bits, 0x00040000U)) {
-      if (this_._internal_unresolved() != 0) {
-        total_size += 2;
-      }
-    }
-    // bool search_match = 21 [json_name = "searchMatch"];
-    if (CheckHasBit(cached_has_bits, 0x00080000U)) {
-      if (this_._internal_search_match() != 0) {
-        total_size += 3;
-      }
-    }
-    // int32 open_challenge_count = 12 [json_name = "openChallengeCount"];
-    if (CheckHasBit(cached_has_bits, 0x00100000U)) {
-      if (this_._internal_open_challenge_count() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-            this_._internal_open_challenge_count());
-      }
-    }
     // int64 last_moved_at = 14 [json_name = "lastMovedAt"];
-    if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00040000U)) {
       if (this_._internal_last_moved_at() != 0) {
         total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
             this_._internal_last_moved_at());
       }
     }
-    // int32 people_count = 15 [json_name = "peopleCount"];
+    // int32 open_challenge_count = 12 [json_name = "openChallengeCount"];
+    if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+      if (this_._internal_open_challenge_count() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_open_challenge_count());
+      }
+    }
+    // bool is_challenge = 4 [json_name = "isChallenge"];
+    if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+      if (this_._internal_is_challenge() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool unresolved = 8 [json_name = "unresolved"];
+    if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+      if (this_._internal_unresolved() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool search_match = 21 [json_name = "searchMatch"];
     if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+      if (this_._internal_search_match() != 0) {
+        total_size += 3;
+      }
+    }
+    // bool duel_your_turn = 25 [json_name = "duelYourTurn"];
+    if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+      if (this_._internal_duel_your_turn() != 0) {
+        total_size += 3;
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x03000000U)) {
+    // int32 people_count = 15 [json_name = "peopleCount"];
+    if (CheckHasBit(cached_has_bits, 0x01000000U)) {
       if (this_._internal_people_count() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_people_count());
+      }
+    }
+    // bool duel_waiting = 26 [json_name = "duelWaiting"];
+    if (CheckHasBit(cached_has_bits, 0x02000000U)) {
+      if (this_._internal_duel_waiting() != 0) {
+        total_size += 3;
       }
     }
   }
@@ -5790,55 +6445,76 @@ void DebateTopic::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (!from._internal_duel_line().empty()) {
+        _this->_internal_set_duel_line(from._internal_duel_line());
+      } else {
+        if (_this->_impl_.duel_line_.IsDefault()) {
+          _this->_internal_set_duel_line("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       if (from._internal_id() != 0) {
         _this->_impl_.id_ = from._impl_.id_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
       if (from._internal_creator_id() != 0) {
         _this->_impl_.creator_id_ = from._impl_.creator_id_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
       if (from._internal_claim_count() != 0) {
         _this->_impl_.claim_count_ = from._impl_.claim_count_;
       }
     }
-  }
-  if (BatchCheckHasBit(cached_has_bits, 0x007f0000U)) {
-    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
       if (from._internal_stance_count() != 0) {
         _this->_impl_.stance_count_ = from._impl_.stance_count_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
-      if (from._internal_is_challenge() != 0) {
-        _this->_impl_.is_challenge_ = from._impl_.is_challenge_;
-      }
-    }
     if (CheckHasBit(cached_has_bits, 0x00040000U)) {
-      if (from._internal_unresolved() != 0) {
-        _this->_impl_.unresolved_ = from._impl_.unresolved_;
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00080000U)) {
-      if (from._internal_search_match() != 0) {
-        _this->_impl_.search_match_ = from._impl_.search_match_;
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00100000U)) {
-      if (from._internal_open_challenge_count() != 0) {
-        _this->_impl_.open_challenge_count_ = from._impl_.open_challenge_count_;
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00200000U)) {
       if (from._internal_last_moved_at() != 0) {
         _this->_impl_.last_moved_at_ = from._impl_.last_moved_at_;
       }
     }
+    if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+      if (from._internal_open_challenge_count() != 0) {
+        _this->_impl_.open_challenge_count_ = from._impl_.open_challenge_count_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+      if (from._internal_is_challenge() != 0) {
+        _this->_impl_.is_challenge_ = from._impl_.is_challenge_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+      if (from._internal_unresolved() != 0) {
+        _this->_impl_.unresolved_ = from._impl_.unresolved_;
+      }
+    }
     if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+      if (from._internal_search_match() != 0) {
+        _this->_impl_.search_match_ = from._impl_.search_match_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+      if (from._internal_duel_your_turn() != 0) {
+        _this->_impl_.duel_your_turn_ = from._impl_.duel_your_turn_;
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x03000000U)) {
+    if (CheckHasBit(cached_has_bits, 0x01000000U)) {
       if (from._internal_people_count() != 0) {
         _this->_impl_.people_count_ = from._impl_.people_count_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x02000000U)) {
+      if (from._internal_duel_waiting() != 0) {
+        _this->_impl_.duel_waiting_ = from._impl_.duel_waiting_;
       }
     }
   }
@@ -5874,9 +6550,10 @@ void DebateTopic::InternalSwap(DebateTopic* PROTOBUF_RESTRICT PROTOBUF_NONNULL o
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.root_text_, &other->_impl_.root_text_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.root_holder_, &other->_impl_.root_holder_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.hinge_text_, &other->_impl_.hinge_text_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.duel_line_, &other->_impl_.duel_line_, arena);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.people_count_)
-      + sizeof(DebateTopic::_impl_.people_count_)
+      PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.duel_waiting_)
+      + sizeof(DebateTopic::_impl_.duel_waiting_)
       - PROTOBUF_FIELD_OFFSET(DebateTopic, _impl_.id_)>(
           reinterpret_cast<char*>(&_impl_.id_),
           reinterpret_cast<char*>(&other->_impl_.id_));

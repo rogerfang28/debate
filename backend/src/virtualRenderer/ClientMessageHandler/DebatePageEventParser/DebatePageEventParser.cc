@@ -1,5 +1,6 @@
 #include "DebatePageEventParser.h"
 
+#include <cstdlib>
 #include <cstring>
 #include <map>
 #include <iostream>
@@ -44,6 +45,16 @@ debate_event::DebateEvent DebatePageEventParser::ParseDebatePageEvent(
     } else if (componentId == "generateBriefButton" && eventType == "onClick") {
         event.set_type(debate_event::GENERATE_BRIEF);
         Log::debug("  GENERATE_BRIEF for user: " + std::to_string(user_id));
+    // The focus view: briefFocus_<claim id>, or briefFocus_<where>_<claim id>
+    // when one page has two ways to the same claim. 0 is the whole debate.
+    } else if (componentId.rfind("briefFocus_", 0) == 0 && eventType == "onClick") {
+        const std::string claimId = componentId.substr(componentId.rfind('_') + 1);
+        Log::debug("  FOCUS_CLAIM for user: " + std::to_string(user_id) + " claim ID: " + claimId);
+        event.set_type(debate_event::FOCUS_CLAIM);
+        event.mutable_select_claim()->set_claim_id(std::atoi(claimId.c_str()));
+    } else if (componentId == "briefFocusShowAll" && eventType == "onClick") {
+        event.set_type(debate_event::FOCUS_SHOW_ALL);
+        Log::debug("  FOCUS_SHOW_ALL for user: " + std::to_string(user_id));
     } else if (componentId.rfind("briefOpenClaim_", 0) == 0 && eventType == "onClick") {
         const std::string claimId = componentId.substr(strlen("briefOpenClaim_"));
         Log::debug("  OPEN_CLAIM_IN_DEBATE for user: " + std::to_string(user_id) + " claim ID: " + claimId);

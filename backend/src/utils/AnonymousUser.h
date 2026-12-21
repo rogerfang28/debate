@@ -72,6 +72,7 @@ inline bool OpensSignIn(debate_event::EventType type) {
         case debate_event::OPEN_CREATE_DEBATE:
         case debate_event::JOIN_DEBATE:
         case debate_event::START_TUTORIAL:
+        case debate_event::DUEL_JOIN:
             return true;
         default:
             return false;
@@ -110,6 +111,8 @@ inline std::string SignInTitle(const std::string& pendingAction) {
             return "Sign in to join this debate";
         case debate_event::START_TUTORIAL:
             return "Sign in to take the walkthrough";
+        case debate_event::DUEL_JOIN:
+            return "Sign in to accept the match";
         default:
             return "Sign in";
     }

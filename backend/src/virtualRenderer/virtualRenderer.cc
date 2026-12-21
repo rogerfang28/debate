@@ -18,6 +18,8 @@
 #include "../utils/Log.h"
 #include "../utils/DemoMode.h"
 #include "../utils/AnonymousUser.h"
+#include "../utils/BriefLayout.h"
+#include "../utils/Duel.h"
 #include "../utils/pathUtils.h"
 #include "./utils/parseCookie.h"
 #include "../utils/GoogleJWTVerifier.h"
@@ -153,6 +155,18 @@ ui::Page VirtualRenderer::handleClientMessage(const client_message::ClientMessag
     }
 
     debate_event::DebateEvent evt = ClientMessageParser::parseMessage(client_message, user_id);
+
+    // ?layout=full in the reader's address: the Brief's full layout for this
+    // request (see BriefLayout.h). Set on every request, so it never lingers.
+    // ?join=<code>: the invite to a 1v1 match, likewise.
+    brief_layout::fullRequested = false;
+    duel::RequestedInvite().clear();
+    bool pageLoad = false;  // the page was just opened or reloaded
+    for (const auto& comp : client_message.page_data().components()) {
+        if (comp.id() == "pageLoad") pageLoad = true;
+        if (comp.id() == "briefLayout") brief_layout::fullRequested = comp.value() == "full";
+        if (comp.id() == "duelInvite") duel::RequestedInvite() = comp.value();
+    }
     
     // Whose session this was before the request. When an anonymous visitor
     // signs in (from the sign-in modal), their place and the press they were
@@ -211,6 +225,13 @@ ui::Page VirtualRenderer::handleClientMessage(const client_message::ClientMessag
         } else if (asked != debate_event::LOGIN) {
             evt.set_type(debate_event::NONE);
         }
+    }
+
+    // A sign-in somebody was asked for and left does not outlive the page it
+    // was asked on. (Not every empty request: the page's own polling sends
+    // those too, under a reader who is typing in the modal.)
+    if (pageLoad && evt.user().is_logged_in()) {
+        moderator.forgetSignIn(evt.user().user_id());
     }
 
     // The day's first request from this account is a visit (ActivityLog).

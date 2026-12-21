@@ -278,6 +278,16 @@ message DebatingInfo {
     string challenge_sentence = 3; // sentence for the challenge
     bool opened_challenge_modal = 4;
   }
+
+  // The debate's own name when it differs from its main claim (see
+  // debate_event.CreateDebate.debate_name); empty otherwise. A heading only.
+  string debate_name = 34;
+
+  // In a 1v1 match: which answer form is open, for which turn, and why the
+  // last press was refused (shown until the next press).
+  string duel_pick = 35;
+  int32 duel_pick_turn = 36;
+  string duel_notice = 37;
 }
 
 message ClaimInfo {

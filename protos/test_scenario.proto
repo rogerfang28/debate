@@ -54,6 +54,23 @@ message TestAction {
   string source_url = 14;
   string source_excerpt = 15;
   string source_image_url = 16;
+  // For the runner-level SET_VOICE_CAMP step: the camp of claim_id's voice.
+  // See debate.Claim.voice_camp.
+  string voice_camp = 17;
+
+  // For CREATE_DEBATE: the debate's own name, when it differs from its main
+  // claim. See debate_event.CreateDebate.debate_name.
+  string debate_name = 18;
+  // For the runner-level SET_SOURCE_KIND step: the kind of claim_id's first
+  // source. See debate.Source.kind.
+  string source_kind = 19;
+  // For the runner-level SET_CONCLUSION step: claim_id's conclusion. See
+  // debate.Claim.conclusion.
+  string conclusion = 20;
+  // For the runner-level SET_LIST_LINE step: claim_id's line in the list of
+  // parts. See debate.Claim.list_label and printed_size.
+  string list_label = 21;
+  string printed_size = 22;
 }
 
 // A single expectation to verify after the action in this step runs

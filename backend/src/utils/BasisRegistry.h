@@ -43,6 +43,10 @@ std::string GroupName();
 // Whether a link of this kind is a grouping link.
 bool Groups(const std::string& name);
 
+// Whether a link of this kind restates the claim above in another voice's own
+// words, so that voice holds it too. See CommonGround.h.
+bool Restates(const std::string& name);
+
 // The entry marked is_default, else the first entry, else "".
 std::string DefaultName();
 

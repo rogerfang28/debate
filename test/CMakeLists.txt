@@ -116,6 +116,8 @@ set(HANDLER_SOURCES
 # --- Moderator + response generators (needed by scenario runner) ---
 set(MODERATOR_SOURCES
     ${REPO_ROOT}/backend/src/debateModerator/DebateModerator.cc
+    # 1v1 matches: dispatched from the moderator, like the handlers.
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/DuelHandler/DuelHandler.cc
     ${REPO_ROOT}/backend/src/debateModerator/buildResponse/homePageResponse/HomePageResponseGenerator.cc
     ${REPO_ROOT}/backend/src/debateModerator/buildResponse/debatePageResponse/DebatePageResponseGenerator.cc
     # Accounts (names, renames, closing, the migration and the visitor sweep)
@@ -134,11 +136,18 @@ set(RENDERER_SOURCES
     ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/ComponentGenerator.cc
     ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/debatePage/StepView/StepView.cc
     ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/debatePage/BriefView/BriefView.cc
+    ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/debatePage/DuelView/DuelView.cc
     ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/debatePage/FullDebateView/FullDebatePageInfoParser.cc
     ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/debatePage/FullDebateView/FullDebatePageGenerator.cc
     ${REPO_ROOT}/backend/src/database/virtualrenderer/VRUserDatabase.cc
     ${REPO_ROOT}/backend/src/debateModerator/buildResponse/debatePageResponse/BuildCollection.cc
     ${REPO_ROOT}/backend/src/virtualRenderer/utils/UserNameResolver.cc
+    # Click -> event: a shared /debate/<id> link is parsed like a click.
+    ${REPO_ROOT}/backend/src/virtualRenderer/ClientMessageHandler/ClientMessageParser.cc
+    ${REPO_ROOT}/backend/src/virtualRenderer/ClientMessageHandler/HomePageEventParser/HomePageEventParser.cc
+    ${REPO_ROOT}/backend/src/virtualRenderer/ClientMessageHandler/DebatePageEventParser/DebatePageEventParser.cc
+    ${REPO_ROOT}/backend/src/virtualRenderer/ClientMessageHandler/ErrorPageEventParser/ErrorPageEventParser.cc
+    ${REPO_ROOT}/backend/src/virtualRenderer/ClientMessageHandler/LoginPageEventParser/LoginPageEventParser.cc
 )
 
 # --- Add handler include paths ---
@@ -161,6 +170,8 @@ include_directories(
     ${REPO_ROOT}/backend/src/debateModerator/buildResponse/homePageResponse
     ${REPO_ROOT}/backend/src/debateModerator/buildResponse/loginPageResponse
     ${REPO_ROOT}/backend/src/virtualRenderer/utils
+    # httplib.h, for parseCookie.h (ClientMessageParser reads the session cookie).
+    ${REPO_ROOT}/backend/src/server
 )
 
 # --- Shared link libraries ---
@@ -317,6 +328,43 @@ add_executable(import_debate_tool
 )
 target_link_libraries(import_debate_tool ${IMPORT_TOOL_LIBS})
 
+# Read-only: where a debate's record runs one way (OneSided.h), part by part.
+add_executable(onesided_report
+    ${CMAKE_SOURCE_DIR}/tools/onesided_report.cc
+    ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/debatePage/FullDebateView/FullDebatePageInfoParser.cc
+    ${DB_SOURCES}
+    ${MODERATOR_SOURCES}
+    ${REPO_ROOT}/backend/src/debateModerator/buildResponse/debatePageResponse/BuildCollection.cc
+    ${PB_SRC}
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/DebateHandler/DebateHandler.cc
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/MoveUserHandler/MoveUserHandler.cc
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/AddClaimHandler/AddClaimHandler.cc
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/ChallengeHandler/ChallengeHandler.cc
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/EndorseHandler/EndorseHandler.cc
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/DeleteClaimHandler/DeleteClaimHandler.cc
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/EditClaimHandler/EditClaimHandler.cc
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/ConnectClaimsHandler/ConnectClaimsHandler.cc
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/ModifyClaimHandler/ModifyClaimHandler.cc
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/ChatHandler/ChatHandler.cc
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/BriefHandler/BriefHandler.cc
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/AiAuthorHandler/AiAuthorHandler.cc
+    ${REPO_ROOT}/backend/src/debateModerator/event-handlers/TutorialHandler/TutorialHandler.cc
+    ${REPO_ROOT}/backend/src/utils/TutorialLibrary.cc
+    ${REPO_ROOT}/backend/src/utils/BasisRegistry.cc
+    ${REPO_ROOT}/backend/src/utils/ExtractedDebateBuilder.cc
+    ${REPO_ROOT}/backend/src/utils/ConnectionsDebateBuilder.cc
+    ${REPO_ROOT}/backend/src/utils/DebateChat.cc
+    ${REPO_ROOT}/backend/src/utils/DebateBrief.cc
+    ${REPO_ROOT}/backend/src/utils/DebateGenerator.cc
+    ${REPO_ROOT}/backend/src/utils/GeneratedDebateBuilder.cc
+    ${REPO_ROOT}/backend/src/utils/ScenarioImporter.cc
+    ${REPO_ROOT}/backend/src/utils/UrlFetcher.cc
+    ${REPO_ROOT}/backend/src/utils/AiJobs.cc
+    ${REPO_ROOT}/backend/src/utils/DebateTextFormatter.cc
+    ${REPO_ROOT}/backend/src/utils/LlmClient.cc
+)
+target_link_libraries(onesided_report ${IMPORT_TOOL_LIBS})
+
 
 # ============================================================
 # UNIT TESTS — debate_tests (DebateEventTest + PropagationTest + EnterDebateMembersTest)
@@ -342,6 +390,9 @@ set(UNIT_TEST_SOURCES
     ${CMAKE_SOURCE_DIR}/tests/test_accounts.cc
     ${CMAKE_SOURCE_DIR}/tests/test_import.cc
     ${CMAKE_SOURCE_DIR}/tests/test_activity.cc
+    ${CMAKE_SOURCE_DIR}/tests/test_brief_focus.cc
+    ${CMAKE_SOURCE_DIR}/tests/test_onesided.cc
+    ${CMAKE_SOURCE_DIR}/tests/test_duel.cc
 )
 
 add_executable(debate_tests

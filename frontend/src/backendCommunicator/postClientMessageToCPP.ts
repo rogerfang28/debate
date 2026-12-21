@@ -61,6 +61,20 @@ export default async function postClientMessageToCPP(
         create(ComponentDataSchema, { id: "visitorName", value: getOrCreateVisitorName(), type: "" })
       );
     }
+    // ?layout=full in the address asks for the Brief's full layout where a
+    // debate has the simple one (the server's BriefLayout.h). The address keeps
+    // it as the page moves, so every message carries it.
+    try {
+      if (new URLSearchParams(window.location.search).get("layout") === "full") {
+        components.push(create(ComponentDataSchema, { id: "briefLayout", value: "full", type: "" }));
+      }
+      // ?join=<code>: the invite to a 1v1 match. The server shows Accept, and
+      // takes the press, only with the right one.
+      const invite = new URLSearchParams(window.location.search).get("join");
+      if (invite) components.push(create(ComponentDataSchema, { id: "duelInvite", value: invite, type: "" }));
+    } catch {
+      // No address to read (not in a browser): the server's default layout.
+    }
 
     const pageData = create(PageDataSchema, {
       pageId,

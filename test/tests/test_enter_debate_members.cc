@@ -17,6 +17,7 @@
 #include "debateModerator/event-handlers/DebateHandler/DebateHandler.h"
 #include "debateModerator/event-handlers/MoveUserHandler/MoveUserHandler.h"
 #include "debateModerator/event-handlers/AddClaimHandler/AddClaimHandler.h"
+#include "debateModerator/event-handlers/BriefHandler/BriefHandler.h"
 
 // -------------------------------------------------------
 // Helper: Build a default user engagement protobuf
@@ -171,3 +172,130 @@ TEST_F(EnterDebateMembersTest, AfterJoiningBobCanAddClaimAndSeeIt) {
     // We'll leave this as a placeholder; the test mainly focuses on the membership aspect.
 }
 
+
+// -------------------------------------------------------
+// Test: the focus view only takes a claim of the debate the reader is in.
+// Claim ids are site-wide, so /debate/1/claim/<a claim of debate 2> must not
+// open it; entering a debate starts on the whole debate again.
+// -------------------------------------------------------
+TEST_F(EnterDebateMembersTest, FocusOnlyTakesClaimsOfTheDebateYouAreIn) {
+    DebateHandler::AddDebate("First debate", alice_id_, *debate_);
+    DebateHandler::AddDebate("Second debate", alice_id_, *debate_);
+    auto rootOf = [&](int debateId) {
+        const std::vector<uint8_t> bytes = debate_->getDebateProtobuf(debateId);
+        debate::Debate d;
+        d.ParseFromArray(bytes.data(), static_cast<int>(bytes.size()));
+        return d.root_claim_id();
+    };
+    const int firstRoot = rootOf(1);
+    const int secondRoot = rootOf(2);
+    ASSERT_GT(firstRoot, 0);
+    ASSERT_GT(secondRoot, 0);
+    ASSERT_NE(firstRoot, secondRoot);
+
+    ASSERT_TRUE(MoveUserHandler::EnterDebate(1, alice_id_, *debate_));
+    EXPECT_FALSE(BriefHandler::Focus(secondRoot, alice_id_, *debate_)) << "another debate's claim";
+    EXPECT_EQ(refreshUser(alice_id_).current_scope().full_debate().focus_claim_id(), 0);
+    EXPECT_FALSE(BriefHandler::Focus(999999, alice_id_, *debate_)) << "no such claim";
+
+    EXPECT_TRUE(BriefHandler::Focus(firstRoot, alice_id_, *debate_));
+    EXPECT_EQ(refreshUser(alice_id_).current_scope().full_debate().focus_claim_id(), firstRoot);
+    BriefHandler::ShowAllUnderFocus(alice_id_, *debate_);
+    EXPECT_TRUE(refreshUser(alice_id_).current_scope().full_debate().focus_show_all());
+
+    // Switching tabs keeps it: the same part, read as a Brief or on the map.
+    MoveUserHandler::GoToOverview(alice_id_, *debate_);
+    BriefHandler::Open(alice_id_, *debate_);
+    EXPECT_EQ(refreshUser(alice_id_).current_scope().full_debate().focus_claim_id(), firstRoot);
+
+    // Focusing again folds it back up.
+    EXPECT_TRUE(BriefHandler::Focus(firstRoot, alice_id_, *debate_));
+    EXPECT_FALSE(refreshUser(alice_id_).current_scope().full_debate().focus_show_all());
+
+    // 0 is the whole debate.
+    EXPECT_TRUE(BriefHandler::Focus(0, alice_id_, *debate_));
+    EXPECT_EQ(refreshUser(alice_id_).current_scope().full_debate().focus_claim_id(), 0);
+
+    // Entering a debate starts on the whole of it.
+    EXPECT_TRUE(BriefHandler::Focus(firstRoot, alice_id_, *debate_));
+    ASSERT_TRUE(MoveUserHandler::EnterDebate(2, alice_id_, *debate_));
+    EXPECT_EQ(refreshUser(alice_id_).current_scope().full_debate().focus_claim_id(), 0);
+}
+
+// -------------------------------------------------------
+// Shared /debate/<id> links
+// -------------------------------------------------------
+#include "client_message.pb.h"
+#include "moderator_to_vr.pb.h"
+#include "virtualRenderer/ClientMessageHandler/ClientMessageParser.h"
+#include "virtualRenderer/LayoutGenerator/PagePath.h"
+
+// A mistyped or old link names a debate that isn't there: nobody is moved into
+// an empty debate, they stay where they were.
+TEST_F(EnterDebateMembersTest, EnteringADebateThatDoesNotExistLeavesTheUserWhereTheyWere) {
+    DebateHandler::AddDebate("Test debate", alice_id_, *debate_);
+    EXPECT_FALSE(MoveUserHandler::EnterDebate(999, bob_id_, *debate_));
+    const user::User bob = refreshUser(bob_id_);
+    EXPECT_EQ(bob.engagement().current_action(), user_engagement::ACTION_HOME);
+    EXPECT_EQ(bob.engagement().debating_info().debate_id(), 0);
+    EXPECT_TRUE(MoveUserHandler::EnterDebate(1, bob_id_, *debate_)) << "a real one still opens";
+}
+
+// The frontend turns /debate/<id> into the same message the home page's
+// "Read the brief" sends, from whatever page the visitor is on.
+TEST(SharedDebateLinkTest, OpeningABriefIsUnderstoodFromAnyPage) {
+    for (const std::string page : {"home", "debate", "error"}) {
+        client_message::ClientMessage message;
+        message.set_component_id("openBrief_link_42");
+        message.set_event_type("onClick");
+        message.mutable_page_data()->set_page_id(page);
+        const debate_event::DebateEvent event = ClientMessageParser::parseMessage(message, 7);
+        EXPECT_EQ(event.type(), debate_event::OPEN_DEBATE_BRIEF) << "from the " << page << " page";
+        EXPECT_EQ(event.enter_debate().debate_id(), 42) << "from the " << page << " page";
+    }
+}
+
+// Every page says where it lives, so the address bar can be copied as a link.
+TEST(SharedDebateLinkTest, PagesSayWhereTheyLive) {
+    EXPECT_EQ(PagePath("home", 0), "/");
+    EXPECT_EQ(PagePath("debate", 89), "/debate/89");
+    EXPECT_EQ(PagePath("debate", 0), "") << "no debate, no address";
+    EXPECT_EQ(PagePath("error", 5), "");
+}
+
+// A /debate/<id>/claim/<id> address and the Brief's focus buttons.
+TEST(SharedDebateLinkTest, FocusedPagesSayWhichClaim) {
+    EXPECT_EQ(PagePath("debate", 84, 2493), "/debate/84/claim/2493");
+    EXPECT_EQ(PagePath("debate", 84, 0), "/debate/84");
+    EXPECT_EQ(PagePath("home", 0, 2493), "/") << "home has no focus";
+}
+
+TEST(SharedDebateLinkTest, AFocusAddressIsUnderstoodFromAnyPage) {
+    for (const std::string page : {"home", "debate", "error"}) {
+        client_message::ClientMessage message;
+        message.set_component_id("openFocus_link_84_2493");
+        message.set_event_type("onClick");
+        message.mutable_page_data()->set_page_id(page);
+        const debate_event::DebateEvent event = ClientMessageParser::parseMessage(message, 7);
+        EXPECT_EQ(event.type(), debate_event::OPEN_DEBATE_FOCUS) << "from the " << page << " page";
+        EXPECT_EQ(event.open_debate_claim().debate_id(), 84) << "from the " << page << " page";
+        EXPECT_EQ(event.open_debate_claim().claim_id(), 2493) << "from the " << page << " page";
+    }
+}
+
+TEST(SharedDebateLinkTest, TheBriefsFocusButtonsNameTheirClaim) {
+    auto parse = [](const std::string& id) {
+        client_message::ClientMessage message;
+        message.set_component_id(id);
+        message.set_event_type("onClick");
+        message.mutable_page_data()->set_page_id("debate");
+        return ClientMessageParser::parseMessage(message, 7);
+    };
+    for (const std::string id : {"briefFocus_12", "briefFocus_sub_12", "briefFocus_fold_12", "briefFocus_path_12", "briefFocus_item_12"}) {
+        const debate_event::DebateEvent event = parse(id);
+        EXPECT_EQ(event.type(), debate_event::FOCUS_CLAIM) << id;
+        EXPECT_EQ(event.select_claim().claim_id(), 12) << id;
+    }
+    EXPECT_EQ(parse("briefFocus_path_0").select_claim().claim_id(), 0) << "0 is the whole debate";
+    EXPECT_EQ(parse("briefFocusShowAll").type(), debate_event::FOCUS_SHOW_ALL);
+}

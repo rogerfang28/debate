@@ -955,6 +955,42 @@ tr:hover td {
   }
 }
 
+/* A phone: the header's words keep their width (LayoutGenerator), so give
+   them less room around them, and "Debate Hub", the tabs and "Sign in" fit
+   on one line at 375px. Anything longer (a signed-in name) still scrolls sideways. */
+@media (max-width: 480px) {
+  [data-layout] > [data-region="header"] {
+    padding: 0 10px;
+  }
+  [data-region="header"] #siteHeaderNav > *,
+  [data-region="header"] #debateTabs > * {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+  /* "Debate Hub" already goes home. */
+  [data-region="header"] #homeTab_home {
+    display: none !important;
+  }
+  [data-region="header"] #goHomeButton {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-right: 0.25rem !important;
+  }
+  [data-region="header"] #siteHeaderSep {
+    display: none !important;
+  }
+  [data-layout] > [data-region="header"] {
+    gap: 6px !important;
+  }
+  [data-region="header"] #siteHeaderNav button,
+  [data-region="header"] #siteHeaderAccount button {
+    font-size: 13px !important;
+  }
+  [data-region="header"] #debateTabs {
+    gap: 0 !important;
+  }
+}
+
 /* --- SVG Graph --- */
 .graph-node:hover rect {
   filter: brightness(1.15);
