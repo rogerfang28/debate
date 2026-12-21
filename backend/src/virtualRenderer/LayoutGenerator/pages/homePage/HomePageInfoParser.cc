@@ -60,6 +60,9 @@ rendering_info::HomePageRenderingInfo HomePageInfoParser::ParseFromResponse(cons
         *outTopic->mutable_recent_moves() = topic.recent_moves();
         outTopic->set_search_match(topic.search_match());
         *outTopic->mutable_matched_claims() = topic.matched_claims();
+        outTopic->set_duel_line(topic.duel_line());
+        outTopic->set_duel_your_turn(topic.duel_your_turn());
+        outTopic->set_duel_waiting(topic.duel_waiting());
     }
     *info.mutable_home_view() = userProto.engagement().home_view();
     info.set_viewer_is_admin(admins::IsAdmin(userProto.username()));

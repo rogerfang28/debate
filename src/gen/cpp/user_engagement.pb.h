@@ -157,6 +157,7 @@ enum DebatingInfo_CurrentDebateAction_ActionType : int {
   DebatingInfo_CurrentDebateAction_ActionType_EDITING_CLAIM_DESCRIPTION = 5,
   DebatingInfo_CurrentDebateAction_ActionType_EDITING_CLAIM = 6,
   DebatingInfo_CurrentDebateAction_ActionType_REPORTING_CLAIM = 7,
+  DebatingInfo_CurrentDebateAction_ActionType_CONCEDING_CHALLENGE = 8,
   DebatingInfo_CurrentDebateAction_ActionType_DebatingInfo_CurrentDebateAction_ActionType_INT_MIN_SENTINEL_DO_NOT_USE_ =
       ::std::numeric_limits<::int32_t>::min(),
   DebatingInfo_CurrentDebateAction_ActionType_DebatingInfo_CurrentDebateAction_ActionType_INT_MAX_SENTINEL_DO_NOT_USE_ =
@@ -167,11 +168,11 @@ extern const uint32_t DebatingInfo_CurrentDebateAction_ActionType_internal_data_
 inline constexpr DebatingInfo_CurrentDebateAction_ActionType DebatingInfo_CurrentDebateAction_ActionType_ActionType_MIN =
     static_cast<DebatingInfo_CurrentDebateAction_ActionType>(0);
 inline constexpr DebatingInfo_CurrentDebateAction_ActionType DebatingInfo_CurrentDebateAction_ActionType_ActionType_MAX =
-    static_cast<DebatingInfo_CurrentDebateAction_ActionType>(7);
+    static_cast<DebatingInfo_CurrentDebateAction_ActionType>(8);
 inline bool DebatingInfo_CurrentDebateAction_ActionType_IsValid(int value) {
-  return 0 <= value && value <= 7;
+  return 0 <= value && value <= 8;
 }
-inline constexpr int DebatingInfo_CurrentDebateAction_ActionType_ActionType_ARRAYSIZE = 7 + 1;
+inline constexpr int DebatingInfo_CurrentDebateAction_ActionType_ActionType_ARRAYSIZE = 8 + 1;
 const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL DebatingInfo_CurrentDebateAction_ActionType_descriptor();
 template <typename T>
 const ::std::string& DebatingInfo_CurrentDebateAction_ActionType_Name(T value) {
@@ -182,7 +183,7 @@ const ::std::string& DebatingInfo_CurrentDebateAction_ActionType_Name(T value) {
 }
 template <>
 inline const ::std::string& DebatingInfo_CurrentDebateAction_ActionType_Name(DebatingInfo_CurrentDebateAction_ActionType value) {
-  return ::google::protobuf::internal::NameOfDenseEnum<DebatingInfo_CurrentDebateAction_ActionType_descriptor, 0, 7>(
+  return ::google::protobuf::internal::NameOfDenseEnum<DebatingInfo_CurrentDebateAction_ActionType_descriptor, 0, 8>(
       static_cast<int>(value));
 }
 inline bool DebatingInfo_CurrentDebateAction_ActionType_Parse(
@@ -1270,6 +1271,7 @@ class DebatingInfo_CurrentDebateAction final : public ::google::protobuf::Messag
   static constexpr ActionType EDITING_CLAIM_DESCRIPTION = DebatingInfo_CurrentDebateAction_ActionType_EDITING_CLAIM_DESCRIPTION;
   static constexpr ActionType EDITING_CLAIM = DebatingInfo_CurrentDebateAction_ActionType_EDITING_CLAIM;
   static constexpr ActionType REPORTING_CLAIM = DebatingInfo_CurrentDebateAction_ActionType_REPORTING_CLAIM;
+  static constexpr ActionType CONCEDING_CHALLENGE = DebatingInfo_CurrentDebateAction_ActionType_CONCEDING_CHALLENGE;
   static inline bool ActionType_IsValid(int value) {
     return DebatingInfo_CurrentDebateAction_ActionType_IsValid(value);
   }
@@ -4707,7 +4709,15 @@ class DebatingInfo final : public ::google::protobuf::Message
     kLinksFieldNumber = 7,
     kCurrentChallengesFieldNumber = 8,
     kViewerHeldClaimIdsFieldNumber = 26,
+    kConcededRelationIdsFieldNumber = 27,
+    kConcederIdsFieldNumber = 28,
+    kConcessionClaimIdsFieldNumber = 29,
+    kVoteClaimIdsFieldNumber = 30,
+    kVoteAgreeFieldNumber = 31,
     kCurrentClaimDescriptionFieldNumber = 3,
+    kDebateNameFieldNumber = 34,
+    kDuelPickFieldNumber = 35,
+    kDuelNoticeFieldNumber = 37,
     kCurrentClaimFieldNumber = 2,
     kParentClaimFieldNumber = 4,
     kRootClaimFieldNumber = 5,
@@ -4720,6 +4730,9 @@ class DebatingInfo final : public ::google::protobuf::Message
     kChallengedUserIdFieldNumber = 17,
     kChallengerUserIdFieldNumber = 18,
     kSelectedLinkIdFieldNumber = 23,
+    kDuelPickTurnFieldNumber = 36,
+    kVoteDisagreeFieldNumber = 32,
+    kViewerRejectedClaimIdsFieldNumber = 33,
     kConnectingInfoFieldNumber = 12,
     kChallengingInfoFieldNumber = 15,
   };
@@ -4792,6 +4805,96 @@ class DebatingInfo final : public ::google::protobuf::Message
   ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_viewer_held_claim_ids();
 
   public:
+  // repeated int32 conceded_relation_ids = 27 [json_name = "concededRelationIds"];
+  int conceded_relation_ids_size() const;
+  private:
+  int _internal_conceded_relation_ids_size() const;
+
+  public:
+  void clear_conceded_relation_ids() ;
+  ::int32_t conceded_relation_ids(int index) const;
+  void set_conceded_relation_ids(int index, ::int32_t value);
+  void add_conceded_relation_ids(::int32_t value);
+  const ::google::protobuf::RepeatedField<::int32_t>& conceded_relation_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_conceded_relation_ids();
+
+  private:
+  const ::google::protobuf::RepeatedField<::int32_t>& _internal_conceded_relation_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_conceded_relation_ids();
+
+  public:
+  // repeated int32 conceder_ids = 28 [json_name = "concederIds"];
+  int conceder_ids_size() const;
+  private:
+  int _internal_conceder_ids_size() const;
+
+  public:
+  void clear_conceder_ids() ;
+  ::int32_t conceder_ids(int index) const;
+  void set_conceder_ids(int index, ::int32_t value);
+  void add_conceder_ids(::int32_t value);
+  const ::google::protobuf::RepeatedField<::int32_t>& conceder_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_conceder_ids();
+
+  private:
+  const ::google::protobuf::RepeatedField<::int32_t>& _internal_conceder_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_conceder_ids();
+
+  public:
+  // repeated int32 concession_claim_ids = 29 [json_name = "concessionClaimIds"];
+  int concession_claim_ids_size() const;
+  private:
+  int _internal_concession_claim_ids_size() const;
+
+  public:
+  void clear_concession_claim_ids() ;
+  ::int32_t concession_claim_ids(int index) const;
+  void set_concession_claim_ids(int index, ::int32_t value);
+  void add_concession_claim_ids(::int32_t value);
+  const ::google::protobuf::RepeatedField<::int32_t>& concession_claim_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_concession_claim_ids();
+
+  private:
+  const ::google::protobuf::RepeatedField<::int32_t>& _internal_concession_claim_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_concession_claim_ids();
+
+  public:
+  // repeated int32 vote_claim_ids = 30 [json_name = "voteClaimIds"];
+  int vote_claim_ids_size() const;
+  private:
+  int _internal_vote_claim_ids_size() const;
+
+  public:
+  void clear_vote_claim_ids() ;
+  ::int32_t vote_claim_ids(int index) const;
+  void set_vote_claim_ids(int index, ::int32_t value);
+  void add_vote_claim_ids(::int32_t value);
+  const ::google::protobuf::RepeatedField<::int32_t>& vote_claim_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_vote_claim_ids();
+
+  private:
+  const ::google::protobuf::RepeatedField<::int32_t>& _internal_vote_claim_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_vote_claim_ids();
+
+  public:
+  // repeated int32 vote_agree = 31 [json_name = "voteAgree"];
+  int vote_agree_size() const;
+  private:
+  int _internal_vote_agree_size() const;
+
+  public:
+  void clear_vote_agree() ;
+  ::int32_t vote_agree(int index) const;
+  void set_vote_agree(int index, ::int32_t value);
+  void add_vote_agree(::int32_t value);
+  const ::google::protobuf::RepeatedField<::int32_t>& vote_agree() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_vote_agree();
+
+  private:
+  const ::google::protobuf::RepeatedField<::int32_t>& _internal_vote_agree() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_vote_agree();
+
+  public:
   // string current_claim_description = 3 [json_name = "currentClaimDescription"];
   void clear_current_claim_description() ;
   const ::std::string& current_claim_description() const;
@@ -4805,6 +4908,51 @@ class DebatingInfo final : public ::google::protobuf::Message
   const ::std::string& _internal_current_claim_description() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_current_claim_description(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_current_claim_description();
+
+  public:
+  // string debate_name = 34 [json_name = "debateName"];
+  void clear_debate_name() ;
+  const ::std::string& debate_name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_debate_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_debate_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_debate_name();
+  void set_allocated_debate_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_debate_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_debate_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_debate_name();
+
+  public:
+  // string duel_pick = 35 [json_name = "duelPick"];
+  void clear_duel_pick() ;
+  const ::std::string& duel_pick() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_duel_pick(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_duel_pick();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_duel_pick();
+  void set_allocated_duel_pick(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_duel_pick() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_duel_pick(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_duel_pick();
+
+  public:
+  // string duel_notice = 37 [json_name = "duelNotice"];
+  void clear_duel_notice() ;
+  const ::std::string& duel_notice() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_duel_notice(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_duel_notice();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_duel_notice();
+  void set_allocated_duel_notice(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_duel_notice() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_duel_notice(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_duel_notice();
 
   public:
   // .user_engagement.ClaimInfo current_claim = 2 [json_name = "currentClaim"];
@@ -4957,6 +5105,52 @@ class DebatingInfo final : public ::google::protobuf::Message
   void _internal_set_selected_link_id(::int32_t value);
 
   public:
+  // int32 duel_pick_turn = 36 [json_name = "duelPickTurn"];
+  void clear_duel_pick_turn() ;
+  ::int32_t duel_pick_turn() const;
+  void set_duel_pick_turn(::int32_t value);
+
+  private:
+  ::int32_t _internal_duel_pick_turn() const;
+  void _internal_set_duel_pick_turn(::int32_t value);
+
+  public:
+  // repeated int32 vote_disagree = 32 [json_name = "voteDisagree"];
+  int vote_disagree_size() const;
+  private:
+  int _internal_vote_disagree_size() const;
+
+  public:
+  void clear_vote_disagree() ;
+  ::int32_t vote_disagree(int index) const;
+  void set_vote_disagree(int index, ::int32_t value);
+  void add_vote_disagree(::int32_t value);
+  const ::google::protobuf::RepeatedField<::int32_t>& vote_disagree() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_vote_disagree();
+
+  private:
+  const ::google::protobuf::RepeatedField<::int32_t>& _internal_vote_disagree() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_vote_disagree();
+
+  public:
+  // repeated int32 viewer_rejected_claim_ids = 33 [json_name = "viewerRejectedClaimIds"];
+  int viewer_rejected_claim_ids_size() const;
+  private:
+  int _internal_viewer_rejected_claim_ids_size() const;
+
+  public:
+  void clear_viewer_rejected_claim_ids() ;
+  ::int32_t viewer_rejected_claim_ids(int index) const;
+  void set_viewer_rejected_claim_ids(int index, ::int32_t value);
+  void add_viewer_rejected_claim_ids(::int32_t value);
+  const ::google::protobuf::RepeatedField<::int32_t>& viewer_rejected_claim_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_viewer_rejected_claim_ids();
+
+  private:
+  const ::google::protobuf::RepeatedField<::int32_t>& _internal_viewer_rejected_claim_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_viewer_rejected_claim_ids();
+
+  public:
   // .user_engagement.DebatingInfo.ConnectingInfo connecting_info = 12 [json_name = "connectingInfo"];
   bool has_connecting_info() const;
   private:
@@ -5005,9 +5199,9 @@ class DebatingInfo final : public ::google::protobuf::Message
   inline bool has_additional_info() const;
   inline void clear_has_additional_info();
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<5, 19,
-                                   11, 78,
-                                   2>
+  static const ::google::protobuf::internal::TcParseTable<5, 30,
+                                   11, 117,
+                                   7>
       _table_;
 
   friend class ::google::protobuf::MessageLite;
@@ -5032,7 +5226,20 @@ class DebatingInfo final : public ::google::protobuf::Message
     ::google::protobuf::RepeatedPtrField< ::user_engagement::ChallengeInfo > current_challenges_;
     ::google::protobuf::RepeatedField<::int32_t> viewer_held_claim_ids_;
     ::google::protobuf::internal::CachedSize _viewer_held_claim_ids_cached_byte_size_;
+    ::google::protobuf::RepeatedField<::int32_t> conceded_relation_ids_;
+    ::google::protobuf::internal::CachedSize _conceded_relation_ids_cached_byte_size_;
+    ::google::protobuf::RepeatedField<::int32_t> conceder_ids_;
+    ::google::protobuf::internal::CachedSize _conceder_ids_cached_byte_size_;
+    ::google::protobuf::RepeatedField<::int32_t> concession_claim_ids_;
+    ::google::protobuf::internal::CachedSize _concession_claim_ids_cached_byte_size_;
+    ::google::protobuf::RepeatedField<::int32_t> vote_claim_ids_;
+    ::google::protobuf::internal::CachedSize _vote_claim_ids_cached_byte_size_;
+    ::google::protobuf::RepeatedField<::int32_t> vote_agree_;
+    ::google::protobuf::internal::CachedSize _vote_agree_cached_byte_size_;
     ::google::protobuf::internal::ArenaStringPtr current_claim_description_;
+    ::google::protobuf::internal::ArenaStringPtr debate_name_;
+    ::google::protobuf::internal::ArenaStringPtr duel_pick_;
+    ::google::protobuf::internal::ArenaStringPtr duel_notice_;
     ::user_engagement::ClaimInfo* PROTOBUF_NULLABLE current_claim_;
     ::user_engagement::ClaimInfo* PROTOBUF_NULLABLE parent_claim_;
     ::user_engagement::ClaimInfo* PROTOBUF_NULLABLE root_claim_;
@@ -5045,6 +5252,11 @@ class DebatingInfo final : public ::google::protobuf::Message
     ::int32_t challenged_user_id_;
     ::int32_t challenger_user_id_;
     ::int32_t selected_link_id_;
+    ::int32_t duel_pick_turn_;
+    ::google::protobuf::RepeatedField<::int32_t> vote_disagree_;
+    ::google::protobuf::internal::CachedSize _vote_disagree_cached_byte_size_;
+    ::google::protobuf::RepeatedField<::int32_t> viewer_rejected_claim_ids_;
+    ::google::protobuf::internal::CachedSize _viewer_rejected_claim_ids_cached_byte_size_;
     union AdditionalInfoUnion {
       constexpr AdditionalInfoUnion() : _constinit_{} {}
       ::google::protobuf::internal::ConstantInitialized _constinit_;
@@ -9310,7 +9522,7 @@ inline void DebatingInfo::clear_debate_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.debate_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000800U);
+                  0x00080000U);
 }
 inline ::int32_t DebatingInfo::debate_id() const {
   // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.debate_id)
@@ -9318,7 +9530,7 @@ inline ::int32_t DebatingInfo::debate_id() const {
 }
 inline void DebatingInfo::set_debate_id(::int32_t value) {
   _internal_set_debate_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  SetHasBit(_impl_._has_bits_[0], 0x00080000U);
   // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.debate_id)
 }
 inline ::int32_t DebatingInfo::_internal_debate_id() const {
@@ -9335,7 +9547,7 @@ inline void DebatingInfo::clear_is_challenge() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.is_challenge_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00002000U);
+                  0x00200000U);
 }
 inline bool DebatingInfo::is_challenge() const {
   // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.is_challenge)
@@ -9343,7 +9555,7 @@ inline bool DebatingInfo::is_challenge() const {
 }
 inline void DebatingInfo::set_is_challenge(bool value) {
   _internal_set_is_challenge(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00200000U);
   // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.is_challenge)
 }
 inline bool DebatingInfo::_internal_is_challenge() const {
@@ -9360,7 +9572,7 @@ inline void DebatingInfo::clear_modifying_current_claim() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.modifying_current_claim_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00001000U);
+                  0x00100000U);
 }
 inline bool DebatingInfo::modifying_current_claim() const {
   // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.modifying_current_claim)
@@ -9368,7 +9580,7 @@ inline bool DebatingInfo::modifying_current_claim() const {
 }
 inline void DebatingInfo::set_modifying_current_claim(bool value) {
   _internal_set_modifying_current_claim(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00100000U);
   // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.modifying_current_claim)
 }
 inline bool DebatingInfo::_internal_modifying_current_claim() const {
@@ -9385,7 +9597,7 @@ inline void DebatingInfo::clear_challenged_user_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.challenged_user_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00004000U);
+                  0x00400000U);
 }
 inline ::int32_t DebatingInfo::challenged_user_id() const {
   // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.challenged_user_id)
@@ -9393,7 +9605,7 @@ inline ::int32_t DebatingInfo::challenged_user_id() const {
 }
 inline void DebatingInfo::set_challenged_user_id(::int32_t value) {
   _internal_set_challenged_user_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00400000U);
   // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.challenged_user_id)
 }
 inline ::int32_t DebatingInfo::_internal_challenged_user_id() const {
@@ -9410,7 +9622,7 @@ inline void DebatingInfo::clear_challenger_user_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.challenger_user_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00008000U);
+                  0x00800000U);
 }
 inline ::int32_t DebatingInfo::challenger_user_id() const {
   // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.challenger_user_id)
@@ -9418,7 +9630,7 @@ inline ::int32_t DebatingInfo::challenger_user_id() const {
 }
 inline void DebatingInfo::set_challenger_user_id(::int32_t value) {
   _internal_set_challenger_user_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00800000U);
   // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.challenger_user_id)
 }
 inline ::int32_t DebatingInfo::_internal_challenger_user_id() const {
@@ -9432,7 +9644,7 @@ inline void DebatingInfo::_internal_set_challenger_user_id(::int32_t value) {
 
 // .user_engagement.ClaimInfo current_claim = 2 [json_name = "currentClaim"];
 inline bool DebatingInfo::has_current_claim() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00002000U);
   PROTOBUF_ASSUME(!value || _impl_.current_claim_ != nullptr);
   return value;
 }
@@ -9440,7 +9652,7 @@ inline void DebatingInfo::clear_current_claim() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.current_claim_ != nullptr) _impl_.current_claim_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000020U);
+                  0x00002000U);
 }
 inline const ::user_engagement::ClaimInfo& DebatingInfo::_internal_current_claim() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -9459,16 +9671,16 @@ inline void DebatingInfo::unsafe_arena_set_allocated_current_claim(
   }
   _impl_.current_claim_ = reinterpret_cast<::user_engagement::ClaimInfo*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00002000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:user_engagement.DebatingInfo.current_claim)
 }
 inline ::user_engagement::ClaimInfo* PROTOBUF_NULLABLE DebatingInfo::release_current_claim() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
   ::user_engagement::ClaimInfo* released = _impl_.current_claim_;
   _impl_.current_claim_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -9488,7 +9700,7 @@ inline ::user_engagement::ClaimInfo* PROTOBUF_NULLABLE DebatingInfo::unsafe_aren
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:user_engagement.DebatingInfo.current_claim)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
   ::user_engagement::ClaimInfo* temp = _impl_.current_claim_;
   _impl_.current_claim_ = nullptr;
   return temp;
@@ -9503,7 +9715,7 @@ inline ::user_engagement::ClaimInfo* PROTOBUF_NONNULL DebatingInfo::_internal_mu
 }
 inline ::user_engagement::ClaimInfo* PROTOBUF_NONNULL DebatingInfo::mutable_current_claim()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
   ::user_engagement::ClaimInfo* _msg = _internal_mutable_current_claim();
   // @@protoc_insertion_point(field_mutable:user_engagement.DebatingInfo.current_claim)
   return _msg;
@@ -9520,9 +9732,9 @@ inline void DebatingInfo::set_allocated_current_claim(::user_engagement::ClaimIn
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00002000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00002000U);
   }
 
   _impl_.current_claim_ = reinterpret_cast<::user_engagement::ClaimInfo*>(value);
@@ -9534,7 +9746,7 @@ inline void DebatingInfo::clear_current_claim_description() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.current_claim_description_.ClearToEmpty();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000010U);
+                  0x00000200U);
 }
 inline const ::std::string& DebatingInfo::current_claim_description() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -9544,13 +9756,13 @@ inline const ::std::string& DebatingInfo::current_claim_description() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void DebatingInfo::set_current_claim_description(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   _impl_.current_claim_description_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
   // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.current_claim_description)
 }
 inline ::std::string* PROTOBUF_NONNULL DebatingInfo::mutable_current_claim_description()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   ::std::string* _s = _internal_mutable_current_claim_description();
   // @@protoc_insertion_point(field_mutable:user_engagement.DebatingInfo.current_claim_description)
   return _s;
@@ -9570,10 +9782,10 @@ inline ::std::string* PROTOBUF_NONNULL DebatingInfo::_internal_mutable_current_c
 inline ::std::string* PROTOBUF_NULLABLE DebatingInfo::release_current_claim_description() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:user_engagement.DebatingInfo.current_claim_description)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000200U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   auto* released = _impl_.current_claim_description_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.current_claim_description_.Set("", GetArena());
@@ -9583,9 +9795,9 @@ inline ::std::string* PROTOBUF_NULLABLE DebatingInfo::release_current_claim_desc
 inline void DebatingInfo::set_allocated_current_claim_description(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   }
   _impl_.current_claim_description_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.current_claim_description_.IsDefault()) {
@@ -9596,7 +9808,7 @@ inline void DebatingInfo::set_allocated_current_claim_description(::std::string*
 
 // .user_engagement.ClaimInfo parent_claim = 4 [json_name = "parentClaim"];
 inline bool DebatingInfo::has_parent_claim() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00004000U);
   PROTOBUF_ASSUME(!value || _impl_.parent_claim_ != nullptr);
   return value;
 }
@@ -9604,7 +9816,7 @@ inline void DebatingInfo::clear_parent_claim() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.parent_claim_ != nullptr) _impl_.parent_claim_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000040U);
+                  0x00004000U);
 }
 inline const ::user_engagement::ClaimInfo& DebatingInfo::_internal_parent_claim() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -9623,16 +9835,16 @@ inline void DebatingInfo::unsafe_arena_set_allocated_parent_claim(
   }
   _impl_.parent_claim_ = reinterpret_cast<::user_engagement::ClaimInfo*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+    SetHasBit(_impl_._has_bits_[0], 0x00004000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:user_engagement.DebatingInfo.parent_claim)
 }
 inline ::user_engagement::ClaimInfo* PROTOBUF_NULLABLE DebatingInfo::release_parent_claim() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
   ::user_engagement::ClaimInfo* released = _impl_.parent_claim_;
   _impl_.parent_claim_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -9652,7 +9864,7 @@ inline ::user_engagement::ClaimInfo* PROTOBUF_NULLABLE DebatingInfo::unsafe_aren
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:user_engagement.DebatingInfo.parent_claim)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
   ::user_engagement::ClaimInfo* temp = _impl_.parent_claim_;
   _impl_.parent_claim_ = nullptr;
   return temp;
@@ -9667,7 +9879,7 @@ inline ::user_engagement::ClaimInfo* PROTOBUF_NONNULL DebatingInfo::_internal_mu
 }
 inline ::user_engagement::ClaimInfo* PROTOBUF_NONNULL DebatingInfo::mutable_parent_claim()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
   ::user_engagement::ClaimInfo* _msg = _internal_mutable_parent_claim();
   // @@protoc_insertion_point(field_mutable:user_engagement.DebatingInfo.parent_claim)
   return _msg;
@@ -9684,9 +9896,9 @@ inline void DebatingInfo::set_allocated_parent_claim(::user_engagement::ClaimInf
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+    SetHasBit(_impl_._has_bits_[0], 0x00004000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
   }
 
   _impl_.parent_claim_ = reinterpret_cast<::user_engagement::ClaimInfo*>(value);
@@ -9695,7 +9907,7 @@ inline void DebatingInfo::set_allocated_parent_claim(::user_engagement::ClaimInf
 
 // .user_engagement.ClaimInfo root_claim = 5 [json_name = "rootClaim"];
 inline bool DebatingInfo::has_root_claim() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00008000U);
   PROTOBUF_ASSUME(!value || _impl_.root_claim_ != nullptr);
   return value;
 }
@@ -9703,7 +9915,7 @@ inline void DebatingInfo::clear_root_claim() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.root_claim_ != nullptr) _impl_.root_claim_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000080U);
+                  0x00008000U);
 }
 inline const ::user_engagement::ClaimInfo& DebatingInfo::_internal_root_claim() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -9722,16 +9934,16 @@ inline void DebatingInfo::unsafe_arena_set_allocated_root_claim(
   }
   _impl_.root_claim_ = reinterpret_cast<::user_engagement::ClaimInfo*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+    SetHasBit(_impl_._has_bits_[0], 0x00008000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00008000U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:user_engagement.DebatingInfo.root_claim)
 }
 inline ::user_engagement::ClaimInfo* PROTOBUF_NULLABLE DebatingInfo::release_root_claim() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00008000U);
   ::user_engagement::ClaimInfo* released = _impl_.root_claim_;
   _impl_.root_claim_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -9751,7 +9963,7 @@ inline ::user_engagement::ClaimInfo* PROTOBUF_NULLABLE DebatingInfo::unsafe_aren
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:user_engagement.DebatingInfo.root_claim)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00008000U);
   ::user_engagement::ClaimInfo* temp = _impl_.root_claim_;
   _impl_.root_claim_ = nullptr;
   return temp;
@@ -9766,7 +9978,7 @@ inline ::user_engagement::ClaimInfo* PROTOBUF_NONNULL DebatingInfo::_internal_mu
 }
 inline ::user_engagement::ClaimInfo* PROTOBUF_NONNULL DebatingInfo::mutable_root_claim()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
   ::user_engagement::ClaimInfo* _msg = _internal_mutable_root_claim();
   // @@protoc_insertion_point(field_mutable:user_engagement.DebatingInfo.root_claim)
   return _msg;
@@ -9783,9 +9995,9 @@ inline void DebatingInfo::set_allocated_root_claim(::user_engagement::ClaimInfo*
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+    SetHasBit(_impl_._has_bits_[0], 0x00008000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00008000U);
   }
 
   _impl_.root_claim_ = reinterpret_cast<::user_engagement::ClaimInfo*>(value);
@@ -9962,7 +10174,7 @@ DebatingInfo::_internal_mutable_current_challenges() {
 
 // .user_engagement.DebatingInfo.CurrentDebateAction current_debate_action = 11 [json_name = "currentDebateAction"];
 inline bool DebatingInfo::has_current_debate_action() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00010000U);
   PROTOBUF_ASSUME(!value || _impl_.current_debate_action_ != nullptr);
   return value;
 }
@@ -9970,7 +10182,7 @@ inline void DebatingInfo::clear_current_debate_action() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.current_debate_action_ != nullptr) _impl_.current_debate_action_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000100U);
+                  0x00010000U);
 }
 inline const ::user_engagement::DebatingInfo_CurrentDebateAction& DebatingInfo::_internal_current_debate_action() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -9989,16 +10201,16 @@ inline void DebatingInfo::unsafe_arena_set_allocated_current_debate_action(
   }
   _impl_.current_debate_action_ = reinterpret_cast<::user_engagement::DebatingInfo_CurrentDebateAction*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+    SetHasBit(_impl_._has_bits_[0], 0x00010000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:user_engagement.DebatingInfo.current_debate_action)
 }
 inline ::user_engagement::DebatingInfo_CurrentDebateAction* PROTOBUF_NULLABLE DebatingInfo::release_current_debate_action() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
   ::user_engagement::DebatingInfo_CurrentDebateAction* released = _impl_.current_debate_action_;
   _impl_.current_debate_action_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -10018,7 +10230,7 @@ inline ::user_engagement::DebatingInfo_CurrentDebateAction* PROTOBUF_NULLABLE De
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:user_engagement.DebatingInfo.current_debate_action)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
   ::user_engagement::DebatingInfo_CurrentDebateAction* temp = _impl_.current_debate_action_;
   _impl_.current_debate_action_ = nullptr;
   return temp;
@@ -10033,7 +10245,7 @@ inline ::user_engagement::DebatingInfo_CurrentDebateAction* PROTOBUF_NONNULL Deb
 }
 inline ::user_engagement::DebatingInfo_CurrentDebateAction* PROTOBUF_NONNULL DebatingInfo::mutable_current_debate_action()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
   ::user_engagement::DebatingInfo_CurrentDebateAction* _msg = _internal_mutable_current_debate_action();
   // @@protoc_insertion_point(field_mutable:user_engagement.DebatingInfo.current_debate_action)
   return _msg;
@@ -10050,9 +10262,9 @@ inline void DebatingInfo::set_allocated_current_debate_action(::user_engagement:
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+    SetHasBit(_impl_._has_bits_[0], 0x00010000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00010000U);
   }
 
   _impl_.current_debate_action_ = reinterpret_cast<::user_engagement::DebatingInfo_CurrentDebateAction*>(value);
@@ -10061,7 +10273,7 @@ inline void DebatingInfo::set_allocated_current_debate_action(::user_engagement:
 
 // .user_engagement.DebatingInfo.ChatState chat = 24 [json_name = "chat"];
 inline bool DebatingInfo::has_chat() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00020000U);
   PROTOBUF_ASSUME(!value || _impl_.chat_ != nullptr);
   return value;
 }
@@ -10069,7 +10281,7 @@ inline void DebatingInfo::clear_chat() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.chat_ != nullptr) _impl_.chat_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000200U);
+                  0x00020000U);
 }
 inline const ::user_engagement::DebatingInfo_ChatState& DebatingInfo::_internal_chat() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -10088,16 +10300,16 @@ inline void DebatingInfo::unsafe_arena_set_allocated_chat(
   }
   _impl_.chat_ = reinterpret_cast<::user_engagement::DebatingInfo_ChatState*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+    SetHasBit(_impl_._has_bits_[0], 0x00020000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00020000U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:user_engagement.DebatingInfo.chat)
 }
 inline ::user_engagement::DebatingInfo_ChatState* PROTOBUF_NULLABLE DebatingInfo::release_chat() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00020000U);
   ::user_engagement::DebatingInfo_ChatState* released = _impl_.chat_;
   _impl_.chat_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -10117,7 +10329,7 @@ inline ::user_engagement::DebatingInfo_ChatState* PROTOBUF_NULLABLE DebatingInfo
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:user_engagement.DebatingInfo.chat)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00020000U);
   ::user_engagement::DebatingInfo_ChatState* temp = _impl_.chat_;
   _impl_.chat_ = nullptr;
   return temp;
@@ -10132,7 +10344,7 @@ inline ::user_engagement::DebatingInfo_ChatState* PROTOBUF_NONNULL DebatingInfo:
 }
 inline ::user_engagement::DebatingInfo_ChatState* PROTOBUF_NONNULL DebatingInfo::mutable_chat()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  SetHasBit(_impl_._has_bits_[0], 0x00020000U);
   ::user_engagement::DebatingInfo_ChatState* _msg = _internal_mutable_chat();
   // @@protoc_insertion_point(field_mutable:user_engagement.DebatingInfo.chat)
   return _msg;
@@ -10149,9 +10361,9 @@ inline void DebatingInfo::set_allocated_chat(::user_engagement::DebatingInfo_Cha
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+    SetHasBit(_impl_._has_bits_[0], 0x00020000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00020000U);
   }
 
   _impl_.chat_ = reinterpret_cast<::user_engagement::DebatingInfo_ChatState*>(value);
@@ -10160,7 +10372,7 @@ inline void DebatingInfo::set_allocated_chat(::user_engagement::DebatingInfo_Cha
 
 // .user_engagement.DebatingInfo.BriefState brief = 25 [json_name = "brief"];
 inline bool DebatingInfo::has_brief() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000400U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00040000U);
   PROTOBUF_ASSUME(!value || _impl_.brief_ != nullptr);
   return value;
 }
@@ -10168,7 +10380,7 @@ inline void DebatingInfo::clear_brief() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.brief_ != nullptr) _impl_.brief_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000400U);
+                  0x00040000U);
 }
 inline const ::user_engagement::DebatingInfo_BriefState& DebatingInfo::_internal_brief() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -10187,16 +10399,16 @@ inline void DebatingInfo::unsafe_arena_set_allocated_brief(
   }
   _impl_.brief_ = reinterpret_cast<::user_engagement::DebatingInfo_BriefState*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+    SetHasBit(_impl_._has_bits_[0], 0x00040000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00040000U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:user_engagement.DebatingInfo.brief)
 }
 inline ::user_engagement::DebatingInfo_BriefState* PROTOBUF_NULLABLE DebatingInfo::release_brief() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00040000U);
   ::user_engagement::DebatingInfo_BriefState* released = _impl_.brief_;
   _impl_.brief_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -10216,7 +10428,7 @@ inline ::user_engagement::DebatingInfo_BriefState* PROTOBUF_NULLABLE DebatingInf
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:user_engagement.DebatingInfo.brief)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00040000U);
   ::user_engagement::DebatingInfo_BriefState* temp = _impl_.brief_;
   _impl_.brief_ = nullptr;
   return temp;
@@ -10231,7 +10443,7 @@ inline ::user_engagement::DebatingInfo_BriefState* PROTOBUF_NONNULL DebatingInfo
 }
 inline ::user_engagement::DebatingInfo_BriefState* PROTOBUF_NONNULL DebatingInfo::mutable_brief()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  SetHasBit(_impl_._has_bits_[0], 0x00040000U);
   ::user_engagement::DebatingInfo_BriefState* _msg = _internal_mutable_brief();
   // @@protoc_insertion_point(field_mutable:user_engagement.DebatingInfo.brief)
   return _msg;
@@ -10248,9 +10460,9 @@ inline void DebatingInfo::set_allocated_brief(::user_engagement::DebatingInfo_Br
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+    SetHasBit(_impl_._has_bits_[0], 0x00040000U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00040000U);
   }
 
   _impl_.brief_ = reinterpret_cast<::user_engagement::DebatingInfo_BriefState*>(value);
@@ -10307,12 +10519,362 @@ DebatingInfo::_internal_mutable_viewer_held_claim_ids() {
   return &_impl_.viewer_held_claim_ids_;
 }
 
+// repeated int32 conceded_relation_ids = 27 [json_name = "concededRelationIds"];
+inline int DebatingInfo::_internal_conceded_relation_ids_size() const {
+  return _internal_conceded_relation_ids().size();
+}
+inline int DebatingInfo::conceded_relation_ids_size() const {
+  return _internal_conceded_relation_ids_size();
+}
+inline void DebatingInfo::clear_conceded_relation_ids() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.conceded_relation_ids_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline ::int32_t DebatingInfo::conceded_relation_ids(int index) const {
+  // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.conceded_relation_ids)
+  return _internal_conceded_relation_ids().Get(index);
+}
+inline void DebatingInfo::set_conceded_relation_ids(int index, ::int32_t value) {
+  _internal_mutable_conceded_relation_ids()->Set(index, value);
+  // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.conceded_relation_ids)
+}
+inline void DebatingInfo::add_conceded_relation_ids(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_conceded_relation_ids()->Add(value);
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_add:user_engagement.DebatingInfo.conceded_relation_ids)
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>& DebatingInfo::conceded_relation_ids() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:user_engagement.DebatingInfo.conceded_relation_ids)
+  return _internal_conceded_relation_ids();
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL DebatingInfo::mutable_conceded_relation_ids()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_mutable_list:user_engagement.DebatingInfo.conceded_relation_ids)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_conceded_relation_ids();
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>&
+DebatingInfo::_internal_conceded_relation_ids() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.conceded_relation_ids_;
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL
+DebatingInfo::_internal_mutable_conceded_relation_ids() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.conceded_relation_ids_;
+}
+
+// repeated int32 conceder_ids = 28 [json_name = "concederIds"];
+inline int DebatingInfo::_internal_conceder_ids_size() const {
+  return _internal_conceder_ids().size();
+}
+inline int DebatingInfo::conceder_ids_size() const {
+  return _internal_conceder_ids_size();
+}
+inline void DebatingInfo::clear_conceder_ids() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.conceder_ids_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline ::int32_t DebatingInfo::conceder_ids(int index) const {
+  // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.conceder_ids)
+  return _internal_conceder_ids().Get(index);
+}
+inline void DebatingInfo::set_conceder_ids(int index, ::int32_t value) {
+  _internal_mutable_conceder_ids()->Set(index, value);
+  // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.conceder_ids)
+}
+inline void DebatingInfo::add_conceder_ids(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_conceder_ids()->Add(value);
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_add:user_engagement.DebatingInfo.conceder_ids)
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>& DebatingInfo::conceder_ids() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:user_engagement.DebatingInfo.conceder_ids)
+  return _internal_conceder_ids();
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL DebatingInfo::mutable_conceder_ids()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_mutable_list:user_engagement.DebatingInfo.conceder_ids)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_conceder_ids();
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>&
+DebatingInfo::_internal_conceder_ids() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.conceder_ids_;
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL
+DebatingInfo::_internal_mutable_conceder_ids() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.conceder_ids_;
+}
+
+// repeated int32 concession_claim_ids = 29 [json_name = "concessionClaimIds"];
+inline int DebatingInfo::_internal_concession_claim_ids_size() const {
+  return _internal_concession_claim_ids().size();
+}
+inline int DebatingInfo::concession_claim_ids_size() const {
+  return _internal_concession_claim_ids_size();
+}
+inline void DebatingInfo::clear_concession_claim_ids() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.concession_claim_ids_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline ::int32_t DebatingInfo::concession_claim_ids(int index) const {
+  // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.concession_claim_ids)
+  return _internal_concession_claim_ids().Get(index);
+}
+inline void DebatingInfo::set_concession_claim_ids(int index, ::int32_t value) {
+  _internal_mutable_concession_claim_ids()->Set(index, value);
+  // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.concession_claim_ids)
+}
+inline void DebatingInfo::add_concession_claim_ids(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_concession_claim_ids()->Add(value);
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_add:user_engagement.DebatingInfo.concession_claim_ids)
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>& DebatingInfo::concession_claim_ids() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:user_engagement.DebatingInfo.concession_claim_ids)
+  return _internal_concession_claim_ids();
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL DebatingInfo::mutable_concession_claim_ids()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_mutable_list:user_engagement.DebatingInfo.concession_claim_ids)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_concession_claim_ids();
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>&
+DebatingInfo::_internal_concession_claim_ids() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.concession_claim_ids_;
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL
+DebatingInfo::_internal_mutable_concession_claim_ids() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.concession_claim_ids_;
+}
+
+// repeated int32 vote_claim_ids = 30 [json_name = "voteClaimIds"];
+inline int DebatingInfo::_internal_vote_claim_ids_size() const {
+  return _internal_vote_claim_ids().size();
+}
+inline int DebatingInfo::vote_claim_ids_size() const {
+  return _internal_vote_claim_ids_size();
+}
+inline void DebatingInfo::clear_vote_claim_ids() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.vote_claim_ids_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline ::int32_t DebatingInfo::vote_claim_ids(int index) const {
+  // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.vote_claim_ids)
+  return _internal_vote_claim_ids().Get(index);
+}
+inline void DebatingInfo::set_vote_claim_ids(int index, ::int32_t value) {
+  _internal_mutable_vote_claim_ids()->Set(index, value);
+  // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.vote_claim_ids)
+}
+inline void DebatingInfo::add_vote_claim_ids(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_vote_claim_ids()->Add(value);
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_add:user_engagement.DebatingInfo.vote_claim_ids)
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>& DebatingInfo::vote_claim_ids() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:user_engagement.DebatingInfo.vote_claim_ids)
+  return _internal_vote_claim_ids();
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL DebatingInfo::mutable_vote_claim_ids()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_mutable_list:user_engagement.DebatingInfo.vote_claim_ids)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_vote_claim_ids();
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>&
+DebatingInfo::_internal_vote_claim_ids() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.vote_claim_ids_;
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL
+DebatingInfo::_internal_mutable_vote_claim_ids() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.vote_claim_ids_;
+}
+
+// repeated int32 vote_agree = 31 [json_name = "voteAgree"];
+inline int DebatingInfo::_internal_vote_agree_size() const {
+  return _internal_vote_agree().size();
+}
+inline int DebatingInfo::vote_agree_size() const {
+  return _internal_vote_agree_size();
+}
+inline void DebatingInfo::clear_vote_agree() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.vote_agree_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline ::int32_t DebatingInfo::vote_agree(int index) const {
+  // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.vote_agree)
+  return _internal_vote_agree().Get(index);
+}
+inline void DebatingInfo::set_vote_agree(int index, ::int32_t value) {
+  _internal_mutable_vote_agree()->Set(index, value);
+  // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.vote_agree)
+}
+inline void DebatingInfo::add_vote_agree(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_vote_agree()->Add(value);
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_add:user_engagement.DebatingInfo.vote_agree)
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>& DebatingInfo::vote_agree() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:user_engagement.DebatingInfo.vote_agree)
+  return _internal_vote_agree();
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL DebatingInfo::mutable_vote_agree()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_mutable_list:user_engagement.DebatingInfo.vote_agree)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_vote_agree();
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>&
+DebatingInfo::_internal_vote_agree() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.vote_agree_;
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL
+DebatingInfo::_internal_mutable_vote_agree() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.vote_agree_;
+}
+
+// repeated int32 vote_disagree = 32 [json_name = "voteDisagree"];
+inline int DebatingInfo::_internal_vote_disagree_size() const {
+  return _internal_vote_disagree().size();
+}
+inline int DebatingInfo::vote_disagree_size() const {
+  return _internal_vote_disagree_size();
+}
+inline void DebatingInfo::clear_vote_disagree() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.vote_disagree_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x04000000U);
+}
+inline ::int32_t DebatingInfo::vote_disagree(int index) const {
+  // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.vote_disagree)
+  return _internal_vote_disagree().Get(index);
+}
+inline void DebatingInfo::set_vote_disagree(int index, ::int32_t value) {
+  _internal_mutable_vote_disagree()->Set(index, value);
+  // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.vote_disagree)
+}
+inline void DebatingInfo::add_vote_disagree(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_vote_disagree()->Add(value);
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x04000000U);
+  // @@protoc_insertion_point(field_add:user_engagement.DebatingInfo.vote_disagree)
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>& DebatingInfo::vote_disagree() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:user_engagement.DebatingInfo.vote_disagree)
+  return _internal_vote_disagree();
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL DebatingInfo::mutable_vote_disagree()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x04000000U);
+  // @@protoc_insertion_point(field_mutable_list:user_engagement.DebatingInfo.vote_disagree)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_vote_disagree();
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>&
+DebatingInfo::_internal_vote_disagree() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.vote_disagree_;
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL
+DebatingInfo::_internal_mutable_vote_disagree() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.vote_disagree_;
+}
+
+// repeated int32 viewer_rejected_claim_ids = 33 [json_name = "viewerRejectedClaimIds"];
+inline int DebatingInfo::_internal_viewer_rejected_claim_ids_size() const {
+  return _internal_viewer_rejected_claim_ids().size();
+}
+inline int DebatingInfo::viewer_rejected_claim_ids_size() const {
+  return _internal_viewer_rejected_claim_ids_size();
+}
+inline void DebatingInfo::clear_viewer_rejected_claim_ids() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.viewer_rejected_claim_ids_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x08000000U);
+}
+inline ::int32_t DebatingInfo::viewer_rejected_claim_ids(int index) const {
+  // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.viewer_rejected_claim_ids)
+  return _internal_viewer_rejected_claim_ids().Get(index);
+}
+inline void DebatingInfo::set_viewer_rejected_claim_ids(int index, ::int32_t value) {
+  _internal_mutable_viewer_rejected_claim_ids()->Set(index, value);
+  // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.viewer_rejected_claim_ids)
+}
+inline void DebatingInfo::add_viewer_rejected_claim_ids(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_viewer_rejected_claim_ids()->Add(value);
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x08000000U);
+  // @@protoc_insertion_point(field_add:user_engagement.DebatingInfo.viewer_rejected_claim_ids)
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>& DebatingInfo::viewer_rejected_claim_ids() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:user_engagement.DebatingInfo.viewer_rejected_claim_ids)
+  return _internal_viewer_rejected_claim_ids();
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL DebatingInfo::mutable_viewer_rejected_claim_ids()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x08000000U);
+  // @@protoc_insertion_point(field_mutable_list:user_engagement.DebatingInfo.viewer_rejected_claim_ids)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_viewer_rejected_claim_ids();
+}
+inline const ::google::protobuf::RepeatedField<::int32_t>&
+DebatingInfo::_internal_viewer_rejected_claim_ids() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.viewer_rejected_claim_ids_;
+}
+inline ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL
+DebatingInfo::_internal_mutable_viewer_rejected_claim_ids() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.viewer_rejected_claim_ids_;
+}
+
 // int32 selected_link_id = 23 [json_name = "selectedLinkId"];
 inline void DebatingInfo::clear_selected_link_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.selected_link_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00010000U);
+                  0x01000000U);
 }
 inline ::int32_t DebatingInfo::selected_link_id() const {
   // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.selected_link_id)
@@ -10320,7 +10882,7 @@ inline ::int32_t DebatingInfo::selected_link_id() const {
 }
 inline void DebatingInfo::set_selected_link_id(::int32_t value) {
   _internal_set_selected_link_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
+  SetHasBit(_impl_._has_bits_[0], 0x01000000U);
   // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.selected_link_id)
 }
 inline ::int32_t DebatingInfo::_internal_selected_link_id() const {
@@ -10494,6 +11056,226 @@ inline ::user_engagement::DebatingInfo_ChallengingInfo* PROTOBUF_NONNULL Debatin
   ::user_engagement::DebatingInfo_ChallengingInfo* _msg = _internal_mutable_challenging_info();
   // @@protoc_insertion_point(field_mutable:user_engagement.DebatingInfo.challenging_info)
   return _msg;
+}
+
+// string debate_name = 34 [json_name = "debateName"];
+inline void DebatingInfo::clear_debate_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.debate_name_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000400U);
+}
+inline const ::std::string& DebatingInfo::debate_name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.debate_name)
+  return _internal_debate_name();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void DebatingInfo::set_debate_name(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  _impl_.debate_name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.debate_name)
+}
+inline ::std::string* PROTOBUF_NONNULL DebatingInfo::mutable_debate_name()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  ::std::string* _s = _internal_mutable_debate_name();
+  // @@protoc_insertion_point(field_mutable:user_engagement.DebatingInfo.debate_name)
+  return _s;
+}
+inline const ::std::string& DebatingInfo::_internal_debate_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.debate_name_.Get();
+}
+inline void DebatingInfo::_internal_set_debate_name(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.debate_name_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL DebatingInfo::_internal_mutable_debate_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.debate_name_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE DebatingInfo::release_debate_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:user_engagement.DebatingInfo.debate_name)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000400U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  auto* released = _impl_.debate_name_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.debate_name_.Set("", GetArena());
+  }
+  return released;
+}
+inline void DebatingInfo::set_allocated_debate_name(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  }
+  _impl_.debate_name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.debate_name_.IsDefault()) {
+    _impl_.debate_name_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:user_engagement.DebatingInfo.debate_name)
+}
+
+// string duel_pick = 35 [json_name = "duelPick"];
+inline void DebatingInfo::clear_duel_pick() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.duel_pick_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000800U);
+}
+inline const ::std::string& DebatingInfo::duel_pick() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.duel_pick)
+  return _internal_duel_pick();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void DebatingInfo::set_duel_pick(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  _impl_.duel_pick_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.duel_pick)
+}
+inline ::std::string* PROTOBUF_NONNULL DebatingInfo::mutable_duel_pick()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  ::std::string* _s = _internal_mutable_duel_pick();
+  // @@protoc_insertion_point(field_mutable:user_engagement.DebatingInfo.duel_pick)
+  return _s;
+}
+inline const ::std::string& DebatingInfo::_internal_duel_pick() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.duel_pick_.Get();
+}
+inline void DebatingInfo::_internal_set_duel_pick(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.duel_pick_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL DebatingInfo::_internal_mutable_duel_pick() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.duel_pick_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE DebatingInfo::release_duel_pick() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:user_engagement.DebatingInfo.duel_pick)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000800U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
+  auto* released = _impl_.duel_pick_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.duel_pick_.Set("", GetArena());
+  }
+  return released;
+}
+inline void DebatingInfo::set_allocated_duel_pick(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
+  }
+  _impl_.duel_pick_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.duel_pick_.IsDefault()) {
+    _impl_.duel_pick_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:user_engagement.DebatingInfo.duel_pick)
+}
+
+// int32 duel_pick_turn = 36 [json_name = "duelPickTurn"];
+inline void DebatingInfo::clear_duel_pick_turn() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.duel_pick_turn_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x02000000U);
+}
+inline ::int32_t DebatingInfo::duel_pick_turn() const {
+  // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.duel_pick_turn)
+  return _internal_duel_pick_turn();
+}
+inline void DebatingInfo::set_duel_pick_turn(::int32_t value) {
+  _internal_set_duel_pick_turn(value);
+  SetHasBit(_impl_._has_bits_[0], 0x02000000U);
+  // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.duel_pick_turn)
+}
+inline ::int32_t DebatingInfo::_internal_duel_pick_turn() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.duel_pick_turn_;
+}
+inline void DebatingInfo::_internal_set_duel_pick_turn(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.duel_pick_turn_ = value;
+}
+
+// string duel_notice = 37 [json_name = "duelNotice"];
+inline void DebatingInfo::clear_duel_notice() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.duel_notice_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00001000U);
+}
+inline const ::std::string& DebatingInfo::duel_notice() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:user_engagement.DebatingInfo.duel_notice)
+  return _internal_duel_notice();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void DebatingInfo::set_duel_notice(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  _impl_.duel_notice_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:user_engagement.DebatingInfo.duel_notice)
+}
+inline ::std::string* PROTOBUF_NONNULL DebatingInfo::mutable_duel_notice()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  ::std::string* _s = _internal_mutable_duel_notice();
+  // @@protoc_insertion_point(field_mutable:user_engagement.DebatingInfo.duel_notice)
+  return _s;
+}
+inline const ::std::string& DebatingInfo::_internal_duel_notice() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.duel_notice_.Get();
+}
+inline void DebatingInfo::_internal_set_duel_notice(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.duel_notice_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL DebatingInfo::_internal_mutable_duel_notice() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.duel_notice_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE DebatingInfo::release_duel_notice() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:user_engagement.DebatingInfo.duel_notice)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00001000U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  auto* released = _impl_.duel_notice_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.duel_notice_.Set("", GetArena());
+  }
+  return released;
+}
+inline void DebatingInfo::set_allocated_duel_notice(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  }
+  _impl_.duel_notice_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.duel_notice_.IsDefault()) {
+    _impl_.duel_notice_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:user_engagement.DebatingInfo.duel_notice)
 }
 
 inline bool DebatingInfo::has_additional_info() const {

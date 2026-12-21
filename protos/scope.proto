@@ -21,6 +21,12 @@ message FullDebateScope {
 	// The Brief tab: the debate as a catch-up page rather than a graph.
 	// Only meaningful with top_view; the Debate tab clears it.
 	bool brief_view = 3;
+	// The focus view: the claim the reader asked for (0 = the whole debate).
+	// One with nothing under it is shown inside its parent's focus. Kept
+	// across the Brief and Debate tabs; entering a debate clears it.
+	int32 focus_claim_id = 4;
+	// Everything under the focus unfolded, not just the first replies.
+	bool focus_show_all = 5;
 }
 
 message Scope {

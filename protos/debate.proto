@@ -39,6 +39,13 @@ message Source {
   // The site stores the link, not the picture; the reader's browser loads it
   // from wherever it is hosted.
   string image_url = 5;
+  // What kind of source it is, as whoever entered the case states it (never
+  // guessed from the address): "paper" for a peer-reviewed journal paper (in
+  // any copy of it), "assessment" for a major scientific assessment (the IPCC,
+  // the U.S. national climate assessments, the National Academies), "" for
+  // anything else. Read by OneSided.h: a reply resting on a figure from either
+  // is one a reader can check.
+  string kind = 6;
 }
 
 message Claim {
@@ -63,6 +70,27 @@ message Claim {
 
   // Where the claim was taken from, if anywhere. See Source.
   repeated Source sources = 16;
+
+  // Which side of the case the voice argues, as stated by whoever entered it:
+  // "mainstream", "skeptic", "neutral", or empty. Never inferred from the
+  // claims. Common ground is a claim held in their own words by voices from
+  // both camps; see CommonGround.h.
+  string voice_camp = 17;
+
+  // A plain-language summary of where this claim's part of the debate stands,
+  // written by whoever entered the case (later perhaps by a model, which the
+  // page will then say). Lines are separated by "\n", each "Heading: text".
+  // Optional; shown only on a claim that heads a part, and only if it passes
+  // the verdict-word guard (OneSided.h, detail::ConclusionAllowed).
+  string conclusion = 18;
+
+  // For a claim that heads a part: its line in the Brief's list of parts, as
+  // whoever entered the case wrote it. A short plain label (six words or
+  // fewer: "Step 1: CO2 heating, one ratio"), and the part's size as its
+  // source prints it ("3.23 to 2.82 °C", "a further 0.13, to 2.51 °C"),
+  // never one worked out here. Both optional.
+  string list_label = 19;
+  string printed_size = 20;
 
   // --- legacy: still written/read by current code, all superseded ---
 
@@ -187,7 +215,8 @@ enum MoveType {
   RETRACT      = 11;  // author withdraws; distinct from CONCEDE
   REDACT       = 12;  // administrative removal; blanks text, keeps the node
   CONTRADICT   = 13;  // marks two claims mutually incompatible
-  UNACCEPT     = 14;  // takes back an ACCEPT; the user no longer holds it true
+  UNACCEPT     = 14;  // takes back an ACCEPT or a REJECT; the user's own mark on it goes
+  REJECT       = 15;  // "I hold this false": disagreeing with a claim without arguing why
 }
 
 enum TargetType {
@@ -272,6 +301,60 @@ message ComputedRelationState {
 //  DEBATE
 // =============================================================
 
+// One thing a player did in a 1v1 match, in order.
+message DuelTurn {
+  enum Kind {
+    DUEL_TURN_UNSPECIFIED = 0;
+    CHALLENGE_CLAIM   = 1;  // "that claim is wrong"
+    CHALLENGE_STEP    = 2;  // "that may be true, but it doesn't count against this"
+    CONCEDE           = 3;  // gave up target_claim_id (or, see on_step, its step)
+    NO_MORE           = 4;  // the attacker has no further challenge
+    NO_ANSWER         = 5;  // the clock ran out on actor_id
+  }
+  int32 actor_id = 1;
+  Kind  kind     = 2;
+  int64 at       = 3;       // Unix seconds
+  // A challenge: the claim and relation it made, and the opponent's claim it
+  // answers. A concession: the relation given way to, and the claim given up.
+  int32 claim_id        = 4;
+  int32 relation_id     = 5;
+  int32 target_claim_id = 6;
+  // A concession to a CHALLENGE_STEP: the claim itself was not given up.
+  bool  on_step = 7;
+}
+
+// A 1v1 match: one defender, one attacker, one open challenge at a time, and
+// a clock on whoever has to move. The rules are utils/Duel.h.
+message DuelState {
+  enum Phase {
+    DUEL_PHASE_UNSPECIFIED = 0;
+    WAITING = 1;   // nobody has taken the attacker's seat; no clock
+    ACTIVE  = 2;
+    OVER    = 3;
+  }
+  enum Ending {
+    NOT_ENDED             = 0;
+    MAIN_CLAIM_CONCEDED   = 1;
+    NO_FURTHER_CHALLENGE  = 2;
+    DID_NOT_ANSWER        = 3;  // says nothing about the claim
+  }
+  int32  defender_id = 1;
+  int32  attacker_id = 2;
+  string invite_code = 3;
+  Phase  phase       = 4;
+  // Who has to move, and by when (Unix seconds).
+  int32  turn_user_id = 5;
+  int64  deadline     = 6;
+  // The challenge to answer: its claim. 0 when there is none, which only
+  // happens on the attacker's turn (they must challenge the main claim).
+  int32  open_claim_id = 7;
+  int32  main_claim_id = 8;
+  Ending ending        = 9;
+  int32  ended_by      = 10;  // who conceded, stopped, or ran out of time
+  int64  ended_at      = 11;
+  repeated DuelTurn turns = 12;
+}
+
 message Debate {
   int32                 id            = 1;
   int32                 root_claim_id = 2;
@@ -285,6 +368,10 @@ message Debate {
   //   SELECT MAX(SEQ) FROM MOVES WHERE DEBATE_ID = ?
   // and a stored copy could only drift from it.
   google.protobuf.Timestamp created_at = 9;
+
+  // Set only on a 1v1 match, when the debate is created. A debate without it
+  // is an ordinary one and none of the match rules apply to it.
+  DuelState duel = 10;
 
   // --- legacy: sub-debates are now ordinary relations in one graph ---
   bool  is_challenge        = 7 [deprecated = true];

@@ -2,6 +2,7 @@
 #include <cstdlib>
 #include <iostream>
 #include "../../../utils/Log.h"
+#include "../../../utils/SiteSwitches.h"
 
 debate_event::DebateEvent HomePageEventParser::ParseHomePageEvent(
     const std::string& componentId,
@@ -22,6 +23,14 @@ debate_event::DebateEvent HomePageEventParser::ParseHomePageEvent(
             }
         }
     } 
+    // * The same claim, as a 1v1 match its creator defends
+    else if (componentId == "submitDuelButton" && eventType == "onClick" && site_switches::DuelsOn()) {
+        event.set_type(debate_event::CREATE_DEBATE);
+        event.mutable_create_debate()->set_one_on_one(true);
+        for (const auto& comp : message.page_data().components()) {
+            if (comp.id() == "topicInput") event.mutable_create_debate()->set_debate_topic(comp.value());
+        }
+    }
     // * Build a whole debate from a passage, with the AI
     else if (componentId == "generateDebateButton" && eventType == "onClick") {
         event.set_type(debate_event::GENERATE_DEBATE);
@@ -72,6 +81,20 @@ debate_event::DebateEvent HomePageEventParser::ParseHomePageEvent(
         const std::string debateID = componentId.substr(componentId.rfind('_') + 1);
         event.mutable_enter_debate()->set_debate_id(std::atoi(debateID.c_str()));
         Log::debug("  OPEN_DEBATE_BRIEF: debate_id = " + debateID);
+    }
+
+    // * A /debate/<id>/claim/<id> address: openFocus_<where>_<debate>_<claim>.
+    else if (componentId.rfind("openFocus_", 0) == 0 && eventType == "onClick") {
+        const size_t lastSplit = componentId.rfind('_');
+        const size_t split = lastSplit == std::string::npos || lastSplit == 0 ? std::string::npos
+                                                                             : componentId.rfind('_', lastSplit - 1);
+        event.set_type(debate_event::OPEN_DEBATE_FOCUS);
+        if (split != std::string::npos) {
+            event.mutable_open_debate_claim()->set_debate_id(
+                std::atoi(componentId.substr(split + 1, lastSplit - split - 1).c_str()));
+            event.mutable_open_debate_claim()->set_claim_id(std::atoi(componentId.substr(lastSplit + 1).c_str()));
+        }
+        Log::debug("  OPEN_DEBATE_FOCUS: " + componentId);
     }
 
     // * The tabs: homeTab_<home|explore|mine>, optionally _<anything> after

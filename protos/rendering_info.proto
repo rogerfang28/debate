@@ -34,6 +34,9 @@ message DebatePageRenderingInfo {
 	// TODO remove field, was used for user manual linking claims
 	ConnectingRenderInfo connecting_info = 13;
 	ChallengingRenderInfo challenging_info = 14;
+
+	// It has subdebates, so what goes under it can only be another subdebate.
+	bool current_claim_is_group = 15;
 }
 
 // Extra rendering payload for full-debate view.
@@ -61,6 +64,15 @@ message FullDebateViewInfo {
 	int32 viewer_current_claim_id = 6;
 	// See user_engagement.DebatingInfo.viewer_held_claim_ids.
 	repeated int32 viewer_held_claim_ids = 7;
+	// See user_engagement.DebatingInfo.conceded_relation_ids; aligned by index.
+	repeated int32 conceded_relation_ids = 8;
+	repeated int32 conceder_ids = 9;
+	repeated int32 concession_claim_ids = 10;
+	// See user_engagement.DebatingInfo.vote_claim_ids; aligned by index.
+	repeated int32 vote_claim_ids = 11;
+	repeated int32 vote_agree = 12;
+	repeated int32 vote_disagree = 13;
+	repeated int32 viewer_rejected_claim_ids = 14;
 }
 
 // A per-user matrix of claim statuses — used for visualization only.
@@ -99,6 +111,8 @@ message FullDebateTreeNode {
 
 	// Whose claim it is when not the entrant's (debate.Claim.voice_id); 0 = creator.
 	int32 voice_id = 8;
+	// See debate.Claim.voice_camp.
+	string voice_camp = 9;
 }
 
 enum FullDebateTreeLinkType {
@@ -195,6 +209,9 @@ message HomeDebateTopicRenderInfo {
 	repeated moderator_to_vr.RecentMove recent_moves = 19;
 	bool search_match = 20;
 	repeated string matched_claims = 21;
+	string duel_line = 22;
+	bool duel_your_turn = 23;
+	bool duel_waiting = 24;
 }
 
 message ClaimRenderInfo {

@@ -40,3 +40,15 @@ void EndorseHandler::Unendorse(const int& user_id, int claim_id, DebateWrapper& 
     // Nothing is written: the UNACCEPT move is the record.
     Log::debug("[EndorseHandler] " + username + " withdraws agreement with claim " + std::to_string(claim.id()));
 }
+
+void EndorseHandler::Disagree(const int& user_id, int claim_id, DebateWrapper& debateWrapper) {
+    debate::Claim claim = resolveClaim(user_id, claim_id, debateWrapper);
+    const std::string username = debateWrapper.getUserProtobuf(user_id).username();
+    if (claim.id() == 0 || username.empty()) {
+        Log::warn("[EndorseHandler] Nothing to disagree with: claim " + std::to_string(claim_id) +
+                  " for user " + std::to_string(user_id));
+        return;
+    }
+    // Nothing is written: the REJECT move is the record.
+    Log::debug("[EndorseHandler] " + username + " disagrees with claim " + std::to_string(claim.id()));
+}

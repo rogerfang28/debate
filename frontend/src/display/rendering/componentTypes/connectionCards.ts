@@ -32,7 +32,13 @@ export type LinkKind =
   | "support"     // it supports this claim
   | "challenge"   // it challenges this claim
   | "undercut"    // it challenges an argument for this claim
-  | "undercutter"; // it challenges this argument (a pill is the focus)
+  | "undercutter" // it challenges this argument (a pill is the focus)
+  | "conceded"    // this claim concedes it (the challenge given way to)
+  | "concession"  // it concedes this challenge
+  | "group"       // this claim is a subdebate of it
+  | "subdebate"   // it is a subdebate of this claim
+  | "groupAgainst"      // this claim is a subdebate against it
+  | "subdebateAgainst"; // it is a subdebate against this claim
 
 export interface Connection {
   id: string;
@@ -51,6 +57,19 @@ export interface Focus {
 }
 
 export const lineKey = (groupKey: string, end: string) => `${groupKey}|${end}`;
+
+// A concession's link to the challenge it gives way to wears this pill.
+export const CONCEDES_LABEL = "CONCEDES";
+// A subdebate's link to its group wears this one, and carries no truth.
+export const SUBDEBATE_LABEL = "SUBDEBATE";
+const supportKind = (g: RelationGroup, up: boolean): LinkKind =>
+  g.label === CONCEDES_LABEL ? (up ? "conceded" : "concession")
+    : g.label === SUBDEBATE_LABEL ? (up ? "group" : "subdebate")
+    : up ? "parent" : "support";
+const challengeKind = (g: RelationGroup, up: boolean): LinkKind =>
+  g.label === SUBDEBATE_LABEL ? (up ? "groupAgainst" : "subdebateAgainst")
+    : g.targetRelationKey ? (up ? "undercutOf" : "undercut")
+    : up ? "challenged" : "challenge";
 
 export function focusOf(selectedId: string | null, groups: RelationGroup[]): Focus | null {
   if (!selectedId) return null;
@@ -82,9 +101,9 @@ export function focusOf(selectedId: string | null, groups: RelationGroup[]): Foc
   const pill = groups.find((g) => g.key === selectedId);
   if (pill) {
     const challenge = isChallengeEdge(pill.type);
-    add(pill.targetId, challenge ? (pill.targetRelationKey ? "undercutOf" : "challenged") : "parent", pill.key, ["out"]);
+    add(pill.targetId, challenge ? challengeKind(pill, true) : supportKind(pill, true), pill.key, ["out"]);
     for (const src of pill.sources) {
-      add(src.id, challenge ? "challenge" : "support", pill.key, [src.id]);
+      add(src.id, challenge ? (pill.label === SUBDEBATE_LABEL ? "subdebateAgainst" : "challenge") : supportKind(pill, false), pill.key, [src.id]);
     }
     for (const g of groups) {
       if (g.targetRelationKey !== pill.key) continue;
@@ -97,13 +116,13 @@ export function focusOf(selectedId: string | null, groups: RelationGroup[]): Foc
   for (const g of groups) {
     if (!g.sources.some((s) => s.id === selectedId) || g.targetId === selectedId) continue;
     const challenge = isChallengeEdge(g.type);
-    add(g.targetId, challenge ? (g.targetRelationKey ? "undercutOf" : "challenged") : "parent", g.key, [selectedId, "out"]);
+    add(g.targetId, challenge ? challengeKind(g, true) : supportKind(g, true), g.key, [selectedId, "out"]);
   }
   for (const g of groups) {
     if (g.targetId !== selectedId) continue;
     const challenge = isChallengeEdge(g.type);
     for (const src of g.sources) {
-      add(src.id, challenge ? (g.targetRelationKey ? "undercut" : "challenge") : "support", g.key, [src.id, "out"]);
+      add(src.id, challenge ? challengeKind(g, false) : supportKind(g, false), g.key, [src.id, "out"]);
     }
   }
   return { connections, connectedIds, litGroups, litLines, linesTo, claimsOn };
@@ -176,6 +195,12 @@ const KIND_LABEL: Record<LinkKind, string> = {
   challenge: "challenge",
   undercut: "challenges an argument for this",
   undercutter: "challenges this argument",
+  conceded: "the challenge this concedes",
+  concession: "concession",
+  group: "the topic this is under",
+  subdebate: "subdebate",
+  groupAgainst: "the topic this is against",
+  subdebateAgainst: "subdebate against",
 };
 
 export interface CardTarget {
@@ -184,6 +209,8 @@ export interface CardTarget {
   color: string;  // the claim's status colour, a CSS colour or var()
   who: string;
   text: string;
+  score?: string;  // a subdebate's: how it is going
+  scoreShort?: string;  // the same in fewer words, for a small map
   x: number;  // the connected claim's centre, in pane pixels
   y: number;
 }
@@ -210,6 +237,12 @@ const GAP = 6;         // between two cards
 const MAX_PER_SIDE = 6;  // more than this on one edge: the nearest few and "+N more"
 const CARD_W = 300;      // index.css .graph-card
 const EST_CARD_H = 112;  // a three-line sentence; only used to budget a run
+// A small map keeps room to be seen: narrower cards, two lines of the sentence
+// (the rest is in the tooltip and on the claim itself).
+const COMPACT_BELOW_W = 1000;
+const COMPACT_BELOW_H = 700;
+const COMPACT_CARD_W = 240;  // index.css .graph-cards-compact
+const COMPACT_CARD_H = 88;
 
 const arrowFor = (dx: number, dy: number) =>
   Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "→" : "←") : dy > 0 ? "↓" : "↑";
@@ -230,7 +263,8 @@ function cardElement(host: HTMLElement, key: string, onPick: (id: string) => voi
     '<span class="graph-card-dot"></span>' +
     '<span class="graph-card-top"><span class="graph-card-badge">Parent</span><span class="graph-card-who"></span><span class="graph-card-kind"></span></span>' +
     '<span class="graph-card-arrow"></span>' +
-    '<span class="graph-card-text"></span>';
+    '<span class="graph-card-text"></span>' +
+    '<span class="graph-card-score"></span>';
   el.addEventListener("click", (e) => {
     e.stopPropagation();
     const id = el!.dataset.target;
@@ -245,20 +279,22 @@ function cardElement(host: HTMLElement, key: string, onPick: (id: string) => voi
 // The claim the selection hangs from (it supports it, challenges it, or
 // challenges an argument for it) is the one way back up the map, so its card
 // is marked: a "Parent" badge and an accent ring.
-const PARENT_KINDS = new Set<LinkKind>(["parent", "challenged", "undercutOf"]);
+const PARENT_KINDS = new Set<LinkKind>(["parent", "challenged", "undercutOf", "conceded", "group", "groupAgainst"]);
 
 // The two things a card says, on two channels so they never compete: the
 // claim's STATUS is the dot (green true, red false, grey undetermined), and
 // the RELATION to the selection is the border and the label (orange dashed
 // for a challenge, as challenge lines are on the map; plain for a support).
-const CHALLENGE_KINDS = new Set<LinkKind>(["challenged", "undercutOf", "challenge", "undercut", "undercutter"]);
+const CHALLENGE_KINDS = new Set<LinkKind>(["challenged", "undercutOf", "challenge", "undercut", "undercutter", "groupAgainst", "subdebateAgainst"]);
+const CONCESSION_KINDS = new Set<LinkKind>(["conceded", "concession"]);
 
 function fill(el: HTMLElement, color: string, who: string, kind: string, arrow: string, text: string, target: string,
-              parent = false, challenge = false, hot = false) {
+              parent = false, challenge = false, hot = false, concession = false, score = "") {
   if (el.style.getPropertyValue("--card-color") !== color) el.style.setProperty("--card-color", color);
   el.classList.toggle("graph-card-parent", parent);
   el.classList.toggle("graph-card-challenge", challenge);
   el.classList.toggle("graph-card-hot", hot);
+  el.classList.toggle("graph-card-concession", concession);
   el.dataset.target = target;
   const set = (sel: string, value: string) => {
     const part = el.querySelector<HTMLElement>(sel)!;
@@ -268,6 +304,7 @@ function fill(el: HTMLElement, color: string, who: string, kind: string, arrow: 
   set(".graph-card-kind", kind);
   set(".graph-card-arrow", arrow);
   set(".graph-card-text", text);
+  set(".graph-card-score", score);
   el.title = text;
 }
 
@@ -289,12 +326,15 @@ export function placeConnectionCards(
   const placed: Placed[] = [];
 
   if (focus && pane.width > 0 && pane.height > 0) {
-    const cardW = Math.min(CARD_W, pane.width - 2 * MARGIN);
+    const compact = pane.width < COMPACT_BELOW_W || pane.height < COMPACT_BELOW_H;
+    host.classList.toggle("graph-cards-compact", compact);
+    const cardW = Math.min(compact ? COMPACT_CARD_W : CARD_W, pane.width - 2 * MARGIN);
+    const estH = compact ? COMPACT_CARD_H : EST_CARD_H;
     const narrow = pane.width < 2 * cardW + 2 * MARGIN + GAP;
     // How many cards a run holds: MAX_PER_SIDE, or fewer if the pane is small.
     const fitAlong = (len: number, size: number) => Math.max(1, Math.floor((len - 2 * MARGIN + GAP) / (size + GAP)));
     const capacity = (run: Run) =>
-      Math.min(MAX_PER_SIDE, run === "top" || run === "bottom" ? fitAlong(pane.width, cardW) : fitAlong(pane.height, EST_CARD_H));
+      Math.min(MAX_PER_SIDE, run === "top" || run === "bottom" ? fitAlong(pane.width, cardW) : fitAlong(pane.height, estH));
 
     // 1. The exit point and the side it is on, per connection.
     const bySide = new Map<Run, { t: CardTarget; x: number; y: number; dx: number; dy: number; dist: number }[]>();
@@ -326,7 +366,7 @@ export function placeConnectionCards(
         const key = `c${c.t.id}`;
         const el = cardElement(host, key, onPick, onHover);
         fill(el, c.t.color, c.t.who, KIND_LABEL[c.t.kind], arrowFor(c.dx, c.dy), c.t.text, c.t.id,
-             PARENT_KINDS.has(c.t.kind), CHALLENGE_KINDS.has(c.t.kind), hot.has(c.t.id));
+             PARENT_KINDS.has(c.t.kind), CHALLENGE_KINDS.has(c.t.kind), hot.has(c.t.id), CONCESSION_KINDS.has(c.t.kind), compact ? c.t.scoreShort ?? c.t.score : c.t.score);
         keep.add(key);
         placed.push({ key, run, el, x: c.x, y: c.y, w: 0, h: 0 });
       }

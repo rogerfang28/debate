@@ -9,6 +9,7 @@
 #include "DebatePageEventParser/DebatePageEventParser.h"
 #include "ErrorPageEventParser/ErrorPageEventParser.h"
 #include "LoginPageEventParser/LoginPageEventParser.h"
+#include "DuelEventParser.h"
 #include "../../utils/Log.h"
 #include "../utils/parseCookie.h"
 
@@ -52,6 +53,19 @@ debate_event::DebateEvent ClientMessageParser::parseMessage(const client_message
     // claim inspector on a debate page, the header on every page.
     else if (componentId.rfind("openProfile_", 0) == 0) {
         event = HomePageEventParser::ParseHomePageEvent(componentId, eventType, message);
+    }
+    // Opening a debate on its Brief works from any page: a shared /debate/<id>
+    // link sends openBrief_link_<id> from wherever the visitor was.
+    else if (componentId.rfind("openBrief_", 0) == 0) {
+        event = HomePageEventParser::ParseHomePageEvent(componentId, eventType, message);
+    }
+    // So does a /debate/<id>/claim/<id> link: openFocus_link_<debate>_<claim>.
+    else if (componentId.rfind("openFocus_", 0) == 0) {
+        event = HomePageEventParser::ParseHomePageEvent(componentId, eventType, message);
+    }
+    // The buttons of a 1v1 match.
+    else if (duel_events::IsDuelComponent(componentId)) {
+        event = duel_events::Parse(componentId, eventType, message);
     }
     // Route based on page_id and delegate to specific parsers
     else if (pageId == "home") {

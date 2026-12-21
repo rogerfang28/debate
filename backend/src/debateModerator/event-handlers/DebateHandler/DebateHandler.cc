@@ -5,8 +5,8 @@
 #include "../../../utils/pathUtils.h"
 #include "../../../utils/Log.h"
 
-void DebateHandler::AddDebate(const std::string& debateTopic, const int& user_id, DebateWrapper& debateWrapper,
-                              int voice_id, const debate::Source* source) {
+int DebateHandler::AddDebate(const std::string& debateTopic, const int& user_id, DebateWrapper& debateWrapper,
+                              int voice_id, const debate::Source* source, const std::string& debate_name) {
 
     Log::debug("[AddDebateHandler] AddDebate called for user: "
               + std::to_string(user_id) + ", topic: " + debateTopic);
@@ -16,10 +16,10 @@ void DebateHandler::AddDebate(const std::string& debateTopic, const int& user_id
     // page, at the form, with nothing made yet.
     if (debateTopic.find_first_not_of(" \t\r\n") == std::string::npos) {
         Log::info("[AddDebateHandler] Empty topic; no debate created.");
-        return;
+        return -1;
     }
 
-    debateWrapper.initNewDebate(debateTopic, user_id, voice_id, source);
+    return debateWrapper.initNewDebate(debateTopic, user_id, voice_id, source, debate_name);
 }
 
 

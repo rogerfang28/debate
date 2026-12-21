@@ -119,8 +119,10 @@ bool parseScenario(const std::string& text, TestScenario* scenario, std::vector<
 }
 
 // The steps an import may replay. Everything here only navigates or adds to
-// the debate the import itself creates; anything that deletes, edits, concedes
-// or names another debate is refused rather than trusted.
+// the debate the import itself creates; anything that deletes, edits or names
+// another debate is refused rather than trusted. A concession is allowed only
+// for a voice, giving up a claim the import entered in its name: the record of
+// someone backing down, which is part of the argument as it happened.
 const std::set<std::string>& allowedEvents() {
     static const std::set<std::string> allowed = {
         "CREATE_USER", "CREATE_DEBATE", "JOIN_DEBATE", "ENTER_DEBATE",
@@ -128,7 +130,7 @@ const std::set<std::string>& allowedEvents() {
         "OPEN_ADD_CHILD_CLAIM", "CLOSE_ADD_CHILD_CLAIM", "ADD_CHILD_CLAIM",
         "START_CHALLENGE_CLAIM", "ADD_CLAIM_TO_BE_CHALLENGED", "REMOVE_CLAIM_TO_BE_CHALLENGED",
         "ADD_LINK_TO_BE_CHALLENGED", "OPEN_ADD_CHALLENGE", "CLOSE_ADD_CHALLENGE",
-        "SUBMIT_CHALLENGE_CLAIM", "CANCEL_CHALLENGE_CLAIM",
+        "SUBMIT_CHALLENGE_CLAIM", "CANCEL_CHALLENGE_CLAIM", "CONCEDE_CHALLENGE",
     };
     return allowed;
 }
@@ -369,6 +371,21 @@ Plan ReadScenario(const std::string& text) {
         } else if (type == "ADD_LINK_TO_BE_CHALLENGED") {
             checkClaim(a.link_to_claim_id(), "link_to_claim_id");
             checkClaim(a.link_from_claim_id(), "link_from_claim_id");
+        } else if (type == "CONCEDE_CHALLENGE") {
+            if (trim(a.voice()).empty()) {
+                plan.errors.push_back(at + "names no voice; an import concedes only for the voice of the claim "
+                                      "given up, never as you.");
+            }
+            checkClaim(a.link_to_claim_id(), "link_to_claim_id");
+            checkClaim(a.link_from_claim_id(), "link_from_claim_id");
+            ++plan.concessions;
+            // Words make a concession box, a claim like any other.
+            if (!trim(a.claim_text()).empty()) {
+                if (!a.source_url().empty() && !isWebAddress(a.source_url())) {
+                    plan.errors.push_back(at + "source_url \"" + a.source_url() + "\" is not a web address.");
+                }
+                ++plan.claims;
+            }
         } else if (type == "ADD_CHILD_CLAIM" || type == "SUBMIT_CHALLENGE_CLAIM") {
             if (trim(a.claim_text()).empty()) plan.errors.push_back(at + "claim_text is empty.");
             for (const std::string& extra : a.extra_claim_texts()) {

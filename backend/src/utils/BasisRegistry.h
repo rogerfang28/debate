@@ -2,6 +2,7 @@
 
 #include "basis.pb.h"
 
+#include <chrono>
 #include <string>
 #include <vector>
 
@@ -14,9 +15,9 @@
 // name.
 //
 // The file is re-read when it changes -- checked by modification time and
-// size on each access -- so an edit shows up in the next dropdown and the
-// next status computation without a restart, and a status recompute that
-// asks about thirty links does not parse the file thirty times.
+// size, at most once a second -- so an edit shows up within a second without
+// a restart, and drawing a page that asks about every link neither parses nor
+// even looks at the file each time.
 namespace bases {
 
 // Where the registry is read from: DEBATE_BASES_FILE if set, else the first
@@ -32,8 +33,19 @@ std::string FilePath();
 // registry existed.
 const basis::BasisRegistry& Registry();
 
-// Names in file order. This is the dropdown.
+// The kinds of reason, in file order. This is the dropdown. The grouping kind
+// isn't a reason, so it is left out; see GroupName.
 std::vector<std::string> Names();
+
+// The kind that makes a claim a subdebate of the one above it, else "".
+std::string GroupName();
+
+// Whether a link of this kind is a grouping link.
+bool Groups(const std::string& name);
+
+// Whether a link of this kind restates the claim above in another voice's own
+// words, so that voice holds it too. See CommonGround.h.
+bool Restates(const std::string& name);
 
 // The entry marked is_default, else the first entry, else "".
 std::string DefaultName();
@@ -66,5 +78,9 @@ std::string GuideInline();
 // Drops the cached parse so the next access re-reads. Tests use it after
 // pointing DEBATE_BASES_FILE somewhere else; production never needs it.
 void ResetCache();
+
+// How long one look at the file is trusted; a second by default. Tests that
+// rewrite the file and expect the change at once set it to zero.
+void SetRecheckInterval(std::chrono::milliseconds interval);
 
 } // namespace bases

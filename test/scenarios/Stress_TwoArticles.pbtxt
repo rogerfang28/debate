@@ -1,0 +1,849 @@
+name: "Stress_TwoArticles"
+
+# =============================================================================
+# One night outside Delaney Hall (Newark, NJ), Tuesday May 26 2026, as told by
+# two outlets, entered into ONE debate by one reader.
+#
+#   Article A  Fox News, Stephen Sorace, May 27 2026
+#              "Federal agents in New Jersey beat back anti-ICE agitators in chaos
+#               outside Delaney Hall detention facility"
+#              https://www.foxnews.com/us/federal-agents-new-jersey-beat-back-anti-ice-agitators-chaos-outside-delaney-hall-detention-facility
+#
+#   Article B  Gothamist, Ryan Kost, May 27 2026
+#              "Feds arrest 2 amid ICE clashes with protesters outside Delaney Hall in Newark"
+#              https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark
+#
+# One person -- "guest", the reader -- types everything. Nothing is the reader's
+# own claim: every claim is said by someone in one of the two articles, entered
+# in that person's voice with the article it came from as its source. Where an
+# outlet asserts something in its own reporting voice, the outlet is the voice.
+# The voices never log in; the reader is a member, they are not.
+#
+# Claim ids, in creation order (A/B = which article is the source):
+#
+#   1  DHS         A  Politicians and anti-ICE demonstrators spent Memorial Day weekend smearing law enforcement and rioting outside Delaney Hall (root)
+#   2  Mullin      A  ICE officers were assaulted Tuesday night by rioters who sprayed them with an unknown chemical   [also in B, verbatim]
+#   3  Mullin      A  Two people were arrested for assaulting, resisting and impeding federal officers            [also in B]
+#   4  Fox News    A  Video shows the demonstrators trying to stop vehicles leaving Delaney Hall
+#   5  Fox News    A  Demonstrators made contact with the hood of a vehicle and agents forcibly pushed them back
+#   6  O'Leary     B  One of those arrested was a volunteer street medic treating people hit by pepper spray      (challenges 3)
+#   7  O'Leary     B  The volunteer was across Doremus Avenue, four lanes away, when agents rushed him
+#   8  O'Leary     B  Agents shoved his face into the pavement, handcuffed him and dragged him inside
+#   9  O'Leary     B  The volunteer is a Bloomfield resident, an Army veteran and a U.S. citizen
+#  10  Francois    B  The volunteer had been treating protesters exposed to pepper spray before his arrest
+#  11  Fox News    A  Some agents deployed pepper spray and others used batons on the demonstrators
+#  12  Mullin      A  There is no hunger strike at Delaney Hall                                   [AUTHORITY]
+#  13  Mullin      A  There are no substandard conditions at Delaney Hall                         [AUTHORITY]
+#  14  organizers and elected officials  B  Roughly 300 detainees have been on a hunger and labor strike since Friday  (challenges 12)
+#  15  Menendez    B  The same issues from a year ago continue to plague the facility              (challenges 13)
+#  16  Menendez    B  ICE phone and tablet privileges have at times been revoked from detainees
+#  17  Adorno      B  No coffee has been distributed in recent days and detainees are transferred between units more often
+#  18  Soto        B  Soto's transfer to the Elizabeth facility was retaliation for the strike     [INFERENTIAL support of 14]
+#  19  McIver      B  Staff were angry at Soto's wife for speaking to news stations about the facility
+#  20  Bis         B  Transfers are custody determinations based on bed space and medical need, not retaliation  (challenges 18)
+#  21  Fox News    A  Democrats including Booker rallied around Sherrill, criticizing ICE and the facility on social media
+#  22  Gothamist   B  ICE agents hit Sen. Kim with pepper spray on Monday after he stood between agents and demonstrators  (challenges 1)
+#  23  detainees and advocates  B  Detainees face inadequate food, limited medical care, poor ventilation and due-process violations  (challenges 13)
+#  24  DHS         B  DHS disputes the detainees' accounts of conditions                            (challenges 23)
+#
+# What the replay must show at the end:
+#   - DHS holds the root; Gothamist, O'Leary, Menendez, the organizers and the
+#     detainees hold it false (each by knocking out a non-INFERENTIAL support);
+#     Mullin and Fox News, who only supplied supports, hold neither.
+#   - Bis knocks out Soto's claim (18), but 18 is INFERENTIAL under 14, so for
+#     Bis the strike claim (14) is merely unsupported, not false.
+#   - The same voice (DHS) appears in both articles and lands on both sides of
+#     the tree; the same Mullin quote appears in both but is entered once.
+# =============================================================================
+
+steps {
+  action {
+    username: "guest"
+    event_type: "CREATE_USER"
+  }
+}
+
+# claim 1 -- root, DHS, article A
+steps {
+  action {
+    username: "guest"
+    event_type: "CREATE_DEBATE"
+    debate_topic: "New Jersey politicians and anti-ICE demonstrators spent the Memorial Day weekend smearing law enforcement and rioting outside the Delaney Hall detention facility."
+    voice: "DHS"
+    source_url: "https://www.foxnews.com/us/federal-agents-new-jersey-beat-back-anti-ice-agitators-chaos-outside-delaney-hall-detention-facility"
+    source_excerpt: "While New Jersey sanctuary politicians and anti-ICE agitators chose to spend their Memorial Day weekend smearing law enforcement and rioting outside ICE's Delaney Hall facility, our law enforcement continued to put their lives on the line"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "JOIN_DEBATE"
+    debate_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ENTER_DEBATE"
+    debate_id: 1
+  }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "DHS" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "guest" expected_status: "UNDETERMINED" }
+}
+
+# claim 2 -- Mullin, article A (the same sentence is quoted verbatim in B; entered once)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "ICE officers outside Delaney Hall were assaulted on Tuesday night by anti-ICE demonstrators who sprayed them with an unknown chemical substance."
+    voice: "Mullin"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.foxnews.com/us/federal-agents-new-jersey-beat-back-anti-ice-agitators-chaos-outside-delaney-hall-detention-facility"
+    source_excerpt: "ICE law enforcement officers were assaulted by anti-ICE rioters who sprayed law enforcement with an unknown chemical substance"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 2 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 2 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "Mullin" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 3 -- Mullin, article A (B carries the same arrest announcement)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 2
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Two people were arrested on Tuesday night for assaulting, resisting and impeding federal officers."
+    voice: "Mullin"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.foxnews.com/us/federal-agents-new-jersey-beat-back-anti-ice-agitators-chaos-outside-delaney-hall-detention-facility"
+    source_excerpt: "adding that two individuals were arrested for allegedly assaulting, resisting and impeding federal officers"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 3 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 2 to_claim_id: 3 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Mullin" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 4 -- Fox News in its own voice, article A
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 2
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Video from the scene shows the demonstrators trying to stop vehicles from leaving Delaney Hall."
+    voice: "Fox News"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.foxnews.com/us/federal-agents-new-jersey-beat-back-anti-ice-agitators-chaos-outside-delaney-hall-detention-facility"
+    source_excerpt: "The confrontation, captured on video shared by FreedomNewsTV, shows the agitators trying to stop vehicles from leaving Delaney Hall in Newark."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 4 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 2 to_claim_id: 4 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Fox News" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 5 -- Fox News, article A
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 4
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Demonstrators made contact with the hood of a vehicle trying to leave the facility, and federal agents forcibly pushed them back."
+    voice: "Fox News"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.foxnews.com/us/federal-agents-new-jersey-beat-back-anti-ice-agitators-chaos-outside-delaney-hall-detention-facility"
+    source_excerpt: "The video shows the encounter turned physical as federal agents forcibly pushed back agitators who made contact with the hood of a vehicle trying to leave the facility."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 5 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 4 to_claim_id: 5 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 5 username: "Fox News" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 6 -- O'Leary, article B, challenges 3
+# (B itself says "it was unclear whether it was one of those announced by Mullin";
+#  the tool has no way to say the challenge might be aimed at a different arrest.)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "One of the people ICE agents arrested on Tuesday night was a volunteer working as a street medic treating people hit by pepper spray."
+    voice: "O'Leary"
+    basis: "EVIDENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "ICE agents had arrested a volunteer who was working as a street medic treating those hit by pepper spray"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 6 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 6 to_claim_id: 3 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "O'Leary" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "O'Leary" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Mullin" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 7 -- O'Leary, article B
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 6
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The volunteer was across Doremus Avenue, separated from the facility by four lanes of traffic, when ICE agents rushed toward him."
+    voice: "O'Leary"
+    basis: "EVIDENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "According to O'Leary and social media videos, the volunteer was across Doremus Avenue, separated from the facility by four lanes of traffic, when ICE agents moved from the facility and rushed toward him, shouting \"eyes on the target.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 7 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 6 to_claim_id: 7 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 7 username: "O'Leary" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 8 -- O'Leary, article B
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 6
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Agents shoved the volunteer's face into the pavement, handcuffed him and dragged him into the facility."
+    voice: "O'Leary"
+    basis: "EVIDENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "They \"shoved the volunteer's face into the pavement, handcuffed him and dragged him into the facility,\" O'Leary said."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 8 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 6 to_claim_id: 8 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 8 username: "O'Leary" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 9 -- O'Leary, article B
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 6
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The arrested volunteer is a Bloomfield resident, a U.S. Army veteran and a U.S. citizen."
+    voice: "O'Leary"
+    basis: "EVIDENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "O'Leary said the volunteer, whom she identified as a Bloomfield resident, was a U.S. Army veteran and a U.S. citizen."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 9 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 6 to_claim_id: 9 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 9 username: "O'Leary" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 10 -- Francois, article B
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 6
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The arrested volunteer had been treating protesters exposed to pepper spray before he was taken into custody."
+    voice: "Francois"
+    basis: "EVIDENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "Susan Francois, another Pax Christi member, said in a video uploaded to Instagram that the arrested volunteer had been treating protesters exposed to pepper spray before he was taken into custody."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 10 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 6 to_claim_id: 10 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 10 username: "Francois" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 11 -- Fox News, article A, supporting a claim from article B
+# (B has the same fact as "Multiple protesters and bystanders posted on social
+#  media that ICE deployed pepper spray" -- a different voice; not entered.)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 10
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Some federal agents deployed pepper spray and others used batons against demonstrators outside Delaney Hall on Tuesday night."
+    voice: "Fox News"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.foxnews.com/us/federal-agents-new-jersey-beat-back-anti-ice-agitators-chaos-outside-delaney-hall-detention-facility"
+    source_excerpt: "Some agents were also seen deploying pepper spray while others used batons against the agitators."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 11 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 10 to_claim_id: 11 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 11 username: "Fox News" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 12 -- Mullin, article A (one X post split into two claims, 12 and 13)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "There is no hunger strike at Delaney Hall."
+    voice: "Mullin"
+    basis: "AUTHORITY"
+    source_url: "https://www.foxnews.com/us/federal-agents-new-jersey-beat-back-anti-ice-agitators-chaos-outside-delaney-hall-detention-facility"
+    source_excerpt: "Mullin on Monday denied the claims, writing, \"There is NO hunger strike at Delaney Hall.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 12 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 12 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Mullin" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 13 -- Mullin, article A
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "There are no substandard conditions at Delaney Hall."
+    voice: "Mullin"
+    basis: "AUTHORITY"
+    source_url: "https://www.foxnews.com/us/federal-agents-new-jersey-beat-back-anti-ice-agitators-chaos-outside-delaney-hall-detention-facility"
+    source_excerpt: "There are no subprime conditions."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 13 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 13 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 13 username: "Mullin" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 14 -- unnamed "organizers and elected officials who have visited", article B, challenges 12
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 12
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 12
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "Roughly 300 detainees at Delaney Hall have been on a hunger and labor strike since Friday to protest conditions inside the facility."
+    voice: "organizers and elected officials"
+    basis: "EVIDENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "roughly 300 detainees have been on a hunger and labor strike since Friday to protest conditions inside the privately run facility, according to organizers and elected officials who have visited"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 14 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 14 to_claim_id: 12 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 14 username: "organizers and elected officials" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "organizers and elected officials" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Mullin" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 15 -- Menendez, article B, challenges 13
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 13
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 13
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The same problems that plagued Delaney Hall a year ago continue to plague the facility."
+    voice: "Menendez"
+    basis: "EVIDENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "\"The same issues from a year ago continue to plague the facility,\" Menendez said in an interview."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 15 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 15 to_claim_id: 13 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "Menendez" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 13 username: "Menendez" expected_status: "FALSE_CLAIM" }
+}
+
+# claim 16 -- Menendez, article B
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 15
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "ICE phone and tablet privileges have at times been revoked from detainees at Delaney Hall."
+    voice: "Menendez"
+    basis: "EVIDENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "told Gothamist in a prior interview that ICE phone and tablet privileges at times had been revoked from detainees"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 16 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 15 to_claim_id: 16 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 16 username: "Menendez" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 17 -- Adorno, article B
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 15
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "No coffee has been distributed at Delaney Hall in recent days, and detainees are being transferred between units more frequently or told they could be transferred out."
+    voice: "Adorno"
+    basis: "EVIDENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "also said no coffee has been distributed in recent days, and detainees are being more frequently transferred between units or being told they could be transferred out of the facility"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 17 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 15 to_claim_id: 17 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 17 username: "Adorno" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 18 -- Soto, article B, INFERENTIAL support of 14 (retaliation for a strike implies a strike)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 14
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Martin Soto's transfer from Delaney Hall to the ICE detention center in Elizabeth was retaliation for the strike."
+    voice: "Soto"
+    basis: "INFERENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "Martin Soto, who was transferred from Delaney Hall to the nearby ICE detention center in Elizabeth, has alleged in a court filing that the move was retaliation for the strike."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 18 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 14 to_claim_id: 18 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 18 username: "Soto" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 19 -- McIver, article B
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 18
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Facility staff were angry at Soto's wife for speaking to news stations and advocacy groups about his condition and the facility's conditions."
+    voice: "McIver"
+    basis: "EVIDENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "\"They were mad about his wife outside who's among some of the protesters who have been speaking out to news stations and other advocacy groups about her husband's condition and the condition of the facility,\" McIver said in an interview."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 19 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 18 to_claim_id: 19 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 19 username: "McIver" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 20 -- Bis, article B, challenges 18
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 18
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 18
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "Detainees are not transferred in retaliation; the agency makes a custody determination based on bed space, medical needs and other factors."
+    voice: "Bis"
+    basis: "AUTHORITY"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "Acting Assistant Homeland Security Secretary Lauren Bis denied detainees are transferred to retaliate against them, saying the agency makes \"a custody determination based on bed space, medical needs, and other factors.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 20 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 20 to_claim_id: 18 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 20 username: "Bis" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 18 username: "Bis" expected_status: "FALSE_CLAIM" }
+  # 18 is INFERENTIAL under 14: for Bis the strike claim loses a reason but is not refuted
+  expectations { check_type: "USER_VIEW" claim_id: 14 username: "Bis" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 18 username: "Soto" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 21 -- Fox News, article A
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Democrats including Sen. Cory Booker rallied around Gov. Sherrill, criticizing ICE and the facility on social media."
+    voice: "Fox News"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.foxnews.com/us/federal-agents-new-jersey-beat-back-anti-ice-agitators-chaos-outside-delaney-hall-detention-facility"
+    source_excerpt: "Democrats, including Sen. Cory Booker, D-N.J., rallied around Sherrill, criticizing ICE and the facility on social media."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 21 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 21 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 21 username: "Fox News" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 22 -- Gothamist in its own voice, article B, challenges 1
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "ICE agents hit Sen. Andy Kim with pepper spray on Monday after he positioned himself between agents and demonstrators."
+    voice: "Gothamist"
+    basis: "EVIDENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "ICE agents hit Sen. Andy Kim with pepper spray on Monday after he positioned himself between agents and demonstrators, according to video and photos from the scene."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 22 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 22 to_claim_id: 1 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 22 username: "Gothamist" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Gothamist" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "DHS" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 23 -- unnamed "detainees and their advocates", article B, challenges 13
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 13
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 13
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "Detainees at Delaney Hall face inadequate food, limited access to medical care, poor ventilation and violations of due process."
+    voice: "detainees and advocates"
+    basis: "EVIDENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "Detainees and their advocates have described inadequate food, limited access to medical care, poor ventilation and violations of due process."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 23 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 23 to_claim_id: 13 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 23 username: "detainees and advocates" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 13 username: "detainees and advocates" expected_status: "FALSE_CLAIM" }
+}
+
+# claim 24 -- DHS, article B, challenges 23 (a contentless "disputed"; same voice as the root, now from the other article)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 23
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 23
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The detainees' and advocates' descriptions of conditions at Delaney Hall are inaccurate."
+    voice: "DHS"
+    basis: "EVIDENTIAL"
+    source_url: "https://gothamist.com/news/feds-arrest-2-amid-ice-clashes-with-protesters-outside-delaney-hall-in-newark"
+    source_excerpt: "DHS has disputed those accounts."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 24 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 24 to_claim_id: 23 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 24 username: "DHS" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 23 username: "DHS" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "COLLECTION_SIZE" expected_count: 24 }
+
+  # ---- Final views of the root and the key nodes ----
+  # Root voice
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "DHS" expected_status: "TRUE_CLAIM" }
+  # Direct challenge on the root
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Gothamist" expected_status: "FALSE_CLAIM" }
+  # Supporters only: they hold their own claims, not the root
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Mullin" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Fox News" expected_status: "UNDETERMINED" }
+  # Knocking out a non-INFERENTIAL support collapses upward:
+  #   O'Leary: 3 FALSE -> 2 FALSE (EVIDENTIAL) -> 1 FALSE (EVIDENTIAL)
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "O'Leary" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "O'Leary" expected_status: "FALSE_CLAIM" }
+  #   organizers: 12 FALSE -> 1 FALSE (AUTHORITY support)
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "organizers and elected officials" expected_status: "FALSE_CLAIM" }
+  #   Menendez and the detainees: 13 FALSE -> 1 FALSE (AUTHORITY support)
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Menendez" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "detainees and advocates" expected_status: "FALSE_CLAIM" }
+  # Bis only withdrew an INFERENTIAL reason; nothing above 18 is false for Bis
+  expectations { check_type: "USER_VIEW" claim_id: 18 username: "Bis" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 14 username: "Bis" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Bis" expected_status: "UNDETERMINED" }
+  # The voices' own claims survive the challenges against them
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "Mullin" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Mullin" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Mullin" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 13 username: "Mullin" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "O'Leary" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 23 username: "detainees and advocates" expected_status: "TRUE_CLAIM" }
+  # The reader holds nothing
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "guest" expected_status: "UNDETERMINED" }
+}

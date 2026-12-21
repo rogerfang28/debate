@@ -18,10 +18,7 @@ steps {
   action {
     username: "guest"
     event_type: "CREATE_DEBATE"
-    debate_topic: "Dream never knowingly cheated: his one cheated speedrun was an accident, and his Manhunts, records and fights are real."
-    voice: "Dream"
-    source_url: "https://www.youtube.com/watch?v=18jB0zQysgg"
-    source_excerpt: "I did unintentionally cheat on a speedrun that I officially submitted to the leaderboards in 2020 and the speedrun mods were completely in the right for taking it down"
+    debate_topic: "Dream cheated or faked his Minecraft content."
   }
 }
 steps {
@@ -68,8 +65,46 @@ steps {
   action {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "He didn't cheat on his 2020 speedrun, so the moderators' statistics would turn out to be wrong."
+    challenge_description: "12 December 2020, on Reddit, as quoted by Dexerto: his answer the day after the moderators rejected his Minecraft 1.16 run. He conceded in May 2021."
+    voice: "Dream"
+    basis: "SUBDEBATE"
+    source_url: "https://www.dexerto.com/entertainment/minecraft-youtuber-dream-disputes-cheating-claims-as-backlash-continues-1479658/"
+    source_excerpt: "As I didn't cheat, I know that there's going to be a way to disprove the statistics"
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 2
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 2
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
     claim_text: "Dream's 2020 speedruns ran on a modified game: ender pearls dropped about three times as often as the game allows."
-    challenge_description: "December 2020. The volunteer moderators of Minecraft speedrunning on speedrun.com, in a published report. They removed his Minecraft 1.16 run."
+    challenge_description: "11 December 2020. The volunteer moderators of Minecraft speedrunning on speedrun.com, in a published report. They removed his Minecraft 1.16 run, and Dream's denial came the next day."
     voice: "Speedrun mods"
     basis: "EVIDENTIAL"
     source_url: "https://mcspeedrun.com/dream.pdf"
@@ -80,7 +115,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 2
+    claim_id: 3
   }
 }
 steps {
@@ -99,7 +134,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 2
+    claim_id: 3
   }
 }
 steps {
@@ -118,7 +153,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 4
+    claim_id: 5
   }
 }
 steps {
@@ -131,7 +166,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 4
+    claim_id: 5
   }
 }
 steps {
@@ -156,7 +191,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 5
+    claim_id: 6
   }
 }
 steps {
@@ -169,7 +204,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 5
+    claim_id: 6
   }
 }
 steps {
@@ -194,7 +229,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 4
+    claim_id: 5
   }
 }
 steps {
@@ -207,7 +242,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 4
+    claim_id: 5
   }
 }
 steps {
@@ -232,7 +267,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 7
+    claim_id: 8
   }
 }
 steps {
@@ -245,7 +280,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 7
+    claim_id: 8
   }
 }
 steps {
@@ -270,7 +305,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 8
+    claim_id: 9
   }
 }
 steps {
@@ -289,7 +324,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 7
+    claim_id: 8
   }
 }
 steps {
@@ -302,7 +337,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 7
+    claim_id: 8
   }
 }
 steps {
@@ -327,7 +362,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 4
+    claim_id: 5
   }
 }
 steps {
@@ -346,26 +381,28 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 2
+    claim_id: 3
   }
 }
 steps {
   action {
     username: "guest"
-    event_type: "ADD_CHILD_CLAIM"
+    event_type: "CONCEDE_CHALLENGE"
     claim_text: "A disallowed mod was in his game on about six streams, put there by a developer without his knowledge."
-    claim_description: "May 2021, after five months of denial. He said the developer had copied the boosted drop rates from his challenge-video servers into a mod he used while streaming, and that the moderators were 'mostly right'. The moderators told Vice the run's validity was 'no longer under contention'."
+    claim_description: "May 2021, after five months of denial: Dream concedes the moderators' challenge. He said the developer had copied the boosted drop rates from his challenge-video servers into a mod he used while streaming, and that the moderators were 'mostly right'. The moderators told Vice the run's validity was 'no longer under contention'."
     voice: "Dream"
     basis: "EVIDENTIAL"
     source_url: "https://web.archive.org/web/20210530135206/https://pastebin.com/raw/7nfjLwi3"
     source_excerpt: "After considering this, I ended up finding out that I HAD actually been using a disallowed modification during ~6 of my live streams on Twitch."
+    link_to_claim_id: 2
+    link_from_claim_id: 3
   }
 }
 steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 12
+    claim_id: 13
   }
 }
 steps {
@@ -384,7 +421,26 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 12
+    claim_id: 13
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "He did cheat on a speedrun he submitted, but unintentionally, and the moderators were right to take it down."
+    claim_description: "December 2023, 'The Truth'. He also said it had nothing to do with his Manhunt videos. (Quote from YouTube's auto-captions.)"
+    voice: "Dream"
+    basis: "AUTHORITY"
+    source_url: "https://www.youtube.com/watch?v=18jB0zQysgg"
+    source_excerpt: "I did unintentionally cheat on a speedrun that I officially submitted to the leaderboards in 2020 and the speedrun mods were completely in the right for taking it down"
+  }
+}
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 13
   }
 }
 steps {
@@ -397,7 +453,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 12
+    claim_id: 13
   }
 }
 steps {
@@ -422,7 +478,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 13
+    claim_id: 14
   }
 }
 steps {
@@ -435,7 +491,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 13
+    claim_id: 14
   }
 }
 steps {
@@ -466,30 +522,11 @@ steps {
 steps {
   action {
     username: "guest"
-    event_type: "START_CHALLENGE_CLAIM"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 1
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "OPEN_ADD_CHALLENGE"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    event_type: "ADD_CHILD_CLAIM"
     claim_text: "Dream used a jump macro: in his 2020 Championship parkour he jumped at the last possible moment 225 times out of 226, too consistent for a human."
-    challenge_description: "February 2026. Luna's post couldn't be opened; this is Karl Jobst's account of it. A 'last possible tick' jump leaves one game tick (50 milliseconds) to press jump. Sportskeeda covered the wave of accusations of 'perfect one-pixel jumps'. (Quote from YouTube's auto-captions.)"
+    claim_description: "February 2026. Luna's post couldn't be opened; this is Karl Jobst's account of it. A 'last possible tick' jump leaves one game tick (50 milliseconds) to press jump. Sportskeeda covered the wave of accusations of 'perfect one-pixel jumps'. (Quote from YouTube's auto-captions.)"
     voice: "Luna"
-    basis: "EVIDENTIAL"
+    basis: "SUBDEBATE"
     source_url: "https://www.youtube.com/watch?v=6RGqs-Nyhq8"
     source_excerpt: "tweet by Luna who claimed that Dream jumped from the last possible tick 225 out of 226 times. She also uploaded a video showing 225 tick perfect jumps in a row. The claim is that this is impossible."
   }
@@ -498,7 +535,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 16
+    claim_id: 18
   }
 }
 steps {
@@ -511,7 +548,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 16
+    claim_id: 18
   }
 }
 steps {
@@ -536,7 +573,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 17
+    claim_id: 19
   }
 }
 steps {
@@ -555,7 +592,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 16
+    claim_id: 18
   }
 }
 steps {
@@ -568,7 +605,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 16
+    claim_id: 18
   }
 }
 steps {
@@ -593,7 +630,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 16
+    claim_id: 18
   }
 }
 steps {
@@ -612,7 +649,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 17
+    claim_id: 19
   }
 }
 steps {
@@ -625,7 +662,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 17
+    claim_id: 19
   }
 }
 steps {
@@ -650,7 +687,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 17
+    claim_id: 19
   }
 }
 steps {
@@ -663,7 +700,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 17
+    claim_id: 19
   }
 }
 steps {
@@ -694,30 +731,11 @@ steps {
 steps {
   action {
     username: "guest"
-    event_type: "START_CHALLENGE_CLAIM"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 1
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "OPEN_ADD_CHALLENGE"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    event_type: "ADD_CHILD_CLAIM"
     claim_text: "Dream used aim assist for years, including in his 2020 duel with Technoblade."
-    challenge_description: "February 2026. The duel was a best of ten hosted by MrBeast in August 2020; Technoblade won 6 to 4, and died in 2022. In his July follow-up Glestic admits the evidence 'is not conclusive'."
+    claim_description: "February 2026. The duel was a best of ten hosted by MrBeast in August 2020; Technoblade won 6 to 4, and died in 2022. In his July follow-up Glestic admits the evidence 'is not conclusive'."
     voice: "GlesticOfficial"
-    basis: "EVIDENTIAL"
+    basis: "SUBDEBATE"
     source_url: "https://www.youtube.com/watch?v=ca-NuR3Syug"
     source_excerpt: "Through the process, I realized that Dream had been using the same cheat for perhaps his entire career, or at least the wide majority of it. This includes his manhunts, Minecraft Championships, and worst of all– his $100,000 duel with Technoblade."
   }
@@ -726,7 +744,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 23
+    claim_id: 25
   }
 }
 steps {
@@ -745,7 +763,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 23
+    claim_id: 25
   }
 }
 steps {
@@ -764,7 +782,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 25
+    claim_id: 27
   }
 }
 steps {
@@ -777,7 +795,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 25
+    claim_id: 27
   }
 }
 steps {
@@ -802,7 +820,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 25
+    claim_id: 27
   }
 }
 steps {
@@ -815,7 +833,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 25
+    claim_id: 27
   }
 }
 steps {
@@ -840,7 +858,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 27
+    claim_id: 29
   }
 }
 steps {
@@ -853,7 +871,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 27
+    claim_id: 29
   }
 }
 steps {
@@ -878,7 +896,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 28
+    claim_id: 30
   }
 }
 steps {
@@ -891,7 +909,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 28
+    claim_id: 30
   }
 }
 steps {
@@ -916,7 +934,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 23
+    claim_id: 25
   }
 }
 steps {
@@ -929,7 +947,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 23
+    claim_id: 25
   }
 }
 steps {
@@ -954,34 +972,15 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 23
+    claim_id: 32
   }
 }
 steps {
   action {
     username: "guest"
-    event_type: "START_CHALLENGE_CLAIM"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 23
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "OPEN_ADD_CHALLENGE"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    event_type: "ADD_CHILD_CLAIM"
     claim_text: "Nothing he has seen shows Dream cheated in the duel."
-    challenge_description: "29 October 2026, also a long-time critic. (Quote from YouTube's auto-captions.)"
+    claim_description: "29 October 2026, also a long-time critic. (Quote from YouTube's auto-captions.)"
     voice: "Karl Jobst"
     basis: "AUTHORITY"
     source_url: "https://www.youtube.com/watch?v=Sd5SQ40sCoI"
@@ -998,30 +997,11 @@ steps {
 steps {
   action {
     username: "guest"
-    event_type: "START_CHALLENGE_CLAIM"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 1
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "OPEN_ADD_CHALLENGE"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    event_type: "ADD_CHILD_CLAIM"
     claim_text: "Dream's early Manhunts were staged: the worlds don't match their seeds, and a death was cut out."
-    challenge_description: "6 October 2026, checked with a seed-finder. Manhunt is Dream's series where he speedruns while friends hunt him. Other mismatches: a ruined-portal chest without the Frost Walker boots Dream used, a desert temple's loot, and slimes outside slime chunks. (Quote from YouTube's auto-captions.)"
+    claim_description: "6 October 2026, checked with a seed-finder. Manhunt is Dream's series where he speedruns while friends hunt him. Other mismatches: a ruined-portal chest without the Frost Walker boots Dream used, a desert temple's loot, and slimes outside slime chunks. (Quote from YouTube's auto-captions.)"
     voice: "masterwyatt"
-    basis: "EVIDENTIAL"
+    basis: "SUBDEBATE"
     source_url: "https://www.youtube.com/watch?v=Q934KcLk9gM"
     source_excerpt: "if you observe that there's a brick pattern that matches a seed uh in your video, screenshot, whatever, and the eyes don't match, that means it was modified without any doubt."
   }
@@ -1030,7 +1010,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 32
+    claim_id: 34
   }
 }
 steps {
@@ -1049,7 +1029,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 33
+    claim_id: 35
   }
 }
 steps {
@@ -1062,7 +1042,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 33
+    claim_id: 35
   }
 }
 steps {
@@ -1087,7 +1067,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 32
+    claim_id: 34
   }
 }
 steps {
@@ -1106,14 +1086,14 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 32
+    claim_id: 34
   }
 }
 steps {
   action {
     username: "guest"
     event_type: "ADD_CHILD_CLAIM"
-    claim_text: "Dream himself had said a ravine water pool he once clutched in was probably placed by his seed-finders."
+    claim_text: "A ravine water pool he once clutched in was probably placed by his seed-finders."
     claim_description: "16 November 2025, on Reddit, before the investigation. He named the seed-finders as Callahan and Ken, and said the early Manhunts had looser rules."
     voice: "Dream"
     basis: "EVIDENTIAL"
@@ -1125,7 +1105,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 32
+    claim_id: 34
   }
 }
 steps {
@@ -1150,30 +1130,11 @@ steps {
 steps {
   action {
     username: "guest"
-    event_type: "START_CHALLENGE_CLAIM"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 1
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "OPEN_ADD_CHALLENGE"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    event_type: "ADD_CHILD_CLAIM"
     claim_text: "Dream's three original \"uncut\" Manhunts hide 46 cuts, found by reading the game's clock from the hunger bar."
-    challenge_description: "9 October 2026, with help from Angle, repeater64, Fanda857 and masterwyatt. The speedrun investigators had already found splices in the Manhunts by May 2023 (Eliotex, 23 October 2026). (Quote from YouTube's auto-captions.)"
+    claim_description: "9 October 2026, with help from Angle, repeater64, Fanda857 and masterwyatt. The speedrun investigators had already found splices in the Manhunts by May 2023 (Eliotex, 23 October 2026). (Quote from YouTube's auto-captions.)"
     voice: "Dart Spark"
-    basis: "EVIDENTIAL"
+    basis: "SUBDEBATE"
     source_url: "https://www.youtube.com/watch?v=WsWNWzSwVUA"
     source_excerpt: "New evidence was just discovered that suggests Dream cuts his supposedly uncut Manhunts in order to fake them. And not just once or twice, but 46 different times across the three original videos."
   }
@@ -1182,7 +1143,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 40
   }
 }
 steps {
@@ -1201,7 +1162,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 39
+    claim_id: 41
   }
 }
 steps {
@@ -1220,7 +1181,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 39
+    claim_id: 41
   }
 }
 steps {
@@ -1233,7 +1194,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 39
+    claim_id: 41
   }
 }
 steps {
@@ -1258,7 +1219,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 41
+    claim_id: 43
   }
 }
 steps {
@@ -1271,7 +1232,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 41
+    claim_id: 43
   }
 }
 steps {
@@ -1296,7 +1257,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 42
+    claim_id: 44
   }
 }
 steps {
@@ -1309,7 +1270,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 42
+    claim_id: 44
   }
 }
 steps {
@@ -1334,7 +1295,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 40
+    claim_id: 42
   }
 }
 steps {
@@ -1347,7 +1308,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 40
+    claim_id: 42
   }
 }
 steps {
@@ -1372,7 +1333,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 40
   }
 }
 steps {
@@ -1391,7 +1352,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 40
   }
 }
 steps {
@@ -1410,7 +1371,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 40
   }
 }
 steps {
@@ -1429,7 +1390,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 47
+    claim_id: 49
   }
 }
 steps {
@@ -1442,7 +1403,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 47
+    claim_id: 49
   }
 }
 steps {
@@ -1467,7 +1428,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 47
+    claim_id: 49
   }
 }
 steps {
@@ -1480,7 +1441,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 47
+    claim_id: 49
   }
 }
 steps {
@@ -1505,7 +1466,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 49
   }
 }
 steps {
@@ -1524,7 +1485,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 50
+    claim_id: 52
   }
 }
 steps {
@@ -1543,7 +1504,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 50
+    claim_id: 52
   }
 }
 steps {
@@ -1556,7 +1517,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 50
+    claim_id: 52
   }
 }
 steps {
@@ -1581,7 +1542,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 52
+    claim_id: 54
   }
 }
 steps {
@@ -1594,7 +1555,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 52
+    claim_id: 54
   }
 }
 steps {
@@ -1619,7 +1580,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 53
+    claim_id: 55
   }
 }
 steps {
@@ -1632,7 +1593,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 53
+    claim_id: 55
   }
 }
 steps {
@@ -1657,7 +1618,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 54
+    claim_id: 56
   }
 }
 steps {
@@ -1670,7 +1631,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 54
+    claim_id: 56
   }
 }
 steps {
@@ -1695,34 +1656,15 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 43
   }
 }
 steps {
   action {
     username: "guest"
-    event_type: "START_CHALLENGE_CLAIM"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 38
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "OPEN_ADD_CHALLENGE"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    event_type: "ADD_CHILD_CLAIM"
     claim_text: "The glitches come from a mod that takes screenshots to mark moments for editing, not from cuts."
-    challenge_description: "10 October 2026, on Reddit. He says the screenshot clears chat, fog and tooltips, so it looks like a cut, and that saving it on the main thread caused the lag spikes."
+    claim_description: "10 October 2026, on Reddit. He says the screenshot clears chat, fog and tooltips, so it looks like a cut, and that saving it on the main thread caused the lag spikes."
     voice: "Dream"
     basis: "EVIDENTIAL"
     source_url: "https://www.reddit.com/r/DreamWasTaken2/comments/1x261yj/comment/pf0ho3x/"
@@ -1733,7 +1675,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 56
+    claim_id: 58
   }
 }
 steps {
@@ -1746,7 +1688,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 56
+    claim_id: 58
   }
 }
 steps {
@@ -1771,7 +1713,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 57
+    claim_id: 59
   }
 }
 steps {
@@ -1784,7 +1726,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 57
+    claim_id: 59
   }
 }
 steps {
@@ -1810,7 +1752,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 58
+    claim_id: 60
   }
 }
 steps {
@@ -1829,7 +1771,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 59
+    claim_id: 61
   }
 }
 steps {
@@ -1842,7 +1784,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 59
+    claim_id: 61
   }
 }
 steps {
@@ -1867,7 +1809,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 58
+    claim_id: 60
   }
 }
 steps {
@@ -1880,7 +1822,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 58
+    claim_id: 60
   }
 }
 steps {
@@ -1905,7 +1847,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 58
+    claim_id: 60
   }
 }
 steps {
@@ -1918,7 +1860,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 58
+    claim_id: 60
   }
 }
 steps {
@@ -1943,7 +1885,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 58
+    claim_id: 60
   }
 }
 steps {
@@ -1956,7 +1898,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 58
+    claim_id: 60
   }
 }
 steps {
@@ -1981,14 +1923,14 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 63
+    claim_id: 65
   }
 }
 steps {
   action {
     username: "guest"
     event_type: "ADD_CHILD_CLAIM"
-    claim_text: "Dream himself left the backward jumps unexplained, though he says there are simple answers."
+    claim_text: "Why the timer sometimes went backward is still to be explained, though there are simple answers."
     claim_description: "15 October 2026, in his own comment, two days before Tayler's video; it goes on 'There are surprisingly simple answers in most cases.' None had been given by 29 October."
     voice: "Dream"
     basis: "EVIDENTIAL"
@@ -2000,7 +1942,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 56
+    claim_id: 58
   }
 }
 steps {
@@ -2013,7 +1955,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 56
+    claim_id: 58
   }
 }
 steps {
@@ -2038,7 +1980,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 49
   }
 }
 steps {
@@ -2051,7 +1993,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 38
+    claim_id: 49
   }
 }
 steps {
@@ -2076,7 +2018,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 66
+    claim_id: 68
   }
 }
 steps {
@@ -2095,7 +2037,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 66
+    claim_id: 68
   }
 }
 steps {
@@ -2108,7 +2050,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 66
+    claim_id: 68
   }
 }
 steps {
@@ -2133,7 +2075,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 40
   }
 }
 steps {
@@ -2146,7 +2088,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 38
+    claim_id: 40
   }
 }
 steps {
@@ -2171,7 +2113,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 69
+    claim_id: 71
   }
 }
 steps {
@@ -2184,7 +2126,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 69
+    claim_id: 71
   }
 }
 steps {
@@ -2209,7 +2151,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 38
+    claim_id: 40
   }
 }
 steps {
@@ -2222,7 +2164,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 38
+    claim_id: 40
   }
 }
 steps {
@@ -2253,30 +2195,11 @@ steps {
 steps {
   action {
     username: "guest"
-    event_type: "START_CHALLENGE_CLAIM"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 1
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "OPEN_ADD_CHALLENGE"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    event_type: "ADD_CHILD_CLAIM"
     claim_text: "Dream's 2020 world records were spliced: in his first 1.14 record the stronghold loaded in half a second, against over 1.2 seconds in all 47 runs he streamed weeks later."
-    challenge_description: "23 October 2026, 'Dream Cheated Every World Record'. He was a leaderboard moderator from February 2021. The timing covers the two 1.14 records of March 2020; he challenges anyone to find a streamed run under one second. (Quote from YouTube's auto-captions.)"
+    claim_description: "23 October 2026, 'Dream Cheated Every World Record'. He was a leaderboard moderator from February 2021. The timing covers the two 1.14 records of March 2020; he challenges anyone to find a streamed run under one second. (Quote from YouTube's auto-captions.)"
     voice: "MrMangoHands"
-    basis: "EVIDENTIAL"
+    basis: "SUBDEBATE"
     source_url: "https://www.youtube.com/watch?v=2lkxXfMFu2Y"
     source_excerpt: "the shortest time to finish stronghold generation from any of these 47 streamed runs is over 1.2 seconds compared to half a second for his first world record and like 2/3 of a second for his next"
   }
@@ -2285,7 +2208,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 72
+    claim_id: 74
   }
 }
 steps {
@@ -2298,7 +2221,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 72
+    claim_id: 74
   }
 }
 steps {
@@ -2323,7 +2246,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 73
+    claim_id: 75
   }
 }
 steps {
@@ -2336,7 +2259,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 73
+    claim_id: 75
   }
 }
 steps {
@@ -2361,7 +2284,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 73
+    claim_id: 75
   }
 }
 steps {
@@ -2374,7 +2297,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 73
+    claim_id: 75
   }
 }
 steps {
@@ -2399,7 +2322,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 72
+    claim_id: 74
   }
 }
 steps {
@@ -2424,30 +2347,11 @@ steps {
 steps {
   action {
     username: "guest"
-    event_type: "START_CHALLENGE_CLAIM"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 1
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "OPEN_ADD_CHALLENGE"
-  }
-}
-steps {
-  action {
-    username: "guest"
-    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    event_type: "ADD_CHILD_CLAIM"
     claim_text: "Dream privately admitted to him using an aimbot in PvP after his wrist injury."
-    challenge_description: "29 October 2026; he shows Dream's message on screen. It concerns Dream's PvP after he broke his wrist sparring in April 2025 and had surgery, not the 2020 duel. In March Karl had pointed to a visible aim 'wiggle' in Dream's 2026 fights. (Quote from YouTube's auto-captions.)"
+    claim_description: "29 October 2026; he shows Dream's message on screen. It concerns Dream's PvP after he broke his wrist sparring in April 2025 and had surgery, not the 2020 duel. In March Karl had pointed to a visible aim 'wiggle' in Dream's 2026 fights. (Quote from YouTube's auto-captions.)"
     voice: "Karl Jobst"
-    basis: "EVIDENTIAL"
+    basis: "SUBDEBATE"
     source_url: "https://www.youtube.com/watch?v=Sd5SQ40sCoI"
     source_excerpt: "Now, this I have a problem with because Dream admitted to me that he did use Aimbot."
   }
@@ -2456,14 +2360,14 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 77
+    claim_id: 79
   }
 }
 steps {
   action {
     username: "guest"
     event_type: "ADD_CHILD_CLAIM"
-    claim_text: "In the message he wrote that he used aimbot after his surgery so he could keep making videos while in a cast."
+    claim_text: "He used aimbot after his surgery so he could keep making videos while in a cast."
     claim_description: "A Discord message dated 3 March 2026, shown in Karl Jobst's video at about 37:50."
     voice: "Dream"
     basis: "EVIDENTIAL"
@@ -2476,7 +2380,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 77
+    claim_id: 79
   }
 }
 steps {
@@ -2489,7 +2393,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 77
+    claim_id: 79
   }
 }
 steps {
@@ -2514,7 +2418,7 @@ steps {
   action {
     username: "guest"
     event_type: "GO_TO_CLAIM"
-    claim_id: 79
+    claim_id: 81
   }
 }
 steps {
@@ -2527,7 +2431,7 @@ steps {
   action {
     username: "guest"
     event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
-    claim_id: 79
+    claim_id: 81
   }
 }
 steps {
@@ -2540,14 +2444,14 @@ steps {
   action {
     username: "guest"
     event_type: "SUBMIT_CHALLENGE_CLAIM"
-    claim_text: "His own earlier message says it wasn't only practice: he used it to keep making videos and to play with friends who \"don't care and/or know\"."
-    challenge_description: "The 3 March 2026 message, as shown by Karl Jobst on 29 October."
-    voice: "Dream"
+    claim_text: "Dream's own message says it wasn't only practice: he used it to keep making videos and to play with friends who \"don't care and/or know\"."
+    challenge_description: "Dream's words in his 3 March 2026 message, as shown by Karl Jobst on 29 October."
+    voice: "Karl Jobst"
     basis: "EVIDENTIAL"
     source_url: "https://www.youtube.com/watch?v=Sd5SQ40sCoI"
     source_excerpt: "the alternative was no videos or streams for months, and I just play with my friends pretty much who don't care and/or know."
   }
 }
 steps {
-  expectations { check_type: "COLLECTION_SIZE" expected_count: 80 }
+  expectations { check_type: "COLLECTION_SIZE" expected_count: 82 }
 }

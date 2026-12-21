@@ -69,9 +69,12 @@ protected:
         std::filesystem::remove_all(dir_);
         std::filesystem::create_directories(dir_);
         file_ = dir_ / "bases.pbtxt";
+        // These tests rewrite the file and look straight away.
+        bases::SetRecheckInterval(std::chrono::milliseconds(0));
         use(file_);
     }
     void TearDown() override {
+        bases::SetRecheckInterval(std::chrono::milliseconds(1000));
         setEnv("DEBATE_BASES_FILE", "");
         bases::ResetCache();
         std::filesystem::remove_all(dir_);
@@ -91,6 +94,19 @@ protected:
     std::filesystem::path dir_;
     std::filesystem::path file_;
 };
+
+TEST_F(RegistryFileTest, TheGroupingKindIsKnownButIsNotAReason) {
+    use(shippedRegistry());
+    EXPECT_EQ(bases::GroupName(), "SUBDEBATE");
+    EXPECT_TRUE(bases::IsKnown("SUBDEBATE"));
+    EXPECT_TRUE(bases::Groups("SUBDEBATE"));
+    EXPECT_FALSE(bases::Groups("EVIDENTIAL"));
+    EXPECT_FALSE(bases::Groups(""));
+    EXPECT_EQ(bases::PropagationFor("SUBDEBATE"), basis::NONE);
+    // Not offered as a reason, and not explained to a model as one.
+    EXPECT_EQ(bases::GuideAsList().find("SUBDEBATE"), std::string::npos);
+    EXPECT_EQ(bases::GuideInline().find("SUBDEBATE"), std::string::npos);
+}
 
 TEST_F(RegistryFileTest, ReadsTheShippedRegistry) {
     use(shippedRegistry());

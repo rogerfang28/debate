@@ -1,0 +1,1001 @@
+name: "Stress_ScienceDispute"
+
+# ENGINE FINDING (recorded when this scenario was first replayed): a voice
+# that offers the ONLY support under a claim ends up holding that claim TRUE
+# (rule B: every counted child true lifts the parent), so Hamlin holds 6,
+# Salamat holds 3 and Boeri holds 20 -- and Boeri, holding a challenge, then
+# holds the root FALSE. Supporting is holding, when yours is the only reason.
+# The expectations below record that behaviour; whether it is wanted is a
+# design question, see stress-notes/FINDINGS.
+# =============================================================================
+# The CSH room-temperature superconductor retraction, as a reader would enter it.
+#
+# Source: Science, 26 Sep 2022, Eric Hand, "'Something is seriously wrong':
+# Room-temperature superconductivity study retracted"
+# https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted
+#
+# One person -- "guest", the reader -- types everything in. Nothing is the
+# reader's own claim: every claim is said by someone in the article (the Dias
+# team, Nature's editors, a lab that failed to replicate, named outside
+# experts, the university, the article's own narration, and an anonymous
+# "critics"), entered in that voice with the article as its source.
+#
+# Claim ids, in creation order:
+#
+#   1  Dias                      CSH becomes a superconductor at 288 K under 267 GPa (root)
+#   2  Dias                      The sample showed a sharp drop in resistance at 288 K          [EVIDENTIAL for 1]
+#   3  Dias                      A susceptibility signal emerged after subtracting a background [EVIDENTIAL for 1]
+#   4  Salamat                   A CSH replication was published in July 2022                   [EVIDENTIAL for 1]
+#   5  Science (Eric Hand)       A resistance drop alone is not sufficient evidence           (undercuts 2 -> 1)
+#   6  Critics                   The susceptibility data used an assumed background, no raw data (undercuts 3 -> 1)
+#   7  Hamlin                    Background from gaskets and components swamps the signal       [EVIDENTIAL for 6]
+#   8  Salamat                   A user-defined background is customary in high-pressure physics [AUTHORITY for 3]
+#   9  Dias                      The 2021 preprint contains the raw data and explains the subtraction [EVIDENTIAL for 3]
+#  10  Ramshaw                   The preprint's path from raw to published data is opaque      (undercuts 9 -> 3)
+#  11  Nature editors            Data issues have undermined confidence in the susceptibility sign (challenges 3)
+#  12  Hirsch                    The published susceptibility data were fabricated              (challenges 3)
+#  13  Hirsch                    Some published data fit a smooth polynomial, impossible for noise [EVIDENTIAL for 12]
+#  14  Hirsch                    The data resemble a retracted 2009 europium paper sharing an author [EVIDENTIAL for 12]
+#  15  Hirsch and Van der Marel  The susceptibility data are pathological                       (challenges 3)
+#  16  University of Rochester   Two inquiries found no evidence of scientific misconduct       (challenges 12)
+#  17  Salamat                   Hirsch and Van der Marel are not high-pressure experimentalists (undercuts 13 -> 12)
+#  18  Critics                   The July replication was led by Salamat's group, same authors  (undercuts 4 -> 1)
+#  19  Eremets                   At least six attempts to replicate the result have failed      (challenges 1)
+#  20  Eremets                   The Dias team has not shared details such as the type of carbon [EVIDENTIAL for 19]
+#  21  Boeri                     Careful researchers share their data and their samples         [NORMATIVE for 20]
+#  22  Salamat                   Colleagues are welcome to observe the lab's methods and protocols (challenges 20)
+#  23  Dias                      The raw data alone show the change in magnetic susceptibility  [EVIDENTIAL for 3]
+#
+# What the replay must show at the end:
+#   - Dias holds the root; Hirsch, "Hirsch and Van der Marel", "Nature editors"
+#     and Eremets hold it false; Salamat, Critics, Hamlin, Ramshaw, Boeri and
+#     the article's own voice hold neither.
+#   - Hirsch's and Nature's attacks land on claim 3, an EVIDENTIAL support of
+#     the root, so the root collapses for them (engine rule confirmed by
+#     StatusEngineParity.AttackingTheClaimStillRefutesIt).
+#   - The four undercuts (5, 6, 10, 18) call nothing false: for Critics the
+#     root, claim 3 and claim 4 all stay UNDETERMINED (UndercutTest).
+#   - Salamat's challenge 22 makes 20 false for him, and 20 is an EVIDENTIAL
+#     support of Eremets's challenge 19, so 19 collapses for Salamat.
+#   - Not asserted: what Salamat sees on the root, and what the University of
+#     Rochester sees on claim 3, after the challenge they defeated has gone
+#     FALSE for them. Whether a false challenge flips its target to TRUE for
+#     a non-author ("Rule C" in ConcedePropagationTest) is not pinned by any
+#     test we could find, so those two views are left unasserted.
+#   - Nobody but the reader is a member, yet every voice has a view.
+# =============================================================================
+
+steps {
+  action {
+    username: "guest"
+    event_type: "CREATE_USER"
+  }
+}
+
+# claim 1 -- the root
+steps {
+  action {
+    username: "guest"
+    event_type: "CREATE_DEBATE"
+    debate_topic: "Carbonaceous sulfur hydride becomes a superconductor at 288 K under a pressure of 267 gigapascals."
+    voice: "Dias"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "\"We stand by our work, and it's been verified experimentally and theoretically,\" Dias says."
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "JOIN_DEBATE"
+    debate_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ENTER_DEBATE"
+    debate_id: 1
+  }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Dias" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "guest" expected_status: "UNDETERMINED" }
+}
+
+# claim 2 -- the resistance drop, EVIDENTIAL for 1
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The CSH sample showed a sharp drop in electrical resistance at 288 K."
+    voice: "Dias"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "They reported that tests showed a sharp drop in resistance at a Tc of 288 K (15°C)—roughly room temperature—and a pressure of 267 gigapascals, about 75% of the pressure at the center of the Earth."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 2 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 2 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "Dias" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 3 -- the susceptibility signal, EVIDENTIAL for 1
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "A magnetic susceptibility signal emerged at the transition after a background signal was subtracted."
+    voice: "Dias"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "The team members reported that a susceptibility signal emerged after they had subtracted a background signal, but they did not include raw data."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 3 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 3 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Dias" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 4 -- the July replication, EVIDENTIAL for 1
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "A replication of the CSH result was published in July 2022."
+    voice: "Salamat"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "And he points to a CSH replication published in July."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 4 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 4 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Salamat" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Dias" expected_status: "UNDETERMINED" }
+}
+
+# claim 5 -- the article's own narration undercuts the argument 2 -> 1:
+# the drop is real, but a drop alone does not show superconductivity.
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_LINK_TO_BE_CHALLENGED"
+    link_to_claim_id: 1
+    link_from_claim_id: 2
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "A drop in resistance alone is not considered sufficient evidence of superconductivity."
+    voice: "Science (Eric Hand)"
+    basis: "DEFINITIONAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "But in a field that has seen many superconducting claims come and go, a drop in resistance alone is not considered sufficient. The gold standard is to provide evidence of another key attribute of superconductors: their ability to expel an applied magnetic field when they cross Tc and become superconducting."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 5 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 5 to_claim_id: 1 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 5 username: "Science (Eric Hand)" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "Science (Eric Hand)" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Science (Eric Hand)" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Dias" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 6 -- anonymous "critics" undercut the argument 3 -> 1: a signal was
+# reported, but it came from an assumed background and the raw data are absent.
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_LINK_TO_BE_CHALLENGED"
+    link_to_claim_id: 1
+    link_from_claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The published susceptibility signal relied on an assumed background rather than a measured one, and the raw data were not included."
+    voice: "Critics"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "The omission frustrated critics, who also complained that the team relied on a \"user-defined\" background—an assumed background rather than a measured one."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 6 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 6 to_claim_id: 1 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "Critics" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Critics" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Critics" expected_status: "UNDETERMINED" }
+}
+
+# claim 7 -- Hamlin on why the background is so hard, EVIDENTIAL for 6
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 6
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Susceptibility measurements in a diamond anvil cell must contend with a background magnetic signal from metallic gaskets and other experimental components."
+    voice: "Hamlin"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "Even then they must contend with tiny wires and samples, immense pressures, and a background magnetic signal from metallic gaskets and other experimental components. \"It's like you're trying to see a star when the Sun is out,\" Hamlin says."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 7 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 6 to_claim_id: 7 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 7 username: "Hamlin" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "Hamlin" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 8 -- Salamat defends the method, AUTHORITY for 3
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Relying on a user-defined background is customary in high-pressure physics because the background is hard to measure experimentally."
+    voice: "Salamat"
+    basis: "AUTHORITY"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "But Salamat says relying on a user-defined background is customary in high-pressure physics because the background is so hard to measure experimentally."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 8 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 3 to_claim_id: 8 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 8 username: "Salamat" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Salamat" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 9 -- the 2021 preprint, EVIDENTIAL for 3
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The 2021 arXiv preprint contains the raw susceptibility data and explains how the background was subtracted."
+    voice: "Dias"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "In response to some of the criticisms, Dias and Salamat in 2021 posted a paper to the arXiv physics preprint server. It contained raw susceptibility data and purported to explain how the background was subtracted."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 9 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 3 to_claim_id: 9 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 9 username: "Dias" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 10 -- Ramshaw undercuts 9 -> 3: the preprint exists, it explains nothing.
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_LINK_TO_BE_CHALLENGED"
+    link_to_claim_id: 3
+    link_from_claim_id: 9
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The preprint's process for going from the raw data to the published data is opaque and raised more questions than it answered."
+    voice: "Ramshaw"
+    basis: "INFERENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "\"It raised more questions than it answered,\" says Brad Ramshaw, a quantum materials physicist at Cornell University. \"The process of going from the raw data to the published data was incredibly opaque.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 10 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 10 to_claim_id: 3 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 10 username: "Ramshaw" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 9 username: "Ramshaw" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Ramshaw" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Dias" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 11 -- Nature's retraction, entered as a challenge to 3. The journal
+# said confidence was "undermined", not that the claim is false; the model
+# has no gentler move (see stress notes).
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "Data issues raised by other scientists over two years have undermined confidence in the magnetic susceptibility evidence."
+    voice: "Nature editors"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "On Monday Nature retracted the study, citing data issues other scientists have raised over the past 2 years that have undermined confidence in one of two key signs of superconductivity Dias's team had claimed."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 11 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 11 to_claim_id: 3 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 11 username: "Nature editors" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Nature editors" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Nature editors" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Dias" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 12 -- Hirsch: fabrication (challenges 3)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The published magnetic susceptibility data were fabricated."
+    voice: "Hirsch"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "\"I think they were fabricated,\" Hirsch says."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 12 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 12 to_claim_id: 3 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Hirsch" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Hirsch" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Hirsch" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Dias" expected_status: "UNDETERMINED" }
+}
+
+# claim 13 -- the polynomial, EVIDENTIAL for 12
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 12
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Some of the published data can be represented by a smooth polynomial curve, which is impossible for noisy laboratory measurements."
+    voice: "Hirsch"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "He says some of the published data presented by Dias and Salamat could be represented by a smooth polynomial curve—impossible for noisy laboratory measurements."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 13 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 12 to_claim_id: 13 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 13 username: "Hirsch" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 14 -- the retracted europium paper, EVIDENTIAL for 12
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 12
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The data show suspicious similarities to a 2009 Physical Review Letters paper on europium that shared an author with the Nature paper and was retracted for inaccurate susceptibility data."
+    voice: "Hirsch"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "He also noted suspicious similarities to data in a 2009 Physical Review Letters paper on superconductivity in europium under high pressures. That study, which shared one author with the Nature paper, was retracted last year because of inaccurate magnetic susceptibility data."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 14 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 12 to_claim_id: 14 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 14 username: "Hirsch" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 15 -- the joint published conclusion (challenges 3). A two-author
+# voice is a third username, so "Hirsch" does not hold this one.
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The magnetic susceptibility data in the Dias study are pathological."
+    voice: "Hirsch and Van der Marel"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "This month, Hirsch and another critic, Dirk van der Marel, a condensed matter physicist at the University of Geneva, published their conclusion that the susceptibility data in the Dias study are \"pathological.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 15 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 15 to_claim_id: 3 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "Hirsch and Van der Marel" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Hirsch and Van der Marel" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Hirsch and Van der Marel" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "Hirsch" expected_status: "UNDETERMINED" }
+}
+
+# claim 16 -- the university's inquiries (challenges 12). "No evidence found"
+# entered as a denial, because the model has no other move.
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 12
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 12
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "Two university inquiries found no evidence of scientific misconduct."
+    voice: "University of Rochester"
+    basis: "AUTHORITY"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "He also complained to the University of Rochester, which in two inquiries found no evidence of scientific misconduct."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 16 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 16 to_claim_id: 12 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 16 username: "University of Rochester" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "University of Rochester" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Hirsch" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 16 username: "Hirsch" expected_status: "UNDETERMINED" }
+}
+
+# claim 17 -- Salamat undercuts 13 -> 12: he does not deny the curve, he
+# denies the critics' standing to read it.
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 12
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_LINK_TO_BE_CHALLENGED"
+    link_to_claim_id: 12
+    link_from_claim_id: 13
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "Hirsch and Van der Marel are not high-pressure experimentalists."
+    voice: "Salamat"
+    basis: "AUTHORITY"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "Salamat also notes that Hirsch and Van der Marel are not high-pressure experimentalists. \"We believe that some of their actions have veered into personal attacks,\" he says."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 17 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 17 to_claim_id: 12 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 17 username: "Salamat" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 13 username: "Salamat" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Salamat" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Hirsch" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 18 -- Critics undercut 4 -> 1: the replication exists, it is not independent.
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_LINK_TO_BE_CHALLENGED"
+    link_to_claim_id: 1
+    link_from_claim_id: 4
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The July replication was led by Salamat's group and includes many of the same authors as the Nature paper."
+    voice: "Critics"
+    basis: "INFERENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "Critics question its independence, however, because it was led by Salamat's group and includes many of the same authors as the Nature paper."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 18 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 18 to_claim_id: 1 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 18 username: "Critics" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Critics" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Critics" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Salamat" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 19 -- Eremets's failed replications (challenges 1). In the article he
+# says the study "might still be right"; the model can only let him deny it.
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "At least six attempts to replicate the CSH result have failed."
+    voice: "Eremets"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "Eremets says the Dias study might still be right about CSH. But he has tried at least six times to replicate the results and failed."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 19 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 19 to_claim_id: 1 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 19 username: "Eremets" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Eremets" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Dias" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 20 -- the withheld details, EVIDENTIAL for 19
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 19
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The Dias team has not shared details of its protocol such as what type of carbon was used in the CSH mix."
+    voice: "Eremets"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "Although Dias's team has shared the basics of its experimental protocol, Eremets says they have been less forthcoming in the details, such as what type of carbon they used in their CSH mix."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 20 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 19 to_claim_id: 20 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 20 username: "Eremets" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 21 -- Boeri "agrees", NORMATIVE for 20
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 20
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Careful researchers share their data and their samples."
+    voice: "Boeri"
+    basis: "NORMATIVE"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "Boeri agrees. \"There are a lot of people who are a lot more careful, and they share the data, and they share the samples,\" she says."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 21 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 20 to_claim_id: 21 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 21 username: "Boeri" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 20 username: "Boeri" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 22 -- the open door (challenges 20)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 20
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 20
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "Colleagues are welcome to come to the team's labs and observe its methods and protocols."
+    voice: "Salamat"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "Salamat says colleagues are welcome to come to their labs and observe their methods and protocols. \"We have an open-door policy.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 22 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 22 to_claim_id: 20 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 22 username: "Salamat" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 20 username: "Salamat" expected_status: "FALSE_CLAIM" }
+  # 20 is an EVIDENTIAL support of the challenge 19, so 19 collapses for Salamat.
+  expectations { check_type: "USER_VIEW" claim_id: 19 username: "Salamat" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 19 username: "Eremets" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Eremets" expected_status: "FALSE_CLAIM" }
+}
+
+# claim 23 -- Dias's forthcoming resubmission, EVIDENTIAL for 3
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The raw susceptibility data alone, without any background subtraction, show the change in magnetic susceptibility."
+    voice: "Dias"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.science.org/content/article/something-seriously-wrong-room-temperature-superconductivity-study-retracted"
+    source_excerpt: "Dias says the team plans to resubmit the paper to Nature without any background subtraction; he says the raw data alone show the change in magnetic susceptibility."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 23 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 3 to_claim_id: 23 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 23 username: "Dias" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "COLLECTION_SIZE" expected_count: 23 }
+}
+
+# =============================================================================
+# Final views, every voice.
+# =============================================================================
+steps {
+  # The original team
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Dias" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "Dias" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Dias" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 9 username: "Dias" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 23 username: "Dias" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Dias" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Dias" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Salamat" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 8 username: "Salamat" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 17 username: "Salamat" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 22 username: "Salamat" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 20 username: "Salamat" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 19 username: "Salamat" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Salamat" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Salamat" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 13 username: "Salamat" expected_status: "UNDETERMINED" }
+
+  # Those who attacked the susceptibility evidence: claim 3 false, and with
+  # it the root, because 3 is an EVIDENTIAL support.
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Hirsch" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 13 username: "Hirsch" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 14 username: "Hirsch" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Hirsch" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Hirsch" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "Hirsch" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 16 username: "Hirsch" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "Hirsch and Van der Marel" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Hirsch and Van der Marel" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Hirsch and Van der Marel" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 11 username: "Nature editors" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Nature editors" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Nature editors" expected_status: "FALSE_CLAIM" }
+
+  # The university denies the fabrication charge and nothing else.
+  expectations { check_type: "USER_VIEW" claim_id: 16 username: "University of Rochester" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "University of Rochester" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "University of Rochester" expected_status: "UNDETERMINED" }
+
+  # The undercutters: nothing false anywhere.
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "Critics" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 18 username: "Critics" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Critics" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Critics" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Critics" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 5 username: "Science (Eric Hand)" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Science (Eric Hand)" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "Science (Eric Hand)" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 10 username: "Ramshaw" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 9 username: "Ramshaw" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Ramshaw" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Ramshaw" expected_status: "UNDETERMINED" }
+
+  # Supporters of a challenge hold only their own sentence.
+  expectations { check_type: "USER_VIEW" claim_id: 7 username: "Hamlin" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "Hamlin" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Hamlin" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 21 username: "Boeri" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 20 username: "Boeri" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Boeri" expected_status: "FALSE_CLAIM" }
+
+  # The lab that could not replicate.
+  expectations { check_type: "USER_VIEW" claim_id: 19 username: "Eremets" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 20 username: "Eremets" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Eremets" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 22 username: "Eremets" expected_status: "UNDETERMINED" }
+
+  # The reader holds nothing.
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "guest" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "guest" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "guest" expected_status: "UNDETERMINED" }
+}

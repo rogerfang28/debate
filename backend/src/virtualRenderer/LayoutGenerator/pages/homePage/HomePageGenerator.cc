@@ -4,6 +4,8 @@
 #include "../../../../utils/AnonymousUser.h"
 #include "../../../../utils/AiAvailability.h"
 #include "../../../../utils/TutorialLibrary.h"
+#include "../../../../utils/Duel.h"
+#include "../../../../utils/SiteSwitches.h"
 #include "../../../../utils/UsernamePolicy.h"
 
 #include <algorithm>
@@ -60,6 +62,10 @@ const Rules kCaption = {
 const Rules kMuted = {
     {"color", "var(--text-3)"}, {"font-size", "13px"}, {"font-weight", "400"}, {"line-height", "1.5"}, {"margin", "0"},
 };
+// The home page's opening line. Wording waits on Roger (proposed 2026-12-20).
+const char* kSiteIntro =
+    "See a public argument laid out as claims, challenges and replies, each backed by the speaker's own words. "
+    "It doesn't pick a winner.";
 const char* kOpenColor = "var(--open)";
 const char* kSettledColor = "var(--settled)";
 const char* kMiddot = "  \xC2\xB7  ";
@@ -93,6 +99,11 @@ std::string ago(long long at, long long now) {
 
 std::string titleOf(const Topic& t) {
     return t.root_text().empty() ? t.topic() : t.root_text();
+}
+
+// The debate's own name, when it has one apart from its main claim; else "".
+std::string nameOf(const Topic& t) {
+    return !t.root_text().empty() && !t.topic().empty() && t.topic() != t.root_text() ? t.topic() : std::string();
 }
 
 std::string idOf(const Topic& t) {
@@ -153,6 +164,11 @@ ui::Component caseRow(const std::string& context, const Topic& t, long long now,
     ui::Component middle = ComponentGenerator::createContainer("caseText_" + context + "_" + id, "", "", "", "", "", "", "");
     css(&middle, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", "0.15rem"},
                   {"flex", "1 1 auto"}, {"min-width", "0"}});
+    if (!nameOf(t).empty()) {
+        ComponentGenerator::addChild(&middle, text("caseName_" + context + "_" + id, truncate(nameOf(t), 120),
+            {{"color", "var(--text)"}, {"font-size", "14.5px"}, {"font-weight", "650"}, {"line-height", "1.4"},
+             {"margin", "0"}, {"white-space", "nowrap"}, {"overflow", "hidden"}, {"text-overflow", "ellipsis"}}));
+    }
     ComponentGenerator::addChild(&middle, text("caseTitle_" + context + "_" + id, truncate(titleOf(t), 140),
         {{"color", "var(--text)"}, {"font-size", "14.5px"}, {"font-weight", "400"}, {"line-height", "1.4"},
          {"margin", "0"}, {"white-space", "nowrap"}, {"overflow", "hidden"}, {"text-overflow", "ellipsis"}}));
@@ -243,6 +259,10 @@ ui::Component featuredCase(const Topic& t) {
         {"border-radius", "var(--radius)"}, {"padding", "24px 26px"},
     });
     ComponentGenerator::addChild(&hero, text("featuredCaption", "Featured case", kCaption));
+    if (!nameOf(t).empty()) {
+        ComponentGenerator::addChild(&hero, text("featuredName", truncate(nameOf(t), 160),
+            {{"color", "var(--text-2)"}, {"font-size", "17px"}, {"font-weight", "600"}, {"margin", "0"}}));
+    }
     ComponentGenerator::addChild(&hero, text("featuredClaim", truncate(titleOf(t), 300),
         {{"color", "var(--text)"}, {"font-size", "26px"}, {"font-weight", "650"}, {"line-height", "1.25"},
          {"letter-spacing", "-0.01em"}, {"margin", "0"}}));
@@ -251,9 +271,15 @@ ui::Component featuredCase(const Topic& t) {
     }
 
     // Where it stands, in a sentence: the Brief's computed verdict.
-    const std::string verdict = t.unresolved()
-        ? "Still unresolved. It hangs on \"" + truncate(t.hinge_text(), 160) + "\""
-        : "No open challenges. Every challenge so far has an answer.";
+    // A topic split into subdebates has no single hinge claim.
+    const std::string verdict = !t.unresolved()
+        ? "No open challenges. Every challenge so far has an answer."
+        : t.hinge_text().empty()
+        ? "Still unresolved. Its subdebates are still being argued; the brief shows where each one stands."
+        // The open challenges are on the main claim itself: naming it again says nothing.
+        : t.hinge_text() == titleOf(t)
+        ? "Still unresolved. Challenges to it are still waiting for replies; the brief shows each exchange."
+        : "Still unresolved. It hangs on \"" + truncate(t.hinge_text(), 160) + "\"";
     ComponentGenerator::addChild(&hero, text("featuredVerdict", verdict,
         {{"color", "var(--text-2)"}, {"font-size", "14px"}, {"font-weight", "400"}, {"line-height", "1.55"},
          {"margin", "0"}}));
@@ -325,6 +351,9 @@ void addHomeTab(ui::Component* page, const std::vector<const Topic*>& topics,
         ComponentGenerator::addChild(page, text("debateShelfEmpty", "No debates yet.", kMuted));
         return;
     }
+    // What this site is, in one line, for someone arriving from a link.
+    ComponentGenerator::addChild(page, text("siteIntro", kSiteIntro,
+        {{"color", "var(--text-2)"}, {"font-size", "15px"}, {"line-height", "1.5"}, {"margin", "0 0 -0.25rem"}}));
     ComponentGenerator::addChild(page, featuredCase(*featured));
 
     // A quiet way into the walkthrough. A visitor's press opens the sign-in
@@ -450,6 +479,43 @@ void addExploreTab(ui::Component* page, const std::vector<const Topic*>& topics,
     ComponentGenerator::addChild(page, list);
     ComponentGenerator::addChild(page, text("exploreCount", count(static_cast<int>(shown.size()), "case", "cases"),
         {{"color", "var(--text-3)"}, {"font-size", "13px"}, {"font-weight", "400"}, {"margin", "0"}}));
+}
+
+// The reader's 1v1 matches, the ones waiting on them first.
+void addMatches(ui::Component* page, std::vector<const Topic*> matches,
+                const std::function<bool(const Topic&)>& canDelete) {
+    if (matches.empty()) return;
+    std::stable_sort(matches.begin(), matches.end(), [](const Topic* a, const Topic* b) {
+        if (a->duel_your_turn() != b->duel_your_turn()) return a->duel_your_turn();
+        return a->last_moved_at() > b->last_moved_at();
+    });
+    ui::Component s = section("yourMatches", "Your 1v1 matches");
+    for (const Topic* t : matches) {
+        const std::string id = idOf(*t);
+        ui::Component row = box("openBrief_duel_" + id, {
+            {"display", "flex"}, {"flex-direction", "row"}, {"align-items", "center"}, {"gap", "0.75rem"},
+            {"padding", "11px 6px"}, {"border-bottom", "1px solid var(--line)"},
+        });
+        ComponentGenerator::addAttribute(&row, "data-click", "true");
+        ui::Component middle = box("matchText_" + id, {{"display", "flex"}, {"flex-direction", "column"},
+            {"gap", "0.15rem"}, {"flex", "1 1 auto"}, {"min-width", "0"}});
+        ComponentGenerator::addChild(&middle, text("matchTitle_" + id, truncate(titleOf(*t), 140),
+            {{"color", "var(--text)"}, {"font-size", "14.5px"}, {"font-weight", "400"}, {"line-height", "1.4"},
+             {"margin", "0"}}));
+        ComponentGenerator::addChild(&middle, text("matchLine_" + id, t->duel_line(),
+            {{"color", t->duel_your_turn() ? "var(--warn)" : "var(--text-3)"}, {"font-size", "12.5px"},
+             {"font-weight", t->duel_your_turn() ? "600" : "400"}, {"margin", "0"}}));
+        ComponentGenerator::addChild(&row, middle);
+        if (canDelete(*t)) {
+            ui::Component del = ComponentGenerator::createButton(
+                "deleteDebateButton_" + id, "Delete", "", "", "", "", "", "", "text-xs");
+            css(&del, {{"background", "transparent"}, {"border", "none"}, {"color", "var(--text-3)"},
+                       {"flex", "0 0 auto"}});
+            ComponentGenerator::addChild(&row, del);
+        }
+        ComponentGenerator::addChild(&s, row);
+    }
+    ComponentGenerator::addChild(page, s);
 }
 
 void addMineTab(ui::Component* page, const std::vector<const Topic*>& topics, long long now,
@@ -1113,6 +1179,22 @@ ui::Component createDebateModal(const rendering_info::HomePageRenderingInfo& inf
         "px-4 py-2", "rounded-lg", "transition"));
     ComponentGenerator::addChild(&fold, submitTopicContainer);
 
+    // The same claim, against one opponent (utils/Duel.h). Only where the
+    // server offers matches (SiteSwitches.h).
+    if (site_switches::DuelsOn()) {
+    ui::Component duelContainer = ComponentGenerator::createContainer(
+        "createDuelContainer", "w-full", "", "", "", "", "", "");
+    css(&duelContainer, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", "6px"}});
+    ui::Component duelButton = ComponentGenerator::createButton(
+        "submitDuelButton", "Make it a 1v1 match", "", "bg-gray-700", "", "text-white", "px-4 py-2", "rounded-lg", "");
+    css(&duelButton, {{"align-self", "flex-start"}});
+    ComponentGenerator::addChild(&duelContainer, duelButton);
+    ComponentGenerator::addChild(&duelContainer, text("createDuelHint",
+        "You defend the claim against one person you invite. Each of you must answer every challenge within " +
+            duel::TimeLeft(duel::AnswerSeconds()) + ", or the match is over.", kMuted));
+    ComponentGenerator::addChild(&fold, duelContainer);
+    }
+
     // ---- Build a debate from a passage, with the AI -----------------
     // Beside the manual topic box rather than replacing it: typing a topic
     // and arguing it out yourself is still the main way in, and this is the
@@ -1209,9 +1291,17 @@ ui::Page HomePageGenerator::GenerateHomePage(const rendering_info::HomePageRende
     const std::string tab = ActiveTab(info.home_view(), visitor);
     const long long now = static_cast<long long>(std::time(nullptr));
 
-    std::vector<const Topic*> topics;
+    // A 1v1 match is listed under its players' own debates and nowhere else.
+    // A hidden debate (SiteSwitches.h) is left out of Home and Explore, but its
+    // members still see it under their own debates.
+    std::vector<const Topic*> topics, matches, listed;
     for (const auto& topic : info.available_debates()) {
-        topics.push_back(&topic);
+        if (topic.duel_line().empty()) {
+            topics.push_back(&topic);
+            if (!site_switches::Hidden(topic.debate_root_claim_id())) listed.push_back(&topic);
+        } else if (topic.viewer_is_member()) {
+            matches.push_back(&topic);
+        }
     }
 
     // Delete is the creator's alone, and never a visitor's.
@@ -1224,11 +1314,13 @@ ui::Page HomePageGenerator::GenerateHomePage(const rendering_info::HomePageRende
     if (info.home_view().profile_user_id() > 0) {
         addProfile(&column, topics, info, now);
     } else if (tab == "explore") {
-        addExploreTab(&column, topics, info, now, canDelete);
+        addExploreTab(&column, listed, info, now, canDelete);
     } else if (tab == "mine") {
+        // Only before anyone has joined (DebateWrapper::deleteDebate).
+        addMatches(&column, matches, [&](const Topic& t) { return canDelete(t) && t.duel_waiting(); });
         addMineTab(&column, topics, now, canDelete);
     } else {
-        addHomeTab(&column, topics, info, now);
+        addHomeTab(&column, listed, info, now);
     }
 
     if (info.can_create_or_join_debates()) {

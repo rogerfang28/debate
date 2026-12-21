@@ -63,18 +63,19 @@ std::vector<int> DebateWrapper::findUsersInDebate(const int& debate_id) {
     return databaseWrapper.debateMembers.getUserIdsForDebate(debate_id);
 }
 
-void DebateWrapper::initNewDebate(const std::string& topic, const int& creator_id, int voice_id,
-                                  const debate::Source* source) {
+int DebateWrapper::initNewDebate(const std::string& topic, const int& creator_id, int voice_id,
+                                  const debate::Source* source, const std::string& name) {
+    const std::string title = name.empty() ? topic : name;
     debate::Debate debate;
-    debate.set_topic(topic);
+    debate.set_topic(title);
     debate.add_debater_ids(creator_id);
     debate.set_creator_id(creator_id);
     std::vector<uint8_t> serialized_debate(debate.ByteSizeLong());
     debate.SerializeToArray(serialized_debate.data(), serialized_debate.size());
-    int newId = databaseWrapper.debates.addDebate(creator_id, topic, serialized_debate);
+    int newId = databaseWrapper.debates.addDebate(creator_id, title, serialized_debate);
     if (newId == -1) {
         Log::error("[DebateWrapper] Failed to create new debate for topic: " + topic);
-        return;
+        return -1;
     }
     debate.set_id(newId);
     debate::Claim rootClaim;
@@ -91,6 +92,7 @@ void DebateWrapper::initNewDebate(const std::string& topic, const int& creator_i
     debate.SerializeToArray(updatedSerializedDebate.data(), updatedSerializedDebate.size());
     databaseWrapper.debates.updateDebateProtobuf(debate.id(), creator_id, updatedSerializedDebate);
     databaseWrapper.debateMembers.addMember(newId, creator_id);
+    return newId;
 }
 
 debate::Claim DebateWrapper::findClaimParent(const int& claimId) {
@@ -255,6 +257,12 @@ void DebateWrapper::deleteDebate(const int& debateId, const int& user_id) {
         if (debateProto.creator_id() != user_id) {
             Log::warn("[DebateWrapper] User " + std::to_string(user_id) + " may not delete debate " +
                       std::to_string(debateId) + ": only its creator can.");
+            return;
+        }
+        // A 1v1 match is both players' once the second has joined: its
+        // creator can't erase one they are losing, or have lost.
+        if (debateProto.has_duel() && debateProto.duel().phase() != debate::DuelState::WAITING) {
+            Log::warn("[DebateWrapper] Match " + std::to_string(debateId) + " has started; not deleted.");
             return;
         }
 

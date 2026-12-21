@@ -1,5 +1,6 @@
 #include "DebatePageEventParser.h"
 
+#include <cstdlib>
 #include <cstring>
 #include <map>
 #include <iostream>
@@ -44,6 +45,16 @@ debate_event::DebateEvent DebatePageEventParser::ParseDebatePageEvent(
     } else if (componentId == "generateBriefButton" && eventType == "onClick") {
         event.set_type(debate_event::GENERATE_BRIEF);
         Log::debug("  GENERATE_BRIEF for user: " + std::to_string(user_id));
+    // The focus view: briefFocus_<claim id>, or briefFocus_<where>_<claim id>
+    // when one page has two ways to the same claim. 0 is the whole debate.
+    } else if (componentId.rfind("briefFocus_", 0) == 0 && eventType == "onClick") {
+        const std::string claimId = componentId.substr(componentId.rfind('_') + 1);
+        Log::debug("  FOCUS_CLAIM for user: " + std::to_string(user_id) + " claim ID: " + claimId);
+        event.set_type(debate_event::FOCUS_CLAIM);
+        event.mutable_select_claim()->set_claim_id(std::atoi(claimId.c_str()));
+    } else if (componentId == "briefFocusShowAll" && eventType == "onClick") {
+        event.set_type(debate_event::FOCUS_SHOW_ALL);
+        Log::debug("  FOCUS_SHOW_ALL for user: " + std::to_string(user_id));
     } else if (componentId.rfind("briefOpenClaim_", 0) == 0 && eventType == "onClick") {
         const std::string claimId = componentId.substr(strlen("briefOpenClaim_"));
         Log::debug("  OPEN_CLAIM_IN_DEBATE for user: " + std::to_string(user_id) + " claim ID: " + claimId);
@@ -345,17 +356,40 @@ debate_event::DebateEvent DebatePageEventParser::ParseDebatePageEvent(
         event.set_type(debate_event::ENDORSE_CLAIM);
         event.mutable_endorse_claim()->set_claim_id(std::stoi(claimId));
     }
+    else if (componentId.find("disagreeClaimButton_") == 0 && eventType == "onClick") {
+        const std::string claimId = componentId.substr(strlen("disagreeClaimButton_"));
+        Log::debug("  DISAGREE_CLAIM for user: " + std::to_string(user_id) + " claim ID: " + claimId);
+        event.set_type(debate_event::DISAGREE_CLAIM);
+        event.mutable_disagree_claim()->set_claim_id(std::stoi(claimId));
+    }
     else if (componentId.find("unendorseClaimButton_") == 0 && eventType == "onClick") {
         const std::string claimId = componentId.substr(strlen("unendorseClaimButton_"));
         Log::debug("  UNENDORSE_CLAIM for user: " + std::to_string(user_id) + " claim ID: " + claimId);
         event.set_type(debate_event::UNENDORSE_CLAIM);
         event.mutable_unendorse_claim()->set_claim_id(std::stoi(claimId));
     }
+    // Concede opens the form; its submit concedes, with the conceder's words
+    // (a concession box) when they wrote any.
     else if (componentId.find("concedeChallengeButton_") == 0 && eventType == "onClick"){
-        std::string challengeLinkId = componentId.substr(strlen("concedeChallengeButton_"));
+        Log::debug("  OPEN_CONCEDE_CHALLENGE for user: " + std::to_string(user_id));
+        event.set_type(debate_event::OPEN_CONCEDE_CHALLENGE);
+    }
+    else if (componentId.find("submitConcedeButton_") == 0 && eventType == "onClick"){
+        std::string challengeLinkId = componentId.substr(strlen("submitConcedeButton_"));
         Log::debug("  CONCEDE_CHALLENGE for user: " + std::to_string(user_id) + " challenge_link_id: " + challengeLinkId);
         event.set_type(debate_event::CONCEDE_CHALLENGE);
         event.mutable_concede_challenge()->set_challenge_link_id(std::stoi(challengeLinkId));
+        debate_event::AddChildClaim* box = event.mutable_concede_challenge()->mutable_statement();
+        for (const auto& comp : message.page_data().components()) {
+            if (comp.id() == "concedeSentenceInput") box->set_claim(comp.value());
+            else if (comp.id() == "concedeDescriptionInput") box->set_description(comp.value());
+            else if (comp.id() == "concedeSourceUrlInput") box->set_source_url(comp.value());
+            else if (comp.id() == "concedeSourceExcerptInput") box->set_source_excerpt(comp.value());
+            else if (comp.id() == "concedeSourceImageInput") box->set_source_image_url(comp.value());
+        }
+    }
+    else if (componentId == "closeConcedeButton" && eventType == "onClick"){
+        event.set_type(debate_event::CLOSE_ADD_CHILD_CLAIM);
     }
 
     else if (componentId == "goToChallengedClaimButton" && eventType == "onClick") {

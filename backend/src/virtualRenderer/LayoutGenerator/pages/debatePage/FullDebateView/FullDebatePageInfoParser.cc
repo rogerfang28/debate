@@ -4,6 +4,8 @@
 #include "../../../../../utils/Log.h"
 #include "../../../../../utils/ClaimVoice.h"
 #include "../../../../../utils/Ordered.h"
+#include "../../../../../utils/Branch.h"
+#include "../../../../../utils/SubdebateTally.h"
 #include <algorithm>
 #include <map>
 #include <unordered_map>
@@ -172,6 +174,12 @@ rendering_info::DebatePageRenderingInfo FullDebatePageInfoParser::ParseFromUser(
 	currentClaim->set_sentence(currentClaimProto.sentence());
 	currentClaim->set_creator_id(currentClaimProto.creator_id());
 	currentClaim->set_status(MapClaimStatusForUser(currentClaimProto, userProto.user_id(), userProto.username()));
+	for (const auto& linkEntry : collectionProto.links_by_id()) {
+		if (MakesGroupOf(linkEntry.second, currentClaim->id())) {
+			info.set_current_claim_is_group(true);
+			break;
+		}
+	}
 	std::unordered_set<int> visibleClaimIds;
 	visibleClaimIds.insert(currentClaim->id());
 
@@ -449,7 +457,9 @@ rendering_info::FullDebateViewInfo FullDebatePageInfoParser::ParseFullDebateView
 			toClaimId = rel.to_claim_id();
 		} else if (rel.to_case() == debate::Relationship::kToRelationId &&
 		           rel.role() == debate::OPPOSES && link.connect_to() > 0) {
-			toClaimId = link.connect_to();
+			// On the claim whose side the argument is on (branch::TargetClaimOf).
+			toClaimId = branch::TargetClaimOf(collectionProto, rel);
+			if (toClaimId <= 0) toClaimId = link.connect_to();
 			toRelationId = rel.to_relation_id();
 		} else {
 			continue;
@@ -507,6 +517,7 @@ rendering_info::FullDebateViewInfo FullDebatePageInfoParser::ParseFullDebateView
 		outNode->set_sentence(claim.sentence());
 		outNode->set_creator_id(claim.creator_id());
 		outNode->set_voice_id(claim.voice_id());
+		outNode->set_voice_camp(claim.voice_camp());
 		// Use per-user status for tree nodes
 		outNode->set_status(MapClaimStatusForUser(claim, viewer_user_id, viewer_username));
 

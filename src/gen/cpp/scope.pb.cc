@@ -57,7 +57,9 @@ inline constexpr FullDebateScope::Impl_::Impl_(
       : _cached_size_{0},
         debate_id_{0},
         top_view_{false},
-        brief_view_{false} {}
+        brief_view_{false},
+        focus_show_all_{false},
+        focus_claim_id_{0} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR FullDebateScope::FullDebateScope(::_pbi::ConstantInitialized)
@@ -122,13 +124,17 @@ const ::uint32_t
         1,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::debate::FullDebateScope, _impl_._has_bits_),
-        6, // hasbit index offset
+        8, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::debate::FullDebateScope, _impl_.debate_id_),
         PROTOBUF_FIELD_OFFSET(::debate::FullDebateScope, _impl_.top_view_),
         PROTOBUF_FIELD_OFFSET(::debate::FullDebateScope, _impl_.brief_view_),
+        PROTOBUF_FIELD_OFFSET(::debate::FullDebateScope, _impl_.focus_claim_id_),
+        PROTOBUF_FIELD_OFFSET(::debate::FullDebateScope, _impl_.focus_show_all_),
         0,
         1,
         2,
+        4,
+        3,
         0x085, // bitmap
         PROTOBUF_FIELD_OFFSET(::debate::Scope, _impl_._has_bits_),
         PROTOBUF_FIELD_OFFSET(::debate::Scope, _impl_._oneof_case_[0]),
@@ -146,7 +152,7 @@ static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
         {0, sizeof(::debate::SingleClaimScope)},
         {7, sizeof(::debate::FullDebateScope)},
-        {16, sizeof(::debate::Scope)},
+        {20, sizeof(::debate::Scope)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::debate::_SingleClaimScope_default_instance_._instance,
@@ -157,22 +163,24 @@ const char descriptor_table_protodef_scope_2eproto[] ABSL_ATTRIBUTE_SECTION_VARI
     protodesc_cold) = {
     "\n\013scope.proto\022\006debate\"Y\n\020SingleClaimScop"
     "e\022\033\n\tdebate_id\030\001 \001(\005R\010debateId\022(\n\020curren"
-    "t_claim_id\030\002 \001(\005R\016currentClaimId\"h\n\017Full"
-    "DebateScope\022\033\n\tdebate_id\030\001 \001(\005R\010debateId"
-    "\022\031\n\010top_view\030\002 \001(\010R\007topView\022\035\n\nbrief_vie"
-    "w\030\003 \001(\010R\tbriefView\"\301\001\n\005Scope\022/\n\tscopetyp"
-    "e\030\001 \001(\0162\021.debate.ScopeTypeR\tscopetype\022=\n"
-    "\014single_claim\030\002 \001(\0132\030.debate.SingleClaim"
-    "ScopeH\000R\013singleClaim\022:\n\013full_debate\030\003 \001("
-    "\0132\027.debate.FullDebateScopeH\000R\nfullDebate"
-    "B\014\n\nscope_info*.\n\tScopeType\022\020\n\014SINGLE_CL"
-    "AIM\020\000\022\017\n\013FULL_DEBATE\020\001b\006proto3"
+    "t_claim_id\030\002 \001(\005R\016currentClaimId\"\264\001\n\017Ful"
+    "lDebateScope\022\033\n\tdebate_id\030\001 \001(\005R\010debateI"
+    "d\022\031\n\010top_view\030\002 \001(\010R\007topView\022\035\n\nbrief_vi"
+    "ew\030\003 \001(\010R\tbriefView\022$\n\016focus_claim_id\030\004 "
+    "\001(\005R\014focusClaimId\022$\n\016focus_show_all\030\005 \001("
+    "\010R\014focusShowAll\"\301\001\n\005Scope\022/\n\tscopetype\030\001"
+    " \001(\0162\021.debate.ScopeTypeR\tscopetype\022=\n\014si"
+    "ngle_claim\030\002 \001(\0132\030.debate.SingleClaimSco"
+    "peH\000R\013singleClaim\022:\n\013full_debate\030\003 \001(\0132\027"
+    ".debate.FullDebateScopeH\000R\nfullDebateB\014\n"
+    "\nscope_info*.\n\tScopeType\022\020\n\014SINGLE_CLAIM"
+    "\020\000\022\017\n\013FULL_DEBATE\020\001b\006proto3"
 };
 static ::absl::once_flag descriptor_table_scope_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_scope_2eproto = {
     false,
     false,
-    470,
+    547,
     descriptor_table_protodef_scope_2eproto,
     "scope.proto",
     &descriptor_table_scope_2eproto_once,
@@ -525,9 +533,9 @@ inline void FullDebateScope::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   ::memset(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, debate_id_),
            0,
-           offsetof(Impl_, brief_view_) -
+           offsetof(Impl_, focus_claim_id_) -
                offsetof(Impl_, debate_id_) +
-               sizeof(Impl_::brief_view_));
+               sizeof(Impl_::focus_claim_id_));
 }
 FullDebateScope::~FullDebateScope() {
   // @@protoc_insertion_point(destructor:debate.FullDebateScope)
@@ -586,16 +594,16 @@ FullDebateScope::GetClassData() const {
   return FullDebateScope_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 3, 0, 0, 2>
+const ::_pbi::TcParseTable<3, 5, 0, 0, 2>
 FullDebateScope::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(FullDebateScope, _impl_._has_bits_),
     0, // no _extensions_
-    3, 24,  // max_field_number, fast_idx_mask
+    5, 56,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967288,  // skipmap
+    4294967264,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    3,  // num_field_entries
+    5,  // num_field_entries
     0,  // num_aux_entries
     offsetof(decltype(_table_), field_names),  // no aux_entries
     FullDebateScope_class_data_.base(),
@@ -618,6 +626,16 @@ FullDebateScope::_table_ = {
     {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(FullDebateScope, _impl_.brief_view_), 2>(),
      {24, 2, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateScope, _impl_.brief_view_)}},
+    // int32 focus_claim_id = 4 [json_name = "focusClaimId"];
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateScope, _impl_.focus_claim_id_), 4>(),
+     {32, 4, 0,
+      PROTOBUF_FIELD_OFFSET(FullDebateScope, _impl_.focus_claim_id_)}},
+    // bool focus_show_all = 5 [json_name = "focusShowAll"];
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(FullDebateScope, _impl_.focus_show_all_), 3>(),
+     {40, 3, 0,
+      PROTOBUF_FIELD_OFFSET(FullDebateScope, _impl_.focus_show_all_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
   }}, {{
     65535, 65535
   }}, {{
@@ -627,6 +645,10 @@ FullDebateScope::_table_ = {
     {PROTOBUF_FIELD_OFFSET(FullDebateScope, _impl_.top_view_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // bool brief_view = 3 [json_name = "briefView"];
     {PROTOBUF_FIELD_OFFSET(FullDebateScope, _impl_.brief_view_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // int32 focus_claim_id = 4 [json_name = "focusClaimId"];
+    {PROTOBUF_FIELD_OFFSET(FullDebateScope, _impl_.focus_claim_id_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // bool focus_show_all = 5 [json_name = "focusShowAll"];
+    {PROTOBUF_FIELD_OFFSET(FullDebateScope, _impl_.focus_show_all_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
   }},
   // no aux_entries
   {{
@@ -640,10 +662,10 @@ PROTOBUF_NOINLINE void FullDebateScope::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
     ::memset(&_impl_.debate_id_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.brief_view_) -
-        reinterpret_cast<char*>(&_impl_.debate_id_)) + sizeof(_impl_.brief_view_));
+        reinterpret_cast<char*>(&_impl_.focus_claim_id_) -
+        reinterpret_cast<char*>(&_impl_.debate_id_)) + sizeof(_impl_.focus_claim_id_));
   }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
@@ -695,6 +717,24 @@ PROTOBUF_NOINLINE void FullDebateScope::Clear() {
     }
   }
 
+  // int32 focus_claim_id = 4 [json_name = "focusClaimId"];
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (this_._internal_focus_claim_id() != 0) {
+      target =
+          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<4>(
+              stream, this_._internal_focus_claim_id(), target);
+    }
+  }
+
+  // bool focus_show_all = 5 [json_name = "focusShowAll"];
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (this_._internal_focus_show_all() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          5, this_._internal_focus_show_all(), target);
+    }
+  }
+
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
     target =
         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -720,7 +760,7 @@ PROTOBUF_NOINLINE void FullDebateScope::Clear() {
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
     // int32 debate_id = 1 [json_name = "debateId"];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_debate_id() != 0) {
@@ -738,6 +778,19 @@ PROTOBUF_NOINLINE void FullDebateScope::Clear() {
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (this_._internal_brief_view() != 0) {
         total_size += 2;
+      }
+    }
+    // bool focus_show_all = 5 [json_name = "focusShowAll"];
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (this_._internal_focus_show_all() != 0) {
+        total_size += 2;
+      }
+    }
+    // int32 focus_claim_id = 4 [json_name = "focusClaimId"];
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (this_._internal_focus_claim_id() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_focus_claim_id());
       }
     }
   }
@@ -759,7 +812,7 @@ void FullDebateScope::MergeImpl(::google::protobuf::MessageLite& to_msg,
   (void)cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (from._internal_debate_id() != 0) {
         _this->_impl_.debate_id_ = from._impl_.debate_id_;
@@ -773,6 +826,16 @@ void FullDebateScope::MergeImpl(::google::protobuf::MessageLite& to_msg,
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (from._internal_brief_view() != 0) {
         _this->_impl_.brief_view_ = from._impl_.brief_view_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (from._internal_focus_show_all() != 0) {
+        _this->_impl_.focus_show_all_ = from._impl_.focus_show_all_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (from._internal_focus_claim_id() != 0) {
+        _this->_impl_.focus_claim_id_ = from._impl_.focus_claim_id_;
       }
     }
   }
@@ -794,8 +857,8 @@ void FullDebateScope::InternalSwap(FullDebateScope* PROTOBUF_RESTRICT PROTOBUF_N
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(FullDebateScope, _impl_.brief_view_)
-      + sizeof(FullDebateScope::_impl_.brief_view_)
+      PROTOBUF_FIELD_OFFSET(FullDebateScope, _impl_.focus_claim_id_)
+      + sizeof(FullDebateScope::_impl_.focus_claim_id_)
       - PROTOBUF_FIELD_OFFSET(FullDebateScope, _impl_.debate_id_)>(
           reinterpret_cast<char*>(&_impl_.debate_id_),
           reinterpret_cast<char*>(&other->_impl_.debate_id_));

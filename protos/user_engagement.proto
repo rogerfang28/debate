@@ -176,6 +176,7 @@ message DebatingInfo {
       EDITING_CLAIM_DESCRIPTION = 5; // user is editing the current claim description
       EDITING_CLAIM = 6; // user is editing the current claim sentence
       REPORTING_CLAIM = 7; // user is reporting the current claim
+      CONCEDING_CHALLENGE = 8; // the concede form is open on the current challenge
     }
     ActionType action_type = 1;
   }
@@ -233,6 +234,22 @@ message DebatingInfo {
   // the claim panel can say WHY a claim is true or false for them, and warn
   // when two things they hold contradict each other.
   repeated int32 viewer_held_claim_ids = 26;
+  // Every concession in the debate, from the move log, oldest first: the
+  // challenge relation given way to, and who gave way (a voice, when one was
+  // conceded for). Aligned BY INDEX. Filled per response (not stored), so
+  // the claim panel and the graph can show a claim as given up by its author.
+  repeated int32 conceded_relation_ids = 27;
+  repeated int32 conceder_ids = 28;
+  // The concession box each concession added, or 0 for one made without words.
+  repeated int32 concession_claim_ids = 29;
+  // Readers' votes, from the move log: each signed-in person's latest own
+  // mark on a claim (agree or disagree; withdrawn marks don't count).
+  // Aligned BY INDEX. Filled per response (not stored).
+  repeated int32 vote_claim_ids = 30;
+  repeated int32 vote_agree = 31;
+  repeated int32 vote_disagree = 32;
+  // The claims the viewer has marked "I disagree" and not withdrawn.
+  repeated int32 viewer_rejected_claim_ids = 33;
 
   // The ARGUMENT the viewer has selected in the graph -- a relation id -- or 0.
   // Selecting a relation also moves current_claim to the claim that argument
@@ -261,6 +278,16 @@ message DebatingInfo {
     string challenge_sentence = 3; // sentence for the challenge
     bool opened_challenge_modal = 4;
   }
+
+  // The debate's own name when it differs from its main claim (see
+  // debate_event.CreateDebate.debate_name); empty otherwise. A heading only.
+  string debate_name = 34;
+
+  // In a 1v1 match: which answer form is open, for which turn, and why the
+  // last press was refused (shown until the next press).
+  string duel_pick = 35;
+  int32 duel_pick_turn = 36;
+  string duel_notice = 37;
 }
 
 message ClaimInfo {

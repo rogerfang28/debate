@@ -126,7 +126,10 @@ const ROW_SAME_KIND = 170;     // claim -> claim; should not occur, kept as a sa
 export function layoutDebate(
   nodes: GraphNode[],
   edges: GraphEdge[],
-  width: number
+  width: number,
+  // FULL CLAIM TRIAL: how much taller than usual a claim's card is (0 when
+  // left out). Half goes above its centre and half below, so the gaps hold.
+  extraHeightOf: (claimId: string) => number = () => 0
 ): { positionedNodes: GraphNode[]; relationGroups: RelationGroup[] } {
   if (nodes.length === 0) return { positionedNodes: [], relationGroups: [] };
 
@@ -223,8 +226,8 @@ export function layoutDebate(
   //    pill goes, and lets deep branches simply run further down.
   const gapTo = (parent: string, child: string) => {
     const p = isPill(parent), c = isPill(child);
-    if (!p && c) return ROW_CLAIM_TO_PILL;   // claim -> the pill that argues about it
-    if (p && !c) return ROW_PILL_TO_CLAIM;   // pill -> the claim that feeds it
+    if (!p && c) return ROW_CLAIM_TO_PILL + extraHeightOf(parent) / 2;   // claim -> the pill that argues about it
+    if (p && !c) return ROW_PILL_TO_CLAIM + extraHeightOf(child) / 2;   // pill -> the claim that feeds it
     if (p && c) return ROW_PILL_TO_PILL;     // pill -> the pill that undercuts it
     return ROW_SAME_KIND;                    // claim -> claim never happens; be safe
   };

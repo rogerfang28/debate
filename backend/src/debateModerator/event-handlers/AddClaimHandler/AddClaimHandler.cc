@@ -5,13 +5,14 @@
 #include "../../../utils/pathUtils.h"
 #include "../../../utils/Log.h"
 #include "../../../utils/BasisRegistry.h"
+#include "../../../utils/SubdebateTally.h"
 
 void AddClaimHandler::AddClaimUnderClaim(const std::vector<std::string>& claim_texts, const std::vector<std::string>& descriptions, const std::string& basis_in, const int& user_id, DebateWrapper& debateWrapper, int voice_id, const debate::Source* source) {
     // A basis the registry cannot explain is not stored: the dropdowns, the
     // prompts and the status engine all read the registry, and a link carrying
     // a name none of them know would be a link nobody can describe or reason
     // about. Unknown becomes unspecified, with a warning.
-    const std::string basis = bases::Sanitize(basis_in);
+    std::string basis = bases::Sanitize(basis_in);
     // first find where the user is in the debate
     // get user protobuf
     user::User userProto = debateWrapper.getUserProtobuf(user_id);
@@ -20,6 +21,15 @@ void AddClaimHandler::AddClaimUnderClaim(const std::vector<std::string>& claim_t
     user_engagement::ClaimInfo currentClaimInfo = userProto.engagement().debating_info().current_claim();
     int currentClaimID = currentClaimInfo.id();
     int debate_id = userProto.engagement().debating_info().debate_id();
+
+    // A group has no truth for a reason to bear on: what goes under it is
+    // another subdebate.
+    for (const auto& row : debateWrapper.getLinksForDebate(debate_id)) {
+        if (MakesGroupOf(debateWrapper.getLinkById(std::get<0>(row)), currentClaimID)) {
+            basis = bases::GroupName();
+            break;
+        }
+    }
 
     // DebateWrapper debateWrapper;
 

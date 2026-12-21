@@ -266,6 +266,8 @@ class Basis final : public ::google::protobuf::Message
     kAsChallengeFieldNumber = 5,
     kPropagationFieldNumber = 2,
     kIsDefaultFieldNumber = 6,
+    kGroupsFieldNumber = 7,
+    kRestatesFieldNumber = 8,
   };
   // string name = 1 [json_name = "name"];
   void clear_name() ;
@@ -347,12 +349,32 @@ class Basis final : public ::google::protobuf::Message
   void _internal_set_is_default(bool value);
 
   public:
+  // bool groups = 7 [json_name = "groups"];
+  void clear_groups() ;
+  bool groups() const;
+  void set_groups(bool value);
+
+  private:
+  bool _internal_groups() const;
+  void _internal_set_groups(bool value);
+
+  public:
+  // bool restates = 8 [json_name = "restates"];
+  void clear_restates() ;
+  bool restates() const;
+  void set_restates(bool value);
+
+  private:
+  bool _internal_restates() const;
+  void _internal_set_restates(bool value);
+
+  public:
   // @@protoc_insertion_point(class_scope:basis.Basis)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 6,
-                                   0, 57,
+  static const ::google::protobuf::internal::TcParseTable<3, 8,
+                                   0, 65,
                                    2>
       _table_;
 
@@ -379,6 +401,8 @@ class Basis final : public ::google::protobuf::Message
     ::google::protobuf::internal::ArenaStringPtr as_challenge_;
     int propagation_;
     bool is_default_;
+    bool groups_;
+    bool restates_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -908,6 +932,56 @@ inline bool Basis::_internal_is_default() const {
 inline void Basis::_internal_set_is_default(bool value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.is_default_ = value;
+}
+
+// bool groups = 7 [json_name = "groups"];
+inline void Basis::clear_groups() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.groups_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline bool Basis::groups() const {
+  // @@protoc_insertion_point(field_get:basis.Basis.groups)
+  return _internal_groups();
+}
+inline void Basis::set_groups(bool value) {
+  _internal_set_groups(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:basis.Basis.groups)
+}
+inline bool Basis::_internal_groups() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.groups_;
+}
+inline void Basis::_internal_set_groups(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.groups_ = value;
+}
+
+// bool restates = 8 [json_name = "restates"];
+inline void Basis::clear_restates() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.restates_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline bool Basis::restates() const {
+  // @@protoc_insertion_point(field_get:basis.Basis.restates)
+  return _internal_restates();
+}
+inline void Basis::set_restates(bool value) {
+  _internal_set_restates(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:basis.Basis.restates)
+}
+inline bool Basis::_internal_restates() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.restates_;
+}
+inline void Basis::_internal_set_restates(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.restates_ = value;
 }
 
 // -------------------------------------------------------------------

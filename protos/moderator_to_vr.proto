@@ -6,6 +6,7 @@ package moderator_to_vr;
 // import "debate.proto";
 import "user.proto";
 import "collection.proto";
+import "debate.proto";
 
 message ModeratorToVRMessage {
     user.User user = 1;
@@ -16,6 +17,19 @@ message ModeratorToVRMessage {
     // The admin's activity log, only when an admin has it open on their own
     // profile (engagement.home_view.activity_open).
     ActivityReport activity = 5;
+    // Set only when the debate on the page is a 1v1 match. The invite code is
+    // sent to the defender alone.
+    DuelPage duel = 6;
+}
+
+message DuelPage {
+    int32 debate_id = 1;
+    debate.DuelState state = 2;
+    string defender_name = 3;
+    string attacker_name = 4;
+    // This request's address carried the right invite code.
+    bool invited = 5;
+    int64 now = 6;   // Unix seconds, the server's
 }
 
 // What the activity log shows an admin: who visited, signed in and acted,
@@ -149,6 +163,11 @@ message DebateTopic {
     // Cache only: each person's part in this debate, for profiles. Cleared
     // on the copy that goes into a response.
     repeated PersonTally tallies = 23;
+    // A 1v1 match: where it stands, in words. Such a card is listed only
+    // under its players' own debates.
+    string duel_line = 24;
+    bool duel_your_turn = 25;
+    bool duel_waiting = 26;   // nobody has joined: it can still be deleted
 }
 
 message OwingParty {

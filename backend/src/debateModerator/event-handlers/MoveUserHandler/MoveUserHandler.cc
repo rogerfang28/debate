@@ -7,15 +7,20 @@
 #include <vector>
 
 bool MoveUserHandler::EnterDebate(const int& debateId, const int& user_id, DebateWrapper& debateWrapper) {
-    resetOngoingActivities(user_id, debateWrapper);
     Log::debug("[EnterDebate] User " + std::to_string(user_id) + " entering debate with id: " + std::to_string(debateId));
 
+    // A debate that doesn't exist (a mistyped or old shared link) parses as an
+    // empty message, which used to "enter" a debate with no root. Leave the
+    // user where they were instead.
     std::vector<uint8_t> debateData = debateWrapper.getDebateProtobuf(debateId);
     debate::Debate debateProto;
-    if (!debateProto.ParseFromArray(debateData.data(), static_cast<int>(debateData.size()))) {
-        Log::error("[EnterDebate][ERR] Failed to parse debate protobuf for debate ID " + std::to_string(debateId));
+    if (debateData.empty() ||
+        !debateProto.ParseFromArray(debateData.data(), static_cast<int>(debateData.size())) ||
+        debateProto.root_claim_id() <= 0) {
+        Log::warn("[EnterDebate] No debate with ID " + std::to_string(debateId) + "; staying put");
         return false;
     }
+    resetOngoingActivities(user_id, debateWrapper);
     int rootClaimId = debateProto.root_claim_id();
 
     debateWrapper.moveUserToClaim(user_id, rootClaimId);
@@ -31,6 +36,8 @@ bool MoveUserHandler::EnterDebate(const int& debateId, const int& user_id, Debat
     userProto.mutable_current_scope()->mutable_full_debate()->set_debate_id(debateId);
     userProto.mutable_current_scope()->mutable_full_debate()->set_top_view(true);
     userProto.mutable_current_scope()->mutable_full_debate()->set_brief_view(false);
+    userProto.mutable_current_scope()->mutable_full_debate()->set_focus_claim_id(0);
+    userProto.mutable_current_scope()->mutable_full_debate()->set_focus_show_all(false);
     resetOngoingActivities(user_id, debateWrapper);
 
     // change the collection spec to be the current debate

@@ -1,0 +1,656 @@
+name: "Stress_CourtRuling"
+
+# =============================================================================
+# NRSC v. FEC (June 30, 2026), as a reader would enter it.
+#
+# One person -- "guest", the reader -- types everything in. Nothing is the
+# reader's own claim: every claim is said by someone in the two reports
+# (CBS News, Melissa Quinn, June 30 2026; SCOTUSblog, Amy Howe, June 30 2026),
+# entered in that person's voice with the article as its source. The voices
+# never log in; the reader is a member, they are not.
+#
+# Sources:
+#   CBS  https://www.cbsnews.com/news/supreme-court-nrsc-v-federal-election-commission-coordinated-spending/
+#   SB   https://www.scotusblog.com/2026/06/justices-strike-down-campaign-finance-law/
+#
+# Claim ids, in creation order:
+#
+#   1  Kavanaugh   The FECA limits on party coordinated expenditures violate the First Amendment (root)
+#   2  Kavanaugh   Under precedent, preventing quid pro quo corruption is the only permissible rationale  [AUTHORITY]
+#   3  Kavanaugh   The coordinated-expenditure limit is a severe and direct restriction on free speech   [DEFINITIONAL]
+#   4  Sauer       The limits restrict parties' right to engage in political speech with their candidates  [DEFINITIONAL] -> 3
+#   5  the challengers  The limits stop committees and candidates from giving ads the same message  [EVIDENTIAL] -> 3
+#   6  Kavanaugh   Other measures already prevent circumvention without restricting speech the same way  [EVIDENTIAL]
+#   7  Kavanaugh   Federal law treats earmarked contributions as contributions to the candidate  [AUTHORITY] -> 6
+#   8  Kavanaugh   Most states have no such limits and no evidence of circumvention corruption has materialized  [EVIDENTIAL] -> 6
+#   9  Kavanaugh   The 2001 Colorado decision's rationale has been rejected and is no longer good law  [AUTHORITY]
+#  10  Kavanaugh   Upholding the limits would leave parties second-tier to outside groups; weakened parties distort politics  [NORMATIVE]
+#  11  Kavanaugh   In the views of many, diminished parties have ushered in polarization and fragmentation  [AUTHORITY] -> 10
+#  12  Kavanaugh   Striking the limits puts all parties on a level playing field with their candidates  [NORMATIVE]
+#  13  Kagan       The limits are a rule needed to protect democracy's integrity against circumvention  (challenges 1)
+#  14  Kagan       A donor can now give a party half a million dollars, versus $7,000 to the candidate, to cover the candidate's bills  [EVIDENTIAL] -> 13
+#  15  Kagan       The candidate can seek just such a donation  [EVIDENTIAL] -> 13
+#  16  Kagan       The system left in place is increasingly unable to stop corruption  [NORMATIVE] -> 13
+#  17  Kagan       The ruling ushers in the same quid pro quo opportunities the contribution limits were meant to check  (undercuts 6 -> 1) [INFERENTIAL]
+#  18  Hudson and Scott   The federal government has no authority to limit how parties support their nominees  [AUTHORITY]
+#  19  Trump       The ruling is a win for the First Amendment  [NORMATIVE]
+#  20  Gillibrand, DelBene and Martin   The ruling is a win for billionaire donors and an invitation for corruption  (challenges 1)
+#  21  Gillibrand, DelBene and Martin   Republicans are rewriting the rules to flood elections with billionaire money  [EVIDENTIAL] -> 20
+#
+# What the replay must show at the end:
+#   - Kavanaugh holds the root; Kagan and the Democratic chairs hold it false.
+#   - Sauer, the challengers, Hudson and Scott, and Trump each hold their own
+#     support true, but a true support does not lift the root: for them the
+#     root stays UNDETERMINED (as Lankford's does in FauciCase).
+#   - Kagan's undercut (17) attacks the step from 6 to 1, not claim 6; nothing
+#     is asserted about her view of 6.
+#   - Nobody but the reader is a member, yet every voice has a view.
+# =============================================================================
+
+steps {
+  action {
+    username: "guest"
+    event_type: "CREATE_USER"
+  }
+}
+
+# claim 1 -- the root
+steps {
+  action {
+    username: "guest"
+    event_type: "CREATE_DEBATE"
+    debate_topic: "The Federal Election Campaign Act's limits on political-party coordinated expenditures violate the First Amendment."
+    voice: "Kavanaugh"
+    source_url: "https://www.cbsnews.com/news/supreme-court-nrsc-v-federal-election-commission-coordinated-spending/"
+    source_excerpt: "the court divided 6-3 along ideological lines in finding that the caps on what are called coordinated party expenditures violate the First Amendment."
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "JOIN_DEBATE"
+    debate_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ENTER_DEBATE"
+    debate_id: 1
+  }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "guest" expected_status: "UNDETERMINED" }
+}
+
+# claim 2 -- what precedent allows (AUTHORITY)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Under the Supreme Court's campaign-finance precedents, preventing quid pro quo corruption is the only permissible rationale for a campaign-finance restriction."
+    voice: "Kavanaugh"
+    basis: "AUTHORITY"
+    source_url: "https://www.scotusblog.com/2026/06/justices-strike-down-campaign-finance-law/"
+    source_excerpt: "under the Supreme Court's current campaign finance cases, the only rationale for campaign-finance restrictions is to prevent \"quid pro quo\" corruption – that is, \"contributions in exchange for official action.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 2 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 2 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 2 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 3 -- the limit is a severe restriction on speech (DEFINITIONAL)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The coordinated-expenditure limit imposes a severe and direct restriction on free speech."
+    voice: "Kavanaugh"
+    basis: "DEFINITIONAL"
+    source_url: "https://www.scotusblog.com/2026/06/justices-strike-down-campaign-finance-law/"
+    source_excerpt: "the coordinated-expenditure limit \"imposes a severe and direct restriction on free speech\" and does not meet constitutional requirements."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 3 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 3 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 3 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 4 -- the Solicitor General, under 3
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The limits restrict political parties' right to engage in political speech in coordination with their candidates."
+    voice: "Sauer"
+    basis: "DEFINITIONAL"
+    source_url: "https://www.cbsnews.com/news/supreme-court-nrsc-v-federal-election-commission-coordinated-spending/"
+    source_excerpt: "Solicitor General D. John Sauer argued the limits violate the First Amendment by restricting parties' right to engage in political speech in coordination with their candidates."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 4 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 3 to_claim_id: 4 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 4 username: "Sauer" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 5 -- the challengers (Vance, Chabot, NRSC, NRCC), under 3
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 3
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The coordinated party limits prevent the party committees from working with candidates to ensure that their advertisements carry the same political message."
+    voice: "the challengers"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.scotusblog.com/2026/06/justices-strike-down-campaign-finance-law/"
+    source_excerpt: "They argued that the coordinated party limits violate the First Amendment by preventing the committees from working with candidates to ensure that their advertisements have the same political message."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 5 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 3 to_claim_id: 5 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 5 username: "the challengers" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 6 -- other anti-circumvention measures suffice (EVIDENTIAL)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Other measures already prevent donors from circumventing contribution limits through political parties without restricting speech in the way the coordinated-expenditure limits do."
+    voice: "Kavanaugh"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.scotusblog.com/2026/06/justices-strike-down-campaign-finance-law/"
+    source_excerpt: "there are other measures in place to prevent such circumvention that do not restrict speech in the same way that the coordinated-expenditure limits do, Kavanaugh emphasized: the base limits on contributions, federal laws that treat \"earmarked\" contributions as contributions to a candidate, and federal disclosure laws."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 6 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 6 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 7 -- earmarking law, under 6
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 6
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Federal law treats contributions earmarked for a candidate as contributions to that candidate."
+    voice: "Kavanaugh"
+    basis: "AUTHORITY"
+    source_url: "https://www.scotusblog.com/2026/06/justices-strike-down-campaign-finance-law/"
+    source_excerpt: "federal laws that treat \"earmarked\" contributions as contributions to a candidate"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 7 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 6 to_claim_id: 7 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 7 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 8 -- the states' experience, under 6
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 6
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Most states impose no coordinated-expenditure limits in their elections, and no evidence of corruption via circumvention has materialized there."
+    voice: "Kavanaugh"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.scotusblog.com/2026/06/justices-strike-down-campaign-finance-law/"
+    source_excerpt: "most states do not impose these kinds of coordinated-expenditure limits in their elections, but \"'no evidence of corruption' via circumvention 'has materialized.'\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 8 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 6 to_claim_id: 8 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 8 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 9 -- Colorado (2001) is no longer good law (AUTHORITY)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The rationale of the Court's 2001 Colorado decision has been rejected by subsequent cases and is no longer good law."
+    voice: "Kavanaugh"
+    basis: "AUTHORITY"
+    source_url: "https://www.scotusblog.com/2026/06/justices-strike-down-campaign-finance-law/"
+    source_excerpt: "The rationale of that decision, he said, \"has been rejected by subsequent cases and is no longer good law in light of the Court's more recent precedents.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 9 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 9 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 9 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 10 -- party strength (NORMATIVE)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Upholding the limits would consign political parties to second-tier status compared with outside groups, and weakened parties distort the political system."
+    voice: "Kavanaugh"
+    basis: "NORMATIVE"
+    source_url: "https://www.cbsnews.com/news/supreme-court-nrsc-v-federal-election-commission-coordinated-spending/"
+    source_excerpt: "\"To uphold the political-party coordinated-expenditure limits here could therefore help consign political parties to continued second-tier status as compared to outside groups,\" he wrote. \"Weakened political parties distort the political system.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 10 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 10 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 10 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 11 -- "in the views of many", under 10
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 10
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "In the view of many observers, the diminished political parties have ushered in increased political polarization and fragmentation."
+    voice: "Kavanaugh"
+    basis: "AUTHORITY"
+    source_url: "https://www.cbsnews.com/news/supreme-court-nrsc-v-federal-election-commission-coordinated-spending/"
+    source_excerpt: "And in the views of many, the relatively diminished political parties have ushered in increased political polarization and fragmentation."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 11 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 10 to_claim_id: 11 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 11 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 12 -- level playing field (NORMATIVE)
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Striking the limits lets all political parties compete on a level playing field and coordinate more closely with their candidates."
+    voice: "Kavanaugh"
+    basis: "NORMATIVE"
+    source_url: "https://www.cbsnews.com/news/supreme-court-nrsc-v-federal-election-commission-coordinated-spending/"
+    source_excerpt: "It will allow all political parties — including the DNC and RNC and the respective Senate and House campaign committees, as well as other parties and party committees — to participate more freely and compete more fully in the political process, and to coordinate more closely with their candidates."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 12 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 12 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 12 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 13 -- Kagan's dissent challenges the root
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The coordinated-expenditure limits are a rule needed to protect the integrity of American democracy against circumvention of the contribution limits."
+    voice: "Kagan"
+    basis: "NORMATIVE"
+    source_url: "https://www.scotusblog.com/2026/06/justices-strike-down-campaign-finance-law/"
+    source_excerpt: "the majority's opinion \"rewrites the rules, to allow circumvention of the contribution\" restrictions and \"jettisons a rule needed to protect our democracy's integrity.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 13 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 13 to_claim_id: 1 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 13 username: "Kagan" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Kagan" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 14 -- half a million vs $7,000, under 13
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 13
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "After the ruling a donor can give a party as much as half a million dollars, compared with the $7,000 allowed directly to the candidate, to cover the candidate's bills."
+    voice: "Kagan"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.scotusblog.com/2026/06/justices-strike-down-campaign-finance-law/"
+    source_excerpt: "a donor will be able to give a party as much as half a million dollars (as compared to the $7,000 he can give directly to the candidate) to cover the candidate's bills."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 14 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 13 to_claim_id: 14 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 14 username: "Kagan" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 15 -- the candidate can seek it, under 13
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 13
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "A candidate can solicit such a donation to the party on the candidate's own behalf."
+    voice: "Kagan"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.scotusblog.com/2026/06/justices-strike-down-campaign-finance-law/"
+    source_excerpt: "And the candidate can seek just such a donation."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 15 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 13 to_claim_id: 15 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 15 username: "Kagan" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 16 -- the system left in place, under 13
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 13
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The campaign-finance system left in place after the ruling is increasingly unable to stop political corruption and so to preserve the democratic legitimacy of American institutions."
+    voice: "Kagan"
+    basis: "NORMATIVE"
+    source_url: "https://www.cbsnews.com/news/supreme-court-nrsc-v-federal-election-commission-coordinated-spending/"
+    source_excerpt: "The system left in place as a result, she warned, is now \"increasingly unable to stop political corruption, and thus to preserve our institutions' democratic legitimacy.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 16 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 13 to_claim_id: 16 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 16 username: "Kagan" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 17 -- Kagan undercuts the step from 6 to 1: the other measures exist,
+# but they do not show the limits are unconstitutional
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_LINK_TO_BE_CHALLENGED"
+    link_to_claim_id: 1
+    link_from_claim_id: 6
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The remaining anti-circumvention measures do not dispose of the problem, because the ruling ushers in the same opportunities for quid pro quo corruption that the contribution limits were meant to check."
+    voice: "Kagan"
+    basis: "INFERENTIAL"
+    source_url: "https://www.scotusblog.com/2026/06/justices-strike-down-campaign-finance-law/"
+    source_excerpt: "the court's ruling \"ushers in the same opportunities for quid pro quo corruption that the contribution limits were meant to check.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 17 }
+  expectations { check_type: "USER_VIEW" claim_id: 17 username: "Kagan" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 18 -- NRCC/NRSC chairs' joint statement, supporting the root
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The federal government has no authority to place limits on how political parties support the candidates they nominate."
+    voice: "Hudson and Scott"
+    basis: "AUTHORITY"
+    source_url: "https://www.cbsnews.com/news/supreme-court-nrsc-v-federal-election-commission-coordinated-spending/"
+    source_excerpt: "The Supreme Court made clear that the federal government has no authority to place arbitrary limits on how political parties support the candidates they nominate."
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 18 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 18 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 18 username: "Hudson and Scott" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 19 -- Trump's reaction, supporting the root
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "The ruling is a win for the First Amendment."
+    voice: "Trump"
+    basis: "NORMATIVE"
+    source_url: "https://www.cbsnews.com/news/supreme-court-nrsc-v-federal-election-commission-coordinated-spending/"
+    source_excerpt: "President Trump, in a social media post, declared it \"A BIG WIN FOR REPUBLICANS and, more importantly, The First Amendment!\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 19 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 1 to_claim_id: 19 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 19 username: "Trump" expected_status: "TRUE_CLAIM" }
+}
+
+# claim 20 -- DSCC/DCCC/DNC chairs' joint statement challenges the root
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "START_CHALLENGE_CLAIM"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CLAIM_TO_BE_CHALLENGED"
+    claim_id: 1
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "OPEN_ADD_CHALLENGE"
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "SUBMIT_CHALLENGE_CLAIM"
+    claim_text: "The ruling is a win for billionaire donors and special interests seeking influence over the Republican agenda, and an invitation for corruption."
+    voice: "Gillibrand, DelBene and Martin"
+    basis: "NORMATIVE"
+    source_url: "https://www.cbsnews.com/news/supreme-court-nrsc-v-federal-election-commission-coordinated-spending/"
+    source_excerpt: "Democratic Party leaders called the ruling \"a win for billionaire donors and special interests who want more influence over the GOP agenda and an invitation for corruption.\""
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 20 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 20 to_claim_id: 1 link_type: "CHALLENGE" }
+  expectations { check_type: "USER_VIEW" claim_id: 20 username: "Gillibrand, DelBene and Martin" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Gillibrand, DelBene and Martin" expected_status: "FALSE_CLAIM" }
+}
+
+# claim 21 -- under 20
+steps {
+  action {
+    username: "guest"
+    event_type: "GO_TO_CLAIM"
+    claim_id: 20
+  }
+}
+
+steps {
+  action {
+    username: "guest"
+    event_type: "ADD_CHILD_CLAIM"
+    claim_text: "Republicans are rewriting the rules in order to flood elections with more money from their billionaire backers."
+    voice: "Gillibrand, DelBene and Martin"
+    basis: "EVIDENTIAL"
+    source_url: "https://www.cbsnews.com/news/supreme-court-nrsc-v-federal-election-commission-coordinated-spending/"
+    source_excerpt: "they are rewriting the rules in an effort to drown out the will of the voters by flooding elections with more money from their billionaire backers"
+  }
+  expectations { check_type: "CLAIM_EXISTS" claim_id: 21 }
+  expectations { check_type: "LINK_EXISTS" from_claim_id: 20 to_claim_id: 21 link_type: "PARENT_CHILD" }
+  expectations { check_type: "USER_VIEW" claim_id: 21 username: "Gillibrand, DelBene and Martin" expected_status: "TRUE_CLAIM" }
+  # Final state.
+  # The root: its author holds it, each challenger's voice holds it false, and
+  # the reader -- who typed all of it -- holds none of it.
+  expectations { check_type: "COLLECTION_SIZE" expected_count: 21 }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Kagan" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Gillibrand, DelBene and Martin" expected_status: "FALSE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "guest" expected_status: "UNDETERMINED" }
+  # A true support does not lift its parent (FauciCase: Lankford holds 6, root
+  # UNDETERMINED). Sauer, the challengers and Trump each hold only their own claim.
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Sauer" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "the challengers" expected_status: "UNDETERMINED" }
+  expectations { check_type: "USER_VIEW" claim_id: 1 username: "Trump" expected_status: "UNDETERMINED" }
+  # Kavanaugh's own supports are untouched by the dissent: 13 and 20 target the
+  # root, 17 targets the 6 -> 1 step, so 6 itself stays his.
+  expectations { check_type: "USER_VIEW" claim_id: 6 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 9 username: "Kavanaugh" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 13 username: "Kagan" expected_status: "TRUE_CLAIM" }
+  expectations { check_type: "USER_VIEW" claim_id: 17 username: "Kagan" expected_status: "TRUE_CLAIM" }
+}

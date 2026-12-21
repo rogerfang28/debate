@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file scope.proto.
  */
 export const file_scope: GenFile = /*@__PURE__*/
-  fileDesc("CgtzY29wZS5wcm90bxIGZGViYXRlIj8KEFNpbmdsZUNsYWltU2NvcGUSEQoJZGViYXRlX2lkGAEgASgFEhgKEGN1cnJlbnRfY2xhaW1faWQYAiABKAUiSgoPRnVsbERlYmF0ZVNjb3BlEhEKCWRlYmF0ZV9pZBgBIAEoBRIQCgh0b3BfdmlldxgCIAEoCBISCgpicmllZl92aWV3GAMgASgIIp0BCgVTY29wZRIkCglzY29wZXR5cGUYASABKA4yES5kZWJhdGUuU2NvcGVUeXBlEjAKDHNpbmdsZV9jbGFpbRgCIAEoCzIYLmRlYmF0ZS5TaW5nbGVDbGFpbVNjb3BlSAASLgoLZnVsbF9kZWJhdGUYAyABKAsyFy5kZWJhdGUuRnVsbERlYmF0ZVNjb3BlSABCDAoKc2NvcGVfaW5mbyouCglTY29wZVR5cGUSEAoMU0lOR0xFX0NMQUlNEAASDwoLRlVMTF9ERUJBVEUQAWIGcHJvdG8z");
+  fileDesc("CgtzY29wZS5wcm90bxIGZGViYXRlIj8KEFNpbmdsZUNsYWltU2NvcGUSEQoJZGViYXRlX2lkGAEgASgFEhgKEGN1cnJlbnRfY2xhaW1faWQYAiABKAUiegoPRnVsbERlYmF0ZVNjb3BlEhEKCWRlYmF0ZV9pZBgBIAEoBRIQCgh0b3BfdmlldxgCIAEoCBISCgpicmllZl92aWV3GAMgASgIEhYKDmZvY3VzX2NsYWltX2lkGAQgASgFEhYKDmZvY3VzX3Nob3dfYWxsGAUgASgIIp0BCgVTY29wZRIkCglzY29wZXR5cGUYASABKA4yES5kZWJhdGUuU2NvcGVUeXBlEjAKDHNpbmdsZV9jbGFpbRgCIAEoCzIYLmRlYmF0ZS5TaW5nbGVDbGFpbVNjb3BlSAASLgoLZnVsbF9kZWJhdGUYAyABKAsyFy5kZWJhdGUuRnVsbERlYmF0ZVNjb3BlSABCDAoKc2NvcGVfaW5mbyouCglTY29wZVR5cGUSEAoMU0lOR0xFX0NMQUlNEAASDwoLRlVMTF9ERUJBVEUQAWIGcHJvdG8z");
 
 /**
  * @generated from message debate.SingleClaimScope
@@ -59,6 +59,22 @@ export type FullDebateScope = Message<"debate.FullDebateScope"> & {
    * @generated from field: bool brief_view = 3;
    */
   briefView: boolean;
+
+  /**
+   * The focus view: the claim the reader asked for (0 = the whole debate).
+   * One with nothing under it is shown inside its parent's focus. Kept
+   * across the Brief and Debate tabs; entering a debate clears it.
+   *
+   * @generated from field: int32 focus_claim_id = 4;
+   */
+  focusClaimId: number;
+
+  /**
+   * Everything under the focus unfolded, not just the first replies.
+   *
+   * @generated from field: bool focus_show_all = 5;
+   */
+  focusShowAll: boolean;
 };
 
 /**

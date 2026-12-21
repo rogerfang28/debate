@@ -13,6 +13,13 @@ message CreateDebate {
     string source_excerpt = 5;
     // A picture of the source; see debate.Source.image_url.
     string source_image_url = 6;
+    // The debate's own name, when it should differ from its main claim (a
+    // collection of arguments under one finding, say). Empty: the main claim
+    // names the debate, as always. Shown as a heading; never computed from.
+    string debate_name = 7;
+    // A 1v1 match (debate.DuelState): the creator defends this claim against
+    // one opponent. Voice, source and debate_name are not read for one.
+    bool one_on_one = 8;
 }
 
 message DeleteDebate {
@@ -101,6 +108,13 @@ message EndorseClaim {
 // Takes an EndorseClaim back. The user's entry on the claim is removed;
 // whatever the graph gives them afterwards is what they see.
 message UnendorseClaim {
+  int32 claim_id = 1;
+}
+
+// "I disagree": the user holds the claim false without writing a challenge.
+// UnendorseClaim takes it back too. claim_id 0 means the claim the user is
+// standing on.
+message DisagreeClaim {
   int32 claim_id = 1;
 }
 
@@ -220,6 +234,16 @@ message GoToChallenge {
 message ConcedeChallenge {
     int32 challenge_id = 1;
     int32 challenge_link_id = 2;
+    // WHO concedes, when not the acting user: the voice of the conceded
+    // claim ("Dream", in 2021, giving up the run he had defended). Only the
+    // user who entered that claim in that voice may concede for it.
+    string voice = 3;
+    // What the conceder said in giving way, if anything: its words and
+    // source. When `claim` is set, a concession box is added under the
+    // challenge (in `voice`, when given) and the concession points at it;
+    // blank concedes without a box. Only the claim fields are read: voice
+    // comes from above, and the box always goes under the challenge.
+    AddChildClaim statement = 4;
 }
 
 message DeleteChallenge {
@@ -372,9 +396,45 @@ enum EventType {
     ACTIVITY_OPEN = 91;
     ACTIVITY_CLOSE = 92;
     ACTIVITY_FILTER = 93;
+    // The Concede button: opens the form for what the conceder says in
+    // giving way (optional). Its submit is CONCEDE_CHALLENGE.
+    OPEN_CONCEDE_CHALLENGE = 94;
+    // "I disagree" without a challenge; see DisagreeClaim.
+    DISAGREE_CLAIM = 95;
+    // The Brief's focus view: one claim and what is under it, read as a small
+    // debate of its own. FOCUS_CLAIM (select_claim.claim_id; 0 = the whole
+    // debate) from inside the debate; OPEN_DEBATE_FOCUS (open_debate_claim)
+    // from a /debate/N/claim/M address; FOCUS_SHOW_ALL unfolds the whole
+    // branch under the focus.
+    FOCUS_CLAIM = 96;
+    OPEN_DEBATE_FOCUS = 97;
+    FOCUS_SHOW_ALL = 98;
+    // A 1v1 match (debate.DuelState, utils/Duel.h). All carry duel_action.
+    // PICK opens one of the answer forms ("claim" | "step" | "concede" |
+    // "stop", "" = back); JOIN takes the attacker's seat with the invite
+    // code; CHALLENGE, CONCEDE and STOP are the moves.
+    DUEL_JOIN = 99;
+    DUEL_PICK = 100;
+    DUEL_CHALLENGE = 101;
+    DUEL_CONCEDE = 102;
+    DUEL_STOP = 103;
     // Summaries and the AI challenger, replaced by the chat.
     reserved 54, 55, 56, 57, 59;
 
+}
+
+message DuelAction {
+    int32 debate_id = 1;
+    // How many turns had been played when the page was drawn. A press from a
+    // page that is behind (or a double press) does nothing.
+    int32 turn = 2;
+    string invite_code = 3;       // DUEL_JOIN
+    string option = 4;            // DUEL_PICK
+    bool on_step = 5;             // DUEL_CHALLENGE
+    string claim = 6;
+    string description = 7;
+    string source_url = 8;
+    string source_excerpt = 9;
 }
 
 // Which walkthrough to start. Empty name means the default one, so the
@@ -474,5 +534,7 @@ message DebateEvent {
     OpenProfile open_profile = 63;
     RenameAccount rename_account = 64;
     ImportDebate import_debate = 65;
+    DisagreeClaim disagree_claim = 66;
+    DuelAction duel_action = 67;
   }
 }

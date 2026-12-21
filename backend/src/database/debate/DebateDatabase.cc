@@ -1,4 +1,5 @@
 #include "DebateDatabase.h"
+#include <cstdlib>
 #include <iostream>
 
 DebateDatabase::DebateDatabase(Database& db) : db_(db) {
@@ -18,8 +19,14 @@ bool DebateDatabase::ensureTable() {
 }
 
 int DebateDatabase::addDebate(int userId, const std::string& topic, const std::vector<uint8_t>& protobufData) {
-    const char* sql = "INSERT INTO DEBATE (USER_ID, TOPIC, PAGE_DATA) VALUES (?, ?, ?);";
-    
+    // Only the offline import tool sets this (import_debate_tool --into N, which
+    // first deletes debate N): the debate is written back under its old id, so a
+    // re-imported debate keeps its address. The server never sets it.
+    const char* into = std::getenv("DEBATE_IMPORT_INTO_ID");
+    const int intoId = into != nullptr ? std::atoi(into) : 0;
+    const char* sql = intoId > 0 ? "INSERT INTO DEBATE (USER_ID, TOPIC, PAGE_DATA, ID) VALUES (?, ?, ?, ?);"
+                                 : "INSERT INTO DEBATE (USER_ID, TOPIC, PAGE_DATA) VALUES (?, ?, ?);";
+
     sqlite3_stmt* stmt = db_.prepare(sql);
     if (!stmt) {
         return -1;
@@ -27,12 +34,13 @@ int DebateDatabase::addDebate(int userId, const std::string& topic, const std::v
 
     sqlite3_bind_int(stmt, 1, userId);
     sqlite3_bind_text(stmt, 2, topic.c_str(), -1, SQLITE_TRANSIENT);
-    
+
     if (!protobufData.empty()) {
         sqlite3_bind_blob(stmt, 3, protobufData.data(), protobufData.size(), SQLITE_TRANSIENT);
     } else {
         sqlite3_bind_null(stmt, 3);
     }
+    if (intoId > 0) sqlite3_bind_int(stmt, 4, intoId);
 
     int result = sqlite3_step(stmt);
     int debateId = -1;

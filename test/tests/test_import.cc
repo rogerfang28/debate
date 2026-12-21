@@ -445,12 +445,57 @@ TEST_F(ImportFlowTest, ScenarioFileImportsAsTheAdmin) {
     // One claim per root, support and challenge step in the file, counted
     // rather than hard-coded so editing the case doesn't break the test.
     size_t expected = 0;
-    for (const char* step : {"CREATE_DEBATE\"", "ADD_CHILD_CLAIM\"", "SUBMIT_CHALLENGE_CLAIM\""}) {
+    for (const char* step : {"CREATE_DEBATE\"", "ADD_CHILD_CLAIM\"", "SUBMIT_CHALLENGE_CLAIM\"",
+                             // a concession with words adds its box
+                             "CONCEDE_CHALLENGE\"\n    claim_text:"}) {
         for (size_t at = dream.find(step); at != std::string::npos; at = dream.find(step, at + 1)) ++expected;
     }
     ASSERT_GT(expected, 0u);
     EXPECT_EQ(moderator_->getDebateWrapper().getStatementsForDebate(ids[0]).size(), expected);
     EXPECT_EQ(moderator_->getUserId("guest"), -1) << "guest was aliased to the admin";
+
+    // The topic's seven subdebates, and only those: replies under them keep
+    // their own kinds.
+    int subdebateLinks = 0;
+    for (const auto& row : moderator_->getDebateWrapper().getLinksForDebate(ids[0])) {
+        if (moderator_->getDebateWrapper().getLinkById(std::get<0>(row)).basis() == "SUBDEBATE") ++subdebateLinks;
+    }
+    EXPECT_EQ(subdebateLinks, 7);
+
+    // His May 2021 concession is Dream's move, not the importer's.
+    const int dreamId = moderator_->getUserId("Dream");
+    auto concedes = [&]() {
+        std::vector<debate::Move> out;
+        for (const debate::Move& m : moderator_->getDebateWrapper().getMovesForDebate(ids[0])) {
+            if (m.type() == debate::CONCEDE) out.push_back(m);
+        }
+        return out;
+    };
+    const std::vector<debate::Move> before = concedes();
+    ASSERT_EQ(before.size(), 1u);
+    EXPECT_EQ(before[0].actor_id(), dreamId);
+    // ...made with his words: a box under the moderators' challenge, in his voice.
+    const std::string boxKey = "\"concession_claim_id\":";
+    const size_t boxAt = before[0].payload().find(boxKey);
+    ASSERT_NE(boxAt, std::string::npos) << before[0].payload();
+    const debate::Claim box = moderator_->getDebateWrapper().getClaimById(
+        std::atoi(before[0].payload().c_str() + boxAt + boxKey.size()));
+    EXPECT_EQ(box.voice_id(), dreamId);
+    EXPECT_NE(box.sentence().find("disallowed mod"), std::string::npos) << box.sentence();
+
+    // Someone who did not enter Dream's claim cannot concede for him.
+    const std::string payload = before[0].payload();
+    const size_t at = payload.find("\"challenge_relation_id\":");
+    ASSERT_NE(at, std::string::npos);
+    const int relationId = std::atoi(payload.c_str() + at + std::string("\"challenge_relation_id\":").size());
+    debate_event::DebateEvent enter = as(bob_, debate_event::ENTER_DEBATE);
+    enter.mutable_enter_debate()->set_debate_id(ids[0]);
+    send(enter);
+    debate_event::DebateEvent forged = as(bob_, debate_event::CONCEDE_CHALLENGE);
+    forged.mutable_concede_challenge()->set_challenge_link_id(relationId);
+    forged.mutable_concede_challenge()->set_voice("Dream");
+    send(forged);
+    EXPECT_EQ(concedes().size(), 1u) << "bob conceded in Dream's name";
 }
 
 TEST(DebateImportTest, TheDocumentedExampleReads) {

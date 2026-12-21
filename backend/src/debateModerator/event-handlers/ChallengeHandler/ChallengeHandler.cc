@@ -1,5 +1,6 @@
 #include "ChallengeHandler.h"
 #include "../../../utils/BasisRegistry.h"
+#include "../../../utils/SubdebateTally.h"
 
 #include <iostream>
 #include <set>
@@ -113,12 +114,20 @@ void ChallengeHandler::AddLinkToBeChallenged(const int& link_id, const int& user
 
 void ChallengeHandler::SubmitChallengeClaim(const std::vector<std::string>& challenge_sentences, const std::vector<std::string>& descriptions, const std::string& basis_in, const int& user_id, DebateWrapper& debateWrapper, int voice_id, const debate::Source* source) {
     // Same rule as AddClaimUnderClaim: only a basis the registry knows is stored.
-    const std::string basis = bases::Sanitize(basis_in);
+    std::string basis = bases::Sanitize(basis_in);
     user::User userProto = debateWrapper.getUserProtobuf(user_id);
 
     // find the current claim (it's challenging that one)
     int current_claim_id = userProto.engagement().debating_info().current_claim().id();
     int current_debate_id = userProto.engagement().debating_info().debate_id();
+
+    // Likewise: what goes against a group is a subdebate against it.
+    for (const auto& row : debateWrapper.getLinksForDebate(current_debate_id)) {
+        if (MakesGroupOf(debateWrapper.getLinkById(std::get<0>(row)), current_claim_id)) {
+            basis = bases::GroupName();
+            break;
+        }
+    }
 
     // Several sentences = ONE opposing relation with several from-claims:
     // "these together refute that", not N independent challenges. The first

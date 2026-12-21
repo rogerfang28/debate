@@ -4,6 +4,8 @@
 #include "../../../utils/Log.h"
 #include <iostream>
 #include <algorithm>
+#include <cctype>
+#include <map>
 #include <set>
 #include <vector>
 #include "./BuildCollection.h"
@@ -52,6 +54,17 @@ void DebatePageResponseGenerator::BuildDebatePageResponse(
     *collection = BuildCollection::BuildForDebateAndUsers(collectionSpec.debate_id(), user_ids, debateWrapper);
     // user_ids for now is still all users
 
+    // The debate's own name, when it differs from its main claim.
+    debatingInfo.clear_debate_name();
+    {
+        const std::vector<uint8_t> bytes = debateWrapper.getDebateProtobuf(collectionSpec.debate_id());
+        debate::Debate d;
+        if (!bytes.empty() && d.ParseFromArray(bytes.data(), static_cast<int>(bytes.size())) && !d.topic().empty()) {
+            const debate::Claim root = debateWrapper.getClaimById(d.root_claim_id());
+            if (root.id() == d.root_claim_id() && root.sentence() != d.topic()) debatingInfo.set_debate_name(d.topic());
+        }
+    }
+
     *responseMessage.mutable_user()->mutable_engagement()->mutable_debating_info() = debatingInfo;
 
     // What the viewer holds by their own act, replayed from the move log in
@@ -78,6 +91,7 @@ void DebatePageResponseGenerator::BuildDebatePageResponse(
                 if (onClaim) held.insert(m.target_id());
                 break;
             case debate::UNACCEPT:
+            case debate::REJECT:
             case debate::CONCEDE:
             case debate::RETRACT:
                 if (onClaim) held.erase(m.target_id());
@@ -89,4 +103,56 @@ void DebatePageResponseGenerator::BuildDebatePageResponse(
     auto* out = responseMessage.mutable_user()->mutable_engagement()->mutable_debating_info();
     out->clear_viewer_held_claim_ids();
     for (int id : held) out->add_viewer_held_claim_ids(id);
+
+    // Readers' votes: each person's latest own mark on a claim, in log order.
+    // ACCEPT is agree, REJECT is disagree, UNACCEPT clears either. Claims
+    // someone made or challenged aren't votes: only these explicit marks are.
+    std::map<std::pair<int, int>, int> mark;  // (claim, actor) -> +1 / -1
+    for (const debate::Move& m : moves) {
+        if (m.target_type() != debate::TARGET_CLAIM) continue;
+        const std::pair<int, int> key{m.target_id(), m.actor_id()};
+        if (m.type() == debate::ACCEPT) mark[key] = 1;
+        else if (m.type() == debate::REJECT) mark[key] = -1;
+        else if (m.type() == debate::UNACCEPT) mark.erase(key);
+    }
+    std::map<int, std::pair<int, int>> votes;  // claim -> (agree, disagree)
+    out->clear_viewer_rejected_claim_ids();
+    for (const auto& [key, value] : mark) {
+        auto& v = votes[key.first];
+        (value > 0 ? v.first : v.second)++;
+        if (value < 0 && key.second == viewer) out->add_viewer_rejected_claim_ids(key.first);
+    }
+    out->clear_vote_claim_ids();
+    out->clear_vote_agree();
+    out->clear_vote_disagree();
+    for (const auto& [claimId, v] : votes) {
+        out->add_vote_claim_ids(claimId);
+        out->add_vote_agree(v.first);
+        out->add_vote_disagree(v.second);
+    }
+
+    // Every concession, anyone's: a public move, shown to every reader. The
+    // payload names the challenge given way to, and the concession box if
+    // the conceder said anything.
+    out->clear_conceded_relation_ids();
+    out->clear_conceder_ids();
+    out->clear_concession_claim_ids();
+    auto numberAfter = [](const std::string& payload, const std::string& key) {
+        const std::string needle = "\"" + key + "\":";
+        const size_t at = payload.find(needle);
+        int value = 0;
+        for (size_t i = at == std::string::npos ? payload.size() : at + needle.size();
+             i < payload.size() && std::isdigit(static_cast<unsigned char>(payload[i])); ++i) {
+            value = value * 10 + (payload[i] - '0');
+        }
+        return value;
+    };
+    for (const debate::Move& m : moves) {
+        if (m.type() != debate::CONCEDE) continue;
+        const int relationId = numberAfter(m.payload(), "challenge_relation_id");
+        if (relationId <= 0) continue;
+        out->add_conceded_relation_ids(relationId);
+        out->add_conceder_ids(m.actor_id());
+        out->add_concession_claim_ids(numberAfter(m.payload(), "concession_claim_id"));
+    }
 }

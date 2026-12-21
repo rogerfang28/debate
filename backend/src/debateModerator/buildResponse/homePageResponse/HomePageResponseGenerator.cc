@@ -7,6 +7,7 @@
 #include <map>
 #include "../../../utils/Log.h"
 #include "../../../utils/DebateBrief.h"
+#include "../../../utils/Duel.h"
 #include "../../../utils/Ordered.h"
 #include "../../../utils/ClaimVoice.h"
 #include "../../../utils/AnonymousUser.h"
@@ -312,6 +313,32 @@ void HomePageResponseGenerator::BuildHomePageResponse(
         topicProto->set_is_challenge(false);
         topicProto->set_claim_its_challenging("");
 
+        // A 1v1 match: its own few words, for its players' list only. Never
+        // cached, since its clock moves without anybody pressing anything.
+        if (duel::IsDuel(debateProto)) {
+            debate::DuelState match = debateProto.duel();
+            const int64_t nowSeconds = std::chrono::duration_cast<std::chrono::seconds>(
+                std::chrono::system_clock::now().time_since_epoch()).count();
+            duel::Settle(&match, nowSeconds);
+            topicProto->set_root_text(debateProto.topic());
+            topicProto->set_root_holder(nameOf(match.defender_id()));
+            topicProto->add_member_ids(match.defender_id());
+            if (match.attacker_id() > 0) topicProto->add_member_ids(match.attacker_id());
+            const bool yours = match.turn_user_id() > 0 && match.turn_user_id() == user_id;
+            topicProto->set_duel_your_turn(yours);
+            if (match.phase() == debate::DuelState::WAITING) {
+                topicProto->set_duel_line("Waiting for an opponent to join.");
+                topicProto->set_duel_waiting(true);
+            } else if (match.phase() == debate::DuelState::OVER) {
+                topicProto->set_duel_line("Over: " + duel::EndingLine(match, nameOf(match.ended_by())));
+            } else {
+                topicProto->set_duel_line((yours ? std::string("Your turn") : nameOf(match.turn_user_id()) + "'s turn") +
+                                          ", " + duel::TimeLeft(match.deadline() - nowSeconds) + " left.");
+            }
+            topicProto->set_last_moved_at(match.turns_size() > 0 ? match.turns(match.turns_size() - 1).at() : nowSeconds);
+            continue;
+        }
+
         // The card: the same structure the Brief tab is built from, over the
         // same collection the debate page shows.
         const std::vector<int> memberIds = debateWrapper.findUsersInDebate(debateId);
@@ -333,6 +360,10 @@ void HomePageResponseGenerator::BuildHomePageResponse(
                 topicProto->set_hinge_text(site.moves.empty() ? std::string() : site.moves.front().text);
                 break;
             }
+        }
+        // A group has no hinge, but its subdebates can still be open.
+        for (const DebateBrief::Subdebate& sub : facts.subdebates) {
+            if (!sub.turn.empty()) topicProto->set_unresolved(true);
         }
         for (const DebateBrief::Stance& stance : facts.stances) {
             topicProto->add_involved(stance.who);

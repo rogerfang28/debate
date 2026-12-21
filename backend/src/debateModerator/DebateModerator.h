@@ -1,6 +1,7 @@
 #pragma once
 
 #include <map>
+#include <mutex>
 #include <string>
 #include "moderator_to_vr.pb.h"
 #include "debate_event.pb.h"
@@ -41,6 +42,9 @@ public:
      // userId) when there is a press to replay through handleRequest.
      bool takePendingSignIn(const int& visitorId, const int& userId,
                             debate_event::DebateEvent* pending);
+     // Closes the sign-in modal a visitor left open, and forgets the press it
+     // was for. For a page opened or reloaded; nothing for a real account.
+     void forgetSignIn(int visitorId);
 
      // Accounts: names, Google linking, the startup migration, the sweep.
      AccountService& accounts() { return accountService; }
@@ -55,12 +59,19 @@ public:
      bool deleteAccount(int userId);
 
 private:
+    void dropStaleAccept(int visitorId);
     void handleDebateEvent(const int& user_id, debate_event::DebateEvent& event);
+    // Carries an event out and writes what it did to the move log.
+    void runLogged(const int& user_id, debate_event::DebateEvent& event, int concederId = 0,
+                   int concessionClaimId = 0);
     moderator_to_vr::ModeratorToVRMessage buildResponseMessage(const int& user_id);
     int validateAuth(debate_event::DebateEvent& event);
     // The home shelf's cards, by debate id (see HomePageResponseGenerator).
-    // Cleared by any event that may change a debate.
+    // Cleared by any event that may change a debate. Requests run on their own
+    // threads, so every read, write and clear holds homeCardCacheMutex: two home
+    // pages built at once used to write the map together and crash the server.
     std::map<int, moderator_to_vr::DebateTopic> homeCardCache;
+    std::mutex homeCardCacheMutex;
     // database classes
     Database globalDb;
     DatabaseWrapper dbWrapper;

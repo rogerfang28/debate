@@ -118,6 +118,7 @@ debate::MoveType moveTypeFromName(const std::string& s) {
     if (s == "REDACT")       return debate::REDACT;
     if (s == "CONTRADICT")   return debate::CONTRADICT;
     if (s == "UNACCEPT")     return debate::UNACCEPT;
+    if (s == "REJECT")       return debate::REJECT;
     return debate::MOVE_TYPE_UNSPECIFIED;
 }
 

@@ -310,6 +310,9 @@ inline constexpr HomeDebateTopicRenderInfo::Impl_::Impl_(
         hinge_text_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
+        duel_line_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
         debate_root_claim_id_{0},
         creator_id_{0},
         claim_count_{0},
@@ -320,7 +323,9 @@ inline constexpr HomeDebateTopicRenderInfo::Impl_::Impl_(
         viewer_is_member_{false},
         search_match_{false},
         last_moved_at_{::int64_t{0}},
-        people_count_{0} {}
+        people_count_{0},
+        duel_your_turn_{false},
+        duel_waiting_{false} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR HomeDebateTopicRenderInfo::HomeDebateTopicRenderInfo(::_pbi::ConstantInitialized)
@@ -351,6 +356,9 @@ inline constexpr FullDebateTreeNode::Impl_::Impl_(
         child_claim_ids_{},
         _child_claim_ids_cached_byte_size_{0},
         sentence_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        voice_camp_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         claim_id_{0},
@@ -516,6 +524,7 @@ inline constexpr DebatePageRenderingInfo::Impl_::Impl_(
         scope_type_{static_cast< ::rendering_info::ScopeType >(0)},
         is_challenge_debate_{false},
         modifying_current_claim_{false},
+        current_claim_is_group_{false},
         current_action_{static_cast< ::rendering_info::DebateActionType >(0)} {}
 
 template <typename>
@@ -544,6 +553,20 @@ inline constexpr FullDebateViewInfo::Impl_::Impl_(
         steps_{},
         viewer_held_claim_ids_{},
         _viewer_held_claim_ids_cached_byte_size_{0},
+        conceded_relation_ids_{},
+        _conceded_relation_ids_cached_byte_size_{0},
+        conceder_ids_{},
+        _conceder_ids_cached_byte_size_{0},
+        concession_claim_ids_{},
+        _concession_claim_ids_cached_byte_size_{0},
+        vote_claim_ids_{},
+        _vote_claim_ids_cached_byte_size_{0},
+        vote_agree_{},
+        _vote_agree_cached_byte_size_{0},
+        vote_disagree_{},
+        _vote_disagree_cached_byte_size_{0},
+        viewer_rejected_claim_ids_{},
+        _viewer_rejected_claim_ids_cached_byte_size_{0},
         viewer_username_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
@@ -581,7 +604,7 @@ const ::uint32_t
         protodesc_cold) = {
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_._has_bits_),
-        17, // hasbit index offset
+        18, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.viewer_user_id_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.viewer_username_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.debate_id_),
@@ -596,6 +619,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.current_action_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.connecting_info_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.challenging_info_),
+        PROTOBUF_FIELD_OFFSET(::rendering_info::DebatePageRenderingInfo, _impl_.current_claim_is_group_),
         8,
         3,
         9,
@@ -607,12 +631,13 @@ const ::uint32_t
         1,
         2,
         12,
-        13,
+        14,
         6,
         7,
+        13,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_._has_bits_),
-        10, // hasbit index offset
+        17, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.viewer_user_id_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.viewer_username_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.steps_),
@@ -620,13 +645,27 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.per_user_statuses_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.viewer_current_claim_id_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.viewer_held_claim_ids_),
-        5,
-        2,
+        PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.conceded_relation_ids_),
+        PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.conceder_ids_),
+        PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.concession_claim_ids_),
+        PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.vote_claim_ids_),
+        PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.vote_agree_),
+        PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.vote_disagree_),
+        PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateViewInfo, _impl_.viewer_rejected_claim_ids_),
+        12,
+        9,
         0,
+        10,
+        11,
+        13,
+        1,
+        2,
         3,
         4,
+        5,
         6,
-        1,
+        7,
+        8,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::rendering_info::PerUserClaimStatuses_UserClaimView_ClaimStatusesEntry_DoNotUse, _impl_._has_bits_),
         5, // hasbit index offset
@@ -657,7 +696,7 @@ const ::uint32_t
         1,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateTreeNode, _impl_._has_bits_),
-        11, // hasbit index offset
+        12, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateTreeNode, _impl_.claim_id_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateTreeNode, _impl_.sentence_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateTreeNode, _impl_.creator_id_),
@@ -666,14 +705,16 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateTreeNode, _impl_.parent_claim_ids_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateTreeNode, _impl_.child_claim_ids_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateTreeNode, _impl_.voice_id_),
-        4,
-        3,
+        PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateTreeNode, _impl_.voice_camp_),
         5,
+        3,
         6,
+        7,
         0,
         1,
         2,
-        7,
+        8,
+        4,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::rendering_info::FullDebateTreeLink, _impl_._has_bits_),
         12, // hasbit index offset
@@ -727,7 +768,7 @@ const ::uint32_t
         5,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::rendering_info::HomeDebateTopicRenderInfo, _impl_._has_bits_),
-        24, // hasbit index offset
+        27, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::rendering_info::HomeDebateTopicRenderInfo, _impl_.debate_root_claim_id_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::HomeDebateTopicRenderInfo, _impl_.topic_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::HomeDebateTopicRenderInfo, _impl_.creator_id_),
@@ -749,27 +790,33 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::rendering_info::HomeDebateTopicRenderInfo, _impl_.recent_moves_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::HomeDebateTopicRenderInfo, _impl_.search_match_),
         PROTOBUF_FIELD_OFFSET(::rendering_info::HomeDebateTopicRenderInfo, _impl_.matched_claims_),
-        10,
-        5,
+        PROTOBUF_FIELD_OFFSET(::rendering_info::HomeDebateTopicRenderInfo, _impl_.duel_line_),
+        PROTOBUF_FIELD_OFFSET(::rendering_info::HomeDebateTopicRenderInfo, _impl_.duel_your_turn_),
+        PROTOBUF_FIELD_OFFSET(::rendering_info::HomeDebateTopicRenderInfo, _impl_.duel_waiting_),
         11,
-        15,
+        5,
+        12,
+        16,
         6,
         7,
         8,
-        16,
+        17,
         9,
-        12,
         13,
         14,
+        15,
         0,
-        19,
         20,
+        21,
         1,
         2,
-        17,
-        3,
         18,
+        3,
+        19,
         4,
+        10,
+        22,
+        23,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::rendering_info::ClaimRenderInfo, _impl_._has_bits_),
         8, // hasbit index offset
@@ -841,22 +888,22 @@ const ::uint32_t
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
         {0, sizeof(::rendering_info::DebatePageRenderingInfo)},
-        {31, sizeof(::rendering_info::FullDebateViewInfo)},
-        {48, sizeof(::rendering_info::PerUserClaimStatuses_UserClaimView_ClaimStatusesEntry_DoNotUse)},
-        {55, sizeof(::rendering_info::PerUserClaimStatuses_UserClaimView)},
-        {62, sizeof(::rendering_info::PerUserClaimStatuses)},
-        {67, sizeof(::rendering_info::FullDebateTree)},
-        {76, sizeof(::rendering_info::FullDebateTreeNode)},
-        {95, sizeof(::rendering_info::FullDebateTreeLink)},
-        {116, sizeof(::rendering_info::Steps)},
-        {125, sizeof(::rendering_info::HomePageRenderingInfo)},
-        {146, sizeof(::rendering_info::HomeDebateTopicRenderInfo)},
-        {191, sizeof(::rendering_info::ClaimRenderInfo)},
-        {204, sizeof(::rendering_info::UserStatus)},
-        {211, sizeof(::rendering_info::LinkRenderInfo)},
-        {224, sizeof(::rendering_info::ChallengeRenderInfo)},
-        {237, sizeof(::rendering_info::ConnectingRenderInfo)},
-        {248, sizeof(::rendering_info::ChallengingRenderInfo)},
+        {33, sizeof(::rendering_info::FullDebateViewInfo)},
+        {64, sizeof(::rendering_info::PerUserClaimStatuses_UserClaimView_ClaimStatusesEntry_DoNotUse)},
+        {71, sizeof(::rendering_info::PerUserClaimStatuses_UserClaimView)},
+        {78, sizeof(::rendering_info::PerUserClaimStatuses)},
+        {83, sizeof(::rendering_info::FullDebateTree)},
+        {92, sizeof(::rendering_info::FullDebateTreeNode)},
+        {113, sizeof(::rendering_info::FullDebateTreeLink)},
+        {134, sizeof(::rendering_info::Steps)},
+        {143, sizeof(::rendering_info::HomePageRenderingInfo)},
+        {164, sizeof(::rendering_info::HomeDebateTopicRenderInfo)},
+        {215, sizeof(::rendering_info::ClaimRenderInfo)},
+        {228, sizeof(::rendering_info::UserStatus)},
+        {235, sizeof(::rendering_info::LinkRenderInfo)},
+        {248, sizeof(::rendering_info::ChallengeRenderInfo)},
+        {261, sizeof(::rendering_info::ConnectingRenderInfo)},
+        {272, sizeof(::rendering_info::ChallengingRenderInfo)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::rendering_info::_DebatePageRenderingInfo_default_instance_._instance,
@@ -881,7 +928,7 @@ const char descriptor_table_protodef_rendering_5finfo_2eproto[] ABSL_ATTRIBUTE_S
     protodesc_cold) = {
     "\n\024rendering_info.proto\022\016rendering_info\032\014"
     "debate.proto\032\025user_engagement.proto\032\025mod"
-    "erator_to_vr.proto\"\347\006\n\027DebatePageRenderi"
+    "erator_to_vr.proto\"\234\007\n\027DebatePageRenderi"
     "ngInfo\022$\n\016viewer_user_id\030\001 \001(\005R\014viewerUs"
     "erId\022\'\n\017viewer_username\030\002 \001(\tR\016viewerUse"
     "rname\022\033\n\tdebate_id\030\003 \001(\005R\010debateId\0228\n\nsc"
@@ -903,118 +950,130 @@ const char descriptor_table_protodef_rendering_5finfo_2eproto[] ABSL_ATTRIBUTE_S
     "endering_info.ConnectingRenderInfoR\016conn"
     "ectingInfo\022P\n\020challenging_info\030\016 \001(\0132%.r"
     "endering_info.ChallengingRenderInfoR\017cha"
-    "llengingInfo\"\226\003\n\022FullDebateViewInfo\022$\n\016v"
-    "iewer_user_id\030\001 \001(\005R\014viewerUserId\022\'\n\017vie"
-    "wer_username\030\002 \001(\tR\016viewerUsername\022+\n\005st"
-    "eps\030\003 \003(\0132\025.rendering_info.StepsR\005steps\022"
-    "H\n\020full_debate_tree\030\004 \001(\0132\036.rendering_in"
-    "fo.FullDebateTreeR\016fullDebateTree\022P\n\021per"
-    "_user_statuses\030\005 \001(\0132$.rendering_info.Pe"
-    "rUserClaimStatusesR\017perUserStatuses\0225\n\027v"
-    "iewer_current_claim_id\030\006 \001(\005R\024viewerCurr"
-    "entClaimId\0221\n\025viewer_held_claim_ids\030\007 \003("
-    "\005R\022viewerHeldClaimIds\"\323\002\n\024PerUserClaimSt"
-    "atuses\022H\n\005users\030\001 \003(\01322.rendering_info.P"
-    "erUserClaimStatuses.UserClaimViewR\005users"
-    "\032\360\001\n\rUserClaimView\022\032\n\010username\030\001 \001(\tR\010us"
-    "ername\022l\n\016claim_statuses\030\002 \003(\0132E.renderi"
-    "ng_info.PerUserClaimStatuses.UserClaimVi"
-    "ew.ClaimStatusesEntryR\rclaimStatuses\032U\n\022"
-    "ClaimStatusesEntry\022\020\n\003key\030\001 \001(\005R\003key\022)\n\005"
-    "value\030\002 \001(\0162\023.debate.ClaimStatusR\005value:"
-    "\0028\001\"\250\001\n\016FullDebateTree\022\"\n\rroot_claim_id\030"
-    "\001 \001(\005R\013rootClaimId\0228\n\005nodes\030\002 \003(\0132\".rend"
-    "ering_info.FullDebateTreeNodeR\005nodes\0228\n\005"
-    "links\030\003 \003(\0132\".rendering_info.FullDebateT"
-    "reeLinkR\005links\"\305\002\n\022FullDebateTreeNode\022\031\n"
-    "\010claim_id\030\001 \001(\005R\007claimId\022\032\n\010sentence\030\002 \001"
-    "(\tR\010sentence\022\035\n\ncreator_id\030\003 \001(\005R\tcreato"
-    "rId\022+\n\006status\030\004 \001(\0162\023.debate.ClaimStatus"
-    "R\006status\022\?\n\ruser_statuses\030\005 \003(\0132\032.render"
-    "ing_info.UserStatusR\014userStatuses\022(\n\020par"
-    "ent_claim_ids\030\006 \003(\005R\016parentClaimIds\022&\n\017c"
-    "hild_claim_ids\030\007 \003(\005R\rchildClaimIds\022\031\n\010v"
-    "oice_id\030\010 \001(\005R\007voiceId\"\341\002\n\022FullDebateTre"
-    "eLink\022\"\n\rfrom_claim_id\030\001 \001(\005R\013fromClaimI"
-    "d\022\036\n\013to_claim_id\030\002 \001(\005R\ttoClaimId\022C\n\tlin"
-    "k_type\030\003 \001(\0162&.rendering_info.FullDebate"
-    "TreeLinkTypeR\010linkType\022!\n\014is_challenge\030\004"
-    " \001(\010R\013isChallenge\022\027\n\007link_id\030\005 \001(\005R\006link"
-    "Id\022!\n\014challenge_id\030\006 \001(\005R\013challengeId\022\036\n"
-    "\nconnection\030\007 \001(\tR\nconnection\022\035\n\ncreator"
-    "_id\030\010 \001(\005R\tcreatorId\022$\n\016to_relation_id\030\t"
-    " \001(\005R\014toRelationId\"c\n\005Steps\022\031\n\010claim_id\030"
-    "\001 \001(\005R\007claimId\022\030\n\007summary\030\002 \001(\tR\007summary"
-    "\022%\n\016leaf_paragraph\030\003 \001(\tR\rleafParagraph\""
-    "\200\004\n\025HomePageRenderingInfo\022$\n\016viewer_user"
-    "_id\030\001 \001(\005R\014viewerUserId\022\'\n\017viewer_userna"
-    "me\030\002 \001(\tR\016viewerUsername\022V\n\021available_de"
-    "bates\030\003 \003(\0132).rendering_info.HomeDebateT"
-    "opicRenderInfoR\020availableDebates\022:\n\032can_"
-    "create_or_join_debates\030\004 \001(\010R\026canCreateO"
-    "rJoinDebates\0223\n\006ai_job\030\005 \001(\0132\034.user_enga"
-    "gement.AiJobStatusR\005aiJob\0226\n\thome_view\030\006"
-    " \001(\0132\031.user_engagement.HomeViewR\010homeVie"
-    "w\0222\n\007profile\030\007 \001(\0132\030.moderator_to_vr.Pro"
-    "fileR\007profile\022&\n\017viewer_is_admin\030\010 \001(\010R\r"
-    "viewerIsAdmin\022;\n\010activity\030\t \001(\0132\037.modera"
-    "tor_to_vr.ActivityReportR\010activity\"\327\006\n\031H"
-    "omeDebateTopicRenderInfo\022/\n\024debate_root_"
-    "claim_id\030\001 \001(\005R\021debateRootClaimId\022\024\n\005top"
-    "ic\030\002 \001(\tR\005topic\022\035\n\ncreator_id\030\003 \001(\005R\tcre"
-    "atorId\022!\n\014is_challenge\030\004 \001(\010R\013isChalleng"
-    "e\0222\n\025claim_its_challenging\030\005 \001(\tR\023claimI"
-    "tsChallenging\022\033\n\troot_text\030\006 \001(\tR\010rootTe"
-    "xt\022\037\n\013root_holder\030\007 \001(\tR\nrootHolder\022\036\n\nu"
-    "nresolved\030\010 \001(\010R\nunresolved\022\035\n\nhinge_tex"
-    "t\030\t \001(\tR\thingeText\022\037\n\013claim_count\030\n \001(\005R"
-    "\nclaimCount\022!\n\014stance_count\030\013 \001(\005R\013stanc"
-    "eCount\0220\n\024open_challenge_count\030\014 \001(\005R\022op"
-    "enChallengeCount\022\032\n\010involved\030\r \003(\tR\010invo"
-    "lved\022\"\n\rlast_moved_at\030\016 \001(\003R\013lastMovedAt"
-    "\022!\n\014people_count\030\017 \001(\005R\013peopleCount\0221\n\005o"
-    "wing\030\020 \003(\0132\033.moderator_to_vr.OwingPartyR"
-    "\005owing\022@\n\016owed_to_viewer\030\021 \003(\0132\032.moderat"
-    "or_to_vr.OwedReplyR\014owedToViewer\022(\n\020view"
-    "er_is_member\030\022 \001(\010R\016viewerIsMember\022>\n\014re"
-    "cent_moves\030\023 \003(\0132\033.moderator_to_vr.Recen"
-    "tMoveR\013recentMoves\022!\n\014search_match\030\024 \001(\010"
-    "R\013searchMatch\022%\n\016matched_claims\030\025 \003(\tR\rm"
-    "atchedClaims\"\312\001\n\017ClaimRenderInfo\022\016\n\002id\030\001"
-    " \001(\005R\002id\022\032\n\010sentence\030\002 \001(\tR\010sentence\022\035\n\n"
-    "creator_id\030\003 \001(\005R\tcreatorId\022+\n\006status\030\004 "
-    "\001(\0162\023.debate.ClaimStatusR\006status\022\?\n\ruser"
-    "_statuses\030\005 \003(\0132\032.rendering_info.UserSta"
-    "tusR\014userStatuses\"U\n\nUserStatus\022\032\n\010usern"
-    "ame\030\001 \001(\tR\010username\022+\n\006status\030\002 \001(\0162\023.de"
-    "bate.ClaimStatusR\006status\"\241\001\n\016LinkRenderI"
-    "nfo\022\016\n\002id\030\001 \001(\005R\002id\022!\n\014connect_from\030\002 \001("
-    "\005R\013connectFrom\022\035\n\nconnect_to\030\003 \001(\005R\tconn"
-    "ectTo\022\036\n\nconnection\030\004 \001(\tR\nconnection\022\035\n"
-    "\ncreator_id\030\005 \001(\005R\tcreatorId\"\256\001\n\023Challen"
-    "geRenderInfo\022\016\n\002id\030\001 \001(\005R\002id\022\032\n\010sentence"
-    "\030\002 \001(\tR\010sentence\022 \n\013description\030\003 \001(\tR\013d"
-    "escription\022\035\n\ncreator_id\030\004 \001(\005R\tcreatorI"
-    "d\022*\n\021challenge_link_id\030\005 \001(\005R\017challengeL"
-    "inkId\"\254\001\n\024ConnectingRenderInfo\022\"\n\rfrom_c"
-    "laim_id\030\001 \001(\005R\013fromClaimId\022\036\n\013to_claim_i"
-    "d\030\002 \001(\005R\ttoClaimId\022\036\n\nconnecting\030\003 \001(\010R\n"
-    "connecting\0220\n\024opened_connect_modal\030\004 \001(\010"
-    "R\022openedConnectModal\"\205\001\n\025ChallengingRend"
-    "erInfo\022\033\n\tclaim_ids\030\001 \003(\005R\010claimIds\022\031\n\010l"
-    "ink_ids\030\002 \003(\005R\007linkIds\0224\n\026opened_challen"
-    "ge_modal\030\003 \001(\010R\024openedChallengeModal*\207\001\n"
-    "\026FullDebateTreeLinkType\022*\n&FULL_DEBATE_T"
-    "REE_LINK_TYPE_UNSPECIFIED\020\000\022!\n\035FULL_DEBA"
-    "TE_TREE_PARENT_CHILD\020\001\022\036\n\032FULL_DEBATE_TR"
-    "EE_CHALLENGE\020\002*J\n\tScopeType\022\032\n\026SCOPE_TYP"
-    "E_UNSPECIFIED\020\000\022\020\n\014SINGLE_CLAIM\020\001\022\017\n\013FUL"
-    "L_DEBATE\020\002*\317\001\n\020DebateActionType\022\033\n\027ACTIO"
-    "N_TYPE_UNSPECIFIED\020\000\022\021\n\rVIEWING_CLAIM\020\001\022"
-    "\026\n\022ADDING_CHILD_CLAIM\020\002\022\025\n\021CONNECTING_CL"
-    "AIMS\020\003\022\025\n\021CHALLENGING_CLAIM\020\004\022\035\n\031EDITING"
-    "_CLAIM_DESCRIPTION\020\005\022\021\n\rEDITING_CLAIM\020\006\022"
-    "\023\n\017REPORTING_CLAIM\020\007b\006proto3"
+    "llengingInfo\0223\n\026current_claim_is_group\030\017"
+    " \001(\010R\023currentClaimIsGroup\"\304\005\n\022FullDebate"
+    "ViewInfo\022$\n\016viewer_user_id\030\001 \001(\005R\014viewer"
+    "UserId\022\'\n\017viewer_username\030\002 \001(\tR\016viewerU"
+    "sername\022+\n\005steps\030\003 \003(\0132\025.rendering_info."
+    "StepsR\005steps\022H\n\020full_debate_tree\030\004 \001(\0132\036"
+    ".rendering_info.FullDebateTreeR\016fullDeba"
+    "teTree\022P\n\021per_user_statuses\030\005 \001(\0132$.rend"
+    "ering_info.PerUserClaimStatusesR\017perUser"
+    "Statuses\0225\n\027viewer_current_claim_id\030\006 \001("
+    "\005R\024viewerCurrentClaimId\0221\n\025viewer_held_c"
+    "laim_ids\030\007 \003(\005R\022viewerHeldClaimIds\0222\n\025co"
+    "nceded_relation_ids\030\010 \003(\005R\023concededRelat"
+    "ionIds\022!\n\014conceder_ids\030\t \003(\005R\013concederId"
+    "s\0220\n\024concession_claim_ids\030\n \003(\005R\022concess"
+    "ionClaimIds\022$\n\016vote_claim_ids\030\013 \003(\005R\014vot"
+    "eClaimIds\022\035\n\nvote_agree\030\014 \003(\005R\tvoteAgree"
+    "\022#\n\rvote_disagree\030\r \003(\005R\014voteDisagree\0229\n"
+    "\031viewer_rejected_claim_ids\030\016 \003(\005R\026viewer"
+    "RejectedClaimIds\"\323\002\n\024PerUserClaimStatuse"
+    "s\022H\n\005users\030\001 \003(\01322.rendering_info.PerUse"
+    "rClaimStatuses.UserClaimViewR\005users\032\360\001\n\r"
+    "UserClaimView\022\032\n\010username\030\001 \001(\tR\010usernam"
+    "e\022l\n\016claim_statuses\030\002 \003(\0132E.rendering_in"
+    "fo.PerUserClaimStatuses.UserClaimView.Cl"
+    "aimStatusesEntryR\rclaimStatuses\032U\n\022Claim"
+    "StatusesEntry\022\020\n\003key\030\001 \001(\005R\003key\022)\n\005value"
+    "\030\002 \001(\0162\023.debate.ClaimStatusR\005value:\0028\001\"\250"
+    "\001\n\016FullDebateTree\022\"\n\rroot_claim_id\030\001 \001(\005"
+    "R\013rootClaimId\0228\n\005nodes\030\002 \003(\0132\".rendering"
+    "_info.FullDebateTreeNodeR\005nodes\0228\n\005links"
+    "\030\003 \003(\0132\".rendering_info.FullDebateTreeLi"
+    "nkR\005links\"\344\002\n\022FullDebateTreeNode\022\031\n\010clai"
+    "m_id\030\001 \001(\005R\007claimId\022\032\n\010sentence\030\002 \001(\tR\010s"
+    "entence\022\035\n\ncreator_id\030\003 \001(\005R\tcreatorId\022+"
+    "\n\006status\030\004 \001(\0162\023.debate.ClaimStatusR\006sta"
+    "tus\022\?\n\ruser_statuses\030\005 \003(\0132\032.rendering_i"
+    "nfo.UserStatusR\014userStatuses\022(\n\020parent_c"
+    "laim_ids\030\006 \003(\005R\016parentClaimIds\022&\n\017child_"
+    "claim_ids\030\007 \003(\005R\rchildClaimIds\022\031\n\010voice_"
+    "id\030\010 \001(\005R\007voiceId\022\035\n\nvoice_camp\030\t \001(\tR\tv"
+    "oiceCamp\"\341\002\n\022FullDebateTreeLink\022\"\n\rfrom_"
+    "claim_id\030\001 \001(\005R\013fromClaimId\022\036\n\013to_claim_"
+    "id\030\002 \001(\005R\ttoClaimId\022C\n\tlink_type\030\003 \001(\0162&"
+    ".rendering_info.FullDebateTreeLinkTypeR\010"
+    "linkType\022!\n\014is_challenge\030\004 \001(\010R\013isChalle"
+    "nge\022\027\n\007link_id\030\005 \001(\005R\006linkId\022!\n\014challeng"
+    "e_id\030\006 \001(\005R\013challengeId\022\036\n\nconnection\030\007 "
+    "\001(\tR\nconnection\022\035\n\ncreator_id\030\010 \001(\005R\tcre"
+    "atorId\022$\n\016to_relation_id\030\t \001(\005R\014toRelati"
+    "onId\"c\n\005Steps\022\031\n\010claim_id\030\001 \001(\005R\007claimId"
+    "\022\030\n\007summary\030\002 \001(\tR\007summary\022%\n\016leaf_parag"
+    "raph\030\003 \001(\tR\rleafParagraph\"\200\004\n\025HomePageRe"
+    "nderingInfo\022$\n\016viewer_user_id\030\001 \001(\005R\014vie"
+    "werUserId\022\'\n\017viewer_username\030\002 \001(\tR\016view"
+    "erUsername\022V\n\021available_debates\030\003 \003(\0132)."
+    "rendering_info.HomeDebateTopicRenderInfo"
+    "R\020availableDebates\022:\n\032can_create_or_join"
+    "_debates\030\004 \001(\010R\026canCreateOrJoinDebates\0223"
+    "\n\006ai_job\030\005 \001(\0132\034.user_engagement.AiJobSt"
+    "atusR\005aiJob\0226\n\thome_view\030\006 \001(\0132\031.user_en"
+    "gagement.HomeViewR\010homeView\0222\n\007profile\030\007"
+    " \001(\0132\030.moderator_to_vr.ProfileR\007profile\022"
+    "&\n\017viewer_is_admin\030\010 \001(\010R\rviewerIsAdmin\022"
+    ";\n\010activity\030\t \001(\0132\037.moderator_to_vr.Acti"
+    "vityReportR\010activity\"\275\007\n\031HomeDebateTopic"
+    "RenderInfo\022/\n\024debate_root_claim_id\030\001 \001(\005"
+    "R\021debateRootClaimId\022\024\n\005topic\030\002 \001(\tR\005topi"
+    "c\022\035\n\ncreator_id\030\003 \001(\005R\tcreatorId\022!\n\014is_c"
+    "hallenge\030\004 \001(\010R\013isChallenge\0222\n\025claim_its"
+    "_challenging\030\005 \001(\tR\023claimItsChallenging\022"
+    "\033\n\troot_text\030\006 \001(\tR\010rootText\022\037\n\013root_hol"
+    "der\030\007 \001(\tR\nrootHolder\022\036\n\nunresolved\030\010 \001("
+    "\010R\nunresolved\022\035\n\nhinge_text\030\t \001(\tR\thinge"
+    "Text\022\037\n\013claim_count\030\n \001(\005R\nclaimCount\022!\n"
+    "\014stance_count\030\013 \001(\005R\013stanceCount\0220\n\024open"
+    "_challenge_count\030\014 \001(\005R\022openChallengeCou"
+    "nt\022\032\n\010involved\030\r \003(\tR\010involved\022\"\n\rlast_m"
+    "oved_at\030\016 \001(\003R\013lastMovedAt\022!\n\014people_cou"
+    "nt\030\017 \001(\005R\013peopleCount\0221\n\005owing\030\020 \003(\0132\033.m"
+    "oderator_to_vr.OwingPartyR\005owing\022@\n\016owed"
+    "_to_viewer\030\021 \003(\0132\032.moderator_to_vr.OwedR"
+    "eplyR\014owedToViewer\022(\n\020viewer_is_member\030\022"
+    " \001(\010R\016viewerIsMember\022>\n\014recent_moves\030\023 \003"
+    "(\0132\033.moderator_to_vr.RecentMoveR\013recentM"
+    "oves\022!\n\014search_match\030\024 \001(\010R\013searchMatch\022"
+    "%\n\016matched_claims\030\025 \003(\tR\rmatchedClaims\022\033"
+    "\n\tduel_line\030\026 \001(\tR\010duelLine\022$\n\016duel_your"
+    "_turn\030\027 \001(\010R\014duelYourTurn\022!\n\014duel_waitin"
+    "g\030\030 \001(\010R\013duelWaiting\"\312\001\n\017ClaimRenderInfo"
+    "\022\016\n\002id\030\001 \001(\005R\002id\022\032\n\010sentence\030\002 \001(\tR\010sent"
+    "ence\022\035\n\ncreator_id\030\003 \001(\005R\tcreatorId\022+\n\006s"
+    "tatus\030\004 \001(\0162\023.debate.ClaimStatusR\006status"
+    "\022\?\n\ruser_statuses\030\005 \003(\0132\032.rendering_info"
+    ".UserStatusR\014userStatuses\"U\n\nUserStatus\022"
+    "\032\n\010username\030\001 \001(\tR\010username\022+\n\006status\030\002 "
+    "\001(\0162\023.debate.ClaimStatusR\006status\"\241\001\n\016Lin"
+    "kRenderInfo\022\016\n\002id\030\001 \001(\005R\002id\022!\n\014connect_f"
+    "rom\030\002 \001(\005R\013connectFrom\022\035\n\nconnect_to\030\003 \001"
+    "(\005R\tconnectTo\022\036\n\nconnection\030\004 \001(\tR\nconne"
+    "ction\022\035\n\ncreator_id\030\005 \001(\005R\tcreatorId\"\256\001\n"
+    "\023ChallengeRenderInfo\022\016\n\002id\030\001 \001(\005R\002id\022\032\n\010"
+    "sentence\030\002 \001(\tR\010sentence\022 \n\013description\030"
+    "\003 \001(\tR\013description\022\035\n\ncreator_id\030\004 \001(\005R\t"
+    "creatorId\022*\n\021challenge_link_id\030\005 \001(\005R\017ch"
+    "allengeLinkId\"\254\001\n\024ConnectingRenderInfo\022\""
+    "\n\rfrom_claim_id\030\001 \001(\005R\013fromClaimId\022\036\n\013to"
+    "_claim_id\030\002 \001(\005R\ttoClaimId\022\036\n\nconnecting"
+    "\030\003 \001(\010R\nconnecting\0220\n\024opened_connect_mod"
+    "al\030\004 \001(\010R\022openedConnectModal\"\205\001\n\025Challen"
+    "gingRenderInfo\022\033\n\tclaim_ids\030\001 \003(\005R\010claim"
+    "Ids\022\031\n\010link_ids\030\002 \003(\005R\007linkIds\0224\n\026opened"
+    "_challenge_modal\030\003 \001(\010R\024openedChallengeM"
+    "odal*\207\001\n\026FullDebateTreeLinkType\022*\n&FULL_"
+    "DEBATE_TREE_LINK_TYPE_UNSPECIFIED\020\000\022!\n\035F"
+    "ULL_DEBATE_TREE_PARENT_CHILD\020\001\022\036\n\032FULL_D"
+    "EBATE_TREE_CHALLENGE\020\002*J\n\tScopeType\022\032\n\026S"
+    "COPE_TYPE_UNSPECIFIED\020\000\022\020\n\014SINGLE_CLAIM\020"
+    "\001\022\017\n\013FULL_DEBATE\020\002*\317\001\n\020DebateActionType\022"
+    "\033\n\027ACTION_TYPE_UNSPECIFIED\020\000\022\021\n\rVIEWING_"
+    "CLAIM\020\001\022\026\n\022ADDING_CHILD_CLAIM\020\002\022\025\n\021CONNE"
+    "CTING_CLAIMS\020\003\022\025\n\021CHALLENGING_CLAIM\020\004\022\035\n"
+    "\031EDITING_CLAIM_DESCRIPTION\020\005\022\021\n\rEDITING_"
+    "CLAIM\020\006\022\023\n\017REPORTING_CLAIM\020\007b\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_rendering_5finfo_2eproto_deps[3] = {
@@ -1026,7 +1085,7 @@ static ::absl::once_flag descriptor_table_rendering_5finfo_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_rendering_5finfo_2eproto = {
     false,
     false,
-    5428,
+    5916,
     descriptor_table_protodef_rendering_5finfo_2eproto,
     "rendering_info.proto",
     &descriptor_table_rendering_5finfo_2eproto_once,
@@ -1223,16 +1282,16 @@ DebatePageRenderingInfo::GetClassData() const {
   return DebatePageRenderingInfo_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 14, 6, 95, 2>
+const ::_pbi::TcParseTable<4, 15, 6, 95, 2>
 DebatePageRenderingInfo::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_._has_bits_),
     0, // no _extensions_
-    14, 120,  // max_field_number, fast_idx_mask
+    15, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294950912,  // skipmap
+    4294934528,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    14,  // num_field_entries
+    15,  // num_field_entries
     6,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     DebatePageRenderingInfo_class_data_.base(),
@@ -1288,8 +1347,8 @@ DebatePageRenderingInfo::_table_ = {
      {88, 12, 0,
       PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.modifying_current_claim_)}},
     // .rendering_info.DebateActionType current_action = 12 [json_name = "currentAction"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebatePageRenderingInfo, _impl_.current_action_), 13>(),
-     {96, 13, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(DebatePageRenderingInfo, _impl_.current_action_), 14>(),
+     {96, 14, 0,
       PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.current_action_)}},
     // .rendering_info.ConnectingRenderInfo connecting_info = 13 [json_name = "connectingInfo"];
     {::_pbi::TcParser::FastMtS1,
@@ -1299,7 +1358,10 @@ DebatePageRenderingInfo::_table_ = {
     {::_pbi::TcParser::FastMtS1,
      {114, 7, 5,
       PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.challenging_info_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // bool current_claim_is_group = 15 [json_name = "currentClaimIsGroup"];
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(DebatePageRenderingInfo, _impl_.current_claim_is_group_), 13>(),
+     {120, 13, 0,
+      PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.current_claim_is_group_)}},
   }}, {{
     65535, 65535
   }}, {{
@@ -1326,11 +1388,13 @@ DebatePageRenderingInfo::_table_ = {
     // bool modifying_current_claim = 11 [json_name = "modifyingCurrentClaim"];
     {PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.modifying_current_claim_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // .rendering_info.DebateActionType current_action = 12 [json_name = "currentAction"];
-    {PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.current_action_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
+    {PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.current_action_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
     // .rendering_info.ConnectingRenderInfo connecting_info = 13 [json_name = "connectingInfo"];
     {PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.connecting_info_), _Internal::kHasBitsOffset + 6, 4, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // .rendering_info.ChallengingRenderInfo challenging_info = 14 [json_name = "challengingInfo"];
     {PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.challenging_info_), _Internal::kHasBitsOffset + 7, 5, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // bool current_claim_is_group = 15 [json_name = "currentClaimIsGroup"];
+    {PROTOBUF_FIELD_OFFSET(DebatePageRenderingInfo, _impl_.current_claim_is_group_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::rendering_info::ClaimRenderInfo>()},
@@ -1384,7 +1448,7 @@ PROTOBUF_NOINLINE void DebatePageRenderingInfo::Clear() {
       _impl_.challenging_info_->Clear();
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00003f00U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x00007f00U)) {
     ::memset(&_impl_.viewer_user_id_, 0, static_cast<::size_t>(
         reinterpret_cast<char*>(&_impl_.current_action_) -
         reinterpret_cast<char*>(&_impl_.viewer_user_id_)) + sizeof(_impl_.current_action_));
@@ -1524,7 +1588,7 @@ PROTOBUF_NOINLINE void DebatePageRenderingInfo::Clear() {
   }
 
   // .rendering_info.DebateActionType current_action = 12 [json_name = "currentAction"];
-  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
     if (this_._internal_current_action() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteEnumToArray(
@@ -1544,6 +1608,15 @@ PROTOBUF_NOINLINE void DebatePageRenderingInfo::Clear() {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         14, *this_._impl_.challenging_info_, this_._impl_.challenging_info_->GetCachedSize(), target,
         stream);
+  }
+
+  // bool current_claim_is_group = 15 [json_name = "currentClaimIsGroup"];
+  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (this_._internal_current_claim_is_group() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          15, this_._internal_current_claim_is_group(), target);
+    }
   }
 
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
@@ -1623,7 +1696,7 @@ PROTOBUF_NOINLINE void DebatePageRenderingInfo::Clear() {
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.challenging_info_);
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00003f00U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x00007f00U)) {
     // int32 viewer_user_id = 1 [json_name = "viewerUserId"];
     if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (this_._internal_viewer_user_id() != 0) {
@@ -1657,8 +1730,14 @@ PROTOBUF_NOINLINE void DebatePageRenderingInfo::Clear() {
         total_size += 2;
       }
     }
-    // .rendering_info.DebateActionType current_action = 12 [json_name = "currentAction"];
+    // bool current_claim_is_group = 15 [json_name = "currentClaimIsGroup"];
     if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (this_._internal_current_claim_is_group() != 0) {
+        total_size += 2;
+      }
+    }
+    // .rendering_info.DebateActionType current_action = 12 [json_name = "currentAction"];
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       if (this_._internal_current_action() != 0) {
         total_size += 1 +
                       ::_pbi::WireFormatLite::EnumSize(this_._internal_current_action());
@@ -1743,7 +1822,7 @@ void DebatePageRenderingInfo::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00003f00U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x00007f00U)) {
     if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (from._internal_viewer_user_id() != 0) {
         _this->_impl_.viewer_user_id_ = from._impl_.viewer_user_id_;
@@ -1770,6 +1849,11 @@ void DebatePageRenderingInfo::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (from._internal_current_claim_is_group() != 0) {
+        _this->_impl_.current_claim_is_group_ = from._impl_.current_claim_is_group_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       if (from._internal_current_action() != 0) {
         _this->_impl_.current_action_ = from._impl_.current_action_;
       }
@@ -1838,6 +1922,20 @@ PROTOBUF_NDEBUG_INLINE FullDebateViewInfo::Impl_::Impl_(
         steps_{visibility, arena, from.steps_},
         viewer_held_claim_ids_{visibility, arena, from.viewer_held_claim_ids_},
         _viewer_held_claim_ids_cached_byte_size_{0},
+        conceded_relation_ids_{visibility, arena, from.conceded_relation_ids_},
+        _conceded_relation_ids_cached_byte_size_{0},
+        conceder_ids_{visibility, arena, from.conceder_ids_},
+        _conceder_ids_cached_byte_size_{0},
+        concession_claim_ids_{visibility, arena, from.concession_claim_ids_},
+        _concession_claim_ids_cached_byte_size_{0},
+        vote_claim_ids_{visibility, arena, from.vote_claim_ids_},
+        _vote_claim_ids_cached_byte_size_{0},
+        vote_agree_{visibility, arena, from.vote_agree_},
+        _vote_agree_cached_byte_size_{0},
+        vote_disagree_{visibility, arena, from.vote_disagree_},
+        _vote_disagree_cached_byte_size_{0},
+        viewer_rejected_claim_ids_{visibility, arena, from.viewer_rejected_claim_ids_},
+        _viewer_rejected_claim_ids_cached_byte_size_{0},
         viewer_username_(arena, from.viewer_username_) {}
 
 FullDebateViewInfo::FullDebateViewInfo(
@@ -1854,10 +1952,10 @@ FullDebateViewInfo::FullDebateViewInfo(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   ::uint32_t cached_has_bits = _impl_._has_bits_[0];
-  _impl_.full_debate_tree_ = (CheckHasBit(cached_has_bits, 0x00000008U))
+  _impl_.full_debate_tree_ = (CheckHasBit(cached_has_bits, 0x00000400U))
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.full_debate_tree_)
                 : nullptr;
-  _impl_.per_user_statuses_ = (CheckHasBit(cached_has_bits, 0x00000010U))
+  _impl_.per_user_statuses_ = (CheckHasBit(cached_has_bits, 0x00000800U))
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.per_user_statuses_)
                 : nullptr;
   ::memcpy(reinterpret_cast<char*>(&_impl_) +
@@ -1877,6 +1975,20 @@ PROTOBUF_NDEBUG_INLINE FullDebateViewInfo::Impl_::Impl_(
         steps_{visibility, arena},
         viewer_held_claim_ids_{visibility, arena},
         _viewer_held_claim_ids_cached_byte_size_{0},
+        conceded_relation_ids_{visibility, arena},
+        _conceded_relation_ids_cached_byte_size_{0},
+        conceder_ids_{visibility, arena},
+        _conceder_ids_cached_byte_size_{0},
+        concession_claim_ids_{visibility, arena},
+        _concession_claim_ids_cached_byte_size_{0},
+        vote_claim_ids_{visibility, arena},
+        _vote_claim_ids_cached_byte_size_{0},
+        vote_agree_{visibility, arena},
+        _vote_agree_cached_byte_size_{0},
+        vote_disagree_{visibility, arena},
+        _vote_disagree_cached_byte_size_{0},
+        viewer_rejected_claim_ids_{visibility, arena},
+        _viewer_rejected_claim_ids_cached_byte_size_{0},
         viewer_username_(arena) {}
 
 inline void FullDebateViewInfo::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
@@ -1918,6 +2030,34 @@ constexpr auto FullDebateViewInfo::InternalNewImpl_() {
                   ::google::protobuf::Message::internal_visibility()),
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_held_claim_ids_) +
           decltype(FullDebateViewInfo::_impl_.viewer_held_claim_ids_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.conceded_relation_ids_) +
+          decltype(FullDebateViewInfo::_impl_.conceded_relation_ids_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.conceder_ids_) +
+          decltype(FullDebateViewInfo::_impl_.conceder_ids_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.concession_claim_ids_) +
+          decltype(FullDebateViewInfo::_impl_.concession_claim_ids_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.vote_claim_ids_) +
+          decltype(FullDebateViewInfo::_impl_.vote_claim_ids_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.vote_agree_) +
+          decltype(FullDebateViewInfo::_impl_.vote_agree_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.vote_disagree_) +
+          decltype(FullDebateViewInfo::_impl_.vote_disagree_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_rejected_claim_ids_) +
+          decltype(FullDebateViewInfo::_impl_.viewer_rejected_claim_ids_)::
               InternalGetArenaOffset(
                   ::google::protobuf::Message::internal_visibility()),
   });
@@ -1964,16 +2104,16 @@ FullDebateViewInfo::GetClassData() const {
   return FullDebateViewInfo_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<3, 7, 3, 57, 2>
+const ::_pbi::TcParseTable<4, 14, 3, 65, 2>
 FullDebateViewInfo::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_._has_bits_),
     0, // no _extensions_
-    7, 56,  // max_field_number, fast_idx_mask
+    14, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967168,  // skipmap
+    4294950912,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    7,  // num_field_entries
+    14,  // num_field_entries
     3,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     FullDebateViewInfo_class_data_.base(),
@@ -1985,12 +2125,12 @@ FullDebateViewInfo::_table_ = {
   }, {{
     {::_pbi::TcParser::MiniParse, {}},
     // int32 viewer_user_id = 1 [json_name = "viewerUserId"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateViewInfo, _impl_.viewer_user_id_), 5>(),
-     {8, 5, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateViewInfo, _impl_.viewer_user_id_), 12>(),
+     {8, 12, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_user_id_)}},
     // string viewer_username = 2 [json_name = "viewerUsername"];
     {::_pbi::TcParser::FastUS1,
-     {18, 2, 0,
+     {18, 9, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_username_)}},
     // repeated .rendering_info.Steps steps = 3 [json_name = "steps"];
     {::_pbi::TcParser::FastMtR1,
@@ -1998,37 +2138,80 @@ FullDebateViewInfo::_table_ = {
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.steps_)}},
     // .rendering_info.FullDebateTree full_debate_tree = 4 [json_name = "fullDebateTree"];
     {::_pbi::TcParser::FastMtS1,
-     {34, 3, 1,
+     {34, 10, 1,
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.full_debate_tree_)}},
     // .rendering_info.PerUserClaimStatuses per_user_statuses = 5 [json_name = "perUserStatuses"];
     {::_pbi::TcParser::FastMtS1,
-     {42, 4, 2,
+     {42, 11, 2,
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.per_user_statuses_)}},
     // int32 viewer_current_claim_id = 6 [json_name = "viewerCurrentClaimId"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateViewInfo, _impl_.viewer_current_claim_id_), 6>(),
-     {48, 6, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateViewInfo, _impl_.viewer_current_claim_id_), 13>(),
+     {48, 13, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_current_claim_id_)}},
     // repeated int32 viewer_held_claim_ids = 7 [json_name = "viewerHeldClaimIds"];
     {::_pbi::TcParser::FastV32P1,
      {58, 1, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_held_claim_ids_)}},
+    // repeated int32 conceded_relation_ids = 8 [json_name = "concededRelationIds"];
+    {::_pbi::TcParser::FastV32P1,
+     {66, 2, 0,
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.conceded_relation_ids_)}},
+    // repeated int32 conceder_ids = 9 [json_name = "concederIds"];
+    {::_pbi::TcParser::FastV32P1,
+     {74, 3, 0,
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.conceder_ids_)}},
+    // repeated int32 concession_claim_ids = 10 [json_name = "concessionClaimIds"];
+    {::_pbi::TcParser::FastV32P1,
+     {82, 4, 0,
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.concession_claim_ids_)}},
+    // repeated int32 vote_claim_ids = 11 [json_name = "voteClaimIds"];
+    {::_pbi::TcParser::FastV32P1,
+     {90, 5, 0,
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.vote_claim_ids_)}},
+    // repeated int32 vote_agree = 12 [json_name = "voteAgree"];
+    {::_pbi::TcParser::FastV32P1,
+     {98, 6, 0,
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.vote_agree_)}},
+    // repeated int32 vote_disagree = 13 [json_name = "voteDisagree"];
+    {::_pbi::TcParser::FastV32P1,
+     {106, 7, 0,
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.vote_disagree_)}},
+    // repeated int32 viewer_rejected_claim_ids = 14 [json_name = "viewerRejectedClaimIds"];
+    {::_pbi::TcParser::FastV32P1,
+     {114, 8, 0,
+      PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_rejected_claim_ids_)}},
+    {::_pbi::TcParser::MiniParse, {}},
   }}, {{
     65535, 65535
   }}, {{
     // int32 viewer_user_id = 1 [json_name = "viewerUserId"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_user_id_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_user_id_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // string viewer_username = 2 [json_name = "viewerUsername"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_username_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_username_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // repeated .rendering_info.Steps steps = 3 [json_name = "steps"];
     {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.steps_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
     // .rendering_info.FullDebateTree full_debate_tree = 4 [json_name = "fullDebateTree"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.full_debate_tree_), _Internal::kHasBitsOffset + 3, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.full_debate_tree_), _Internal::kHasBitsOffset + 10, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // .rendering_info.PerUserClaimStatuses per_user_statuses = 5 [json_name = "perUserStatuses"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.per_user_statuses_), _Internal::kHasBitsOffset + 4, 2, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.per_user_statuses_), _Internal::kHasBitsOffset + 11, 2, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // int32 viewer_current_claim_id = 6 [json_name = "viewerCurrentClaimId"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_current_claim_id_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_current_claim_id_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // repeated int32 viewer_held_claim_ids = 7 [json_name = "viewerHeldClaimIds"];
     {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_held_claim_ids_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
+    // repeated int32 conceded_relation_ids = 8 [json_name = "concededRelationIds"];
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.conceded_relation_ids_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
+    // repeated int32 conceder_ids = 9 [json_name = "concederIds"];
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.conceder_ids_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
+    // repeated int32 concession_claim_ids = 10 [json_name = "concessionClaimIds"];
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.concession_claim_ids_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
+    // repeated int32 vote_claim_ids = 11 [json_name = "voteClaimIds"];
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.vote_claim_ids_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
+    // repeated int32 vote_agree = 12 [json_name = "voteAgree"];
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.vote_agree_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
+    // repeated int32 vote_disagree = 13 [json_name = "voteDisagree"];
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.vote_disagree_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
+    // repeated int32 viewer_rejected_claim_ids = 14 [json_name = "viewerRejectedClaimIds"];
+    {PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_rejected_claim_ids_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::rendering_info::Steps>()},
@@ -2036,7 +2219,7 @@ FullDebateViewInfo::_table_ = {
       {::_pbi::TcParser::GetTable<::rendering_info::PerUserClaimStatuses>()},
   }},
   {{
-    "\41\0\17\0\0\0\0\0"
+    "\41\0\17\0\0\0\0\0\0\0\0\0\0\0\0\0"
     "rendering_info.FullDebateViewInfo"
     "viewer_username"
   }},
@@ -2049,26 +2232,49 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
       _impl_.steps_.Clear();
     }
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
       _impl_.viewer_held_claim_ids_.Clear();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+      _impl_.conceded_relation_ids_.Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000008U)) {
+      _impl_.conceder_ids_.Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000010U)) {
+      _impl_.concession_claim_ids_.Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000020U)) {
+      _impl_.vote_claim_ids_.Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000040U)) {
+      _impl_.vote_agree_.Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000080U)) {
+      _impl_.vote_disagree_.Clear();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000f00U)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000100U)) {
+      _impl_.viewer_rejected_claim_ids_.Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       _impl_.viewer_username_.ClearNonDefaultToEmpty();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       ABSL_DCHECK(_impl_.full_debate_tree_ != nullptr);
       _impl_.full_debate_tree_->Clear();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       ABSL_DCHECK(_impl_.per_user_statuses_ != nullptr);
       _impl_.per_user_statuses_->Clear();
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00000060U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x00003000U)) {
     ::memset(&_impl_.viewer_user_id_, 0, static_cast<::size_t>(
         reinterpret_cast<char*>(&_impl_.viewer_current_claim_id_) -
         reinterpret_cast<char*>(&_impl_.viewer_user_id_)) + sizeof(_impl_.viewer_current_claim_id_));
@@ -2097,7 +2303,7 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
 
   cached_has_bits = this_._impl_._has_bits_[0];
   // int32 viewer_user_id = 1 [json_name = "viewerUserId"];
-  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+  if (CheckHasBit(cached_has_bits, 0x00001000U)) {
     if (this_._internal_viewer_user_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
@@ -2106,7 +2312,7 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
   }
 
   // string viewer_username = 2 [json_name = "viewerUsername"];
-  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
     if (!this_._internal_viewer_username().empty()) {
       const ::std::string& _s = this_._internal_viewer_username();
       ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
@@ -2129,21 +2335,21 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
   }
 
   // .rendering_info.FullDebateTree full_debate_tree = 4 [json_name = "fullDebateTree"];
-  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         4, *this_._impl_.full_debate_tree_, this_._impl_.full_debate_tree_->GetCachedSize(), target,
         stream);
   }
 
   // .rendering_info.PerUserClaimStatuses per_user_statuses = 5 [json_name = "perUserStatuses"];
-  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000800U)) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         5, *this_._impl_.per_user_statuses_, this_._impl_.per_user_statuses_->GetCachedSize(), target,
         stream);
   }
 
   // int32 viewer_current_claim_id = 6 [json_name = "viewerCurrentClaimId"];
-  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
     if (this_._internal_viewer_current_claim_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<6>(
@@ -2158,6 +2364,83 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
       if (byte_size > 0) {
         target = stream->WriteInt32Packed(
             7, this_._internal_viewer_held_claim_ids(), byte_size, target);
+      }
+    }
+  }
+
+  // repeated int32 conceded_relation_ids = 8 [json_name = "concededRelationIds"];
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+    {
+      int byte_size = this_._impl_._conceded_relation_ids_cached_byte_size_.Get();
+      if (byte_size > 0) {
+        target = stream->WriteInt32Packed(
+            8, this_._internal_conceded_relation_ids(), byte_size, target);
+      }
+    }
+  }
+
+  // repeated int32 conceder_ids = 9 [json_name = "concederIds"];
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000008U)) {
+    {
+      int byte_size = this_._impl_._conceder_ids_cached_byte_size_.Get();
+      if (byte_size > 0) {
+        target = stream->WriteInt32Packed(
+            9, this_._internal_conceder_ids(), byte_size, target);
+      }
+    }
+  }
+
+  // repeated int32 concession_claim_ids = 10 [json_name = "concessionClaimIds"];
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000010U)) {
+    {
+      int byte_size = this_._impl_._concession_claim_ids_cached_byte_size_.Get();
+      if (byte_size > 0) {
+        target = stream->WriteInt32Packed(
+            10, this_._internal_concession_claim_ids(), byte_size, target);
+      }
+    }
+  }
+
+  // repeated int32 vote_claim_ids = 11 [json_name = "voteClaimIds"];
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000020U)) {
+    {
+      int byte_size = this_._impl_._vote_claim_ids_cached_byte_size_.Get();
+      if (byte_size > 0) {
+        target = stream->WriteInt32Packed(
+            11, this_._internal_vote_claim_ids(), byte_size, target);
+      }
+    }
+  }
+
+  // repeated int32 vote_agree = 12 [json_name = "voteAgree"];
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000040U)) {
+    {
+      int byte_size = this_._impl_._vote_agree_cached_byte_size_.Get();
+      if (byte_size > 0) {
+        target = stream->WriteInt32Packed(
+            12, this_._internal_vote_agree(), byte_size, target);
+      }
+    }
+  }
+
+  // repeated int32 vote_disagree = 13 [json_name = "voteDisagree"];
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000080U)) {
+    {
+      int byte_size = this_._impl_._vote_disagree_cached_byte_size_.Get();
+      if (byte_size > 0) {
+        target = stream->WriteInt32Packed(
+            13, this_._internal_vote_disagree(), byte_size, target);
+      }
+    }
+  }
+
+  // repeated int32 viewer_rejected_claim_ids = 14 [json_name = "viewerRejectedClaimIds"];
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000100U)) {
+    {
+      int byte_size = this_._impl_._viewer_rejected_claim_ids_cached_byte_size_.Get();
+      if (byte_size > 0) {
+        target = stream->WriteInt32Packed(
+            14, this_._internal_viewer_rejected_claim_ids(), byte_size, target);
       }
     }
   }
@@ -2187,7 +2470,7 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000007fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
     // repeated .rendering_info.Steps steps = 3 [json_name = "steps"];
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
       total_size += 1UL * this_._internal_steps_size();
@@ -2202,32 +2485,83 @@ PROTOBUF_NOINLINE void FullDebateViewInfo::Clear() {
               this_._internal_viewer_held_claim_ids(), 1,
               this_._impl_._viewer_held_claim_ids_cached_byte_size_);
     }
+    // repeated int32 conceded_relation_ids = 8 [json_name = "concededRelationIds"];
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
+              this_._internal_conceded_relation_ids(), 1,
+              this_._impl_._conceded_relation_ids_cached_byte_size_);
+    }
+    // repeated int32 conceder_ids = 9 [json_name = "concederIds"];
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000008U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
+              this_._internal_conceder_ids(), 1,
+              this_._impl_._conceder_ids_cached_byte_size_);
+    }
+    // repeated int32 concession_claim_ids = 10 [json_name = "concessionClaimIds"];
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000010U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
+              this_._internal_concession_claim_ids(), 1,
+              this_._impl_._concession_claim_ids_cached_byte_size_);
+    }
+    // repeated int32 vote_claim_ids = 11 [json_name = "voteClaimIds"];
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000020U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
+              this_._internal_vote_claim_ids(), 1,
+              this_._impl_._vote_claim_ids_cached_byte_size_);
+    }
+    // repeated int32 vote_agree = 12 [json_name = "voteAgree"];
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000040U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
+              this_._internal_vote_agree(), 1,
+              this_._impl_._vote_agree_cached_byte_size_);
+    }
+    // repeated int32 vote_disagree = 13 [json_name = "voteDisagree"];
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000080U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
+              this_._internal_vote_disagree(), 1,
+              this_._impl_._vote_disagree_cached_byte_size_);
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00003f00U)) {
+    // repeated int32 viewer_rejected_claim_ids = 14 [json_name = "viewerRejectedClaimIds"];
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000100U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::Int32SizeWithPackedTagSize(
+              this_._internal_viewer_rejected_claim_ids(), 1,
+              this_._impl_._viewer_rejected_claim_ids_cached_byte_size_);
+    }
     // string viewer_username = 2 [json_name = "viewerUsername"];
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       if (!this_._internal_viewer_username().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_viewer_username());
       }
     }
     // .rendering_info.FullDebateTree full_debate_tree = 4 [json_name = "fullDebateTree"];
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.full_debate_tree_);
     }
     // .rendering_info.PerUserClaimStatuses per_user_statuses = 5 [json_name = "perUserStatuses"];
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.per_user_statuses_);
     }
     // int32 viewer_user_id = 1 [json_name = "viewerUserId"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       if (this_._internal_viewer_user_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_viewer_user_id());
       }
     }
     // int32 viewer_current_claim_id = 6 [json_name = "viewerCurrentClaimId"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       if (this_._internal_viewer_current_claim_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_viewer_current_claim_id());
@@ -2253,7 +2587,7 @@ void FullDebateViewInfo::MergeImpl(::google::protobuf::MessageLite& to_msg,
   (void)cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000007fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
       _this->_internal_mutable_steps()->InternalMergeFromWithArena(
           ::google::protobuf::MessageLite::internal_visibility(), arena,
@@ -2262,7 +2596,30 @@ void FullDebateViewInfo::MergeImpl(::google::protobuf::MessageLite& to_msg,
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
       _this->_internal_mutable_viewer_held_claim_ids()->MergeFrom(from._internal_viewer_held_claim_ids());
     }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+      _this->_internal_mutable_conceded_relation_ids()->MergeFrom(from._internal_conceded_relation_ids());
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000008U)) {
+      _this->_internal_mutable_conceder_ids()->MergeFrom(from._internal_conceder_ids());
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000010U)) {
+      _this->_internal_mutable_concession_claim_ids()->MergeFrom(from._internal_concession_claim_ids());
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000020U)) {
+      _this->_internal_mutable_vote_claim_ids()->MergeFrom(from._internal_vote_claim_ids());
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000040U)) {
+      _this->_internal_mutable_vote_agree()->MergeFrom(from._internal_vote_agree());
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000080U)) {
+      _this->_internal_mutable_vote_disagree()->MergeFrom(from._internal_vote_disagree());
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00003f00U)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000100U)) {
+      _this->_internal_mutable_viewer_rejected_claim_ids()->MergeFrom(from._internal_viewer_rejected_claim_ids());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       if (!from._internal_viewer_username().empty()) {
         _this->_internal_set_viewer_username(from._internal_viewer_username());
       } else {
@@ -2271,7 +2628,7 @@ void FullDebateViewInfo::MergeImpl(::google::protobuf::MessageLite& to_msg,
         }
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       ABSL_DCHECK(from._impl_.full_debate_tree_ != nullptr);
       if (_this->_impl_.full_debate_tree_ == nullptr) {
         _this->_impl_.full_debate_tree_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.full_debate_tree_);
@@ -2279,7 +2636,7 @@ void FullDebateViewInfo::MergeImpl(::google::protobuf::MessageLite& to_msg,
         _this->_impl_.full_debate_tree_->MergeFrom(*from._impl_.full_debate_tree_);
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       ABSL_DCHECK(from._impl_.per_user_statuses_ != nullptr);
       if (_this->_impl_.per_user_statuses_ == nullptr) {
         _this->_impl_.per_user_statuses_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.per_user_statuses_);
@@ -2287,12 +2644,12 @@ void FullDebateViewInfo::MergeImpl(::google::protobuf::MessageLite& to_msg,
         _this->_impl_.per_user_statuses_->MergeFrom(*from._impl_.per_user_statuses_);
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       if (from._internal_viewer_user_id() != 0) {
         _this->_impl_.viewer_user_id_ = from._impl_.viewer_user_id_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       if (from._internal_viewer_current_claim_id() != 0) {
         _this->_impl_.viewer_current_claim_id_ = from._impl_.viewer_current_claim_id_;
       }
@@ -2319,6 +2676,13 @@ void FullDebateViewInfo::InternalSwap(FullDebateViewInfo* PROTOBUF_RESTRICT PROT
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   _impl_.steps_.InternalSwap(&other->_impl_.steps_);
   _impl_.viewer_held_claim_ids_.InternalSwap(&other->_impl_.viewer_held_claim_ids_);
+  _impl_.conceded_relation_ids_.InternalSwap(&other->_impl_.conceded_relation_ids_);
+  _impl_.conceder_ids_.InternalSwap(&other->_impl_.conceder_ids_);
+  _impl_.concession_claim_ids_.InternalSwap(&other->_impl_.concession_claim_ids_);
+  _impl_.vote_claim_ids_.InternalSwap(&other->_impl_.vote_claim_ids_);
+  _impl_.vote_agree_.InternalSwap(&other->_impl_.vote_agree_);
+  _impl_.vote_disagree_.InternalSwap(&other->_impl_.vote_disagree_);
+  _impl_.viewer_rejected_claim_ids_.InternalSwap(&other->_impl_.viewer_rejected_claim_ids_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.viewer_username_, &other->_impl_.viewer_username_, arena);
   ::google::protobuf::internal::memswap<
       PROTOBUF_FIELD_OFFSET(FullDebateViewInfo, _impl_.viewer_current_claim_id_)
@@ -3440,7 +3804,8 @@ PROTOBUF_NDEBUG_INLINE FullDebateTreeNode::Impl_::Impl_(
         _parent_claim_ids_cached_byte_size_{0},
         child_claim_ids_{visibility, arena, from.child_claim_ids_},
         _child_claim_ids_cached_byte_size_{0},
-        sentence_(arena, from.sentence_) {}
+        sentence_(arena, from.sentence_),
+        voice_camp_(arena, from.voice_camp_) {}
 
 FullDebateTreeNode::FullDebateTreeNode(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
@@ -3474,7 +3839,8 @@ PROTOBUF_NDEBUG_INLINE FullDebateTreeNode::Impl_::Impl_(
         _parent_claim_ids_cached_byte_size_{0},
         child_claim_ids_{visibility, arena},
         _child_claim_ids_cached_byte_size_{0},
-        sentence_(arena) {}
+        sentence_(arena),
+        voice_camp_(arena) {}
 
 inline void FullDebateTreeNode::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
@@ -3497,6 +3863,7 @@ inline void FullDebateTreeNode::SharedDtor(MessageLite& self) {
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(this_.GetArena() == nullptr);
   this_._impl_.sentence_.Destroy();
+  this_._impl_.voice_camp_.Destroy();
   this_._impl_.~Impl_();
 }
 
@@ -3563,16 +3930,16 @@ FullDebateTreeNode::GetClassData() const {
   return FullDebateTreeNode_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<3, 8, 1, 58, 2>
+const ::_pbi::TcParseTable<4, 9, 1, 68, 2>
 FullDebateTreeNode::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_._has_bits_),
     0, // no _extensions_
-    8, 56,  // max_field_number, fast_idx_mask
+    9, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967040,  // skipmap
+    4294966784,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    8,  // num_field_entries
+    9,  // num_field_entries
     1,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     FullDebateTreeNode_class_data_.base(),
@@ -3582,25 +3949,22 @@ FullDebateTreeNode::_table_ = {
     ::_pbi::TcParser::GetTable<::rendering_info::FullDebateTreeNode>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 voice_id = 8 [json_name = "voiceId"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateTreeNode, _impl_.voice_id_), 7>(),
-     {64, 7, 0,
-      PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.voice_id_)}},
+    {::_pbi::TcParser::MiniParse, {}},
     // int32 claim_id = 1 [json_name = "claimId"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateTreeNode, _impl_.claim_id_), 4>(),
-     {8, 4, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateTreeNode, _impl_.claim_id_), 5>(),
+     {8, 5, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.claim_id_)}},
     // string sentence = 2 [json_name = "sentence"];
     {::_pbi::TcParser::FastUS1,
      {18, 3, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.sentence_)}},
     // int32 creator_id = 3 [json_name = "creatorId"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateTreeNode, _impl_.creator_id_), 5>(),
-     {24, 5, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateTreeNode, _impl_.creator_id_), 6>(),
+     {24, 6, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.creator_id_)}},
     // .debate.ClaimStatus status = 4 [json_name = "status"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateTreeNode, _impl_.status_), 6>(),
-     {32, 6, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateTreeNode, _impl_.status_), 7>(),
+     {32, 7, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.status_)}},
     // repeated .rendering_info.UserStatus user_statuses = 5 [json_name = "userStatuses"];
     {::_pbi::TcParser::FastMtR1,
@@ -3614,17 +3978,31 @@ FullDebateTreeNode::_table_ = {
     {::_pbi::TcParser::FastV32P1,
      {58, 2, 0,
       PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.child_claim_ids_)}},
+    // int32 voice_id = 8 [json_name = "voiceId"];
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(FullDebateTreeNode, _impl_.voice_id_), 8>(),
+     {64, 8, 0,
+      PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.voice_id_)}},
+    // string voice_camp = 9 [json_name = "voiceCamp"];
+    {::_pbi::TcParser::FastUS1,
+     {74, 4, 0,
+      PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.voice_camp_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
   }}, {{
     65535, 65535
   }}, {{
     // int32 claim_id = 1 [json_name = "claimId"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.claim_id_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.claim_id_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // string sentence = 2 [json_name = "sentence"];
     {PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.sentence_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // int32 creator_id = 3 [json_name = "creatorId"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.creator_id_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.creator_id_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // .debate.ClaimStatus status = 4 [json_name = "status"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.status_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.status_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
     // repeated .rendering_info.UserStatus user_statuses = 5 [json_name = "userStatuses"];
     {PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.user_statuses_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
     // repeated int32 parent_claim_ids = 6 [json_name = "parentClaimIds"];
@@ -3632,15 +4010,18 @@ FullDebateTreeNode::_table_ = {
     // repeated int32 child_claim_ids = 7 [json_name = "childClaimIds"];
     {PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.child_claim_ids_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedInt32)},
     // int32 voice_id = 8 [json_name = "voiceId"];
-    {PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.voice_id_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.voice_id_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // string voice_camp = 9 [json_name = "voiceCamp"];
+    {PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.voice_camp_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::rendering_info::UserStatus>()},
   }},
   {{
-    "\41\0\10\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "\41\0\10\0\0\0\0\0\0\12\0\0\0\0\0\0"
     "rendering_info.FullDebateTreeNode"
     "sentence"
+    "voice_camp"
   }},
 };
 PROTOBUF_NOINLINE void FullDebateTreeNode::Clear() {
@@ -3651,7 +4032,7 @@ PROTOBUF_NOINLINE void FullDebateTreeNode::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
     if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
       _impl_.user_statuses_.Clear();
     }
@@ -3664,12 +4045,16 @@ PROTOBUF_NOINLINE void FullDebateTreeNode::Clear() {
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       _impl_.sentence_.ClearNonDefaultToEmpty();
     }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _impl_.voice_camp_.ClearNonDefaultToEmpty();
+    }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x000000f0U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x000000e0U)) {
     ::memset(&_impl_.claim_id_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.voice_id_) -
-        reinterpret_cast<char*>(&_impl_.claim_id_)) + sizeof(_impl_.voice_id_));
+        reinterpret_cast<char*>(&_impl_.status_) -
+        reinterpret_cast<char*>(&_impl_.claim_id_)) + sizeof(_impl_.status_));
   }
+  _impl_.voice_id_ = 0;
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -3694,7 +4079,7 @@ PROTOBUF_NOINLINE void FullDebateTreeNode::Clear() {
 
   cached_has_bits = this_._impl_._has_bits_[0];
   // int32 claim_id = 1 [json_name = "claimId"];
-  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
     if (this_._internal_claim_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
@@ -3713,7 +4098,7 @@ PROTOBUF_NOINLINE void FullDebateTreeNode::Clear() {
   }
 
   // int32 creator_id = 3 [json_name = "creatorId"];
-  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
     if (this_._internal_creator_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<3>(
@@ -3722,7 +4107,7 @@ PROTOBUF_NOINLINE void FullDebateTreeNode::Clear() {
   }
 
   // .debate.ClaimStatus status = 4 [json_name = "status"];
-  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
     if (this_._internal_status() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteEnumToArray(
@@ -3766,11 +4151,21 @@ PROTOBUF_NOINLINE void FullDebateTreeNode::Clear() {
   }
 
   // int32 voice_id = 8 [json_name = "voiceId"];
-  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
     if (this_._internal_voice_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<8>(
               stream, this_._internal_voice_id(), target);
+    }
+  }
+
+  // string voice_camp = 9 [json_name = "voiceCamp"];
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (!this_._internal_voice_camp().empty()) {
+      const ::std::string& _s = this_._internal_voice_camp();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "rendering_info.FullDebateTreeNode.voice_camp");
+      target = stream->WriteStringMaybeAliased(9, _s, target);
     }
   }
 
@@ -3828,29 +4223,38 @@ PROTOBUF_NOINLINE void FullDebateTreeNode::Clear() {
                                         this_._internal_sentence());
       }
     }
-    // int32 claim_id = 1 [json_name = "claimId"];
+    // string voice_camp = 9 [json_name = "voiceCamp"];
     if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (!this_._internal_voice_camp().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_voice_camp());
+      }
+    }
+    // int32 claim_id = 1 [json_name = "claimId"];
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (this_._internal_claim_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_claim_id());
       }
     }
     // int32 creator_id = 3 [json_name = "creatorId"];
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       if (this_._internal_creator_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_creator_id());
       }
     }
     // .debate.ClaimStatus status = 4 [json_name = "status"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (this_._internal_status() != 0) {
         total_size += 1 +
                       ::_pbi::WireFormatLite::EnumSize(this_._internal_status());
       }
     }
+  }
+   {
     // int32 voice_id = 8 [json_name = "voiceId"];
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (this_._internal_voice_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_voice_id());
@@ -3898,24 +4302,33 @@ void FullDebateTreeNode::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (!from._internal_voice_camp().empty()) {
+        _this->_internal_set_voice_camp(from._internal_voice_camp());
+      } else {
+        if (_this->_impl_.voice_camp_.IsDefault()) {
+          _this->_internal_set_voice_camp("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
       if (from._internal_claim_id() != 0) {
         _this->_impl_.claim_id_ = from._impl_.claim_id_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       if (from._internal_creator_id() != 0) {
         _this->_impl_.creator_id_ = from._impl_.creator_id_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
       if (from._internal_status() != 0) {
         _this->_impl_.status_ = from._impl_.status_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
-      if (from._internal_voice_id() != 0) {
-        _this->_impl_.voice_id_ = from._impl_.voice_id_;
-      }
+  }
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (from._internal_voice_id() != 0) {
+      _this->_impl_.voice_id_ = from._impl_.voice_id_;
     }
   }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
@@ -3941,6 +4354,7 @@ void FullDebateTreeNode::InternalSwap(FullDebateTreeNode* PROTOBUF_RESTRICT PROT
   _impl_.parent_claim_ids_.InternalSwap(&other->_impl_.parent_claim_ids_);
   _impl_.child_claim_ids_.InternalSwap(&other->_impl_.child_claim_ids_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.sentence_, &other->_impl_.sentence_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.voice_camp_, &other->_impl_.voice_camp_, arena);
   ::google::protobuf::internal::memswap<
       PROTOBUF_FIELD_OFFSET(FullDebateTreeNode, _impl_.voice_id_)
       + sizeof(FullDebateTreeNode::_impl_.voice_id_)
@@ -5493,7 +5907,8 @@ PROTOBUF_NDEBUG_INLINE HomeDebateTopicRenderInfo::Impl_::Impl_(
         claim_its_challenging_(arena, from.claim_its_challenging_),
         root_text_(arena, from.root_text_),
         root_holder_(arena, from.root_holder_),
-        hinge_text_(arena, from.hinge_text_) {}
+        hinge_text_(arena, from.hinge_text_),
+        duel_line_(arena, from.duel_line_) {}
 
 HomeDebateTopicRenderInfo::HomeDebateTopicRenderInfo(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
@@ -5512,9 +5927,9 @@ HomeDebateTopicRenderInfo::HomeDebateTopicRenderInfo(
                offsetof(Impl_, debate_root_claim_id_),
            reinterpret_cast<const char*>(&from._impl_) +
                offsetof(Impl_, debate_root_claim_id_),
-           offsetof(Impl_, people_count_) -
+           offsetof(Impl_, duel_waiting_) -
                offsetof(Impl_, debate_root_claim_id_) +
-               sizeof(Impl_::people_count_));
+               sizeof(Impl_::duel_waiting_));
 
   // @@protoc_insertion_point(copy_constructor:rendering_info.HomeDebateTopicRenderInfo)
 }
@@ -5531,16 +5946,17 @@ PROTOBUF_NDEBUG_INLINE HomeDebateTopicRenderInfo::Impl_::Impl_(
         claim_its_challenging_(arena),
         root_text_(arena),
         root_holder_(arena),
-        hinge_text_(arena) {}
+        hinge_text_(arena),
+        duel_line_(arena) {}
 
 inline void HomeDebateTopicRenderInfo::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
   ::memset(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, debate_root_claim_id_),
            0,
-           offsetof(Impl_, people_count_) -
+           offsetof(Impl_, duel_waiting_) -
                offsetof(Impl_, debate_root_claim_id_) +
-               sizeof(Impl_::people_count_));
+               sizeof(Impl_::duel_waiting_));
 }
 HomeDebateTopicRenderInfo::~HomeDebateTopicRenderInfo() {
   // @@protoc_insertion_point(destructor:rendering_info.HomeDebateTopicRenderInfo)
@@ -5558,6 +5974,7 @@ inline void HomeDebateTopicRenderInfo::SharedDtor(MessageLite& self) {
   this_._impl_.root_text_.Destroy();
   this_._impl_.root_holder_.Destroy();
   this_._impl_.hinge_text_.Destroy();
+  this_._impl_.duel_line_.Destroy();
   this_._impl_.~Impl_();
 }
 
@@ -5632,16 +6049,16 @@ HomeDebateTopicRenderInfo::GetClassData() const {
   return HomeDebateTopicRenderInfo_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<5, 21, 3, 143, 2>
+const ::_pbi::TcParseTable<5, 24, 3, 160, 2>
 HomeDebateTopicRenderInfo::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_._has_bits_),
     0, // no _extensions_
-    21, 248,  // max_field_number, fast_idx_mask
+    24, 248,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4292870144,  // skipmap
+    4278190080,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    21,  // num_field_entries
+    24,  // num_field_entries
     3,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     HomeDebateTopicRenderInfo_class_data_.base(),
@@ -5653,20 +6070,20 @@ HomeDebateTopicRenderInfo::_table_ = {
   }, {{
     {::_pbi::TcParser::MiniParse, {}},
     // int32 debate_root_claim_id = 1 [json_name = "debateRootClaimId"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(HomeDebateTopicRenderInfo, _impl_.debate_root_claim_id_), 10>(),
-     {8, 10, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(HomeDebateTopicRenderInfo, _impl_.debate_root_claim_id_), 11>(),
+     {8, 11, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.debate_root_claim_id_)}},
     // string topic = 2 [json_name = "topic"];
     {::_pbi::TcParser::FastUS1,
      {18, 5, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.topic_)}},
     // int32 creator_id = 3 [json_name = "creatorId"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(HomeDebateTopicRenderInfo, _impl_.creator_id_), 11>(),
-     {24, 11, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(HomeDebateTopicRenderInfo, _impl_.creator_id_), 12>(),
+     {24, 12, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.creator_id_)}},
     // bool is_challenge = 4 [json_name = "isChallenge"];
-    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(HomeDebateTopicRenderInfo, _impl_.is_challenge_), 15>(),
-     {32, 15, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(HomeDebateTopicRenderInfo, _impl_.is_challenge_), 16>(),
+     {32, 16, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.is_challenge_)}},
     // string claim_its_challenging = 5 [json_name = "claimItsChallenging"];
     {::_pbi::TcParser::FastUS1,
@@ -5681,36 +6098,36 @@ HomeDebateTopicRenderInfo::_table_ = {
      {58, 8, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.root_holder_)}},
     // bool unresolved = 8 [json_name = "unresolved"];
-    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(HomeDebateTopicRenderInfo, _impl_.unresolved_), 16>(),
-     {64, 16, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(HomeDebateTopicRenderInfo, _impl_.unresolved_), 17>(),
+     {64, 17, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.unresolved_)}},
     // string hinge_text = 9 [json_name = "hingeText"];
     {::_pbi::TcParser::FastUS1,
      {74, 9, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.hinge_text_)}},
     // int32 claim_count = 10 [json_name = "claimCount"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(HomeDebateTopicRenderInfo, _impl_.claim_count_), 12>(),
-     {80, 12, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(HomeDebateTopicRenderInfo, _impl_.claim_count_), 13>(),
+     {80, 13, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.claim_count_)}},
     // int32 stance_count = 11 [json_name = "stanceCount"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(HomeDebateTopicRenderInfo, _impl_.stance_count_), 13>(),
-     {88, 13, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(HomeDebateTopicRenderInfo, _impl_.stance_count_), 14>(),
+     {88, 14, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.stance_count_)}},
     // int32 open_challenge_count = 12 [json_name = "openChallengeCount"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(HomeDebateTopicRenderInfo, _impl_.open_challenge_count_), 14>(),
-     {96, 14, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(HomeDebateTopicRenderInfo, _impl_.open_challenge_count_), 15>(),
+     {96, 15, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.open_challenge_count_)}},
     // repeated string involved = 13 [json_name = "involved"];
     {::_pbi::TcParser::FastUR1,
      {106, 0, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.involved_)}},
     // int64 last_moved_at = 14 [json_name = "lastMovedAt"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(HomeDebateTopicRenderInfo, _impl_.last_moved_at_), 19>(),
-     {112, 19, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(HomeDebateTopicRenderInfo, _impl_.last_moved_at_), 20>(),
+     {112, 20, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.last_moved_at_)}},
     // int32 people_count = 15 [json_name = "peopleCount"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(HomeDebateTopicRenderInfo, _impl_.people_count_), 20>(),
-     {120, 20, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(HomeDebateTopicRenderInfo, _impl_.people_count_), 21>(),
+     {120, 21, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.people_count_)}},
     // repeated .moderator_to_vr.OwingParty owing = 16 [json_name = "owing"];
     {::_pbi::TcParser::FastMtR2,
@@ -5722,7 +6139,7 @@ HomeDebateTopicRenderInfo::_table_ = {
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.owed_to_viewer_)}},
     // bool viewer_is_member = 18 [json_name = "viewerIsMember"];
     {::_pbi::TcParser::FastV8S2,
-     {400, 17, 0,
+     {400, 18, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.viewer_is_member_)}},
     // repeated .moderator_to_vr.RecentMove recent_moves = 19 [json_name = "recentMoves"];
     {::_pbi::TcParser::FastMtR2,
@@ -5730,15 +6147,24 @@ HomeDebateTopicRenderInfo::_table_ = {
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.recent_moves_)}},
     // bool search_match = 20 [json_name = "searchMatch"];
     {::_pbi::TcParser::FastV8S2,
-     {416, 18, 0,
+     {416, 19, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.search_match_)}},
     // repeated string matched_claims = 21 [json_name = "matchedClaims"];
     {::_pbi::TcParser::FastUR2,
      {426, 4, 0,
       PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.matched_claims_)}},
-    {::_pbi::TcParser::MiniParse, {}},
-    {::_pbi::TcParser::MiniParse, {}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // string duel_line = 22 [json_name = "duelLine"];
+    {::_pbi::TcParser::FastUS2,
+     {434, 10, 0,
+      PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.duel_line_)}},
+    // bool duel_your_turn = 23 [json_name = "duelYourTurn"];
+    {::_pbi::TcParser::FastV8S2,
+     {440, 22, 0,
+      PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.duel_your_turn_)}},
+    // bool duel_waiting = 24 [json_name = "duelWaiting"];
+    {::_pbi::TcParser::FastV8S2,
+     {448, 23, 0,
+      PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.duel_waiting_)}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
@@ -5750,13 +6176,13 @@ HomeDebateTopicRenderInfo::_table_ = {
     65535, 65535
   }}, {{
     // int32 debate_root_claim_id = 1 [json_name = "debateRootClaimId"];
-    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.debate_root_claim_id_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.debate_root_claim_id_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // string topic = 2 [json_name = "topic"];
     {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.topic_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // int32 creator_id = 3 [json_name = "creatorId"];
-    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.creator_id_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.creator_id_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // bool is_challenge = 4 [json_name = "isChallenge"];
-    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.is_challenge_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.is_challenge_), _Internal::kHasBitsOffset + 16, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // string claim_its_challenging = 5 [json_name = "claimItsChallenging"];
     {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.claim_its_challenging_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // string root_text = 6 [json_name = "rootText"];
@@ -5764,33 +6190,39 @@ HomeDebateTopicRenderInfo::_table_ = {
     // string root_holder = 7 [json_name = "rootHolder"];
     {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.root_holder_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // bool unresolved = 8 [json_name = "unresolved"];
-    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.unresolved_), _Internal::kHasBitsOffset + 16, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.unresolved_), _Internal::kHasBitsOffset + 17, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // string hinge_text = 9 [json_name = "hingeText"];
     {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.hinge_text_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // int32 claim_count = 10 [json_name = "claimCount"];
-    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.claim_count_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.claim_count_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // int32 stance_count = 11 [json_name = "stanceCount"];
-    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.stance_count_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.stance_count_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // int32 open_challenge_count = 12 [json_name = "openChallengeCount"];
-    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.open_challenge_count_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.open_challenge_count_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // repeated string involved = 13 [json_name = "involved"];
     {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.involved_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
     // int64 last_moved_at = 14 [json_name = "lastMovedAt"];
-    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.last_moved_at_), _Internal::kHasBitsOffset + 19, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.last_moved_at_), _Internal::kHasBitsOffset + 20, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
     // int32 people_count = 15 [json_name = "peopleCount"];
-    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.people_count_), _Internal::kHasBitsOffset + 20, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.people_count_), _Internal::kHasBitsOffset + 21, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
     // repeated .moderator_to_vr.OwingParty owing = 16 [json_name = "owing"];
     {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.owing_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
     // repeated .moderator_to_vr.OwedReply owed_to_viewer = 17 [json_name = "owedToViewer"];
     {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.owed_to_viewer_), _Internal::kHasBitsOffset + 2, 1, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
     // bool viewer_is_member = 18 [json_name = "viewerIsMember"];
-    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.viewer_is_member_), _Internal::kHasBitsOffset + 17, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.viewer_is_member_), _Internal::kHasBitsOffset + 18, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // repeated .moderator_to_vr.RecentMove recent_moves = 19 [json_name = "recentMoves"];
     {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.recent_moves_), _Internal::kHasBitsOffset + 3, 2, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
     // bool search_match = 20 [json_name = "searchMatch"];
-    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.search_match_), _Internal::kHasBitsOffset + 18, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.search_match_), _Internal::kHasBitsOffset + 19, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // repeated string matched_claims = 21 [json_name = "matchedClaims"];
     {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.matched_claims_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
+    // string duel_line = 22 [json_name = "duelLine"];
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.duel_line_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // bool duel_your_turn = 23 [json_name = "duelYourTurn"];
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.duel_your_turn_), _Internal::kHasBitsOffset + 22, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool duel_waiting = 24 [json_name = "duelWaiting"];
+    {PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.duel_waiting_), _Internal::kHasBitsOffset + 23, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::moderator_to_vr::OwingParty>()},
@@ -5798,7 +6230,7 @@ HomeDebateTopicRenderInfo::_table_ = {
       {::_pbi::TcParser::GetTable<::moderator_to_vr::RecentMove>()},
   }},
   {{
-    "\50\0\5\0\0\25\11\13\0\12\0\0\0\10\0\0\0\0\0\0\0\16\0\0"
+    "\50\0\5\0\0\25\11\13\0\12\0\0\0\10\0\0\0\0\0\0\0\16\11\0\0\0\0\0\0\0\0\0"
     "rendering_info.HomeDebateTopicRenderInfo"
     "topic"
     "claim_its_challenging"
@@ -5807,6 +6239,7 @@ HomeDebateTopicRenderInfo::_table_ = {
     "hinge_text"
     "involved"
     "matched_claims"
+    "duel_line"
   }},
 };
 PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
@@ -5843,23 +6276,26 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
       _impl_.root_text_.ClearNonDefaultToEmpty();
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x00000700U)) {
     if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       _impl_.root_holder_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       _impl_.hinge_text_.ClearNonDefaultToEmpty();
     }
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      _impl_.duel_line_.ClearNonDefaultToEmpty();
+    }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x0000fc00U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000f800U)) {
     ::memset(&_impl_.debate_root_claim_id_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.is_challenge_) -
-        reinterpret_cast<char*>(&_impl_.debate_root_claim_id_)) + sizeof(_impl_.is_challenge_));
+        reinterpret_cast<char*>(&_impl_.open_challenge_count_) -
+        reinterpret_cast<char*>(&_impl_.debate_root_claim_id_)) + sizeof(_impl_.open_challenge_count_));
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x001f0000U)) {
-    ::memset(&_impl_.unresolved_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.people_count_) -
-        reinterpret_cast<char*>(&_impl_.unresolved_)) + sizeof(_impl_.people_count_));
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
+    ::memset(&_impl_.is_challenge_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.duel_waiting_) -
+        reinterpret_cast<char*>(&_impl_.is_challenge_)) + sizeof(_impl_.duel_waiting_));
   }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
@@ -5885,7 +6321,7 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
 
   cached_has_bits = this_._impl_._has_bits_[0];
   // int32 debate_root_claim_id = 1 [json_name = "debateRootClaimId"];
-  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000800U)) {
     if (this_._internal_debate_root_claim_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
@@ -5904,7 +6340,7 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
   }
 
   // int32 creator_id = 3 [json_name = "creatorId"];
-  if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+  if (CheckHasBit(cached_has_bits, 0x00001000U)) {
     if (this_._internal_creator_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<3>(
@@ -5913,7 +6349,7 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
   }
 
   // bool is_challenge = 4 [json_name = "isChallenge"];
-  if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
     if (this_._internal_is_challenge() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteBoolToArray(
@@ -5952,7 +6388,7 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
   }
 
   // bool unresolved = 8 [json_name = "unresolved"];
-  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00020000U)) {
     if (this_._internal_unresolved() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteBoolToArray(
@@ -5971,7 +6407,7 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
   }
 
   // int32 claim_count = 10 [json_name = "claimCount"];
-  if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
     if (this_._internal_claim_count() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<10>(
@@ -5980,7 +6416,7 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
   }
 
   // int32 stance_count = 11 [json_name = "stanceCount"];
-  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
     if (this_._internal_stance_count() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<11>(
@@ -5989,7 +6425,7 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
   }
 
   // int32 open_challenge_count = 12 [json_name = "openChallengeCount"];
-  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00008000U)) {
     if (this_._internal_open_challenge_count() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<12>(
@@ -6008,7 +6444,7 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
   }
 
   // int64 last_moved_at = 14 [json_name = "lastMovedAt"];
-  if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00100000U)) {
     if (this_._internal_last_moved_at() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt64ToArrayWithField<14>(
@@ -6017,7 +6453,7 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
   }
 
   // int32 people_count = 15 [json_name = "peopleCount"];
-  if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00200000U)) {
     if (this_._internal_people_count() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<15>(
@@ -6052,7 +6488,7 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
   }
 
   // bool viewer_is_member = 18 [json_name = "viewerIsMember"];
-  if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00040000U)) {
     if (this_._internal_viewer_is_member() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteBoolToArray(
@@ -6074,7 +6510,7 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
   }
 
   // bool search_match = 20 [json_name = "searchMatch"];
-  if (CheckHasBit(cached_has_bits, 0x00040000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00080000U)) {
     if (this_._internal_search_match() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteBoolToArray(
@@ -6089,6 +6525,34 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
       ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
           s.data(), static_cast<int>(s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "rendering_info.HomeDebateTopicRenderInfo.matched_claims");
       target = stream->WriteString(21, s, target);
+    }
+  }
+
+  // string duel_line = 22 [json_name = "duelLine"];
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    if (!this_._internal_duel_line().empty()) {
+      const ::std::string& _s = this_._internal_duel_line();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "rendering_info.HomeDebateTopicRenderInfo.duel_line");
+      target = stream->WriteStringMaybeAliased(22, _s, target);
+    }
+  }
+
+  // bool duel_your_turn = 23 [json_name = "duelYourTurn"];
+  if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+    if (this_._internal_duel_your_turn() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          23, this_._internal_duel_your_turn(), target);
+    }
+  }
+
+  // bool duel_waiting = 24 [json_name = "duelWaiting"];
+  if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+    if (this_._internal_duel_waiting() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          24, this_._internal_duel_waiting(), target);
     }
   }
 
@@ -6194,79 +6658,98 @@ PROTOBUF_NOINLINE void HomeDebateTopicRenderInfo::Clear() {
                                         this_._internal_hinge_text());
       }
     }
-    // int32 debate_root_claim_id = 1 [json_name = "debateRootClaimId"];
+    // string duel_line = 22 [json_name = "duelLine"];
     if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      if (!this_._internal_duel_line().empty()) {
+        total_size += 2 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_duel_line());
+      }
+    }
+    // int32 debate_root_claim_id = 1 [json_name = "debateRootClaimId"];
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       if (this_._internal_debate_root_claim_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_debate_root_claim_id());
       }
     }
     // int32 creator_id = 3 [json_name = "creatorId"];
-    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       if (this_._internal_creator_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_creator_id());
       }
     }
     // int32 claim_count = 10 [json_name = "claimCount"];
-    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       if (this_._internal_claim_count() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_claim_count());
       }
     }
     // int32 stance_count = 11 [json_name = "stanceCount"];
-    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       if (this_._internal_stance_count() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_stance_count());
       }
     }
     // int32 open_challenge_count = 12 [json_name = "openChallengeCount"];
-    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
       if (this_._internal_open_challenge_count() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_open_challenge_count());
       }
     }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
     // bool is_challenge = 4 [json_name = "isChallenge"];
-    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
       if (this_._internal_is_challenge() != 0) {
         total_size += 2;
       }
     }
-  }
-  if (BatchCheckHasBit(cached_has_bits, 0x001f0000U)) {
     // bool unresolved = 8 [json_name = "unresolved"];
-    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
       if (this_._internal_unresolved() != 0) {
         total_size += 2;
       }
     }
     // bool viewer_is_member = 18 [json_name = "viewerIsMember"];
-    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00040000U)) {
       if (this_._internal_viewer_is_member() != 0) {
         total_size += 3;
       }
     }
     // bool search_match = 20 [json_name = "searchMatch"];
-    if (CheckHasBit(cached_has_bits, 0x00040000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00080000U)) {
       if (this_._internal_search_match() != 0) {
         total_size += 3;
       }
     }
     // int64 last_moved_at = 14 [json_name = "lastMovedAt"];
-    if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00100000U)) {
       if (this_._internal_last_moved_at() != 0) {
         total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
             this_._internal_last_moved_at());
       }
     }
     // int32 people_count = 15 [json_name = "peopleCount"];
-    if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00200000U)) {
       if (this_._internal_people_count() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_people_count());
+      }
+    }
+    // bool duel_your_turn = 23 [json_name = "duelYourTurn"];
+    if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+      if (this_._internal_duel_your_turn() != 0) {
+        total_size += 3;
+      }
+    }
+    // bool duel_waiting = 24 [json_name = "duelWaiting"];
+    if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+      if (this_._internal_duel_waiting() != 0) {
+        total_size += 3;
       }
     }
   }
@@ -6363,60 +6846,79 @@ void HomeDebateTopicRenderInfo::MergeImpl(::google::protobuf::MessageLite& to_ms
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      if (!from._internal_duel_line().empty()) {
+        _this->_internal_set_duel_line(from._internal_duel_line());
+      } else {
+        if (_this->_impl_.duel_line_.IsDefault()) {
+          _this->_internal_set_duel_line("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       if (from._internal_debate_root_claim_id() != 0) {
         _this->_impl_.debate_root_claim_id_ = from._impl_.debate_root_claim_id_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       if (from._internal_creator_id() != 0) {
         _this->_impl_.creator_id_ = from._impl_.creator_id_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       if (from._internal_claim_count() != 0) {
         _this->_impl_.claim_count_ = from._impl_.claim_count_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
       if (from._internal_stance_count() != 0) {
         _this->_impl_.stance_count_ = from._impl_.stance_count_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
       if (from._internal_open_challenge_count() != 0) {
         _this->_impl_.open_challenge_count_ = from._impl_.open_challenge_count_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
       if (from._internal_is_challenge() != 0) {
         _this->_impl_.is_challenge_ = from._impl_.is_challenge_;
       }
     }
-  }
-  if (BatchCheckHasBit(cached_has_bits, 0x001f0000U)) {
-    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
       if (from._internal_unresolved() != 0) {
         _this->_impl_.unresolved_ = from._impl_.unresolved_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00040000U)) {
       if (from._internal_viewer_is_member() != 0) {
         _this->_impl_.viewer_is_member_ = from._impl_.viewer_is_member_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00040000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00080000U)) {
       if (from._internal_search_match() != 0) {
         _this->_impl_.search_match_ = from._impl_.search_match_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00100000U)) {
       if (from._internal_last_moved_at() != 0) {
         _this->_impl_.last_moved_at_ = from._impl_.last_moved_at_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00200000U)) {
       if (from._internal_people_count() != 0) {
         _this->_impl_.people_count_ = from._impl_.people_count_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+      if (from._internal_duel_your_turn() != 0) {
+        _this->_impl_.duel_your_turn_ = from._impl_.duel_your_turn_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+      if (from._internal_duel_waiting() != 0) {
+        _this->_impl_.duel_waiting_ = from._impl_.duel_waiting_;
       }
     }
   }
@@ -6449,9 +6951,10 @@ void HomeDebateTopicRenderInfo::InternalSwap(HomeDebateTopicRenderInfo* PROTOBUF
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.root_text_, &other->_impl_.root_text_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.root_holder_, &other->_impl_.root_holder_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.hinge_text_, &other->_impl_.hinge_text_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.duel_line_, &other->_impl_.duel_line_, arena);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.people_count_)
-      + sizeof(HomeDebateTopicRenderInfo::_impl_.people_count_)
+      PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.duel_waiting_)
+      + sizeof(HomeDebateTopicRenderInfo::_impl_.duel_waiting_)
       - PROTOBUF_FIELD_OFFSET(HomeDebateTopicRenderInfo, _impl_.debate_root_claim_id_)>(
           reinterpret_cast<char*>(&_impl_.debate_root_claim_id_),
           reinterpret_cast<char*>(&other->_impl_.debate_root_claim_id_));

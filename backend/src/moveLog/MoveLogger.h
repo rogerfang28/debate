@@ -61,6 +61,11 @@ struct PreState {
     int challengeRelationId = 0;
     int challengedClaimId = 0;
     int challengingClaimId = 0;
+    // Who gave the claim up, when it was a voice and not the acting user.
+    // Set by the moderator once it has checked the user may speak for it.
+    int concederId = 0;
+    // The concession box added with it, if the conceder said anything.
+    int concessionClaimId = 0;
 
     // Debates the user belonged to beforehand. CREATE_DEBATE does NOT move the
     // user into the debate it creates, so the new debate can only be found by

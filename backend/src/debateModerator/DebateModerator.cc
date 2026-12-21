@@ -38,6 +38,7 @@
 #include "event-handlers/AiAuthorHandler/AiAuthorHandler.h"
 #include "event-handlers/TutorialHandler/TutorialHandler.h"
 #include "event-handlers/ImportHandler/ImportHandler.h"
+#include "event-handlers/DuelHandler/DuelHandler.h"
 
 #include "buildResponse/homePageResponse/HomePageResponseGenerator.h"
 #include "buildResponse/debatePageResponse/DebatePageResponseGenerator.h"
@@ -97,8 +98,10 @@ bool isViewerBlockedEvent(debate_event::EventType type) {
         case debate_event::ADD_LINK_TO_BE_CHALLENGED:
         case debate_event::SUBMIT_CHALLENGE_CLAIM:
         case debate_event::CONCEDE_CHALLENGE:
+        case debate_event::OPEN_CONCEDE_CHALLENGE:
         case debate_event::ENDORSE_CLAIM:
         case debate_event::UNENDORSE_CLAIM:
+        case debate_event::DISAGREE_CLAIM:
         case debate_event::CANCEL_CHALLENGE_CLAIM:
         case debate_event::OPEN_ADD_CHALLENGE:
         case debate_event::CLOSE_ADD_CHALLENGE:
@@ -109,9 +112,33 @@ bool isViewerBlockedEvent(debate_event::EventType type) {
         case debate_event::SUBMIT_MODIFICATION_OF_CLAIM:
         case debate_event::CANCEL_MODIFICATION_OF_CLAIM:
         case debate_event::IMPORT_PUBLISH:
+        case debate_event::DUEL_JOIN:
+        case debate_event::DUEL_PICK:
+        case debate_event::DUEL_CHALLENGE:
+        case debate_event::DUEL_CONCEDE:
+        case debate_event::DUEL_STOP:
             return true;
         default:
             return false;
+    }
+}
+
+// The presses no 1v1 match takes from anyone: every ordinary change to a
+// debate, and the model's work on one. What makes a new debate, or deletes one
+// (DebateWrapper::deleteDebate has its own rule for a match), is not here.
+bool isClosedInDuel(debate_event::EventType type) {
+    switch (type) {
+        case debate_event::CREATE_DEBATE:
+        case debate_event::CLEAR_DEBATES:
+        case debate_event::DELETE_DEBATE:
+        case debate_event::IMPORT_PUBLISH:
+            return false;
+        case debate_event::JOIN_DEBATE:
+        case debate_event::ASK_CHAT:
+        case debate_event::GENERATE_BRIEF:
+            return true;
+        default:
+            return isViewerBlockedEvent(type) && !DuelHandler::IsDuelEvent(type);
     }
 }
 
@@ -171,6 +198,7 @@ bool isContributionEvent(debate_event::EventType type) {
         case debate_event::CONCEDE_CHALLENGE:
         case debate_event::ENDORSE_CLAIM:
         case debate_event::UNENDORSE_CLAIM:
+        case debate_event::DISAGREE_CLAIM:
         case debate_event::DELETE_CHALLENGE:
         case debate_event::SUBMIT_MODIFICATION_OF_CLAIM:
             return true;
@@ -207,6 +235,9 @@ bool leavesDebatesUnchanged(debate_event::EventType type) {
         case debate_event::GO_TO_BRIEF:
         case debate_event::GENERATE_BRIEF:
         case debate_event::OPEN_CLAIM_IN_DEBATE:
+        case debate_event::FOCUS_CLAIM:
+        case debate_event::FOCUS_SHOW_ALL:
+        case debate_event::OPEN_DEBATE_FOCUS:
         case debate_event::ASK_CHAT:
         case debate_event::CLEAR_CHAT:
         case debate_event::OPEN_SIGN_IN:
@@ -297,6 +328,7 @@ moderator_to_vr::ModeratorToVRMessage DebateModerator::handleRequest(debate_even
     // Only a request of its own is activity: the steps an import or a
     // walkthrough replays through apply() are not.
     activityLog.recordEvent(event, event.user().user_id());
+    dropStaleAccept(event.user().user_id());
     return buildResponseMessage(event.user().user_id());
 }
 
@@ -333,6 +365,26 @@ void DebateModerator::apply(debate_event::DebateEvent& event) {
                   " ignored from user " + std::to_string(user_id));
         event.set_type(debate_event::NONE);
     }
+    // Accept needs the invite to a match nobody has joined yet. Anything else
+    // (a stale page, a hand-made request) asks for no sign-in: the page that
+    // comes back shows how the match stands.
+    if (anonymous && event.type() == debate_event::DUEL_JOIN) {
+        const int matchId = event.duel_action().debate_id();
+        const user_engagement::UserEngagement at = debateWrapper.getUserProtobuf(user_id).engagement();
+        if (!DuelHandler::CanAccept(matchId, event.duel_action().invite_code(), debateWrapper)) {
+            event.set_type(debate_event::NONE);
+        } else if (at.current_action() != user_engagement::ACTION_DEBATING ||
+                   at.debating_info().debate_id() != matchId) {
+            // Pressed in a tab left open while they read something else.
+            MoveUserHandler::EnterDebate(matchId, user_id, debateWrapper);
+        }
+    }
+    // A visitor who goes on to anything else has left the sign-in they were
+    // asked for; it must not greet them on the next page.
+    if (anonymous && event.type() != debate_event::NONE && event.type() != debate_event::LOGIN &&
+        event.type() != debate_event::EVENT_KIND_UNSPECIFIED && !isAnonymousBlockedEvent(event.type())) {
+        forgetSignIn(user_id);
+    }
     if (isAnonymousBlockedEvent(event.type()) && anonymous) {
         Log::info("[DebateModerator] Anonymous visitor blocked event type: " + std::to_string(event.type()));
         // Still never acted on as the visitor. A press that starts something
@@ -363,6 +415,98 @@ void DebateModerator::apply(debate_event::DebateEvent& event) {
         event.set_type(debate_event::NONE);
     }
 
+    // 1v1 matches (utils/Duel.h). Their own presses go to DuelHandler; every
+    // ordinary change that would land in one is dropped here, before anything
+    // below can act on it. The lock is held to the end of this event.
+    std::unique_lock<std::recursive_mutex> duelLock;
+    if (DuelHandler::IsDuelEvent(event.type())) {
+        duelLock = DuelHandler::Lock();
+        DuelHandler::Handle(event, user_id, static_cast<int64_t>(std::time(nullptr)), debateWrapper, dbWrapper,
+                            [&](debate_event::DebateEvent& step) { runLogged(user_id, step); });
+        std::lock_guard<std::mutex> cards(homeCardCacheMutex);
+        homeCardCache.clear();
+        return;
+    }
+    if (event.type() == debate_event::DELETE_DEBATE || event.type() == debate_event::CLEAR_DEBATES) {
+        duelLock = DuelHandler::Lock();  // not while somebody is taking the seat
+    } else if (isClosedInDuel(event.type()) &&
+               DuelHandler::BlocksOrdinaryChange(event, user_id, debateWrapper)) {
+        Log::info("[DebateModerator] Event type " + std::to_string(event.type()) +
+                  " refused from user " + std::to_string(user_id) + ": it would change a 1v1 match.");
+        event.set_type(debate_event::NONE);
+    }
+
+    // A concession made for a voice -- Dream giving up a claim the reader
+    // entered in his name -- is the voice's move, not the reader's. Only the
+    // reader who typed the conceded claim may make it, and only for the voice
+    // that claim names, so no one concedes for an account that speaks for
+    // itself. Anything else is refused rather than conceded as the reader.
+    int concederId = 0;
+    // Conceding a claim you entered in someone else's voice concedes for that
+    // voice: the claim is theirs to give up, not yours.
+    if (event.type() == debate_event::CONCEDE_CHALLENGE && event.concede_challenge().voice().empty()) {
+        const debate::Relationship::Link link =
+            debateWrapper.getLinkById(event.concede_challenge().challenge_link_id()).link();
+        const debate::Claim target = link.link_type() == debate::LinkType::CHALLENGE
+            ? debateWrapper.getClaimById(link.connect_to()) : debate::Claim();
+        if (target.voice_id() > 0 && target.voice_id() != user_id && target.creator_id() == user_id) {
+            event.mutable_concede_challenge()->set_voice(dbWrapper.users.getUsername(target.voice_id()));
+        }
+    }
+    if (event.type() == debate_event::CONCEDE_CHALLENGE && !event.concede_challenge().voice().empty()) {
+        const std::string& raw = event.concede_challenge().voice();
+        const size_t first = raw.find_first_not_of(" \t\r\n");
+        const size_t last = raw.find_last_not_of(" \t\r\n");
+        const int voiceId = first == std::string::npos
+            ? -1 : dbWrapper.users.getUserId(raw.substr(first, last - first + 1));
+        const debate::Relationship::Link link =
+            debateWrapper.getLinkById(event.concede_challenge().challenge_link_id()).link();
+        const debate::Claim target = link.link_type() == debate::LinkType::CHALLENGE
+            ? debateWrapper.getClaimById(link.connect_to()) : debate::Claim();
+        if (voiceId > 0 && target.id() > 0 && target.voice_id() == voiceId && target.creator_id() == user_id) {
+            concederId = voiceId;
+        } else {
+            Log::warn("[DebateModerator] Concession for voice '" + raw + "' refused from user " +
+                      std::to_string(user_id) + ": the conceded claim is not one they entered in that voice.");
+            event.set_type(debate_event::NONE);
+        }
+    }
+
+    // The concession's words, if it has any: a box under the challenge,
+    // added as an ordinary claim -- logged, and open to challenge, since a
+    // concession is often partial -- before the concession that points at it.
+    int concessionClaimId = 0;
+    if (event.type() == debate_event::CONCEDE_CHALLENGE &&
+        event.concede_challenge().statement().claim().find_first_not_of(" \t\r\n") != std::string::npos) {
+        const debate::Relationship::Link link =
+            debateWrapper.getLinkById(event.concede_challenge().challenge_link_id()).link();
+        const int challengeClaimId = link.link_type() == debate::LinkType::CHALLENGE ? link.connect_from() : 0;
+        if (challengeClaimId > 0) {
+            const std::vector<int> before = debateWrapper.findLinksUnder(challengeClaimId);
+
+            debate_event::DebateEvent select;
+            *select.mutable_user() = event.user();
+            select.set_type(debate_event::SELECT_CLAIM);
+            select.mutable_select_claim()->set_claim_id(challengeClaimId);
+            apply(select);
+
+            debate_event::DebateEvent add;
+            *add.mutable_user() = event.user();
+            add.set_type(debate_event::ADD_CHILD_CLAIM);
+            *add.mutable_add_child_claim() = event.concede_challenge().statement();
+            add.mutable_add_child_claim()->clear_extra_claims();
+            add.mutable_add_child_claim()->clear_extra_descriptions();
+            add.mutable_add_child_claim()->set_voice(event.concede_challenge().voice());
+            apply(add);
+
+            for (int linkId : debateWrapper.findLinksUnder(challengeClaimId)) {
+                if (std::find(before.begin(), before.end(), linkId) != before.end()) continue;
+                const debate::Relationship::Link added = debateWrapper.getLinkById(linkId).link();
+                if (added.connect_from() == challengeClaimId) concessionClaimId = added.connect_to();
+            }
+        }
+    }
+
     // Implicit membership: anyone signed in may enter any debate, and their
     // first contribution makes them a member. Members' claims and stances
     // are what a debate's collection is built from, so this comes before
@@ -381,15 +525,23 @@ void DebateModerator::apply(debate_event::DebateEvent& event) {
         }
     }
 
+    runLogged(user_id, event, concederId, concessionClaimId);
+}
+
+void DebateModerator::runLogged(const int& user_id, debate_event::DebateEvent& event, int concederId,
+                                int concessionClaimId) {
     // Move log (parallel record -- nothing reads it yet). Split around the
     // dispatch because an event describes intent while the log records outcome:
     // deletions are only readable before, creations only after. All of the
     // event-to-move mapping lives in MoveLogger; nothing here or in any handler
     // knows what a move is.
     MoveLogger::PreState movePre = MoveLogger::capture(event, user_id, debateWrapper);
+    movePre.concederId = concederId;
+    movePre.concessionClaimId = concessionClaimId;
 
     handleDebateEvent(user_id, event);
     if (!leavesDebatesUnchanged(event.type())) {
+        std::lock_guard<std::mutex> lock(homeCardCacheMutex);
         homeCardCache.clear();
     }
 
@@ -414,8 +566,19 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
             rootSource.set_url(event.create_debate().source_url());
             rootSource.set_excerpt(event.create_debate().source_excerpt());
             rootSource.set_image_url(SourceImageLink(event.create_debate().source_image_url()));
+            if (event.create_debate().one_on_one()) {
+                // The creator defends it in their own name. Into it at once:
+                // that is where the invite link is.
+                const int id = DebateHandler::AddDebate(event.create_debate().debate_topic(), user_id, debateWrapper);
+                if (id > 0) {
+                    DuelHandler::MakeDuel(id, user_id, debateWrapper);
+                    MoveUserHandler::EnterDebate(id, user_id, debateWrapper);
+                }
+                break;
+            }
             DebateHandler::AddDebate(event.create_debate().debate_topic(), user_id, debateWrapper,
-                                     resolveVoice(event.create_debate().voice()), &rootSource);
+                                     resolveVoice(event.create_debate().voice()), &rootSource,
+                                     event.create_debate().debate_name());
             break;
         }
         case debate_event::CLEAR_DEBATES:
@@ -587,6 +750,24 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
         case debate_event::GENERATE_BRIEF:
             Log::info("[DebateModerator] Event Type: GENERATE_BRIEF");
             BriefHandler::Generate(user_id, debateWrapper);
+            break;
+        case debate_event::FOCUS_CLAIM:
+            Log::info("[DebateModerator] Event Type: FOCUS_CLAIM");
+            BriefHandler::Focus(event.select_claim().claim_id(), user_id, debateWrapper);
+            break;
+        case debate_event::FOCUS_SHOW_ALL:
+            Log::info("[DebateModerator] Event Type: FOCUS_SHOW_ALL");
+            BriefHandler::ShowAllUnderFocus(user_id, debateWrapper);
+            break;
+        case debate_event::OPEN_DEBATE_FOCUS:
+            // A /debate/N/claim/M address: into the debate on its Brief, then
+            // onto that claim. A claim from another debate leaves the whole
+            // debate showing, and the address then says it wasn't found.
+            Log::info("[DebateModerator] Event Type: OPEN_DEBATE_FOCUS");
+            if (MoveUserHandler::EnterDebate(event.open_debate_claim().debate_id(), user_id, debateWrapper)) {
+                BriefHandler::Open(user_id, debateWrapper);
+                BriefHandler::Focus(event.open_debate_claim().claim_id(), user_id, debateWrapper);
+            }
             break;
         case debate_event::OPEN_CLAIM_IN_DEBATE:
             Log::info("[DebateModerator] Event Type: OPEN_CLAIM_IN_DEBATE");
@@ -828,11 +1009,26 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
             Log::info("[DebateModerator] Event Type: UNENDORSE_CLAIM");
             EndorseHandler::Unendorse(user_id, event.unendorse_claim().claim_id(), debateWrapper);
             break;
+        case debate_event::DISAGREE_CLAIM:
+            Log::info("[DebateModerator] Event Type: DISAGREE_CLAIM");
+            EndorseHandler::Disagree(user_id, event.disagree_claim().claim_id(), debateWrapper);
+            break;
+        case debate_event::OPEN_CONCEDE_CHALLENGE:
+            Log::info("[DebateModerator] Event Type: OPEN_CONCEDE_CHALLENGE");
+            {
+                user::User u = debateWrapper.getUserProtobuf(user_id);
+                u.mutable_engagement()->mutable_debating_info()->mutable_current_debate_action()->set_action_type(
+                    user_engagement::DebatingInfo_CurrentDebateAction::CONCEDING_CHALLENGE);
+                debateWrapper.updateUserProtobuf(user_id, u);
+            }
+            break;
         case debate_event::CONCEDE_CHALLENGE:
             Log::info("[DebateModerator] Event Type: CONCEDE_CHALLENGE");
             {
                 int challengeLinkId = event.concede_challenge().challenge_link_id();
                 ChallengeHandler::ConcedeChallenge(user_id, challengeLinkId, debateWrapper);
+                // The concede form, if it was open, has done its job.
+                AddClaimHandler::CloseAddChildClaim(user_id, debateWrapper);
             }
             break;
         case debate_event::CANCEL_CHALLENGE_CLAIM:
@@ -942,8 +1138,11 @@ moderator_to_vr::ModeratorToVRMessage DebateModerator::buildResponseMessage(cons
     switch (userProto.engagement().current_action()) {
         case user_engagement::ACTION_HOME:
             Log::info("[DebateModerator] Building HOME page response for user: " + std::to_string(user_id));
-            HomePageResponseGenerator::BuildHomePageResponse(responseMessage, user_id, debateWrapper,
-                                                             &homeCardCache);
+            {
+                std::lock_guard<std::mutex> lock(homeCardCacheMutex);
+                HomePageResponseGenerator::BuildHomePageResponse(responseMessage, user_id, debateWrapper,
+                                                                 &homeCardCache);
+            }
             // The activity log, for an admin on their own profile only.
             {
                 const user_engagement::HomeView& view = userProto.engagement().home_view();
@@ -958,6 +1157,15 @@ moderator_to_vr::ModeratorToVRMessage DebateModerator::buildResponseMessage(cons
         case user_engagement::ACTION_DEBATING:
             Log::info("[DebateModerator] Building DEBATE page response for user: " + std::to_string(user_id));
             DebatePageResponseGenerator::BuildDebatePageResponse(responseMessage, user_id, userProto, debateWrapper);
+            {
+                auto lock = DuelHandler::Lock();
+                moderator_to_vr::DuelPage duelPage;
+                if (DuelHandler::FillPage(userProto.engagement().debating_info().debate_id(), user_id,
+                                          static_cast<int64_t>(std::time(nullptr)), &duelPage, debateWrapper,
+                                          dbWrapper)) {
+                    *responseMessage.mutable_duel() = duelPage;
+                }
+            }
             break;
         default:
             // unknown action
@@ -1048,6 +1256,7 @@ std::string DebateModerator::renameAccount(int userId, const std::string& newNam
     const std::string error = accountService.Rename(userId, wanted);
     if (error.empty()) {
         // Every card names people; a cached one would keep the old name.
+        std::lock_guard<std::mutex> lock(homeCardCacheMutex);
         homeCardCache.clear();
         if (wanted != oldName) activityLog.record("rename", userId, wanted, 0, 0, oldName);
     }
@@ -1065,13 +1274,41 @@ std::string DebateModerator::renameAccount(int userId, const std::string& newNam
 bool DebateModerator::deleteAccount(int userId) {
     const bool closed = accountService.Delete(userId);
     if (closed) {
-        homeCardCache.clear();
+        {
+            std::lock_guard<std::mutex> lock(homeCardCacheMutex);
+            homeCardCache.clear();
+        }
         // The log keeps no old name of a closed account either.
         const std::string closedName = dbWrapper.users.getUsername(userId);
         activityLog.forgetName(userId, closedName);
         activityLog.record("delete_account", userId, closedName);
     }
     return closed;
+}
+
+void DebateModerator::forgetSignIn(int visitorId) {
+    user::User visitor = debateWrapper.getUserProtobuf(visitorId);
+    if (!anonymous_user::IsAnonymousUsername(visitor.username())) return;
+    if (!visitor.sign_in_open() && visitor.pending_action().empty()) return;
+    visitor.set_sign_in_open(false);
+    visitor.clear_pending_action();
+    debateWrapper.updateUserProtobuf(visitorId, visitor);
+    Log::info("[DebateModerator] Visitor " + std::to_string(visitorId) + " left a sign-in unfinished; forgotten.");
+}
+
+// "Sign in to accept the match" belongs to that match's own page, for as long
+// as its seat is free.
+void DebateModerator::dropStaleAccept(int visitorId) {
+    const user::User visitor = debateWrapper.getUserProtobuf(visitorId);
+    if (visitor.pending_action().empty() || !anonymous_user::IsAnonymousUsername(visitor.username())) return;
+    debate_event::DebateEvent pending;
+    if (!pending.ParseFromString(visitor.pending_action()) || pending.type() != debate_event::DUEL_JOIN) return;
+    const debate_event::DuelAction& accept = pending.duel_action();
+    const bool onItsPage = visitor.engagement().current_action() == user_engagement::ACTION_DEBATING &&
+                           visitor.engagement().debating_info().debate_id() == accept.debate_id();
+    if (!onItsPage || !DuelHandler::CanAccept(accept.debate_id(), accept.invite_code(), debateWrapper)) {
+        forgetSignIn(visitorId);
+    }
 }
 
 // A visitor has just signed in -- as a real account, or as "guest" -- and the

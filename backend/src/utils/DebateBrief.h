@@ -53,6 +53,13 @@ struct Site {
     std::string turn;
     // When not open: how it closed ("Answered", "Paul conceded").
     std::string outcome;
+    // What the reader is told: the people whose claim a last reply in this
+    // site is aimed at and who have not answered it. Comma-joined. Narrower
+    // than `turn`, which also names every holder of a claim that someone else
+    // defended for them.
+    std::string waitingOn;
+    // Each of them answered a reason given for the reply instead (LastWord::repliedBelow).
+    bool repliedBelow = false;
     // How far the challenged claim is from the main claim. 0 = the main
     // claim itself.
     int depth = 0;
@@ -65,10 +72,56 @@ struct Stance {
     debate::ClaimStatus status = debate::UNDETERMINED;
 };
 
+// One debate under a group: its top claim, and who owes a reply anywhere in it.
+struct Subdebate {
+    int claimId = 0;
+    std::string who;
+    std::string text;
+    // Comma-joined; empty when nobody owes anything.
+    std::string turn;
+    // Linked to the topic by a challenge rather than a support.
+    bool against = false;
+    // As Site::waitingOn and repliedBelow, over every site in it.
+    std::string waitingOn;
+    bool repliedBelow = false;
+};
+
+// The end of one line of an exchange: a challenge or reply that nobody has
+// replied to, and where it leaves the claim it answers. What the top of the
+// Brief reads out, one line per exchange.
+struct LastWord {
+    enum class State {
+        Waiting,   // the claim's own voice has not answered it
+        Conceded,  // they gave the claim up to it
+        Rejected,  // they marked it false
+        Withdrew,  // they stopped holding the claim without conceding
+        Unowned,   // nobody else's claim is at stake (no voice, or their own)
+    };
+    int siteId = 0;
+    int claimId = 0;
+    std::string who;
+    std::string text;
+    int answersClaimId = 0;
+    // The voice of the claim it answers.
+    std::string answers;
+    State state = State::Unowned;
+    // Waiting, but the same voice answered a reason given for this reply, further
+    // down: they have not replied DIRECTLY (branch::AnsweredFurtherDown).
+    bool repliedBelow = false;
+    int depth = 0;
+};
+
 struct Facts {
     int rootClaimId = 0;
     std::string rootText;
+    // The main claim's own description, e.g. where it sits among related debates.
+    std::string rootDescription;
+    // Empty when the root is a group: a title nobody claims.
     std::string rootHolder;
+    // Set when the root is a group. It then has no stances and no hinge, and
+    // isn't on the timeline: there is nothing to be for or against.
+    bool rootIsGroup = false;
+    std::vector<Subdebate> subdebates;
     // Everyone with a view on the main claim: true first, then false, then
     // undecided.
     std::vector<Stance> stances;
@@ -83,12 +136,26 @@ struct Facts {
     // Holder -> the challenge claims they have not answered. Same rule as
     // the Debate tab's open-challenges panel.
     std::map<std::string, std::vector<int>> openByHolder;
+    // Every exchange's last word: waiting first, nearest the main claim first.
+    std::vector<LastWord> lastWords;
 };
 
 // Display name for a user id (the voice of a claim, or its entrant).
 using NameOf = std::function<std::string(int)>;
 
-Facts Compute(const debate::Collection& collection, const NameOf& nameOf);
+// `rootId`, when set, is taken as the main claim; otherwise it is found.
+Facts Compute(const debate::Collection& collection, const NameOf& nameOf, int rootId = 0);
+
+// Who a reader is told has not replied, by name: the voice of each claim that
+// an unanswered last reply answers (LastWord Waiting), each with the replies
+// waiting on them. The viewer's own list also keeps every challenge waiting on
+// them as a holder (openByHolder), since those are theirs to answer. The Brief
+// and the Debate tab's panel both show this.
+std::map<std::string, std::vector<int>> WaitingOn(const Facts& facts, const std::string& viewer);
+
+// What a reply in that list says after its words: where the answer sits when
+// `who` gave one further down, else nothing.
+std::string WaitingNote(const Facts& facts, const std::string& who, int claimId);
 
 // The structure as text: what the model is shown, and what the fingerprint
 // is taken over. Deterministic for a given debate.
