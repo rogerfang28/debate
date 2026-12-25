@@ -365,17 +365,13 @@ TEST(OneSidedTest, AConclusionNeverNamesAWinner) {
     EXPECT_TRUE(ConclusionAllowed("settled by a concession", &conceded));
 }
 
-// The simple Brief is a switch per debate (BriefLayout.h), and ?layout=full
-// always wins for the request that asked.
-TEST(BriefLayoutTest, OnlyListedDebatesAndNeverWhenFullIsAsked) {
+// The simple Brief is a switch per debate (BriefLayout.h).
+TEST(BriefLayoutTest, OnlyListedDebates) {
     using brief_layout::ListedIn;
     EXPECT_TRUE(ListedIn("99", 99));
     EXPECT_TRUE(ListedIn(" 98 , 99 ", 99));
     EXPECT_FALSE(ListedIn("199,9", 99));
     EXPECT_FALSE(ListedIn("", 99));
-    brief_layout::fullRequested = true;
-    EXPECT_FALSE(brief_layout::Simple(99));
-    brief_layout::fullRequested = false;
 }
 
 // ---- STATUS TRIAL: one word per claim (ClaimState.h), on debate 94's shape ----

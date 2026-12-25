@@ -20,6 +20,23 @@ message ModeratorToVRMessage {
     // Set only when the debate on the page is a 1v1 match. The invite code is
     // sent to the defender alone.
     DuelPage duel = 6;
+    // Explore's People list (engagement.home_view.explore_people), matched
+    // against home_view.people_query, most debates first.
+    repeated Person people = 7;
+    // How many people matched before the list was cut short.
+    int32 people_total = 8;
+}
+
+// One person on Explore's People list: someone in a debate anyone can open,
+// or a 1v1 player. Every number is a count from the debates' own cards.
+message Person {
+    int32 user_id = 1;
+    string username = 2;
+    string kind = 3;            // "member" | "voice" | "site" | "closed" (as Profile.kind)
+    int32 debates = 4;
+    int32 matches = 5;          // 1v1 matches someone has joined
+    int32 open_challenges = 6;  // waiting on them now
+    string display_name = 7;    // as Profile.display_name
 }
 
 message DuelPage {
@@ -43,6 +60,22 @@ message ActivityReport {
     repeated ActivityTopDebate top_debates = 5;  // most opened, last 7 days
     repeated ActivityEntry recent = 6;           // newest first
     string filter = 7;                // "all" | "members" | "visitors"
+    repeated FeedbackItem feedback = 8;          // newest first
+}
+
+// One piece of feedback, for the admin. Shown as plain text, never HTML.
+message FeedbackItem {
+    int32 id = 1;
+    int64 at_ms = 2;
+    int32 user_id = 3;
+    string username = 4;       // as it was then
+    bool member = 5;           // false: a visitor
+    string page = 6;           // where they were: "/debate/116", "/about"...
+    string theme = 7;
+    int32 width = 8;
+    string text = 9;
+    string email = 10;
+    bool done = 11;
 }
 
 message ActivitySummary {
@@ -94,8 +127,10 @@ message ActivityEntry {
 message Profile {
     int32 user_id = 1;
     string username = 2;
-    // "member" | "voice" (passwordless, quoted from sources) | "visitor" |
-    // "deleted" | "missing". Only members and voices have a profile page.
+    // "member" | "voice" (passwordless, quoted from sources) | "site" (the
+    // AI's account) | "closed" (closed by its owner, kept read-only) |
+    // "visitor" | "deleted" (closed before Dec 2026, renamed) | "missing".
+    // Visitors, deleted and missing accounts have no profile page.
     string kind = 3;
     int64 joined_at = 4;   // 0 = before join dates were kept
     int32 debates = 5;
@@ -109,6 +144,49 @@ message Profile {
     repeated int32 debate_ids = 11;
     // The viewer is looking at their own profile.
     bool own = 12;
+    // Their part in each debate (debate_ids, same order is not promised).
+    repeated ProfileRole roles = 13;
+    // The open challenges waiting on them, with the debate each is in.
+    repeated ProfileWaiting waiting = 14;
+    // Their 1v1 matches.
+    repeated ProfileMatch matches = 15;
+    // The name shown for them (USERS.DISPLAY_NAME; the username, their
+    // handle, when they set none).
+    string display_name = 16;
+    // Your own profile only: the email on the account, and whether a Google
+    // account is linked (Settings: "Email: not connected" / Connect Google).
+    string email = 17;
+    bool google_connected = 18;
+    // Kind "closed": when its owner closed it (User.closed_at). Its handle
+    // and record stay; nobody can sign in to it.
+    int64 closed_at = 19;
+}
+
+message ProfileRole {
+    int32 debate_id = 1;
+    // "main" (they hold the main claim) | "started" (they made the debate)
+    // | "part" (anything else).
+    string role = 2;
+    int32 waiting = 3;          // open challenges waiting on them in it
+}
+
+message ProfileWaiting {
+    int32 debate_id = 1;
+    int32 claim_id = 2;
+    string text = 3;
+}
+
+message ProfileMatch {
+    int32 debate_id = 1;
+    string claim = 2;
+    bool defending = 3;
+    string opponent = 4;        // empty while nobody has joined
+    debate.DuelState.Phase phase = 5;
+    debate.DuelState.Ending ending = 6;
+    bool ended_by_them = 7;
+    int32 turn_number = 8;
+    // How it stands or ended, in words (utils/Duel.h EndingLine).
+    string line = 9;
 }
 
 // One person's part in one debate, for their profile. Claims and challenges
@@ -168,6 +246,37 @@ message DebateTopic {
     string duel_line = 24;
     bool duel_your_turn = 25;
     bool duel_waiting = 26;   // nobody has joined: it can still be deleted
+    // The debate's first "true, but it doesn't follow": a step challenge, the
+    // claims on either side of the step and the first reply to it. Their own
+    // words, for the about page. Unset when the debate has none.
+    StepExample step_example = 27;
+    // Someone other than its creator has made a move in it (DebateLock.h):
+    // its creator can no longer delete it.
+    bool others_added = 28;
+}
+
+// One claim as a reader meets it: the site's sentence, whose it is, and the
+// words from its first source, verbatim.
+message ExampleClaim {
+    int32 claim_id = 1;
+    string text = 2;
+    string who = 3;
+    string quote = 4;
+    string url = 5;
+}
+
+message StepExample {
+    ExampleClaim premise = 1;      // the fact the step starts from
+    ExampleClaim conclusion = 2;   // what is said to follow from it
+    ExampleClaim challenge = 3;    // the challenge to the step
+    // Somebody challenged the premise itself.
+    bool premise_challenged = 4;
+    // The first challenge to the step challenge, if any; else the first
+    // challenge to a reason given for it (reply_to_reason).
+    ExampleClaim reply = 5;
+    bool reply_to_reason = 6;
+    // When reply_to_reason: the reason it answers.
+    ExampleClaim reason = 7;
 }
 
 message OwingParty {

@@ -20,6 +20,12 @@ message CreateDebate {
     // A 1v1 match (debate.DuelState): the creator defends this claim against
     // one opponent. Voice, source and debate_name are not read for one.
     bool one_on_one = 8;
+    // CREATE_DRAFT: the choice pressed on the New debate page,
+    // "<what>_<value>" (kind_match, preset_quick, time_600, ...). The fields
+    // above carry what the boxes held at the time.
+    string draft_choice = 9;
+    // CREATE_DRAFT: the New debate page's generate-from-a-source topic box.
+    string generate_topic = 10;
 }
 
 message DeleteDebate {
@@ -410,14 +416,46 @@ enum EventType {
     OPEN_DEBATE_FOCUS = 97;
     FOCUS_SHOW_ALL = 98;
     // A 1v1 match (debate.DuelState, utils/Duel.h). All carry duel_action.
-    // PICK opens one of the answer forms ("claim" | "step" | "concede" |
-    // "stop", "" = back); JOIN takes the attacker's seat with the invite
-    // code; CHALLENGE, CONCEDE and STOP are the moves.
+    // JOIN takes the attacker's seat with the invite code. PICK opens a form
+    // (option "claim" | "step" | "support" | "concede" | "main" | "stop" |
+    // "edit", on target_claim_id or draft_id; "" = back). DRAFT adds a move
+    // to the turn being written (or, with draft_id, rewrites one); UNDRAFT
+    // takes one out; END_TURN publishes the turn. CONCEDE gives up the main
+    // claim at once; STOP is the attacker's "no further challenge".
+    // CHALLENGE is the old one-move turn, no longer sent.
     DUEL_JOIN = 99;
     DUEL_PICK = 100;
     DUEL_CHALLENGE = 101;
     DUEL_CONCEDE = 102;
     DUEL_STOP = 103;
+    DUEL_DRAFT = 104;
+    DUEL_UNDRAFT = 105;
+    DUEL_END_TURN = 106;
+    DUEL_SETTINGS = 107;
+    // The reader picked a colour theme (SetTheme). Kept on their record.
+    SET_THEME = 108;
+    // A choice pressed on the New debate page (create_debate.draft_choice),
+    // kept in HomeView.create_draft with what the boxes held.
+    CREATE_DRAFT = 109;
+    // Explore's Debates | People switch (explore_option.value: "debates" |
+    // "people"), and the People search (explore_search.query).
+    EXPLORE_MODE = 110;
+    PEOPLE_SEARCH = 111;
+    // A profile's tab (explore_option.value: "" | "matches" | "waiting" |
+    // "settings"). "settings:own" opens your own profile on Settings.
+    PROFILE_TAB = 112;
+    // Settings: your display name (explore_option.value; "" puts back your
+    // handle), and the result of Connect Google, which the virtual renderer
+    // carries out (explore_option.value: "" or why it could not).
+    SET_DISPLAY_NAME = 113;
+    CONNECT_GOOGLE = 114;
+    // Feedback, from any page (openFeedback_<where>): open and close the
+    // form over the page, send it (feedback), and the admin's "Mark done" on
+    // the Activity view (explore_option.value: the feedback's id).
+    FEEDBACK_OPEN = 115;
+    FEEDBACK_CLOSE = 116;
+    FEEDBACK_SEND = 117;
+    FEEDBACK_DONE = 118;
     // Summaries and the AI challenger, replaced by the chat.
     reserved 54, 55, 56, 57, 59;
 
@@ -425,7 +463,7 @@ enum EventType {
 
 message DuelAction {
     int32 debate_id = 1;
-    // How many turns had been played when the page was drawn. A press from a
+    // duel::Version of the match when the page was drawn. A press from a
     // page that is behind (or a double press) does nothing.
     int32 turn = 2;
     string invite_code = 3;       // DUEL_JOIN
@@ -435,6 +473,16 @@ message DuelAction {
     string description = 7;
     string source_url = 8;
     string source_excerpt = 9;
+    int32 target_claim_id = 10;   // DUEL_PICK, DUEL_DRAFT, DUEL_CONCEDE
+    int32 draft_id = 11;          // DUEL_PICK "edit", DUEL_DRAFT (rewrite), DUEL_UNDRAFT
+    // DUEL_SETTINGS: the choices as the page sent them (DuelEventParser reads
+    // them into these; DuelHandler checks them).
+    int64 turn_seconds = 12;
+    bool timeout_passes = 13;
+    bool answers_optional = 14;
+    int32 challenges_per_turn = 15;
+    int32 turn_limit = 16;
+    bool defender_first = 17;
 }
 
 // Which walkthrough to start. Empty name means the default one, so the
@@ -446,6 +494,19 @@ message StartTutorial {
 // "home" | "explore" | "mine".
 message HomeTab {
     string tab = 1;
+}
+
+// One of utils/Themes.h's names ("dark", "light").
+message SetTheme {
+    string theme = 1;
+}
+
+// What a reader sends from the feedback form. The page they were on, their
+// handle and their theme are the server's own; never an IP address.
+message SendFeedback {
+    string text = 1;
+    string email = 2;    // optional, for a reply
+    int32 width = 3;     // the browser window's width, in CSS pixels
 }
 
 message ExploreSearch {
@@ -465,6 +526,9 @@ message OpenDebateClaim {
 
 message OpenProfile {
     int32 user_id = 1;
+    // A /user/@<handle> link: the account by username (ignoring case),
+    // used when user_id is 0.
+    string handle = 2;
 }
 
 message RenameAccount {
@@ -536,5 +600,7 @@ message DebateEvent {
     ImportDebate import_debate = 65;
     DisagreeClaim disagree_claim = 66;
     DuelAction duel_action = 67;
+    SetTheme set_theme = 68;
+    SendFeedback send_feedback = 70;
   }
 }

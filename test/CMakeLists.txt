@@ -139,6 +139,15 @@ set(RENDERER_SOURCES
     ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/debatePage/DuelView/DuelView.cc
     ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/debatePage/FullDebateView/FullDebatePageInfoParser.cc
     ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/debatePage/FullDebateView/FullDebatePageGenerator.cc
+    # The whole page as the site draws it (a match is drawn on top of the
+    # ordinary debate page there).
+    ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/LayoutGenerator.cc
+    ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/homePage/HomePageGenerator.cc
+    ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/homePage/HomePageInfoParser.cc
+    ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/debatePage/SingleStatementView/SingleDebatePageGenerator.cc
+    ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/debatePage/SingleStatementView/SingleDebatePageInfoParser.cc
+    ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/loginPage/LoginPageGenerator.cc
+    ${REPO_ROOT}/backend/src/virtualRenderer/LayoutGenerator/pages/errorPage/ErrorPageGenerator.cc
     ${REPO_ROOT}/backend/src/database/virtualrenderer/VRUserDatabase.cc
     ${REPO_ROOT}/backend/src/debateModerator/buildResponse/debatePageResponse/BuildCollection.cc
     ${REPO_ROOT}/backend/src/virtualRenderer/utils/UserNameResolver.cc

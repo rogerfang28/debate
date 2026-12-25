@@ -1,4 +1,5 @@
 #include "ConnectClaimsHandler.h"
+#include "../DeleteClaimHandler/DeleteClaimHandler.h"
 #include "../../../utils/Log.h"
 #include "user_engagement.pb.h"
 #include "debate.pb.h"
@@ -75,6 +76,12 @@ void ConnectClaimsHandler::DeleteLinkById(
     debate::Relationship::Link linkProto = debateWrapper.getLinkById(linkId).link();
     int fromClaimId = linkProto.connect_from();
     int toClaimId = linkProto.connect_to();
+    // Only whoever drew the link, and not once someone else has answered or
+    // taken a position on the claim it hangs from (or challenged the step).
+    if (linkProto.creator_id() != user_id || !DeleteClaimHandler::MayDelete(fromClaimId, user_id, debateWrapper)) {
+        Log::warn("[ConnectClaimsHandler] User " + std::to_string(user_id) + " may not delete link " + std::to_string(linkId));
+        return;
+    }
 
     Log::debug("[ConnectClaimsHandler] Deleting link id=" + std::to_string(linkId) + ", from claim id=" + std::to_string(fromClaimId) + ", to claim id=" + std::to_string(toClaimId));
 

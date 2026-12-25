@@ -88,6 +88,14 @@ class DuelPage;
 struct DuelPageDefaultTypeInternal;
 extern DuelPageDefaultTypeInternal _DuelPage_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull DuelPage_class_data_;
+class ExampleClaim;
+struct ExampleClaimDefaultTypeInternal;
+extern ExampleClaimDefaultTypeInternal _ExampleClaim_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull ExampleClaim_class_data_;
+class FeedbackItem;
+struct FeedbackItemDefaultTypeInternal;
+extern FeedbackItemDefaultTypeInternal _FeedbackItem_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull FeedbackItem_class_data_;
 class ModeratorToVRMessage;
 struct ModeratorToVRMessageDefaultTypeInternal;
 extern ModeratorToVRMessageDefaultTypeInternal _ModeratorToVRMessage_default_instance_;
@@ -100,6 +108,10 @@ class OwingParty;
 struct OwingPartyDefaultTypeInternal;
 extern OwingPartyDefaultTypeInternal _OwingParty_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull OwingParty_class_data_;
+class Person;
+struct PersonDefaultTypeInternal;
+extern PersonDefaultTypeInternal _Person_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull Person_class_data_;
 class PersonTally;
 struct PersonTallyDefaultTypeInternal;
 extern PersonTallyDefaultTypeInternal _PersonTally_default_instance_;
@@ -108,10 +120,26 @@ class Profile;
 struct ProfileDefaultTypeInternal;
 extern ProfileDefaultTypeInternal _Profile_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull Profile_class_data_;
+class ProfileMatch;
+struct ProfileMatchDefaultTypeInternal;
+extern ProfileMatchDefaultTypeInternal _ProfileMatch_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull ProfileMatch_class_data_;
+class ProfileRole;
+struct ProfileRoleDefaultTypeInternal;
+extern ProfileRoleDefaultTypeInternal _ProfileRole_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull ProfileRole_class_data_;
+class ProfileWaiting;
+struct ProfileWaitingDefaultTypeInternal;
+extern ProfileWaitingDefaultTypeInternal _ProfileWaiting_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull ProfileWaiting_class_data_;
 class RecentMove;
 struct RecentMoveDefaultTypeInternal;
 extern RecentMoveDefaultTypeInternal _RecentMove_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull RecentMove_class_data_;
+class StepExample;
+struct StepExampleDefaultTypeInternal;
+extern StepExampleDefaultTypeInternal _StepExample_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull StepExample_class_data_;
 }  // namespace moderator_to_vr
 namespace google {
 namespace protobuf {
@@ -180,7 +208,7 @@ class RecentMove final : public ::google::protobuf::Message
     return *reinterpret_cast<const RecentMove*>(
         &_RecentMove_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 12;
+  static constexpr int kIndexInFileMessages = 19;
   friend void swap(RecentMove& a, RecentMove& b) { a.Swap(&b); }
   inline void Swap(RecentMove* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -272,7 +300,7 @@ class RecentMove final : public ::google::protobuf::Message
     kAtFieldNumber = 3,
     kSeqFieldNumber = 4,
   };
-  // string who = 1 [json_name = "who"];
+  // string who = 1;
   void clear_who() ;
   const ::std::string& who() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -287,7 +315,7 @@ class RecentMove final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_who();
 
   public:
-  // string verb = 2 [json_name = "verb"];
+  // string verb = 2;
   void clear_verb() ;
   const ::std::string& verb() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -302,7 +330,7 @@ class RecentMove final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_verb();
 
   public:
-  // int64 at = 3 [json_name = "at"];
+  // int64 at = 3;
   void clear_at() ;
   ::int64_t at() const;
   void set_at(::int64_t value);
@@ -312,7 +340,7 @@ class RecentMove final : public ::google::protobuf::Message
   void _internal_set_at(::int64_t value);
 
   public:
-  // int32 seq = 4 [json_name = "seq"];
+  // int32 seq = 4;
   void clear_seq() ;
   ::int32_t seq() const;
   void set_seq(::int32_t value);
@@ -361,30 +389,30 @@ class RecentMove final : public ::google::protobuf::Message
 extern const ::google::protobuf::internal::ClassDataFull RecentMove_class_data_;
 // -------------------------------------------------------------------
 
-class Profile final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:moderator_to_vr.Profile) */ {
+class ProfileWaiting final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:moderator_to_vr.ProfileWaiting) */ {
  public:
-  inline Profile() : Profile(nullptr) {}
-  ~Profile() PROTOBUF_FINAL;
+  inline ProfileWaiting() : ProfileWaiting(nullptr) {}
+  ~ProfileWaiting() PROTOBUF_FINAL;
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(Profile* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+  void operator delete(ProfileWaiting* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
     SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(Profile));
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(ProfileWaiting));
   }
 #endif
 
   template <typename = void>
-  explicit PROTOBUF_CONSTEXPR Profile(::google::protobuf::internal::ConstantInitialized);
+  explicit PROTOBUF_CONSTEXPR ProfileWaiting(::google::protobuf::internal::ConstantInitialized);
 
-  inline Profile(const Profile& from) : Profile(nullptr, from) {}
-  inline Profile(Profile&& from) noexcept
-      : Profile(nullptr, ::std::move(from)) {}
-  inline Profile& operator=(const Profile& from) {
+  inline ProfileWaiting(const ProfileWaiting& from) : ProfileWaiting(nullptr, from) {}
+  inline ProfileWaiting(ProfileWaiting&& from) noexcept
+      : ProfileWaiting(nullptr, ::std::move(from)) {}
+  inline ProfileWaiting& operator=(const ProfileWaiting& from) {
     CopyFrom(from);
     return *this;
   }
-  inline Profile& operator=(Profile&& from) noexcept {
+  inline ProfileWaiting& operator=(ProfileWaiting&& from) noexcept {
     if (this == &from) return *this;
     if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
       InternalSwap(&from);
@@ -412,13 +440,13 @@ class Profile final : public ::google::protobuf::Message
   static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
     return default_instance().GetMetadata().reflection;
   }
-  static const Profile& default_instance() {
-    return *reinterpret_cast<const Profile*>(
-        &_Profile_default_instance_);
+  static const ProfileWaiting& default_instance() {
+    return *reinterpret_cast<const ProfileWaiting*>(
+        &_ProfileWaiting_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 7;
-  friend void swap(Profile& a, Profile& b) { a.Swap(&b); }
-  inline void Swap(Profile* PROTOBUF_NONNULL other) {
+  static constexpr int kIndexInFileMessages = 11;
+  friend void swap(ProfileWaiting& a, ProfileWaiting& b) { a.Swap(&b); }
+  inline void Swap(ProfileWaiting* PROTOBUF_NONNULL other) {
     if (other == this) return;
     if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
       InternalSwap(other);
@@ -426,7 +454,7 @@ class Profile final : public ::google::protobuf::Message
       ::google::protobuf::internal::GenericSwap(this, other);
     }
   }
-  void UnsafeArenaSwap(Profile* PROTOBUF_NONNULL other) {
+  void UnsafeArenaSwap(ProfileWaiting* PROTOBUF_NONNULL other) {
     if (other == this) return;
     ABSL_DCHECK(GetArena() == other->GetArena());
     InternalSwap(other);
@@ -434,13 +462,13 @@ class Profile final : public ::google::protobuf::Message
 
   // implements Message ----------------------------------------------
 
-  Profile* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<Profile>(arena);
+  ProfileWaiting* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<ProfileWaiting>(arena);
   }
   using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const Profile& from);
+  void CopyFrom(const ProfileWaiting& from);
   using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const Profile& from) { Profile::MergeImpl(*this, from); }
+  void MergeFrom(const ProfileWaiting& from) { ProfileWaiting::MergeImpl(*this, from); }
 
   private:
   static void MergeImpl(::google::protobuf::MessageLite& to_msg,
@@ -476,17 +504,17 @@ class Profile final : public ::google::protobuf::Message
   private:
   void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
   static void SharedDtor(MessageLite& self);
-  void InternalSwap(Profile* PROTOBUF_NONNULL other);
+  void InternalSwap(ProfileWaiting* PROTOBUF_NONNULL other);
  private:
   template <typename T>
   friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "moderator_to_vr.Profile"; }
+  static ::absl::string_view FullMessageName() { return "moderator_to_vr.ProfileWaiting"; }
 
-  explicit Profile(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  Profile(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Profile& from);
-  Profile(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, Profile&& from) noexcept
-      : Profile(arena) {
+  explicit ProfileWaiting(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  ProfileWaiting(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ProfileWaiting& from);
+  ProfileWaiting(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ProfileWaiting&& from) noexcept
+      : ProfileWaiting(arena) {
     *this = ::std::move(from);
   }
   const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
@@ -503,163 +531,51 @@ class Profile final : public ::google::protobuf::Message
 
   // accessors -------------------------------------------------------
   enum : int {
-    kDebateIdsFieldNumber = 11,
-    kUsernameFieldNumber = 2,
-    kKindFieldNumber = 3,
-    kUserIdFieldNumber = 1,
-    kDebatesFieldNumber = 5,
-    kJoinedAtFieldNumber = 4,
-    kClaimsFieldNumber = 6,
-    kChallengesFieldNumber = 7,
-    kAgreementsFieldNumber = 8,
-    kConcessionsFieldNumber = 9,
-    kOpenChallengesFieldNumber = 10,
-    kOwnFieldNumber = 12,
+    kTextFieldNumber = 3,
+    kDebateIdFieldNumber = 1,
+    kClaimIdFieldNumber = 2,
   };
-  // repeated int32 debate_ids = 11 [json_name = "debateIds"];
-  int debate_ids_size() const;
-  private:
-  int _internal_debate_ids_size() const;
-
-  public:
-  void clear_debate_ids() ;
-  ::int32_t debate_ids(int index) const;
-  void set_debate_ids(int index, ::int32_t value);
-  void add_debate_ids(::int32_t value);
-  const ::google::protobuf::RepeatedField<::int32_t>& debate_ids() const;
-  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_debate_ids();
-
-  private:
-  const ::google::protobuf::RepeatedField<::int32_t>& _internal_debate_ids() const;
-  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_debate_ids();
-
-  public:
-  // string username = 2 [json_name = "username"];
-  void clear_username() ;
-  const ::std::string& username() const;
+  // string text = 3;
+  void clear_text() ;
+  const ::std::string& text() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_username(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_username();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_username();
-  void set_allocated_username(::std::string* PROTOBUF_NULLABLE value);
+  void set_text(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_text();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_text();
+  void set_allocated_text(::std::string* PROTOBUF_NULLABLE value);
 
   private:
-  const ::std::string& _internal_username() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_username(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_username();
+  const ::std::string& _internal_text() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_text(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_text();
 
   public:
-  // string kind = 3 [json_name = "kind"];
-  void clear_kind() ;
-  const ::std::string& kind() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_kind(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_kind();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_kind();
-  void set_allocated_kind(::std::string* PROTOBUF_NULLABLE value);
+  // int32 debate_id = 1;
+  void clear_debate_id() ;
+  ::int32_t debate_id() const;
+  void set_debate_id(::int32_t value);
 
   private:
-  const ::std::string& _internal_kind() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_kind(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_kind();
+  ::int32_t _internal_debate_id() const;
+  void _internal_set_debate_id(::int32_t value);
 
   public:
-  // int32 user_id = 1 [json_name = "userId"];
-  void clear_user_id() ;
-  ::int32_t user_id() const;
-  void set_user_id(::int32_t value);
+  // int32 claim_id = 2;
+  void clear_claim_id() ;
+  ::int32_t claim_id() const;
+  void set_claim_id(::int32_t value);
 
   private:
-  ::int32_t _internal_user_id() const;
-  void _internal_set_user_id(::int32_t value);
+  ::int32_t _internal_claim_id() const;
+  void _internal_set_claim_id(::int32_t value);
 
   public:
-  // int32 debates = 5 [json_name = "debates"];
-  void clear_debates() ;
-  ::int32_t debates() const;
-  void set_debates(::int32_t value);
-
-  private:
-  ::int32_t _internal_debates() const;
-  void _internal_set_debates(::int32_t value);
-
-  public:
-  // int64 joined_at = 4 [json_name = "joinedAt"];
-  void clear_joined_at() ;
-  ::int64_t joined_at() const;
-  void set_joined_at(::int64_t value);
-
-  private:
-  ::int64_t _internal_joined_at() const;
-  void _internal_set_joined_at(::int64_t value);
-
-  public:
-  // int32 claims = 6 [json_name = "claims"];
-  void clear_claims() ;
-  ::int32_t claims() const;
-  void set_claims(::int32_t value);
-
-  private:
-  ::int32_t _internal_claims() const;
-  void _internal_set_claims(::int32_t value);
-
-  public:
-  // int32 challenges = 7 [json_name = "challenges"];
-  void clear_challenges() ;
-  ::int32_t challenges() const;
-  void set_challenges(::int32_t value);
-
-  private:
-  ::int32_t _internal_challenges() const;
-  void _internal_set_challenges(::int32_t value);
-
-  public:
-  // int32 agreements = 8 [json_name = "agreements"];
-  void clear_agreements() ;
-  ::int32_t agreements() const;
-  void set_agreements(::int32_t value);
-
-  private:
-  ::int32_t _internal_agreements() const;
-  void _internal_set_agreements(::int32_t value);
-
-  public:
-  // int32 concessions = 9 [json_name = "concessions"];
-  void clear_concessions() ;
-  ::int32_t concessions() const;
-  void set_concessions(::int32_t value);
-
-  private:
-  ::int32_t _internal_concessions() const;
-  void _internal_set_concessions(::int32_t value);
-
-  public:
-  // int32 open_challenges = 10 [json_name = "openChallenges"];
-  void clear_open_challenges() ;
-  ::int32_t open_challenges() const;
-  void set_open_challenges(::int32_t value);
-
-  private:
-  ::int32_t _internal_open_challenges() const;
-  void _internal_set_open_challenges(::int32_t value);
-
-  public:
-  // bool own = 12 [json_name = "own"];
-  void clear_own() ;
-  bool own() const;
-  void set_own(bool value);
-
-  private:
-  bool _internal_own() const;
-  void _internal_set_own(bool value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:moderator_to_vr.Profile)
+  // @@protoc_insertion_point(class_scope:moderator_to_vr.ProfileWaiting)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 12,
-                                   0, 52,
+  static const ::google::protobuf::internal::TcParseTable<2, 3,
+                                   0, 43,
                                    2>
       _table_;
 
@@ -677,29 +593,539 @@ class Profile final : public ::google::protobuf::Message
     inline explicit Impl_(
         ::google::protobuf::internal::InternalVisibility visibility,
         ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const Profile& from_msg);
+        const ProfileWaiting& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::RepeatedField<::int32_t> debate_ids_;
-    ::google::protobuf::internal::CachedSize _debate_ids_cached_byte_size_;
-    ::google::protobuf::internal::ArenaStringPtr username_;
-    ::google::protobuf::internal::ArenaStringPtr kind_;
-    ::int32_t user_id_;
-    ::int32_t debates_;
-    ::int64_t joined_at_;
-    ::int32_t claims_;
-    ::int32_t challenges_;
-    ::int32_t agreements_;
-    ::int32_t concessions_;
-    ::int32_t open_challenges_;
-    bool own_;
+    ::google::protobuf::internal::ArenaStringPtr text_;
+    ::int32_t debate_id_;
+    ::int32_t claim_id_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_moderator_5fto_5fvr_2eproto;
 };
 
-extern const ::google::protobuf::internal::ClassDataFull Profile_class_data_;
+extern const ::google::protobuf::internal::ClassDataFull ProfileWaiting_class_data_;
+// -------------------------------------------------------------------
+
+class ProfileRole final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:moderator_to_vr.ProfileRole) */ {
+ public:
+  inline ProfileRole() : ProfileRole(nullptr) {}
+  ~ProfileRole() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(ProfileRole* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(ProfileRole));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR ProfileRole(::google::protobuf::internal::ConstantInitialized);
+
+  inline ProfileRole(const ProfileRole& from) : ProfileRole(nullptr, from) {}
+  inline ProfileRole(ProfileRole&& from) noexcept
+      : ProfileRole(nullptr, ::std::move(from)) {}
+  inline ProfileRole& operator=(const ProfileRole& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ProfileRole& operator=(ProfileRole&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ProfileRole& default_instance() {
+    return *reinterpret_cast<const ProfileRole*>(
+        &_ProfileRole_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 10;
+  friend void swap(ProfileRole& a, ProfileRole& b) { a.Swap(&b); }
+  inline void Swap(ProfileRole* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ProfileRole* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ProfileRole* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<ProfileRole>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const ProfileRole& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const ProfileRole& from) { ProfileRole::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(ProfileRole* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "moderator_to_vr.ProfileRole"; }
+
+  explicit ProfileRole(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  ProfileRole(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ProfileRole& from);
+  ProfileRole(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ProfileRole&& from) noexcept
+      : ProfileRole(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kRoleFieldNumber = 2,
+    kDebateIdFieldNumber = 1,
+    kWaitingFieldNumber = 3,
+  };
+  // string role = 2;
+  void clear_role() ;
+  const ::std::string& role() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_role(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_role();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_role();
+  void set_allocated_role(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_role() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_role(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_role();
+
+  public:
+  // int32 debate_id = 1;
+  void clear_debate_id() ;
+  ::int32_t debate_id() const;
+  void set_debate_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_debate_id() const;
+  void _internal_set_debate_id(::int32_t value);
+
+  public:
+  // int32 waiting = 3;
+  void clear_waiting() ;
+  ::int32_t waiting() const;
+  void set_waiting(::int32_t value);
+
+  private:
+  ::int32_t _internal_waiting() const;
+  void _internal_set_waiting(::int32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:moderator_to_vr.ProfileRole)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<2, 3,
+                                   0, 40,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const ProfileRole& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr role_;
+    ::int32_t debate_id_;
+    ::int32_t waiting_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_moderator_5fto_5fvr_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull ProfileRole_class_data_;
+// -------------------------------------------------------------------
+
+class ProfileMatch final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:moderator_to_vr.ProfileMatch) */ {
+ public:
+  inline ProfileMatch() : ProfileMatch(nullptr) {}
+  ~ProfileMatch() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(ProfileMatch* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(ProfileMatch));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR ProfileMatch(::google::protobuf::internal::ConstantInitialized);
+
+  inline ProfileMatch(const ProfileMatch& from) : ProfileMatch(nullptr, from) {}
+  inline ProfileMatch(ProfileMatch&& from) noexcept
+      : ProfileMatch(nullptr, ::std::move(from)) {}
+  inline ProfileMatch& operator=(const ProfileMatch& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ProfileMatch& operator=(ProfileMatch&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ProfileMatch& default_instance() {
+    return *reinterpret_cast<const ProfileMatch*>(
+        &_ProfileMatch_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 12;
+  friend void swap(ProfileMatch& a, ProfileMatch& b) { a.Swap(&b); }
+  inline void Swap(ProfileMatch* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ProfileMatch* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ProfileMatch* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<ProfileMatch>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const ProfileMatch& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const ProfileMatch& from) { ProfileMatch::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(ProfileMatch* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "moderator_to_vr.ProfileMatch"; }
+
+  explicit ProfileMatch(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  ProfileMatch(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ProfileMatch& from);
+  ProfileMatch(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ProfileMatch&& from) noexcept
+      : ProfileMatch(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kClaimFieldNumber = 2,
+    kOpponentFieldNumber = 4,
+    kLineFieldNumber = 9,
+    kDebateIdFieldNumber = 1,
+    kPhaseFieldNumber = 5,
+    kDefendingFieldNumber = 3,
+    kEndedByThemFieldNumber = 7,
+    kEndingFieldNumber = 6,
+    kTurnNumberFieldNumber = 8,
+  };
+  // string claim = 2;
+  void clear_claim() ;
+  const ::std::string& claim() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_claim(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_claim();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_claim();
+  void set_allocated_claim(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_claim() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_claim(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_claim();
+
+  public:
+  // string opponent = 4;
+  void clear_opponent() ;
+  const ::std::string& opponent() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_opponent(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_opponent();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_opponent();
+  void set_allocated_opponent(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_opponent() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_opponent(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_opponent();
+
+  public:
+  // string line = 9;
+  void clear_line() ;
+  const ::std::string& line() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_line(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_line();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_line();
+  void set_allocated_line(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_line() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_line(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_line();
+
+  public:
+  // int32 debate_id = 1;
+  void clear_debate_id() ;
+  ::int32_t debate_id() const;
+  void set_debate_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_debate_id() const;
+  void _internal_set_debate_id(::int32_t value);
+
+  public:
+  // .debate.DuelState.Phase phase = 5;
+  void clear_phase() ;
+  ::debate::DuelState_Phase phase() const;
+  void set_phase(::debate::DuelState_Phase value);
+
+  private:
+  ::debate::DuelState_Phase _internal_phase() const;
+  void _internal_set_phase(::debate::DuelState_Phase value);
+
+  public:
+  // bool defending = 3;
+  void clear_defending() ;
+  bool defending() const;
+  void set_defending(bool value);
+
+  private:
+  bool _internal_defending() const;
+  void _internal_set_defending(bool value);
+
+  public:
+  // bool ended_by_them = 7;
+  void clear_ended_by_them() ;
+  bool ended_by_them() const;
+  void set_ended_by_them(bool value);
+
+  private:
+  bool _internal_ended_by_them() const;
+  void _internal_set_ended_by_them(bool value);
+
+  public:
+  // .debate.DuelState.Ending ending = 6;
+  void clear_ending() ;
+  ::debate::DuelState_Ending ending() const;
+  void set_ending(::debate::DuelState_Ending value);
+
+  private:
+  ::debate::DuelState_Ending _internal_ending() const;
+  void _internal_set_ending(::debate::DuelState_Ending value);
+
+  public:
+  // int32 turn_number = 8;
+  void clear_turn_number() ;
+  ::int32_t turn_number() const;
+  void set_turn_number(::int32_t value);
+
+  private:
+  ::int32_t _internal_turn_number() const;
+  void _internal_set_turn_number(::int32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:moderator_to_vr.ProfileMatch)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<4, 9,
+                                   0, 62,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const ProfileMatch& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr claim_;
+    ::google::protobuf::internal::ArenaStringPtr opponent_;
+    ::google::protobuf::internal::ArenaStringPtr line_;
+    ::int32_t debate_id_;
+    int phase_;
+    bool defending_;
+    bool ended_by_them_;
+    int ending_;
+    ::int32_t turn_number_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_moderator_5fto_5fvr_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull ProfileMatch_class_data_;
 // -------------------------------------------------------------------
 
 class PersonTally final : public ::google::protobuf::Message
@@ -757,7 +1183,7 @@ class PersonTally final : public ::google::protobuf::Message
     return *reinterpret_cast<const PersonTally*>(
         &_PersonTally_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 8;
+  static constexpr int kIndexInFileMessages = 13;
   friend void swap(PersonTally& a, PersonTally& b) { a.Swap(&b); }
   inline void Swap(PersonTally* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -851,7 +1277,7 @@ class PersonTally final : public ::google::protobuf::Message
     kConcessionsFieldNumber = 5,
     kVoicedFieldNumber = 6,
   };
-  // int32 user_id = 1 [json_name = "userId"];
+  // int32 user_id = 1;
   void clear_user_id() ;
   ::int32_t user_id() const;
   void set_user_id(::int32_t value);
@@ -861,7 +1287,7 @@ class PersonTally final : public ::google::protobuf::Message
   void _internal_set_user_id(::int32_t value);
 
   public:
-  // int32 claims = 2 [json_name = "claims"];
+  // int32 claims = 2;
   void clear_claims() ;
   ::int32_t claims() const;
   void set_claims(::int32_t value);
@@ -871,7 +1297,7 @@ class PersonTally final : public ::google::protobuf::Message
   void _internal_set_claims(::int32_t value);
 
   public:
-  // int32 challenges = 3 [json_name = "challenges"];
+  // int32 challenges = 3;
   void clear_challenges() ;
   ::int32_t challenges() const;
   void set_challenges(::int32_t value);
@@ -881,7 +1307,7 @@ class PersonTally final : public ::google::protobuf::Message
   void _internal_set_challenges(::int32_t value);
 
   public:
-  // int32 agreements = 4 [json_name = "agreements"];
+  // int32 agreements = 4;
   void clear_agreements() ;
   ::int32_t agreements() const;
   void set_agreements(::int32_t value);
@@ -891,7 +1317,7 @@ class PersonTally final : public ::google::protobuf::Message
   void _internal_set_agreements(::int32_t value);
 
   public:
-  // int32 concessions = 5 [json_name = "concessions"];
+  // int32 concessions = 5;
   void clear_concessions() ;
   ::int32_t concessions() const;
   void set_concessions(::int32_t value);
@@ -901,7 +1327,7 @@ class PersonTally final : public ::google::protobuf::Message
   void _internal_set_concessions(::int32_t value);
 
   public:
-  // int32 voiced = 6 [json_name = "voiced"];
+  // int32 voiced = 6;
   void clear_voiced() ;
   ::int32_t voiced() const;
   void set_voiced(::int32_t value);
@@ -950,6 +1376,283 @@ class PersonTally final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull PersonTally_class_data_;
+// -------------------------------------------------------------------
+
+class Person final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:moderator_to_vr.Person) */ {
+ public:
+  inline Person() : Person(nullptr) {}
+  ~Person() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(Person* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(Person));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR Person(::google::protobuf::internal::ConstantInitialized);
+
+  inline Person(const Person& from) : Person(nullptr, from) {}
+  inline Person(Person&& from) noexcept
+      : Person(nullptr, ::std::move(from)) {}
+  inline Person& operator=(const Person& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline Person& operator=(Person&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const Person& default_instance() {
+    return *reinterpret_cast<const Person*>(
+        &_Person_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 1;
+  friend void swap(Person& a, Person& b) { a.Swap(&b); }
+  inline void Swap(Person* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(Person* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  Person* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<Person>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const Person& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const Person& from) { Person::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(Person* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "moderator_to_vr.Person"; }
+
+  explicit Person(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  Person(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Person& from);
+  Person(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, Person&& from) noexcept
+      : Person(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kUsernameFieldNumber = 2,
+    kKindFieldNumber = 3,
+    kDisplayNameFieldNumber = 7,
+    kUserIdFieldNumber = 1,
+    kDebatesFieldNumber = 4,
+    kMatchesFieldNumber = 5,
+    kOpenChallengesFieldNumber = 6,
+  };
+  // string username = 2;
+  void clear_username() ;
+  const ::std::string& username() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_username(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_username();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_username();
+  void set_allocated_username(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_username() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_username(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_username();
+
+  public:
+  // string kind = 3;
+  void clear_kind() ;
+  const ::std::string& kind() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_kind(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_kind();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_kind();
+  void set_allocated_kind(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_kind() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_kind(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_kind();
+
+  public:
+  // string display_name = 7;
+  void clear_display_name() ;
+  const ::std::string& display_name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_display_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_display_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_display_name();
+  void set_allocated_display_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_display_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_display_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_display_name();
+
+  public:
+  // int32 user_id = 1;
+  void clear_user_id() ;
+  ::int32_t user_id() const;
+  void set_user_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_user_id() const;
+  void _internal_set_user_id(::int32_t value);
+
+  public:
+  // int32 debates = 4;
+  void clear_debates() ;
+  ::int32_t debates() const;
+  void set_debates(::int32_t value);
+
+  private:
+  ::int32_t _internal_debates() const;
+  void _internal_set_debates(::int32_t value);
+
+  public:
+  // int32 matches = 5;
+  void clear_matches() ;
+  ::int32_t matches() const;
+  void set_matches(::int32_t value);
+
+  private:
+  ::int32_t _internal_matches() const;
+  void _internal_set_matches(::int32_t value);
+
+  public:
+  // int32 open_challenges = 6;
+  void clear_open_challenges() ;
+  ::int32_t open_challenges() const;
+  void set_open_challenges(::int32_t value);
+
+  private:
+  ::int32_t _internal_open_challenges() const;
+  void _internal_set_open_challenges(::int32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:moderator_to_vr.Person)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 7,
+                                   0, 55,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const Person& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr username_;
+    ::google::protobuf::internal::ArenaStringPtr kind_;
+    ::google::protobuf::internal::ArenaStringPtr display_name_;
+    ::int32_t user_id_;
+    ::int32_t debates_;
+    ::int32_t matches_;
+    ::int32_t open_challenges_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_moderator_5fto_5fvr_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull Person_class_data_;
 // -------------------------------------------------------------------
 
 class OwingParty final : public ::google::protobuf::Message
@@ -1007,7 +1710,7 @@ class OwingParty final : public ::google::protobuf::Message
     return *reinterpret_cast<const OwingParty*>(
         &_OwingParty_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 10;
+  static constexpr int kIndexInFileMessages = 17;
   friend void swap(OwingParty& a, OwingParty& b) { a.Swap(&b); }
   inline void Swap(OwingParty* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1097,7 +1800,7 @@ class OwingParty final : public ::google::protobuf::Message
     kWhoFieldNumber = 1,
     kCountFieldNumber = 2,
   };
-  // string who = 1 [json_name = "who"];
+  // string who = 1;
   void clear_who() ;
   const ::std::string& who() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -1112,7 +1815,7 @@ class OwingParty final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_who();
 
   public:
-  // int32 count = 2 [json_name = "count"];
+  // int32 count = 2;
   void clear_count() ;
   ::int32_t count() const;
   void set_count(::int32_t value);
@@ -1214,7 +1917,7 @@ class OwedReply final : public ::google::protobuf::Message
     return *reinterpret_cast<const OwedReply*>(
         &_OwedReply_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 11;
+  static constexpr int kIndexInFileMessages = 18;
   friend void swap(OwedReply& a, OwedReply& b) { a.Swap(&b); }
   inline void Swap(OwedReply* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1305,7 +2008,7 @@ class OwedReply final : public ::google::protobuf::Message
     kTextFieldNumber = 3,
     kClaimIdFieldNumber = 2,
   };
-  // string who = 1 [json_name = "who"];
+  // string who = 1;
   void clear_who() ;
   const ::std::string& who() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -1320,7 +2023,7 @@ class OwedReply final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_who();
 
   public:
-  // string text = 3 [json_name = "text"];
+  // string text = 3;
   void clear_text() ;
   const ::std::string& text() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -1335,7 +2038,7 @@ class OwedReply final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_text();
 
   public:
-  // int32 claim_id = 2 [json_name = "claimId"];
+  // int32 claim_id = 2;
   void clear_claim_id() ;
   ::int32_t claim_id() const;
   void set_claim_id(::int32_t value);
@@ -1381,6 +2084,599 @@ class OwedReply final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull OwedReply_class_data_;
+// -------------------------------------------------------------------
+
+class FeedbackItem final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:moderator_to_vr.FeedbackItem) */ {
+ public:
+  inline FeedbackItem() : FeedbackItem(nullptr) {}
+  ~FeedbackItem() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(FeedbackItem* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(FeedbackItem));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR FeedbackItem(::google::protobuf::internal::ConstantInitialized);
+
+  inline FeedbackItem(const FeedbackItem& from) : FeedbackItem(nullptr, from) {}
+  inline FeedbackItem(FeedbackItem&& from) noexcept
+      : FeedbackItem(nullptr, ::std::move(from)) {}
+  inline FeedbackItem& operator=(const FeedbackItem& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline FeedbackItem& operator=(FeedbackItem&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const FeedbackItem& default_instance() {
+    return *reinterpret_cast<const FeedbackItem*>(
+        &_FeedbackItem_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 4;
+  friend void swap(FeedbackItem& a, FeedbackItem& b) { a.Swap(&b); }
+  inline void Swap(FeedbackItem* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(FeedbackItem* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  FeedbackItem* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<FeedbackItem>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const FeedbackItem& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const FeedbackItem& from) { FeedbackItem::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(FeedbackItem* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "moderator_to_vr.FeedbackItem"; }
+
+  explicit FeedbackItem(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  FeedbackItem(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const FeedbackItem& from);
+  FeedbackItem(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, FeedbackItem&& from) noexcept
+      : FeedbackItem(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kUsernameFieldNumber = 4,
+    kPageFieldNumber = 6,
+    kThemeFieldNumber = 7,
+    kTextFieldNumber = 9,
+    kEmailFieldNumber = 10,
+    kAtMsFieldNumber = 2,
+    kIdFieldNumber = 1,
+    kUserIdFieldNumber = 3,
+    kWidthFieldNumber = 8,
+    kMemberFieldNumber = 5,
+    kDoneFieldNumber = 11,
+  };
+  // string username = 4;
+  void clear_username() ;
+  const ::std::string& username() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_username(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_username();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_username();
+  void set_allocated_username(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_username() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_username(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_username();
+
+  public:
+  // string page = 6;
+  void clear_page() ;
+  const ::std::string& page() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_page(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_page();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_page();
+  void set_allocated_page(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_page() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_page(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_page();
+
+  public:
+  // string theme = 7;
+  void clear_theme() ;
+  const ::std::string& theme() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_theme(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_theme();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_theme();
+  void set_allocated_theme(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_theme() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_theme(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_theme();
+
+  public:
+  // string text = 9;
+  void clear_text() ;
+  const ::std::string& text() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_text(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_text();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_text();
+  void set_allocated_text(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_text() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_text(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_text();
+
+  public:
+  // string email = 10;
+  void clear_email() ;
+  const ::std::string& email() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_email(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_email();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_email();
+  void set_allocated_email(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_email() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_email(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_email();
+
+  public:
+  // int64 at_ms = 2;
+  void clear_at_ms() ;
+  ::int64_t at_ms() const;
+  void set_at_ms(::int64_t value);
+
+  private:
+  ::int64_t _internal_at_ms() const;
+  void _internal_set_at_ms(::int64_t value);
+
+  public:
+  // int32 id = 1;
+  void clear_id() ;
+  ::int32_t id() const;
+  void set_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_id() const;
+  void _internal_set_id(::int32_t value);
+
+  public:
+  // int32 user_id = 3;
+  void clear_user_id() ;
+  ::int32_t user_id() const;
+  void set_user_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_user_id() const;
+  void _internal_set_user_id(::int32_t value);
+
+  public:
+  // int32 width = 8;
+  void clear_width() ;
+  ::int32_t width() const;
+  void set_width(::int32_t value);
+
+  private:
+  ::int32_t _internal_width() const;
+  void _internal_set_width(::int32_t value);
+
+  public:
+  // bool member = 5;
+  void clear_member() ;
+  bool member() const;
+  void set_member(bool value);
+
+  private:
+  bool _internal_member() const;
+  void _internal_set_member(bool value);
+
+  public:
+  // bool done = 11;
+  void clear_done() ;
+  bool done() const;
+  void set_done(bool value);
+
+  private:
+  bool _internal_done() const;
+  void _internal_set_done(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:moderator_to_vr.FeedbackItem)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<4, 11,
+                                   0, 71,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const FeedbackItem& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr username_;
+    ::google::protobuf::internal::ArenaStringPtr page_;
+    ::google::protobuf::internal::ArenaStringPtr theme_;
+    ::google::protobuf::internal::ArenaStringPtr text_;
+    ::google::protobuf::internal::ArenaStringPtr email_;
+    ::int64_t at_ms_;
+    ::int32_t id_;
+    ::int32_t user_id_;
+    ::int32_t width_;
+    bool member_;
+    bool done_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_moderator_5fto_5fvr_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull FeedbackItem_class_data_;
+// -------------------------------------------------------------------
+
+class ExampleClaim final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:moderator_to_vr.ExampleClaim) */ {
+ public:
+  inline ExampleClaim() : ExampleClaim(nullptr) {}
+  ~ExampleClaim() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(ExampleClaim* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(ExampleClaim));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR ExampleClaim(::google::protobuf::internal::ConstantInitialized);
+
+  inline ExampleClaim(const ExampleClaim& from) : ExampleClaim(nullptr, from) {}
+  inline ExampleClaim(ExampleClaim&& from) noexcept
+      : ExampleClaim(nullptr, ::std::move(from)) {}
+  inline ExampleClaim& operator=(const ExampleClaim& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ExampleClaim& operator=(ExampleClaim&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ExampleClaim& default_instance() {
+    return *reinterpret_cast<const ExampleClaim*>(
+        &_ExampleClaim_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 15;
+  friend void swap(ExampleClaim& a, ExampleClaim& b) { a.Swap(&b); }
+  inline void Swap(ExampleClaim* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ExampleClaim* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ExampleClaim* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<ExampleClaim>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const ExampleClaim& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const ExampleClaim& from) { ExampleClaim::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(ExampleClaim* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "moderator_to_vr.ExampleClaim"; }
+
+  explicit ExampleClaim(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  ExampleClaim(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ExampleClaim& from);
+  ExampleClaim(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ExampleClaim&& from) noexcept
+      : ExampleClaim(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kTextFieldNumber = 2,
+    kWhoFieldNumber = 3,
+    kQuoteFieldNumber = 4,
+    kUrlFieldNumber = 5,
+    kClaimIdFieldNumber = 1,
+  };
+  // string text = 2;
+  void clear_text() ;
+  const ::std::string& text() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_text(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_text();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_text();
+  void set_allocated_text(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_text() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_text(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_text();
+
+  public:
+  // string who = 3;
+  void clear_who() ;
+  const ::std::string& who() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_who(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_who();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_who();
+  void set_allocated_who(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_who() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_who(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_who();
+
+  public:
+  // string quote = 4;
+  void clear_quote() ;
+  const ::std::string& quote() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_quote(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_quote();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_quote();
+  void set_allocated_quote(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_quote() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_quote(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_quote();
+
+  public:
+  // string url = 5;
+  void clear_url() ;
+  const ::std::string& url() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_url(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_url();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_url();
+  void set_allocated_url(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_url() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_url(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_url();
+
+  public:
+  // int32 claim_id = 1;
+  void clear_claim_id() ;
+  ::int32_t claim_id() const;
+  void set_claim_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_claim_id() const;
+  void _internal_set_claim_id(::int32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:moderator_to_vr.ExampleClaim)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 5,
+                                   0, 52,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const ExampleClaim& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr text_;
+    ::google::protobuf::internal::ArenaStringPtr who_;
+    ::google::protobuf::internal::ArenaStringPtr quote_;
+    ::google::protobuf::internal::ArenaStringPtr url_;
+    ::int32_t claim_id_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_moderator_5fto_5fvr_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull ExampleClaim_class_data_;
 // -------------------------------------------------------------------
 
 class ActivityTopDebate final : public ::google::protobuf::Message
@@ -1438,7 +2734,7 @@ class ActivityTopDebate final : public ::google::protobuf::Message
     return *reinterpret_cast<const ActivityTopDebate*>(
         &_ActivityTopDebate_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 5;
+  static constexpr int kIndexInFileMessages = 7;
   friend void swap(ActivityTopDebate& a, ActivityTopDebate& b) { a.Swap(&b); }
   inline void Swap(ActivityTopDebate* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1530,7 +2826,7 @@ class ActivityTopDebate final : public ::google::protobuf::Message
     kOpensFieldNumber = 3,
     kPeopleFieldNumber = 4,
   };
-  // string title = 2 [json_name = "title"];
+  // string title = 2;
   void clear_title() ;
   const ::std::string& title() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -1545,7 +2841,7 @@ class ActivityTopDebate final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_title();
 
   public:
-  // int32 debate_id = 1 [json_name = "debateId"];
+  // int32 debate_id = 1;
   void clear_debate_id() ;
   ::int32_t debate_id() const;
   void set_debate_id(::int32_t value);
@@ -1555,7 +2851,7 @@ class ActivityTopDebate final : public ::google::protobuf::Message
   void _internal_set_debate_id(::int32_t value);
 
   public:
-  // int32 opens = 3 [json_name = "opens"];
+  // int32 opens = 3;
   void clear_opens() ;
   ::int32_t opens() const;
   void set_opens(::int32_t value);
@@ -1565,7 +2861,7 @@ class ActivityTopDebate final : public ::google::protobuf::Message
   void _internal_set_opens(::int32_t value);
 
   public:
-  // int32 people = 4 [json_name = "people"];
+  // int32 people = 4;
   void clear_people() ;
   ::int32_t people() const;
   void set_people(::int32_t value);
@@ -1669,7 +2965,7 @@ class ActivitySummary final : public ::google::protobuf::Message
     return *reinterpret_cast<const ActivitySummary*>(
         &_ActivitySummary_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 3;
+  static constexpr int kIndexInFileMessages = 5;
   friend void swap(ActivitySummary& a, ActivitySummary& b) { a.Swap(&b); }
   inline void Swap(ActivitySummary* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1766,7 +3062,7 @@ class ActivitySummary final : public ::google::protobuf::Message
     kClaimsFieldNumber = 8,
     kDebatesOpenedFieldNumber = 9,
   };
-  // int32 visitors = 1 [json_name = "visitors"];
+  // int32 visitors = 1;
   void clear_visitors() ;
   ::int32_t visitors() const;
   void set_visitors(::int32_t value);
@@ -1776,7 +3072,7 @@ class ActivitySummary final : public ::google::protobuf::Message
   void _internal_set_visitors(::int32_t value);
 
   public:
-  // int32 members = 2 [json_name = "members"];
+  // int32 members = 2;
   void clear_members() ;
   ::int32_t members() const;
   void set_members(::int32_t value);
@@ -1786,7 +3082,7 @@ class ActivitySummary final : public ::google::protobuf::Message
   void _internal_set_members(::int32_t value);
 
   public:
-  // int32 sign_ins = 3 [json_name = "signIns"];
+  // int32 sign_ins = 3;
   void clear_sign_ins() ;
   ::int32_t sign_ins() const;
   void set_sign_ins(::int32_t value);
@@ -1796,7 +3092,7 @@ class ActivitySummary final : public ::google::protobuf::Message
   void _internal_set_sign_ins(::int32_t value);
 
   public:
-  // int32 new_accounts = 4 [json_name = "newAccounts"];
+  // int32 new_accounts = 4;
   void clear_new_accounts() ;
   ::int32_t new_accounts() const;
   void set_new_accounts(::int32_t value);
@@ -1806,7 +3102,7 @@ class ActivitySummary final : public ::google::protobuf::Message
   void _internal_set_new_accounts(::int32_t value);
 
   public:
-  // int32 actions = 5 [json_name = "actions"];
+  // int32 actions = 5;
   void clear_actions() ;
   ::int32_t actions() const;
   void set_actions(::int32_t value);
@@ -1816,7 +3112,7 @@ class ActivitySummary final : public ::google::protobuf::Message
   void _internal_set_actions(::int32_t value);
 
   public:
-  // int32 agrees = 6 [json_name = "agrees"];
+  // int32 agrees = 6;
   void clear_agrees() ;
   ::int32_t agrees() const;
   void set_agrees(::int32_t value);
@@ -1826,7 +3122,7 @@ class ActivitySummary final : public ::google::protobuf::Message
   void _internal_set_agrees(::int32_t value);
 
   public:
-  // int32 challenges = 7 [json_name = "challenges"];
+  // int32 challenges = 7;
   void clear_challenges() ;
   ::int32_t challenges() const;
   void set_challenges(::int32_t value);
@@ -1836,7 +3132,7 @@ class ActivitySummary final : public ::google::protobuf::Message
   void _internal_set_challenges(::int32_t value);
 
   public:
-  // int32 claims = 8 [json_name = "claims"];
+  // int32 claims = 8;
   void clear_claims() ;
   ::int32_t claims() const;
   void set_claims(::int32_t value);
@@ -1846,7 +3142,7 @@ class ActivitySummary final : public ::google::protobuf::Message
   void _internal_set_claims(::int32_t value);
 
   public:
-  // int32 debates_opened = 9 [json_name = "debatesOpened"];
+  // int32 debates_opened = 9;
   void clear_debates_opened() ;
   ::int32_t debates_opened() const;
   void set_debates_opened(::int32_t value);
@@ -1955,7 +3251,7 @@ class ActivityEntry final : public ::google::protobuf::Message
     return *reinterpret_cast<const ActivityEntry*>(
         &_ActivityEntry_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 6;
+  static constexpr int kIndexInFileMessages = 8;
   friend void swap(ActivityEntry& a, ActivityEntry& b) { a.Swap(&b); }
   inline void Swap(ActivityEntry* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2053,7 +3349,7 @@ class ActivityEntry final : public ::google::protobuf::Message
     kDebateIdFieldNumber = 6,
     kClaimIdFieldNumber = 8,
   };
-  // string username = 3 [json_name = "username"];
+  // string username = 3;
   void clear_username() ;
   const ::std::string& username() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2068,7 +3364,7 @@ class ActivityEntry final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_username();
 
   public:
-  // string kind = 5 [json_name = "kind"];
+  // string kind = 5;
   void clear_kind() ;
   const ::std::string& kind() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2083,7 +3379,7 @@ class ActivityEntry final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_kind();
 
   public:
-  // string debate_title = 7 [json_name = "debateTitle"];
+  // string debate_title = 7;
   void clear_debate_title() ;
   const ::std::string& debate_title() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2098,7 +3394,7 @@ class ActivityEntry final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_debate_title();
 
   public:
-  // string claim_text = 9 [json_name = "claimText"];
+  // string claim_text = 9;
   void clear_claim_text() ;
   const ::std::string& claim_text() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2113,7 +3409,7 @@ class ActivityEntry final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_claim_text();
 
   public:
-  // string detail = 10 [json_name = "detail"];
+  // string detail = 10;
   void clear_detail() ;
   const ::std::string& detail() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2128,7 +3424,7 @@ class ActivityEntry final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_detail();
 
   public:
-  // int64 at_ms = 1 [json_name = "atMs"];
+  // int64 at_ms = 1;
   void clear_at_ms() ;
   ::int64_t at_ms() const;
   void set_at_ms(::int64_t value);
@@ -2138,7 +3434,7 @@ class ActivityEntry final : public ::google::protobuf::Message
   void _internal_set_at_ms(::int64_t value);
 
   public:
-  // int32 user_id = 2 [json_name = "userId"];
+  // int32 user_id = 2;
   void clear_user_id() ;
   ::int32_t user_id() const;
   void set_user_id(::int32_t value);
@@ -2148,7 +3444,7 @@ class ActivityEntry final : public ::google::protobuf::Message
   void _internal_set_user_id(::int32_t value);
 
   public:
-  // bool member = 4 [json_name = "member"];
+  // bool member = 4;
   void clear_member() ;
   bool member() const;
   void set_member(bool value);
@@ -2158,7 +3454,7 @@ class ActivityEntry final : public ::google::protobuf::Message
   void _internal_set_member(bool value);
 
   public:
-  // int32 debate_id = 6 [json_name = "debateId"];
+  // int32 debate_id = 6;
   void clear_debate_id() ;
   ::int32_t debate_id() const;
   void set_debate_id(::int32_t value);
@@ -2168,7 +3464,7 @@ class ActivityEntry final : public ::google::protobuf::Message
   void _internal_set_debate_id(::int32_t value);
 
   public:
-  // int32 claim_id = 8 [json_name = "claimId"];
+  // int32 claim_id = 8;
   void clear_claim_id() ;
   ::int32_t claim_id() const;
   void set_claim_id(::int32_t value);
@@ -2278,7 +3574,7 @@ class ActivityDay final : public ::google::protobuf::Message
     return *reinterpret_cast<const ActivityDay*>(
         &_ActivityDay_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 4;
+  static constexpr int kIndexInFileMessages = 6;
   friend void swap(ActivityDay& a, ActivityDay& b) { a.Swap(&b); }
   inline void Swap(ActivityDay* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2372,7 +3668,7 @@ class ActivityDay final : public ::google::protobuf::Message
     kNewAccountsFieldNumber = 5,
     kActionsFieldNumber = 6,
   };
-  // string date = 1 [json_name = "date"];
+  // string date = 1;
   void clear_date() ;
   const ::std::string& date() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2387,7 +3683,7 @@ class ActivityDay final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_date();
 
   public:
-  // int32 visitors = 2 [json_name = "visitors"];
+  // int32 visitors = 2;
   void clear_visitors() ;
   ::int32_t visitors() const;
   void set_visitors(::int32_t value);
@@ -2397,7 +3693,7 @@ class ActivityDay final : public ::google::protobuf::Message
   void _internal_set_visitors(::int32_t value);
 
   public:
-  // int32 members = 3 [json_name = "members"];
+  // int32 members = 3;
   void clear_members() ;
   ::int32_t members() const;
   void set_members(::int32_t value);
@@ -2407,7 +3703,7 @@ class ActivityDay final : public ::google::protobuf::Message
   void _internal_set_members(::int32_t value);
 
   public:
-  // int32 sign_ins = 4 [json_name = "signIns"];
+  // int32 sign_ins = 4;
   void clear_sign_ins() ;
   ::int32_t sign_ins() const;
   void set_sign_ins(::int32_t value);
@@ -2417,7 +3713,7 @@ class ActivityDay final : public ::google::protobuf::Message
   void _internal_set_sign_ins(::int32_t value);
 
   public:
-  // int32 new_accounts = 5 [json_name = "newAccounts"];
+  // int32 new_accounts = 5;
   void clear_new_accounts() ;
   ::int32_t new_accounts() const;
   void set_new_accounts(::int32_t value);
@@ -2427,7 +3723,7 @@ class ActivityDay final : public ::google::protobuf::Message
   void _internal_set_new_accounts(::int32_t value);
 
   public:
-  // int32 actions = 6 [json_name = "actions"];
+  // int32 actions = 6;
   void clear_actions() ;
   ::int32_t actions() const;
   void set_actions(::int32_t value);
@@ -2476,6 +3772,1331 @@ class ActivityDay final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull ActivityDay_class_data_;
+// -------------------------------------------------------------------
+
+class StepExample final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:moderator_to_vr.StepExample) */ {
+ public:
+  inline StepExample() : StepExample(nullptr) {}
+  ~StepExample() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(StepExample* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(StepExample));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR StepExample(::google::protobuf::internal::ConstantInitialized);
+
+  inline StepExample(const StepExample& from) : StepExample(nullptr, from) {}
+  inline StepExample(StepExample&& from) noexcept
+      : StepExample(nullptr, ::std::move(from)) {}
+  inline StepExample& operator=(const StepExample& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline StepExample& operator=(StepExample&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const StepExample& default_instance() {
+    return *reinterpret_cast<const StepExample*>(
+        &_StepExample_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 16;
+  friend void swap(StepExample& a, StepExample& b) { a.Swap(&b); }
+  inline void Swap(StepExample* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(StepExample* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  StepExample* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<StepExample>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const StepExample& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const StepExample& from) { StepExample::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(StepExample* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "moderator_to_vr.StepExample"; }
+
+  explicit StepExample(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  StepExample(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const StepExample& from);
+  StepExample(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, StepExample&& from) noexcept
+      : StepExample(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kPremiseFieldNumber = 1,
+    kConclusionFieldNumber = 2,
+    kChallengeFieldNumber = 3,
+    kReplyFieldNumber = 5,
+    kReasonFieldNumber = 7,
+    kPremiseChallengedFieldNumber = 4,
+    kReplyToReasonFieldNumber = 6,
+  };
+  // .moderator_to_vr.ExampleClaim premise = 1;
+  bool has_premise() const;
+  void clear_premise() ;
+  const ::moderator_to_vr::ExampleClaim& premise() const;
+  [[nodiscard]] ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE release_premise();
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL mutable_premise();
+  void set_allocated_premise(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_premise(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value);
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE unsafe_arena_release_premise();
+
+  private:
+  const ::moderator_to_vr::ExampleClaim& _internal_premise() const;
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL _internal_mutable_premise();
+
+  public:
+  // .moderator_to_vr.ExampleClaim conclusion = 2;
+  bool has_conclusion() const;
+  void clear_conclusion() ;
+  const ::moderator_to_vr::ExampleClaim& conclusion() const;
+  [[nodiscard]] ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE release_conclusion();
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL mutable_conclusion();
+  void set_allocated_conclusion(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_conclusion(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value);
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE unsafe_arena_release_conclusion();
+
+  private:
+  const ::moderator_to_vr::ExampleClaim& _internal_conclusion() const;
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL _internal_mutable_conclusion();
+
+  public:
+  // .moderator_to_vr.ExampleClaim challenge = 3;
+  bool has_challenge() const;
+  void clear_challenge() ;
+  const ::moderator_to_vr::ExampleClaim& challenge() const;
+  [[nodiscard]] ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE release_challenge();
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL mutable_challenge();
+  void set_allocated_challenge(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_challenge(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value);
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE unsafe_arena_release_challenge();
+
+  private:
+  const ::moderator_to_vr::ExampleClaim& _internal_challenge() const;
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL _internal_mutable_challenge();
+
+  public:
+  // .moderator_to_vr.ExampleClaim reply = 5;
+  bool has_reply() const;
+  void clear_reply() ;
+  const ::moderator_to_vr::ExampleClaim& reply() const;
+  [[nodiscard]] ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE release_reply();
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL mutable_reply();
+  void set_allocated_reply(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_reply(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value);
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE unsafe_arena_release_reply();
+
+  private:
+  const ::moderator_to_vr::ExampleClaim& _internal_reply() const;
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL _internal_mutable_reply();
+
+  public:
+  // .moderator_to_vr.ExampleClaim reason = 7;
+  bool has_reason() const;
+  void clear_reason() ;
+  const ::moderator_to_vr::ExampleClaim& reason() const;
+  [[nodiscard]] ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE release_reason();
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL mutable_reason();
+  void set_allocated_reason(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_reason(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value);
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE unsafe_arena_release_reason();
+
+  private:
+  const ::moderator_to_vr::ExampleClaim& _internal_reason() const;
+  ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL _internal_mutable_reason();
+
+  public:
+  // bool premise_challenged = 4;
+  void clear_premise_challenged() ;
+  bool premise_challenged() const;
+  void set_premise_challenged(bool value);
+
+  private:
+  bool _internal_premise_challenged() const;
+  void _internal_set_premise_challenged(bool value);
+
+  public:
+  // bool reply_to_reason = 6;
+  void clear_reply_to_reason() ;
+  bool reply_to_reason() const;
+  void set_reply_to_reason(bool value);
+
+  private:
+  bool _internal_reply_to_reason() const;
+  void _internal_set_reply_to_reason(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:moderator_to_vr.StepExample)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 7,
+                                   5, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const StepExample& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE premise_;
+    ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE conclusion_;
+    ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE challenge_;
+    ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE reply_;
+    ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE reason_;
+    bool premise_challenged_;
+    bool reply_to_reason_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_moderator_5fto_5fvr_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull StepExample_class_data_;
+// -------------------------------------------------------------------
+
+class Profile final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:moderator_to_vr.Profile) */ {
+ public:
+  inline Profile() : Profile(nullptr) {}
+  ~Profile() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(Profile* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(Profile));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR Profile(::google::protobuf::internal::ConstantInitialized);
+
+  inline Profile(const Profile& from) : Profile(nullptr, from) {}
+  inline Profile(Profile&& from) noexcept
+      : Profile(nullptr, ::std::move(from)) {}
+  inline Profile& operator=(const Profile& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline Profile& operator=(Profile&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const Profile& default_instance() {
+    return *reinterpret_cast<const Profile*>(
+        &_Profile_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 9;
+  friend void swap(Profile& a, Profile& b) { a.Swap(&b); }
+  inline void Swap(Profile* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(Profile* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  Profile* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<Profile>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const Profile& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const Profile& from) { Profile::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(Profile* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "moderator_to_vr.Profile"; }
+
+  explicit Profile(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  Profile(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Profile& from);
+  Profile(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, Profile&& from) noexcept
+      : Profile(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kDebateIdsFieldNumber = 11,
+    kRolesFieldNumber = 13,
+    kWaitingFieldNumber = 14,
+    kMatchesFieldNumber = 15,
+    kUsernameFieldNumber = 2,
+    kKindFieldNumber = 3,
+    kDisplayNameFieldNumber = 16,
+    kEmailFieldNumber = 17,
+    kUserIdFieldNumber = 1,
+    kDebatesFieldNumber = 5,
+    kJoinedAtFieldNumber = 4,
+    kClaimsFieldNumber = 6,
+    kChallengesFieldNumber = 7,
+    kAgreementsFieldNumber = 8,
+    kConcessionsFieldNumber = 9,
+    kOpenChallengesFieldNumber = 10,
+    kOwnFieldNumber = 12,
+    kGoogleConnectedFieldNumber = 18,
+    kClosedAtFieldNumber = 19,
+  };
+  // repeated int32 debate_ids = 11;
+  int debate_ids_size() const;
+  private:
+  int _internal_debate_ids_size() const;
+
+  public:
+  void clear_debate_ids() ;
+  ::int32_t debate_ids(int index) const;
+  void set_debate_ids(int index, ::int32_t value);
+  void add_debate_ids(::int32_t value);
+  const ::google::protobuf::RepeatedField<::int32_t>& debate_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL mutable_debate_ids();
+
+  private:
+  const ::google::protobuf::RepeatedField<::int32_t>& _internal_debate_ids() const;
+  ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_debate_ids();
+
+  public:
+  // repeated .moderator_to_vr.ProfileRole roles = 13;
+  int roles_size() const;
+  private:
+  int _internal_roles_size() const;
+
+  public:
+  void clear_roles() ;
+  ::moderator_to_vr::ProfileRole* PROTOBUF_NONNULL mutable_roles(int index);
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileRole>* PROTOBUF_NONNULL mutable_roles();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileRole>& _internal_roles() const;
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileRole>* PROTOBUF_NONNULL _internal_mutable_roles();
+  public:
+  const ::moderator_to_vr::ProfileRole& roles(int index) const;
+  ::moderator_to_vr::ProfileRole* PROTOBUF_NONNULL add_roles();
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileRole>& roles() const;
+  // repeated .moderator_to_vr.ProfileWaiting waiting = 14;
+  int waiting_size() const;
+  private:
+  int _internal_waiting_size() const;
+
+  public:
+  void clear_waiting() ;
+  ::moderator_to_vr::ProfileWaiting* PROTOBUF_NONNULL mutable_waiting(int index);
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileWaiting>* PROTOBUF_NONNULL mutable_waiting();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileWaiting>& _internal_waiting() const;
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileWaiting>* PROTOBUF_NONNULL _internal_mutable_waiting();
+  public:
+  const ::moderator_to_vr::ProfileWaiting& waiting(int index) const;
+  ::moderator_to_vr::ProfileWaiting* PROTOBUF_NONNULL add_waiting();
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileWaiting>& waiting() const;
+  // repeated .moderator_to_vr.ProfileMatch matches = 15;
+  int matches_size() const;
+  private:
+  int _internal_matches_size() const;
+
+  public:
+  void clear_matches() ;
+  ::moderator_to_vr::ProfileMatch* PROTOBUF_NONNULL mutable_matches(int index);
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileMatch>* PROTOBUF_NONNULL mutable_matches();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileMatch>& _internal_matches() const;
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileMatch>* PROTOBUF_NONNULL _internal_mutable_matches();
+  public:
+  const ::moderator_to_vr::ProfileMatch& matches(int index) const;
+  ::moderator_to_vr::ProfileMatch* PROTOBUF_NONNULL add_matches();
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileMatch>& matches() const;
+  // string username = 2;
+  void clear_username() ;
+  const ::std::string& username() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_username(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_username();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_username();
+  void set_allocated_username(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_username() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_username(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_username();
+
+  public:
+  // string kind = 3;
+  void clear_kind() ;
+  const ::std::string& kind() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_kind(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_kind();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_kind();
+  void set_allocated_kind(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_kind() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_kind(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_kind();
+
+  public:
+  // string display_name = 16;
+  void clear_display_name() ;
+  const ::std::string& display_name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_display_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_display_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_display_name();
+  void set_allocated_display_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_display_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_display_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_display_name();
+
+  public:
+  // string email = 17;
+  void clear_email() ;
+  const ::std::string& email() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_email(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_email();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_email();
+  void set_allocated_email(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_email() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_email(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_email();
+
+  public:
+  // int32 user_id = 1;
+  void clear_user_id() ;
+  ::int32_t user_id() const;
+  void set_user_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_user_id() const;
+  void _internal_set_user_id(::int32_t value);
+
+  public:
+  // int32 debates = 5;
+  void clear_debates() ;
+  ::int32_t debates() const;
+  void set_debates(::int32_t value);
+
+  private:
+  ::int32_t _internal_debates() const;
+  void _internal_set_debates(::int32_t value);
+
+  public:
+  // int64 joined_at = 4;
+  void clear_joined_at() ;
+  ::int64_t joined_at() const;
+  void set_joined_at(::int64_t value);
+
+  private:
+  ::int64_t _internal_joined_at() const;
+  void _internal_set_joined_at(::int64_t value);
+
+  public:
+  // int32 claims = 6;
+  void clear_claims() ;
+  ::int32_t claims() const;
+  void set_claims(::int32_t value);
+
+  private:
+  ::int32_t _internal_claims() const;
+  void _internal_set_claims(::int32_t value);
+
+  public:
+  // int32 challenges = 7;
+  void clear_challenges() ;
+  ::int32_t challenges() const;
+  void set_challenges(::int32_t value);
+
+  private:
+  ::int32_t _internal_challenges() const;
+  void _internal_set_challenges(::int32_t value);
+
+  public:
+  // int32 agreements = 8;
+  void clear_agreements() ;
+  ::int32_t agreements() const;
+  void set_agreements(::int32_t value);
+
+  private:
+  ::int32_t _internal_agreements() const;
+  void _internal_set_agreements(::int32_t value);
+
+  public:
+  // int32 concessions = 9;
+  void clear_concessions() ;
+  ::int32_t concessions() const;
+  void set_concessions(::int32_t value);
+
+  private:
+  ::int32_t _internal_concessions() const;
+  void _internal_set_concessions(::int32_t value);
+
+  public:
+  // int32 open_challenges = 10;
+  void clear_open_challenges() ;
+  ::int32_t open_challenges() const;
+  void set_open_challenges(::int32_t value);
+
+  private:
+  ::int32_t _internal_open_challenges() const;
+  void _internal_set_open_challenges(::int32_t value);
+
+  public:
+  // bool own = 12;
+  void clear_own() ;
+  bool own() const;
+  void set_own(bool value);
+
+  private:
+  bool _internal_own() const;
+  void _internal_set_own(bool value);
+
+  public:
+  // bool google_connected = 18;
+  void clear_google_connected() ;
+  bool google_connected() const;
+  void set_google_connected(bool value);
+
+  private:
+  bool _internal_google_connected() const;
+  void _internal_set_google_connected(bool value);
+
+  public:
+  // int64 closed_at = 19;
+  void clear_closed_at() ;
+  ::int64_t closed_at() const;
+  void set_closed_at(::int64_t value);
+
+  private:
+  ::int64_t _internal_closed_at() const;
+  void _internal_set_closed_at(::int64_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:moderator_to_vr.Profile)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<5, 19,
+                                   3, 77,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const Profile& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedField<::int32_t> debate_ids_;
+    ::google::protobuf::internal::CachedSize _debate_ids_cached_byte_size_;
+    ::google::protobuf::RepeatedPtrField< ::moderator_to_vr::ProfileRole > roles_;
+    ::google::protobuf::RepeatedPtrField< ::moderator_to_vr::ProfileWaiting > waiting_;
+    ::google::protobuf::RepeatedPtrField< ::moderator_to_vr::ProfileMatch > matches_;
+    ::google::protobuf::internal::ArenaStringPtr username_;
+    ::google::protobuf::internal::ArenaStringPtr kind_;
+    ::google::protobuf::internal::ArenaStringPtr display_name_;
+    ::google::protobuf::internal::ArenaStringPtr email_;
+    ::int32_t user_id_;
+    ::int32_t debates_;
+    ::int64_t joined_at_;
+    ::int32_t claims_;
+    ::int32_t challenges_;
+    ::int32_t agreements_;
+    ::int32_t concessions_;
+    ::int32_t open_challenges_;
+    bool own_;
+    bool google_connected_;
+    ::int64_t closed_at_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_moderator_5fto_5fvr_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull Profile_class_data_;
+// -------------------------------------------------------------------
+
+class ActivityReport final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:moderator_to_vr.ActivityReport) */ {
+ public:
+  inline ActivityReport() : ActivityReport(nullptr) {}
+  ~ActivityReport() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(ActivityReport* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(ActivityReport));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR ActivityReport(::google::protobuf::internal::ConstantInitialized);
+
+  inline ActivityReport(const ActivityReport& from) : ActivityReport(nullptr, from) {}
+  inline ActivityReport(ActivityReport&& from) noexcept
+      : ActivityReport(nullptr, ::std::move(from)) {}
+  inline ActivityReport& operator=(const ActivityReport& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ActivityReport& operator=(ActivityReport&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ActivityReport& default_instance() {
+    return *reinterpret_cast<const ActivityReport*>(
+        &_ActivityReport_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 3;
+  friend void swap(ActivityReport& a, ActivityReport& b) { a.Swap(&b); }
+  inline void Swap(ActivityReport* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ActivityReport* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ActivityReport* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<ActivityReport>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const ActivityReport& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const ActivityReport& from) { ActivityReport::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(ActivityReport* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "moderator_to_vr.ActivityReport"; }
+
+  explicit ActivityReport(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  ActivityReport(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ActivityReport& from);
+  ActivityReport(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ActivityReport&& from) noexcept
+      : ActivityReport(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kDaysFieldNumber = 4,
+    kTopDebatesFieldNumber = 5,
+    kRecentFieldNumber = 6,
+    kFeedbackFieldNumber = 8,
+    kFilterFieldNumber = 7,
+    kLastDayFieldNumber = 2,
+    kLastWeekFieldNumber = 3,
+    kGeneratedAtMsFieldNumber = 1,
+  };
+  // repeated .moderator_to_vr.ActivityDay days = 4;
+  int days_size() const;
+  private:
+  int _internal_days_size() const;
+
+  public:
+  void clear_days() ;
+  ::moderator_to_vr::ActivityDay* PROTOBUF_NONNULL mutable_days(int index);
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityDay>* PROTOBUF_NONNULL mutable_days();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityDay>& _internal_days() const;
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityDay>* PROTOBUF_NONNULL _internal_mutable_days();
+  public:
+  const ::moderator_to_vr::ActivityDay& days(int index) const;
+  ::moderator_to_vr::ActivityDay* PROTOBUF_NONNULL add_days();
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityDay>& days() const;
+  // repeated .moderator_to_vr.ActivityTopDebate top_debates = 5;
+  int top_debates_size() const;
+  private:
+  int _internal_top_debates_size() const;
+
+  public:
+  void clear_top_debates() ;
+  ::moderator_to_vr::ActivityTopDebate* PROTOBUF_NONNULL mutable_top_debates(int index);
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityTopDebate>* PROTOBUF_NONNULL mutable_top_debates();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityTopDebate>& _internal_top_debates() const;
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityTopDebate>* PROTOBUF_NONNULL _internal_mutable_top_debates();
+  public:
+  const ::moderator_to_vr::ActivityTopDebate& top_debates(int index) const;
+  ::moderator_to_vr::ActivityTopDebate* PROTOBUF_NONNULL add_top_debates();
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityTopDebate>& top_debates() const;
+  // repeated .moderator_to_vr.ActivityEntry recent = 6;
+  int recent_size() const;
+  private:
+  int _internal_recent_size() const;
+
+  public:
+  void clear_recent() ;
+  ::moderator_to_vr::ActivityEntry* PROTOBUF_NONNULL mutable_recent(int index);
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityEntry>* PROTOBUF_NONNULL mutable_recent();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityEntry>& _internal_recent() const;
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityEntry>* PROTOBUF_NONNULL _internal_mutable_recent();
+  public:
+  const ::moderator_to_vr::ActivityEntry& recent(int index) const;
+  ::moderator_to_vr::ActivityEntry* PROTOBUF_NONNULL add_recent();
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityEntry>& recent() const;
+  // repeated .moderator_to_vr.FeedbackItem feedback = 8;
+  int feedback_size() const;
+  private:
+  int _internal_feedback_size() const;
+
+  public:
+  void clear_feedback() ;
+  ::moderator_to_vr::FeedbackItem* PROTOBUF_NONNULL mutable_feedback(int index);
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::FeedbackItem>* PROTOBUF_NONNULL mutable_feedback();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::FeedbackItem>& _internal_feedback() const;
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::FeedbackItem>* PROTOBUF_NONNULL _internal_mutable_feedback();
+  public:
+  const ::moderator_to_vr::FeedbackItem& feedback(int index) const;
+  ::moderator_to_vr::FeedbackItem* PROTOBUF_NONNULL add_feedback();
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::FeedbackItem>& feedback() const;
+  // string filter = 7;
+  void clear_filter() ;
+  const ::std::string& filter() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_filter(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_filter();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_filter();
+  void set_allocated_filter(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_filter() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_filter(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_filter();
+
+  public:
+  // .moderator_to_vr.ActivitySummary last_day = 2;
+  bool has_last_day() const;
+  void clear_last_day() ;
+  const ::moderator_to_vr::ActivitySummary& last_day() const;
+  [[nodiscard]] ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE release_last_day();
+  ::moderator_to_vr::ActivitySummary* PROTOBUF_NONNULL mutable_last_day();
+  void set_allocated_last_day(::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_last_day(::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE value);
+  ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE unsafe_arena_release_last_day();
+
+  private:
+  const ::moderator_to_vr::ActivitySummary& _internal_last_day() const;
+  ::moderator_to_vr::ActivitySummary* PROTOBUF_NONNULL _internal_mutable_last_day();
+
+  public:
+  // .moderator_to_vr.ActivitySummary last_week = 3;
+  bool has_last_week() const;
+  void clear_last_week() ;
+  const ::moderator_to_vr::ActivitySummary& last_week() const;
+  [[nodiscard]] ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE release_last_week();
+  ::moderator_to_vr::ActivitySummary* PROTOBUF_NONNULL mutable_last_week();
+  void set_allocated_last_week(::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_last_week(::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE value);
+  ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE unsafe_arena_release_last_week();
+
+  private:
+  const ::moderator_to_vr::ActivitySummary& _internal_last_week() const;
+  ::moderator_to_vr::ActivitySummary* PROTOBUF_NONNULL _internal_mutable_last_week();
+
+  public:
+  // int64 generated_at_ms = 1;
+  void clear_generated_at_ms() ;
+  ::int64_t generated_at_ms() const;
+  void set_generated_at_ms(::int64_t value);
+
+  private:
+  ::int64_t _internal_generated_at_ms() const;
+  void _internal_set_generated_at_ms(::int64_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:moderator_to_vr.ActivityReport)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 8,
+                                   6, 53,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const ActivityReport& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField< ::moderator_to_vr::ActivityDay > days_;
+    ::google::protobuf::RepeatedPtrField< ::moderator_to_vr::ActivityTopDebate > top_debates_;
+    ::google::protobuf::RepeatedPtrField< ::moderator_to_vr::ActivityEntry > recent_;
+    ::google::protobuf::RepeatedPtrField< ::moderator_to_vr::FeedbackItem > feedback_;
+    ::google::protobuf::internal::ArenaStringPtr filter_;
+    ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE last_day_;
+    ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE last_week_;
+    ::int64_t generated_at_ms_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_moderator_5fto_5fvr_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull ActivityReport_class_data_;
+// -------------------------------------------------------------------
+
+class DuelPage final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:moderator_to_vr.DuelPage) */ {
+ public:
+  inline DuelPage() : DuelPage(nullptr) {}
+  ~DuelPage() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(DuelPage* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(DuelPage));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR DuelPage(::google::protobuf::internal::ConstantInitialized);
+
+  inline DuelPage(const DuelPage& from) : DuelPage(nullptr, from) {}
+  inline DuelPage(DuelPage&& from) noexcept
+      : DuelPage(nullptr, ::std::move(from)) {}
+  inline DuelPage& operator=(const DuelPage& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline DuelPage& operator=(DuelPage&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const DuelPage& default_instance() {
+    return *reinterpret_cast<const DuelPage*>(
+        &_DuelPage_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 2;
+  friend void swap(DuelPage& a, DuelPage& b) { a.Swap(&b); }
+  inline void Swap(DuelPage* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(DuelPage* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  DuelPage* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<DuelPage>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const DuelPage& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const DuelPage& from) { DuelPage::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(DuelPage* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "moderator_to_vr.DuelPage"; }
+
+  explicit DuelPage(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  DuelPage(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const DuelPage& from);
+  DuelPage(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, DuelPage&& from) noexcept
+      : DuelPage(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kDefenderNameFieldNumber = 3,
+    kAttackerNameFieldNumber = 4,
+    kStateFieldNumber = 2,
+    kDebateIdFieldNumber = 1,
+    kInvitedFieldNumber = 5,
+    kNowFieldNumber = 6,
+  };
+  // string defender_name = 3;
+  void clear_defender_name() ;
+  const ::std::string& defender_name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_defender_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_defender_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_defender_name();
+  void set_allocated_defender_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_defender_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_defender_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_defender_name();
+
+  public:
+  // string attacker_name = 4;
+  void clear_attacker_name() ;
+  const ::std::string& attacker_name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_attacker_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_attacker_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_attacker_name();
+  void set_allocated_attacker_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_attacker_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_attacker_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_attacker_name();
+
+  public:
+  // .debate.DuelState state = 2;
+  bool has_state() const;
+  void clear_state() ;
+  const ::debate::DuelState& state() const;
+  [[nodiscard]] ::debate::DuelState* PROTOBUF_NULLABLE release_state();
+  ::debate::DuelState* PROTOBUF_NONNULL mutable_state();
+  void set_allocated_state(::debate::DuelState* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_state(::debate::DuelState* PROTOBUF_NULLABLE value);
+  ::debate::DuelState* PROTOBUF_NULLABLE unsafe_arena_release_state();
+
+  private:
+  const ::debate::DuelState& _internal_state() const;
+  ::debate::DuelState* PROTOBUF_NONNULL _internal_mutable_state();
+
+  public:
+  // int32 debate_id = 1;
+  void clear_debate_id() ;
+  ::int32_t debate_id() const;
+  void set_debate_id(::int32_t value);
+
+  private:
+  ::int32_t _internal_debate_id() const;
+  void _internal_set_debate_id(::int32_t value);
+
+  public:
+  // bool invited = 5;
+  void clear_invited() ;
+  bool invited() const;
+  void set_invited(bool value);
+
+  private:
+  bool _internal_invited() const;
+  void _internal_set_invited(bool value);
+
+  public:
+  // int64 now = 6;
+  void clear_now() ;
+  ::int64_t now() const;
+  void set_now(::int64_t value);
+
+  private:
+  ::int64_t _internal_now() const;
+  void _internal_set_now(::int64_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:moderator_to_vr.DuelPage)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 6,
+                                   1, 59,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const DuelPage& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr defender_name_;
+    ::google::protobuf::internal::ArenaStringPtr attacker_name_;
+    ::debate::DuelState* PROTOBUF_NULLABLE state_;
+    ::int32_t debate_id_;
+    bool invited_;
+    ::int64_t now_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_moderator_5fto_5fvr_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull DuelPage_class_data_;
 // -------------------------------------------------------------------
 
 class DebateTopic final : public ::google::protobuf::Message
@@ -2533,7 +5154,7 @@ class DebateTopic final : public ::google::protobuf::Message
     return *reinterpret_cast<const DebateTopic*>(
         &_DebateTopic_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 9;
+  static constexpr int kIndexInFileMessages = 14;
   friend void swap(DebateTopic& a, DebateTopic& b) { a.Swap(&b); }
   inline void Swap(DebateTopic* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2634,6 +5255,7 @@ class DebateTopic final : public ::google::protobuf::Message
     kRootHolderFieldNumber = 7,
     kHingeTextFieldNumber = 9,
     kDuelLineFieldNumber = 24,
+    kStepExampleFieldNumber = 27,
     kIdFieldNumber = 1,
     kCreatorIdFieldNumber = 3,
     kClaimCountFieldNumber = 10,
@@ -2646,8 +5268,9 @@ class DebateTopic final : public ::google::protobuf::Message
     kDuelYourTurnFieldNumber = 25,
     kPeopleCountFieldNumber = 15,
     kDuelWaitingFieldNumber = 26,
+    kOthersAddedFieldNumber = 28,
   };
-  // repeated string involved = 13 [json_name = "involved"];
+  // repeated string involved = 13;
   int involved_size() const;
   private:
   int _internal_involved_size() const;
@@ -2669,7 +5292,7 @@ class DebateTopic final : public ::google::protobuf::Message
   ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL _internal_mutable_involved();
 
   public:
-  // repeated .moderator_to_vr.OwingParty owing = 16 [json_name = "owing"];
+  // repeated .moderator_to_vr.OwingParty owing = 16;
   int owing_size() const;
   private:
   int _internal_owing_size() const;
@@ -2686,7 +5309,7 @@ class DebateTopic final : public ::google::protobuf::Message
   const ::moderator_to_vr::OwingParty& owing(int index) const;
   ::moderator_to_vr::OwingParty* PROTOBUF_NONNULL add_owing();
   const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::OwingParty>& owing() const;
-  // repeated .moderator_to_vr.OwedReply owed = 17 [json_name = "owed"];
+  // repeated .moderator_to_vr.OwedReply owed = 17;
   int owed_size() const;
   private:
   int _internal_owed_size() const;
@@ -2703,7 +5326,7 @@ class DebateTopic final : public ::google::protobuf::Message
   const ::moderator_to_vr::OwedReply& owed(int index) const;
   ::moderator_to_vr::OwedReply* PROTOBUF_NONNULL add_owed();
   const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::OwedReply>& owed() const;
-  // repeated int32 member_ids = 18 [json_name = "memberIds"];
+  // repeated int32 member_ids = 18;
   int member_ids_size() const;
   private:
   int _internal_member_ids_size() const;
@@ -2721,7 +5344,7 @@ class DebateTopic final : public ::google::protobuf::Message
   ::google::protobuf::RepeatedField<::int32_t>* PROTOBUF_NONNULL _internal_mutable_member_ids();
 
   public:
-  // repeated .moderator_to_vr.RecentMove recent_moves = 19 [json_name = "recentMoves"];
+  // repeated .moderator_to_vr.RecentMove recent_moves = 19;
   int recent_moves_size() const;
   private:
   int _internal_recent_moves_size() const;
@@ -2738,7 +5361,7 @@ class DebateTopic final : public ::google::protobuf::Message
   const ::moderator_to_vr::RecentMove& recent_moves(int index) const;
   ::moderator_to_vr::RecentMove* PROTOBUF_NONNULL add_recent_moves();
   const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::RecentMove>& recent_moves() const;
-  // repeated string claim_texts = 20 [json_name = "claimTexts"];
+  // repeated string claim_texts = 20;
   int claim_texts_size() const;
   private:
   int _internal_claim_texts_size() const;
@@ -2760,7 +5383,7 @@ class DebateTopic final : public ::google::protobuf::Message
   ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL _internal_mutable_claim_texts();
 
   public:
-  // repeated string matched_claims = 22 [json_name = "matchedClaims"];
+  // repeated string matched_claims = 22;
   int matched_claims_size() const;
   private:
   int _internal_matched_claims_size() const;
@@ -2782,7 +5405,7 @@ class DebateTopic final : public ::google::protobuf::Message
   ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL _internal_mutable_matched_claims();
 
   public:
-  // repeated .moderator_to_vr.PersonTally tallies = 23 [json_name = "tallies"];
+  // repeated .moderator_to_vr.PersonTally tallies = 23;
   int tallies_size() const;
   private:
   int _internal_tallies_size() const;
@@ -2799,7 +5422,7 @@ class DebateTopic final : public ::google::protobuf::Message
   const ::moderator_to_vr::PersonTally& tallies(int index) const;
   ::moderator_to_vr::PersonTally* PROTOBUF_NONNULL add_tallies();
   const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::PersonTally>& tallies() const;
-  // string topic = 2 [json_name = "topic"];
+  // string topic = 2;
   void clear_topic() ;
   const ::std::string& topic() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2814,7 +5437,7 @@ class DebateTopic final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_topic();
 
   public:
-  // string claim_its_challenging = 5 [json_name = "claimItsChallenging"];
+  // string claim_its_challenging = 5;
   void clear_claim_its_challenging() ;
   const ::std::string& claim_its_challenging() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2829,7 +5452,7 @@ class DebateTopic final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_claim_its_challenging();
 
   public:
-  // string root_text = 6 [json_name = "rootText"];
+  // string root_text = 6;
   void clear_root_text() ;
   const ::std::string& root_text() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2844,7 +5467,7 @@ class DebateTopic final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_root_text();
 
   public:
-  // string root_holder = 7 [json_name = "rootHolder"];
+  // string root_holder = 7;
   void clear_root_holder() ;
   const ::std::string& root_holder() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2859,7 +5482,7 @@ class DebateTopic final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_root_holder();
 
   public:
-  // string hinge_text = 9 [json_name = "hingeText"];
+  // string hinge_text = 9;
   void clear_hinge_text() ;
   const ::std::string& hinge_text() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2874,7 +5497,7 @@ class DebateTopic final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_hinge_text();
 
   public:
-  // string duel_line = 24 [json_name = "duelLine"];
+  // string duel_line = 24;
   void clear_duel_line() ;
   const ::std::string& duel_line() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2889,7 +5512,22 @@ class DebateTopic final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_duel_line();
 
   public:
-  // int32 id = 1 [json_name = "id"];
+  // .moderator_to_vr.StepExample step_example = 27;
+  bool has_step_example() const;
+  void clear_step_example() ;
+  const ::moderator_to_vr::StepExample& step_example() const;
+  [[nodiscard]] ::moderator_to_vr::StepExample* PROTOBUF_NULLABLE release_step_example();
+  ::moderator_to_vr::StepExample* PROTOBUF_NONNULL mutable_step_example();
+  void set_allocated_step_example(::moderator_to_vr::StepExample* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_step_example(::moderator_to_vr::StepExample* PROTOBUF_NULLABLE value);
+  ::moderator_to_vr::StepExample* PROTOBUF_NULLABLE unsafe_arena_release_step_example();
+
+  private:
+  const ::moderator_to_vr::StepExample& _internal_step_example() const;
+  ::moderator_to_vr::StepExample* PROTOBUF_NONNULL _internal_mutable_step_example();
+
+  public:
+  // int32 id = 1;
   void clear_id() ;
   ::int32_t id() const;
   void set_id(::int32_t value);
@@ -2899,7 +5537,7 @@ class DebateTopic final : public ::google::protobuf::Message
   void _internal_set_id(::int32_t value);
 
   public:
-  // int32 creator_id = 3 [json_name = "creatorId"];
+  // int32 creator_id = 3;
   void clear_creator_id() ;
   ::int32_t creator_id() const;
   void set_creator_id(::int32_t value);
@@ -2909,7 +5547,7 @@ class DebateTopic final : public ::google::protobuf::Message
   void _internal_set_creator_id(::int32_t value);
 
   public:
-  // int32 claim_count = 10 [json_name = "claimCount"];
+  // int32 claim_count = 10;
   void clear_claim_count() ;
   ::int32_t claim_count() const;
   void set_claim_count(::int32_t value);
@@ -2919,7 +5557,7 @@ class DebateTopic final : public ::google::protobuf::Message
   void _internal_set_claim_count(::int32_t value);
 
   public:
-  // int32 stance_count = 11 [json_name = "stanceCount"];
+  // int32 stance_count = 11;
   void clear_stance_count() ;
   ::int32_t stance_count() const;
   void set_stance_count(::int32_t value);
@@ -2929,7 +5567,7 @@ class DebateTopic final : public ::google::protobuf::Message
   void _internal_set_stance_count(::int32_t value);
 
   public:
-  // int64 last_moved_at = 14 [json_name = "lastMovedAt"];
+  // int64 last_moved_at = 14;
   void clear_last_moved_at() ;
   ::int64_t last_moved_at() const;
   void set_last_moved_at(::int64_t value);
@@ -2939,7 +5577,7 @@ class DebateTopic final : public ::google::protobuf::Message
   void _internal_set_last_moved_at(::int64_t value);
 
   public:
-  // int32 open_challenge_count = 12 [json_name = "openChallengeCount"];
+  // int32 open_challenge_count = 12;
   void clear_open_challenge_count() ;
   ::int32_t open_challenge_count() const;
   void set_open_challenge_count(::int32_t value);
@@ -2949,7 +5587,7 @@ class DebateTopic final : public ::google::protobuf::Message
   void _internal_set_open_challenge_count(::int32_t value);
 
   public:
-  // bool is_challenge = 4 [json_name = "isChallenge"];
+  // bool is_challenge = 4;
   void clear_is_challenge() ;
   bool is_challenge() const;
   void set_is_challenge(bool value);
@@ -2959,7 +5597,7 @@ class DebateTopic final : public ::google::protobuf::Message
   void _internal_set_is_challenge(bool value);
 
   public:
-  // bool unresolved = 8 [json_name = "unresolved"];
+  // bool unresolved = 8;
   void clear_unresolved() ;
   bool unresolved() const;
   void set_unresolved(bool value);
@@ -2969,7 +5607,7 @@ class DebateTopic final : public ::google::protobuf::Message
   void _internal_set_unresolved(bool value);
 
   public:
-  // bool search_match = 21 [json_name = "searchMatch"];
+  // bool search_match = 21;
   void clear_search_match() ;
   bool search_match() const;
   void set_search_match(bool value);
@@ -2979,7 +5617,7 @@ class DebateTopic final : public ::google::protobuf::Message
   void _internal_set_search_match(bool value);
 
   public:
-  // bool duel_your_turn = 25 [json_name = "duelYourTurn"];
+  // bool duel_your_turn = 25;
   void clear_duel_your_turn() ;
   bool duel_your_turn() const;
   void set_duel_your_turn(bool value);
@@ -2989,7 +5627,7 @@ class DebateTopic final : public ::google::protobuf::Message
   void _internal_set_duel_your_turn(bool value);
 
   public:
-  // int32 people_count = 15 [json_name = "peopleCount"];
+  // int32 people_count = 15;
   void clear_people_count() ;
   ::int32_t people_count() const;
   void set_people_count(::int32_t value);
@@ -2999,7 +5637,7 @@ class DebateTopic final : public ::google::protobuf::Message
   void _internal_set_people_count(::int32_t value);
 
   public:
-  // bool duel_waiting = 26 [json_name = "duelWaiting"];
+  // bool duel_waiting = 26;
   void clear_duel_waiting() ;
   bool duel_waiting() const;
   void set_duel_waiting(bool value);
@@ -3009,12 +5647,22 @@ class DebateTopic final : public ::google::protobuf::Message
   void _internal_set_duel_waiting(bool value);
 
   public:
+  // bool others_added = 28;
+  void clear_others_added() ;
+  bool others_added() const;
+  void set_others_added(bool value);
+
+  private:
+  bool _internal_others_added() const;
+  void _internal_set_others_added(bool value);
+
+  public:
   // @@protoc_insertion_point(class_scope:moderator_to_vr.DebateTopic)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<5, 26,
-                                   4, 158,
+  static const ::google::protobuf::internal::TcParseTable<5, 28,
+                                   5, 158,
                                    2>
       _table_;
 
@@ -3050,6 +5698,7 @@ class DebateTopic final : public ::google::protobuf::Message
     ::google::protobuf::internal::ArenaStringPtr root_holder_;
     ::google::protobuf::internal::ArenaStringPtr hinge_text_;
     ::google::protobuf::internal::ArenaStringPtr duel_line_;
+    ::moderator_to_vr::StepExample* PROTOBUF_NULLABLE step_example_;
     ::int32_t id_;
     ::int32_t creator_id_;
     ::int32_t claim_count_;
@@ -3062,6 +5711,7 @@ class DebateTopic final : public ::google::protobuf::Message
     bool duel_your_turn_;
     ::int32_t people_count_;
     bool duel_waiting_;
+    bool others_added_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -3069,569 +5719,6 @@ class DebateTopic final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull DebateTopic_class_data_;
-// -------------------------------------------------------------------
-
-class ActivityReport final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:moderator_to_vr.ActivityReport) */ {
- public:
-  inline ActivityReport() : ActivityReport(nullptr) {}
-  ~ActivityReport() PROTOBUF_FINAL;
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(ActivityReport* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
-    SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(ActivityReport));
-  }
-#endif
-
-  template <typename = void>
-  explicit PROTOBUF_CONSTEXPR ActivityReport(::google::protobuf::internal::ConstantInitialized);
-
-  inline ActivityReport(const ActivityReport& from) : ActivityReport(nullptr, from) {}
-  inline ActivityReport(ActivityReport&& from) noexcept
-      : ActivityReport(nullptr, ::std::move(from)) {}
-  inline ActivityReport& operator=(const ActivityReport& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline ActivityReport& operator=(ActivityReport&& from) noexcept {
-    if (this == &from) return *this;
-    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
-  }
-  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
-  }
-
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
-    return GetDescriptor();
-  }
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  static const ActivityReport& default_instance() {
-    return *reinterpret_cast<const ActivityReport*>(
-        &_ActivityReport_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages = 2;
-  friend void swap(ActivityReport& a, ActivityReport& b) { a.Swap(&b); }
-  inline void Swap(ActivityReport* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(ActivityReport* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetArena() == other->GetArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  ActivityReport* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<ActivityReport>(arena);
-  }
-  using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const ActivityReport& from);
-  using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const ActivityReport& from) { ActivityReport::MergeImpl(*this, from); }
-
-  private:
-  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
-                        const ::google::protobuf::MessageLite& from_msg);
-
-  public:
-  bool IsInitialized() const {
-    return true;
-  }
-  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
-  #if defined(PROTOBUF_CUSTOM_VTABLE)
-  private:
-  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
-  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
-
-  public:
-  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-    return _InternalSerialize(*this, target, stream);
-  }
-  #else   // PROTOBUF_CUSTOM_VTABLE
-  ::size_t ByteSizeLong() const final;
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
-  #endif  // PROTOBUF_CUSTOM_VTABLE
-  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static void SharedDtor(MessageLite& self);
-  void InternalSwap(ActivityReport* PROTOBUF_NONNULL other);
- private:
-  template <typename T>
-  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "moderator_to_vr.ActivityReport"; }
-
-  explicit ActivityReport(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  ActivityReport(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ActivityReport& from);
-  ActivityReport(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ActivityReport&& from) noexcept
-      : ActivityReport(arena) {
-    *this = ::std::move(from);
-  }
-  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
-  static void* PROTOBUF_NONNULL PlacementNew_(
-      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static constexpr auto InternalNewImpl_();
-
- public:
-  static constexpr auto InternalGenerateClassData_();
-
-  ::google::protobuf::Metadata GetMetadata() const;
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-  enum : int {
-    kDaysFieldNumber = 4,
-    kTopDebatesFieldNumber = 5,
-    kRecentFieldNumber = 6,
-    kFilterFieldNumber = 7,
-    kLastDayFieldNumber = 2,
-    kLastWeekFieldNumber = 3,
-    kGeneratedAtMsFieldNumber = 1,
-  };
-  // repeated .moderator_to_vr.ActivityDay days = 4 [json_name = "days"];
-  int days_size() const;
-  private:
-  int _internal_days_size() const;
-
-  public:
-  void clear_days() ;
-  ::moderator_to_vr::ActivityDay* PROTOBUF_NONNULL mutable_days(int index);
-  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityDay>* PROTOBUF_NONNULL mutable_days();
-
-  private:
-  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityDay>& _internal_days() const;
-  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityDay>* PROTOBUF_NONNULL _internal_mutable_days();
-  public:
-  const ::moderator_to_vr::ActivityDay& days(int index) const;
-  ::moderator_to_vr::ActivityDay* PROTOBUF_NONNULL add_days();
-  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityDay>& days() const;
-  // repeated .moderator_to_vr.ActivityTopDebate top_debates = 5 [json_name = "topDebates"];
-  int top_debates_size() const;
-  private:
-  int _internal_top_debates_size() const;
-
-  public:
-  void clear_top_debates() ;
-  ::moderator_to_vr::ActivityTopDebate* PROTOBUF_NONNULL mutable_top_debates(int index);
-  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityTopDebate>* PROTOBUF_NONNULL mutable_top_debates();
-
-  private:
-  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityTopDebate>& _internal_top_debates() const;
-  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityTopDebate>* PROTOBUF_NONNULL _internal_mutable_top_debates();
-  public:
-  const ::moderator_to_vr::ActivityTopDebate& top_debates(int index) const;
-  ::moderator_to_vr::ActivityTopDebate* PROTOBUF_NONNULL add_top_debates();
-  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityTopDebate>& top_debates() const;
-  // repeated .moderator_to_vr.ActivityEntry recent = 6 [json_name = "recent"];
-  int recent_size() const;
-  private:
-  int _internal_recent_size() const;
-
-  public:
-  void clear_recent() ;
-  ::moderator_to_vr::ActivityEntry* PROTOBUF_NONNULL mutable_recent(int index);
-  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityEntry>* PROTOBUF_NONNULL mutable_recent();
-
-  private:
-  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityEntry>& _internal_recent() const;
-  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityEntry>* PROTOBUF_NONNULL _internal_mutable_recent();
-  public:
-  const ::moderator_to_vr::ActivityEntry& recent(int index) const;
-  ::moderator_to_vr::ActivityEntry* PROTOBUF_NONNULL add_recent();
-  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ActivityEntry>& recent() const;
-  // string filter = 7 [json_name = "filter"];
-  void clear_filter() ;
-  const ::std::string& filter() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_filter(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_filter();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_filter();
-  void set_allocated_filter(::std::string* PROTOBUF_NULLABLE value);
-
-  private:
-  const ::std::string& _internal_filter() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_filter(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_filter();
-
-  public:
-  // .moderator_to_vr.ActivitySummary last_day = 2 [json_name = "lastDay"];
-  bool has_last_day() const;
-  void clear_last_day() ;
-  const ::moderator_to_vr::ActivitySummary& last_day() const;
-  [[nodiscard]] ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE release_last_day();
-  ::moderator_to_vr::ActivitySummary* PROTOBUF_NONNULL mutable_last_day();
-  void set_allocated_last_day(::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_last_day(::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE value);
-  ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE unsafe_arena_release_last_day();
-
-  private:
-  const ::moderator_to_vr::ActivitySummary& _internal_last_day() const;
-  ::moderator_to_vr::ActivitySummary* PROTOBUF_NONNULL _internal_mutable_last_day();
-
-  public:
-  // .moderator_to_vr.ActivitySummary last_week = 3 [json_name = "lastWeek"];
-  bool has_last_week() const;
-  void clear_last_week() ;
-  const ::moderator_to_vr::ActivitySummary& last_week() const;
-  [[nodiscard]] ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE release_last_week();
-  ::moderator_to_vr::ActivitySummary* PROTOBUF_NONNULL mutable_last_week();
-  void set_allocated_last_week(::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_last_week(::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE value);
-  ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE unsafe_arena_release_last_week();
-
-  private:
-  const ::moderator_to_vr::ActivitySummary& _internal_last_week() const;
-  ::moderator_to_vr::ActivitySummary* PROTOBUF_NONNULL _internal_mutable_last_week();
-
-  public:
-  // int64 generated_at_ms = 1 [json_name = "generatedAtMs"];
-  void clear_generated_at_ms() ;
-  ::int64_t generated_at_ms() const;
-  void set_generated_at_ms(::int64_t value);
-
-  private:
-  ::int64_t _internal_generated_at_ms() const;
-  void _internal_set_generated_at_ms(::int64_t value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:moderator_to_vr.ActivityReport)
- private:
-  class _Internal;
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 7,
-                                   5, 45,
-                                   2>
-      _table_;
-
-  friend class ::google::protobuf::MessageLite;
-  friend class ::google::protobuf::Arena;
-  template <typename T>
-  friend class ::google::protobuf::Arena::InternalHelper;
-  using InternalArenaConstructable_ = void;
-  using DestructorSkippable_ = void;
-  struct Impl_ {
-    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const ActivityReport& from_msg);
-    ::google::protobuf::internal::HasBits<1> _has_bits_;
-    ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::RepeatedPtrField< ::moderator_to_vr::ActivityDay > days_;
-    ::google::protobuf::RepeatedPtrField< ::moderator_to_vr::ActivityTopDebate > top_debates_;
-    ::google::protobuf::RepeatedPtrField< ::moderator_to_vr::ActivityEntry > recent_;
-    ::google::protobuf::internal::ArenaStringPtr filter_;
-    ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE last_day_;
-    ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE last_week_;
-    ::int64_t generated_at_ms_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_moderator_5fto_5fvr_2eproto;
-};
-
-extern const ::google::protobuf::internal::ClassDataFull ActivityReport_class_data_;
-// -------------------------------------------------------------------
-
-class DuelPage final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:moderator_to_vr.DuelPage) */ {
- public:
-  inline DuelPage() : DuelPage(nullptr) {}
-  ~DuelPage() PROTOBUF_FINAL;
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(DuelPage* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
-    SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(DuelPage));
-  }
-#endif
-
-  template <typename = void>
-  explicit PROTOBUF_CONSTEXPR DuelPage(::google::protobuf::internal::ConstantInitialized);
-
-  inline DuelPage(const DuelPage& from) : DuelPage(nullptr, from) {}
-  inline DuelPage(DuelPage&& from) noexcept
-      : DuelPage(nullptr, ::std::move(from)) {}
-  inline DuelPage& operator=(const DuelPage& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline DuelPage& operator=(DuelPage&& from) noexcept {
-    if (this == &from) return *this;
-    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
-  }
-  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
-  }
-
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
-    return GetDescriptor();
-  }
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  static const DuelPage& default_instance() {
-    return *reinterpret_cast<const DuelPage*>(
-        &_DuelPage_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages = 1;
-  friend void swap(DuelPage& a, DuelPage& b) { a.Swap(&b); }
-  inline void Swap(DuelPage* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(DuelPage* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetArena() == other->GetArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  DuelPage* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<DuelPage>(arena);
-  }
-  using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const DuelPage& from);
-  using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const DuelPage& from) { DuelPage::MergeImpl(*this, from); }
-
-  private:
-  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
-                        const ::google::protobuf::MessageLite& from_msg);
-
-  public:
-  bool IsInitialized() const {
-    return true;
-  }
-  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
-  #if defined(PROTOBUF_CUSTOM_VTABLE)
-  private:
-  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
-  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
-
-  public:
-  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-    return _InternalSerialize(*this, target, stream);
-  }
-  #else   // PROTOBUF_CUSTOM_VTABLE
-  ::size_t ByteSizeLong() const final;
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
-  #endif  // PROTOBUF_CUSTOM_VTABLE
-  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static void SharedDtor(MessageLite& self);
-  void InternalSwap(DuelPage* PROTOBUF_NONNULL other);
- private:
-  template <typename T>
-  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "moderator_to_vr.DuelPage"; }
-
-  explicit DuelPage(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  DuelPage(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const DuelPage& from);
-  DuelPage(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, DuelPage&& from) noexcept
-      : DuelPage(arena) {
-    *this = ::std::move(from);
-  }
-  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
-  static void* PROTOBUF_NONNULL PlacementNew_(
-      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static constexpr auto InternalNewImpl_();
-
- public:
-  static constexpr auto InternalGenerateClassData_();
-
-  ::google::protobuf::Metadata GetMetadata() const;
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-  enum : int {
-    kDefenderNameFieldNumber = 3,
-    kAttackerNameFieldNumber = 4,
-    kStateFieldNumber = 2,
-    kDebateIdFieldNumber = 1,
-    kInvitedFieldNumber = 5,
-    kNowFieldNumber = 6,
-  };
-  // string defender_name = 3 [json_name = "defenderName"];
-  void clear_defender_name() ;
-  const ::std::string& defender_name() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_defender_name(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_defender_name();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_defender_name();
-  void set_allocated_defender_name(::std::string* PROTOBUF_NULLABLE value);
-
-  private:
-  const ::std::string& _internal_defender_name() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_defender_name(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_defender_name();
-
-  public:
-  // string attacker_name = 4 [json_name = "attackerName"];
-  void clear_attacker_name() ;
-  const ::std::string& attacker_name() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_attacker_name(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_attacker_name();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_attacker_name();
-  void set_allocated_attacker_name(::std::string* PROTOBUF_NULLABLE value);
-
-  private:
-  const ::std::string& _internal_attacker_name() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_attacker_name(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_attacker_name();
-
-  public:
-  // .debate.DuelState state = 2 [json_name = "state"];
-  bool has_state() const;
-  void clear_state() ;
-  const ::debate::DuelState& state() const;
-  [[nodiscard]] ::debate::DuelState* PROTOBUF_NULLABLE release_state();
-  ::debate::DuelState* PROTOBUF_NONNULL mutable_state();
-  void set_allocated_state(::debate::DuelState* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_state(::debate::DuelState* PROTOBUF_NULLABLE value);
-  ::debate::DuelState* PROTOBUF_NULLABLE unsafe_arena_release_state();
-
-  private:
-  const ::debate::DuelState& _internal_state() const;
-  ::debate::DuelState* PROTOBUF_NONNULL _internal_mutable_state();
-
-  public:
-  // int32 debate_id = 1 [json_name = "debateId"];
-  void clear_debate_id() ;
-  ::int32_t debate_id() const;
-  void set_debate_id(::int32_t value);
-
-  private:
-  ::int32_t _internal_debate_id() const;
-  void _internal_set_debate_id(::int32_t value);
-
-  public:
-  // bool invited = 5 [json_name = "invited"];
-  void clear_invited() ;
-  bool invited() const;
-  void set_invited(bool value);
-
-  private:
-  bool _internal_invited() const;
-  void _internal_set_invited(bool value);
-
-  public:
-  // int64 now = 6 [json_name = "now"];
-  void clear_now() ;
-  ::int64_t now() const;
-  void set_now(::int64_t value);
-
-  private:
-  ::int64_t _internal_now() const;
-  void _internal_set_now(::int64_t value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:moderator_to_vr.DuelPage)
- private:
-  class _Internal;
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 6,
-                                   1, 59,
-                                   2>
-      _table_;
-
-  friend class ::google::protobuf::MessageLite;
-  friend class ::google::protobuf::Arena;
-  template <typename T>
-  friend class ::google::protobuf::Arena::InternalHelper;
-  using InternalArenaConstructable_ = void;
-  using DestructorSkippable_ = void;
-  struct Impl_ {
-    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const DuelPage& from_msg);
-    ::google::protobuf::internal::HasBits<1> _has_bits_;
-    ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::internal::ArenaStringPtr defender_name_;
-    ::google::protobuf::internal::ArenaStringPtr attacker_name_;
-    ::debate::DuelState* PROTOBUF_NULLABLE state_;
-    ::int32_t debate_id_;
-    bool invited_;
-    ::int64_t now_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_moderator_5fto_5fvr_2eproto;
-};
-
-extern const ::google::protobuf::internal::ClassDataFull DuelPage_class_data_;
 // -------------------------------------------------------------------
 
 class DebateList final : public ::google::protobuf::Message
@@ -3689,7 +5776,7 @@ class DebateList final : public ::google::protobuf::Message
     return *reinterpret_cast<const DebateList*>(
         &_DebateList_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 13;
+  static constexpr int kIndexInFileMessages = 20;
   friend void swap(DebateList& a, DebateList& b) { a.Swap(&b); }
   inline void Swap(DebateList* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -3778,7 +5865,7 @@ class DebateList final : public ::google::protobuf::Message
   enum : int {
     kTopicsFieldNumber = 1,
   };
-  // repeated .moderator_to_vr.DebateTopic topics = 1 [json_name = "topics"];
+  // repeated .moderator_to_vr.DebateTopic topics = 1;
   int topics_size() const;
   private:
   int _internal_topics_size() const;
@@ -3973,14 +6060,33 @@ class ModeratorToVRMessage final : public ::google::protobuf::Message
 
   // accessors -------------------------------------------------------
   enum : int {
+    kPeopleFieldNumber = 7,
     kUserFieldNumber = 1,
     kCollectionFieldNumber = 2,
     kDebateListFieldNumber = 3,
     kProfileFieldNumber = 4,
     kActivityFieldNumber = 5,
     kDuelFieldNumber = 6,
+    kPeopleTotalFieldNumber = 8,
   };
-  // .user.User user = 1 [json_name = "user"];
+  // repeated .moderator_to_vr.Person people = 7;
+  int people_size() const;
+  private:
+  int _internal_people_size() const;
+
+  public:
+  void clear_people() ;
+  ::moderator_to_vr::Person* PROTOBUF_NONNULL mutable_people(int index);
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::Person>* PROTOBUF_NONNULL mutable_people();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::Person>& _internal_people() const;
+  ::google::protobuf::RepeatedPtrField<::moderator_to_vr::Person>* PROTOBUF_NONNULL _internal_mutable_people();
+  public:
+  const ::moderator_to_vr::Person& people(int index) const;
+  ::moderator_to_vr::Person* PROTOBUF_NONNULL add_people();
+  const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::Person>& people() const;
+  // .user.User user = 1;
   bool has_user() const;
   void clear_user() ;
   const ::user::User& user() const;
@@ -3995,7 +6101,7 @@ class ModeratorToVRMessage final : public ::google::protobuf::Message
   ::user::User* PROTOBUF_NONNULL _internal_mutable_user();
 
   public:
-  // .debate.Collection collection = 2 [json_name = "collection"];
+  // .debate.Collection collection = 2;
   bool has_collection() const;
   void clear_collection() ;
   const ::debate::Collection& collection() const;
@@ -4010,7 +6116,7 @@ class ModeratorToVRMessage final : public ::google::protobuf::Message
   ::debate::Collection* PROTOBUF_NONNULL _internal_mutable_collection();
 
   public:
-  // .moderator_to_vr.DebateList debate_list = 3 [json_name = "debateList"];
+  // .moderator_to_vr.DebateList debate_list = 3;
   bool has_debate_list() const;
   void clear_debate_list() ;
   const ::moderator_to_vr::DebateList& debate_list() const;
@@ -4025,7 +6131,7 @@ class ModeratorToVRMessage final : public ::google::protobuf::Message
   ::moderator_to_vr::DebateList* PROTOBUF_NONNULL _internal_mutable_debate_list();
 
   public:
-  // .moderator_to_vr.Profile profile = 4 [json_name = "profile"];
+  // .moderator_to_vr.Profile profile = 4;
   bool has_profile() const;
   void clear_profile() ;
   const ::moderator_to_vr::Profile& profile() const;
@@ -4040,7 +6146,7 @@ class ModeratorToVRMessage final : public ::google::protobuf::Message
   ::moderator_to_vr::Profile* PROTOBUF_NONNULL _internal_mutable_profile();
 
   public:
-  // .moderator_to_vr.ActivityReport activity = 5 [json_name = "activity"];
+  // .moderator_to_vr.ActivityReport activity = 5;
   bool has_activity() const;
   void clear_activity() ;
   const ::moderator_to_vr::ActivityReport& activity() const;
@@ -4055,7 +6161,7 @@ class ModeratorToVRMessage final : public ::google::protobuf::Message
   ::moderator_to_vr::ActivityReport* PROTOBUF_NONNULL _internal_mutable_activity();
 
   public:
-  // .moderator_to_vr.DuelPage duel = 6 [json_name = "duel"];
+  // .moderator_to_vr.DuelPage duel = 6;
   bool has_duel() const;
   void clear_duel() ;
   const ::moderator_to_vr::DuelPage& duel() const;
@@ -4070,12 +6176,22 @@ class ModeratorToVRMessage final : public ::google::protobuf::Message
   ::moderator_to_vr::DuelPage* PROTOBUF_NONNULL _internal_mutable_duel();
 
   public:
+  // int32 people_total = 8;
+  void clear_people_total() ;
+  ::int32_t people_total() const;
+  void set_people_total(::int32_t value);
+
+  private:
+  ::int32_t _internal_people_total() const;
+  void _internal_set_people_total(::int32_t value);
+
+  public:
   // @@protoc_insertion_point(class_scope:moderator_to_vr.ModeratorToVRMessage)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 6,
-                                   6, 0,
+  static const ::google::protobuf::internal::TcParseTable<3, 8,
+                                   7, 0,
                                    2>
       _table_;
 
@@ -4096,12 +6212,14 @@ class ModeratorToVRMessage final : public ::google::protobuf::Message
         const ModeratorToVRMessage& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField< ::moderator_to_vr::Person > people_;
     ::user::User* PROTOBUF_NULLABLE user_;
     ::debate::Collection* PROTOBUF_NULLABLE collection_;
     ::moderator_to_vr::DebateList* PROTOBUF_NULLABLE debate_list_;
     ::moderator_to_vr::Profile* PROTOBUF_NULLABLE profile_;
     ::moderator_to_vr::ActivityReport* PROTOBUF_NULLABLE activity_;
     ::moderator_to_vr::DuelPage* PROTOBUF_NULLABLE duel_;
+    ::int32_t people_total_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -4126,9 +6244,9 @@ extern const ::google::protobuf::internal::ClassDataFull ModeratorToVRMessage_cl
 
 // ModeratorToVRMessage
 
-// .user.User user = 1 [json_name = "user"];
+// .user.User user = 1;
 inline bool ModeratorToVRMessage::has_user() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
   PROTOBUF_ASSUME(!value || _impl_.user_ != nullptr);
   return value;
 }
@@ -4149,16 +6267,16 @@ inline void ModeratorToVRMessage::unsafe_arena_set_allocated_user(
   }
   _impl_.user_ = reinterpret_cast<::user::User*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.ModeratorToVRMessage.user)
 }
 inline ::user::User* PROTOBUF_NULLABLE ModeratorToVRMessage::release_user() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
   ::user::User* released = _impl_.user_;
   _impl_.user_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -4178,7 +6296,7 @@ inline ::user::User* PROTOBUF_NULLABLE ModeratorToVRMessage::unsafe_arena_releas
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:moderator_to_vr.ModeratorToVRMessage.user)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
   ::user::User* temp = _impl_.user_;
   _impl_.user_ = nullptr;
   return temp;
@@ -4193,7 +6311,7 @@ inline ::user::User* PROTOBUF_NONNULL ModeratorToVRMessage::_internal_mutable_us
 }
 inline ::user::User* PROTOBUF_NONNULL ModeratorToVRMessage::mutable_user()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   ::user::User* _msg = _internal_mutable_user();
   // @@protoc_insertion_point(field_mutable:moderator_to_vr.ModeratorToVRMessage.user)
   return _msg;
@@ -4210,18 +6328,18 @@ inline void ModeratorToVRMessage::set_allocated_user(::user::User* PROTOBUF_NULL
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
   }
 
   _impl_.user_ = reinterpret_cast<::user::User*>(value);
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ModeratorToVRMessage.user)
 }
 
-// .debate.Collection collection = 2 [json_name = "collection"];
+// .debate.Collection collection = 2;
 inline bool ModeratorToVRMessage::has_collection() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
   PROTOBUF_ASSUME(!value || _impl_.collection_ != nullptr);
   return value;
 }
@@ -4242,16 +6360,16 @@ inline void ModeratorToVRMessage::unsafe_arena_set_allocated_collection(
   }
   _impl_.collection_ = reinterpret_cast<::debate::Collection*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.ModeratorToVRMessage.collection)
 }
 inline ::debate::Collection* PROTOBUF_NULLABLE ModeratorToVRMessage::release_collection() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
   ::debate::Collection* released = _impl_.collection_;
   _impl_.collection_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -4271,7 +6389,7 @@ inline ::debate::Collection* PROTOBUF_NULLABLE ModeratorToVRMessage::unsafe_aren
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:moderator_to_vr.ModeratorToVRMessage.collection)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
   ::debate::Collection* temp = _impl_.collection_;
   _impl_.collection_ = nullptr;
   return temp;
@@ -4286,7 +6404,7 @@ inline ::debate::Collection* PROTOBUF_NONNULL ModeratorToVRMessage::_internal_mu
 }
 inline ::debate::Collection* PROTOBUF_NONNULL ModeratorToVRMessage::mutable_collection()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   ::debate::Collection* _msg = _internal_mutable_collection();
   // @@protoc_insertion_point(field_mutable:moderator_to_vr.ModeratorToVRMessage.collection)
   return _msg;
@@ -4303,18 +6421,18 @@ inline void ModeratorToVRMessage::set_allocated_collection(::debate::Collection*
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
   }
 
   _impl_.collection_ = reinterpret_cast<::debate::Collection*>(value);
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ModeratorToVRMessage.collection)
 }
 
-// .moderator_to_vr.DebateList debate_list = 3 [json_name = "debateList"];
+// .moderator_to_vr.DebateList debate_list = 3;
 inline bool ModeratorToVRMessage::has_debate_list() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
   PROTOBUF_ASSUME(!value || _impl_.debate_list_ != nullptr);
   return value;
 }
@@ -4322,7 +6440,7 @@ inline void ModeratorToVRMessage::clear_debate_list() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.debate_list_ != nullptr) _impl_.debate_list_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000004U);
+                  0x00000008U);
 }
 inline const ::moderator_to_vr::DebateList& ModeratorToVRMessage::_internal_debate_list() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -4341,16 +6459,16 @@ inline void ModeratorToVRMessage::unsafe_arena_set_allocated_debate_list(
   }
   _impl_.debate_list_ = reinterpret_cast<::moderator_to_vr::DebateList*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.ModeratorToVRMessage.debate_list)
 }
 inline ::moderator_to_vr::DebateList* PROTOBUF_NULLABLE ModeratorToVRMessage::release_debate_list() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
   ::moderator_to_vr::DebateList* released = _impl_.debate_list_;
   _impl_.debate_list_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -4370,7 +6488,7 @@ inline ::moderator_to_vr::DebateList* PROTOBUF_NULLABLE ModeratorToVRMessage::un
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:moderator_to_vr.ModeratorToVRMessage.debate_list)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
   ::moderator_to_vr::DebateList* temp = _impl_.debate_list_;
   _impl_.debate_list_ = nullptr;
   return temp;
@@ -4385,7 +6503,7 @@ inline ::moderator_to_vr::DebateList* PROTOBUF_NONNULL ModeratorToVRMessage::_in
 }
 inline ::moderator_to_vr::DebateList* PROTOBUF_NONNULL ModeratorToVRMessage::mutable_debate_list()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   ::moderator_to_vr::DebateList* _msg = _internal_mutable_debate_list();
   // @@protoc_insertion_point(field_mutable:moderator_to_vr.ModeratorToVRMessage.debate_list)
   return _msg;
@@ -4402,18 +6520,18 @@ inline void ModeratorToVRMessage::set_allocated_debate_list(::moderator_to_vr::D
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
   }
 
   _impl_.debate_list_ = reinterpret_cast<::moderator_to_vr::DebateList*>(value);
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ModeratorToVRMessage.debate_list)
 }
 
-// .moderator_to_vr.Profile profile = 4 [json_name = "profile"];
+// .moderator_to_vr.Profile profile = 4;
 inline bool ModeratorToVRMessage::has_profile() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
   PROTOBUF_ASSUME(!value || _impl_.profile_ != nullptr);
   return value;
 }
@@ -4421,7 +6539,7 @@ inline void ModeratorToVRMessage::clear_profile() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.profile_ != nullptr) _impl_.profile_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000008U);
+                  0x00000010U);
 }
 inline const ::moderator_to_vr::Profile& ModeratorToVRMessage::_internal_profile() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -4440,16 +6558,16 @@ inline void ModeratorToVRMessage::unsafe_arena_set_allocated_profile(
   }
   _impl_.profile_ = reinterpret_cast<::moderator_to_vr::Profile*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.ModeratorToVRMessage.profile)
 }
 inline ::moderator_to_vr::Profile* PROTOBUF_NULLABLE ModeratorToVRMessage::release_profile() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   ::moderator_to_vr::Profile* released = _impl_.profile_;
   _impl_.profile_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -4469,7 +6587,7 @@ inline ::moderator_to_vr::Profile* PROTOBUF_NULLABLE ModeratorToVRMessage::unsaf
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:moderator_to_vr.ModeratorToVRMessage.profile)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   ::moderator_to_vr::Profile* temp = _impl_.profile_;
   _impl_.profile_ = nullptr;
   return temp;
@@ -4484,7 +6602,7 @@ inline ::moderator_to_vr::Profile* PROTOBUF_NONNULL ModeratorToVRMessage::_inter
 }
 inline ::moderator_to_vr::Profile* PROTOBUF_NONNULL ModeratorToVRMessage::mutable_profile()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   ::moderator_to_vr::Profile* _msg = _internal_mutable_profile();
   // @@protoc_insertion_point(field_mutable:moderator_to_vr.ModeratorToVRMessage.profile)
   return _msg;
@@ -4501,18 +6619,18 @@ inline void ModeratorToVRMessage::set_allocated_profile(::moderator_to_vr::Profi
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   }
 
   _impl_.profile_ = reinterpret_cast<::moderator_to_vr::Profile*>(value);
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ModeratorToVRMessage.profile)
 }
 
-// .moderator_to_vr.ActivityReport activity = 5 [json_name = "activity"];
+// .moderator_to_vr.ActivityReport activity = 5;
 inline bool ModeratorToVRMessage::has_activity() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
   PROTOBUF_ASSUME(!value || _impl_.activity_ != nullptr);
   return value;
 }
@@ -4520,7 +6638,7 @@ inline void ModeratorToVRMessage::clear_activity() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.activity_ != nullptr) _impl_.activity_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000010U);
+                  0x00000020U);
 }
 inline const ::moderator_to_vr::ActivityReport& ModeratorToVRMessage::_internal_activity() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -4539,16 +6657,16 @@ inline void ModeratorToVRMessage::unsafe_arena_set_allocated_activity(
   }
   _impl_.activity_ = reinterpret_cast<::moderator_to_vr::ActivityReport*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.ModeratorToVRMessage.activity)
 }
 inline ::moderator_to_vr::ActivityReport* PROTOBUF_NULLABLE ModeratorToVRMessage::release_activity() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   ::moderator_to_vr::ActivityReport* released = _impl_.activity_;
   _impl_.activity_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -4568,7 +6686,7 @@ inline ::moderator_to_vr::ActivityReport* PROTOBUF_NULLABLE ModeratorToVRMessage
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:moderator_to_vr.ModeratorToVRMessage.activity)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   ::moderator_to_vr::ActivityReport* temp = _impl_.activity_;
   _impl_.activity_ = nullptr;
   return temp;
@@ -4583,7 +6701,7 @@ inline ::moderator_to_vr::ActivityReport* PROTOBUF_NONNULL ModeratorToVRMessage:
 }
 inline ::moderator_to_vr::ActivityReport* PROTOBUF_NONNULL ModeratorToVRMessage::mutable_activity()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   ::moderator_to_vr::ActivityReport* _msg = _internal_mutable_activity();
   // @@protoc_insertion_point(field_mutable:moderator_to_vr.ModeratorToVRMessage.activity)
   return _msg;
@@ -4600,18 +6718,18 @@ inline void ModeratorToVRMessage::set_allocated_activity(::moderator_to_vr::Acti
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   }
 
   _impl_.activity_ = reinterpret_cast<::moderator_to_vr::ActivityReport*>(value);
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ModeratorToVRMessage.activity)
 }
 
-// .moderator_to_vr.DuelPage duel = 6 [json_name = "duel"];
+// .moderator_to_vr.DuelPage duel = 6;
 inline bool ModeratorToVRMessage::has_duel() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
   PROTOBUF_ASSUME(!value || _impl_.duel_ != nullptr);
   return value;
 }
@@ -4619,7 +6737,7 @@ inline void ModeratorToVRMessage::clear_duel() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.duel_ != nullptr) _impl_.duel_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000020U);
+                  0x00000040U);
 }
 inline const ::moderator_to_vr::DuelPage& ModeratorToVRMessage::_internal_duel() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -4638,16 +6756,16 @@ inline void ModeratorToVRMessage::unsafe_arena_set_allocated_duel(
   }
   _impl_.duel_ = reinterpret_cast<::moderator_to_vr::DuelPage*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.ModeratorToVRMessage.duel)
 }
 inline ::moderator_to_vr::DuelPage* PROTOBUF_NULLABLE ModeratorToVRMessage::release_duel() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::moderator_to_vr::DuelPage* released = _impl_.duel_;
   _impl_.duel_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -4667,7 +6785,7 @@ inline ::moderator_to_vr::DuelPage* PROTOBUF_NULLABLE ModeratorToVRMessage::unsa
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:moderator_to_vr.ModeratorToVRMessage.duel)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::moderator_to_vr::DuelPage* temp = _impl_.duel_;
   _impl_.duel_ = nullptr;
   return temp;
@@ -4682,7 +6800,7 @@ inline ::moderator_to_vr::DuelPage* PROTOBUF_NONNULL ModeratorToVRMessage::_inte
 }
 inline ::moderator_to_vr::DuelPage* PROTOBUF_NONNULL ModeratorToVRMessage::mutable_duel()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::moderator_to_vr::DuelPage* _msg = _internal_mutable_duel();
   // @@protoc_insertion_point(field_mutable:moderator_to_vr.ModeratorToVRMessage.duel)
   return _msg;
@@ -4699,20 +6817,400 @@ inline void ModeratorToVRMessage::set_allocated_duel(::moderator_to_vr::DuelPage
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   }
 
   _impl_.duel_ = reinterpret_cast<::moderator_to_vr::DuelPage*>(value);
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ModeratorToVRMessage.duel)
 }
 
+// repeated .moderator_to_vr.Person people = 7;
+inline int ModeratorToVRMessage::_internal_people_size() const {
+  return _internal_people().size();
+}
+inline int ModeratorToVRMessage::people_size() const {
+  return _internal_people_size();
+}
+inline void ModeratorToVRMessage::clear_people() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.people_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline ::moderator_to_vr::Person* PROTOBUF_NONNULL ModeratorToVRMessage::mutable_people(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.ModeratorToVRMessage.people)
+  return _internal_mutable_people()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::moderator_to_vr::Person>* PROTOBUF_NONNULL ModeratorToVRMessage::mutable_people()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:moderator_to_vr.ModeratorToVRMessage.people)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_people();
+}
+inline const ::moderator_to_vr::Person& ModeratorToVRMessage::people(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ModeratorToVRMessage.people)
+  return _internal_people().Get(index);
+}
+inline ::moderator_to_vr::Person* PROTOBUF_NONNULL ModeratorToVRMessage::add_people()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::moderator_to_vr::Person* _add =
+      _internal_mutable_people()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:moderator_to_vr.ModeratorToVRMessage.people)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::Person>& ModeratorToVRMessage::people() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:moderator_to_vr.ModeratorToVRMessage.people)
+  return _internal_people();
+}
+inline const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::Person>&
+ModeratorToVRMessage::_internal_people() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.people_;
+}
+inline ::google::protobuf::RepeatedPtrField<::moderator_to_vr::Person>* PROTOBUF_NONNULL
+ModeratorToVRMessage::_internal_mutable_people() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.people_;
+}
+
+// int32 people_total = 8;
+inline void ModeratorToVRMessage::clear_people_total() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.people_total_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline ::int32_t ModeratorToVRMessage::people_total() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ModeratorToVRMessage.people_total)
+  return _internal_people_total();
+}
+inline void ModeratorToVRMessage::set_people_total(::int32_t value) {
+  _internal_set_people_total(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ModeratorToVRMessage.people_total)
+}
+inline ::int32_t ModeratorToVRMessage::_internal_people_total() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.people_total_;
+}
+inline void ModeratorToVRMessage::_internal_set_people_total(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.people_total_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// Person
+
+// int32 user_id = 1;
+inline void Person::clear_user_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.user_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline ::int32_t Person::user_id() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Person.user_id)
+  return _internal_user_id();
+}
+inline void Person::set_user_id(::int32_t value) {
+  _internal_set_user_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.Person.user_id)
+}
+inline ::int32_t Person::_internal_user_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.user_id_;
+}
+inline void Person::_internal_set_user_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.user_id_ = value;
+}
+
+// string username = 2;
+inline void Person::clear_username() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.username_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& Person::username() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Person.username)
+  return _internal_username();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Person::set_username(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.username_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.Person.username)
+}
+inline ::std::string* PROTOBUF_NONNULL Person::mutable_username()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_username();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.Person.username)
+  return _s;
+}
+inline const ::std::string& Person::_internal_username() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.username_.Get();
+}
+inline void Person::_internal_set_username(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.username_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Person::_internal_mutable_username() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.username_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Person::release_username() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.Person.username)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.username_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.username_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Person::set_allocated_username(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.username_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.username_.IsDefault()) {
+    _impl_.username_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.Person.username)
+}
+
+// string kind = 3;
+inline void Person::clear_kind() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.kind_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline const ::std::string& Person::kind() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Person.kind)
+  return _internal_kind();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Person::set_kind(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  _impl_.kind_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.Person.kind)
+}
+inline ::std::string* PROTOBUF_NONNULL Person::mutable_kind()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::std::string* _s = _internal_mutable_kind();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.Person.kind)
+  return _s;
+}
+inline const ::std::string& Person::_internal_kind() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.kind_.Get();
+}
+inline void Person::_internal_set_kind(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.kind_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Person::_internal_mutable_kind() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.kind_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Person::release_kind() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.Person.kind)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  auto* released = _impl_.kind_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.kind_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Person::set_allocated_kind(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  _impl_.kind_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.kind_.IsDefault()) {
+    _impl_.kind_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.Person.kind)
+}
+
+// int32 debates = 4;
+inline void Person::clear_debates() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.debates_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline ::int32_t Person::debates() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Person.debates)
+  return _internal_debates();
+}
+inline void Person::set_debates(::int32_t value) {
+  _internal_set_debates(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.Person.debates)
+}
+inline ::int32_t Person::_internal_debates() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.debates_;
+}
+inline void Person::_internal_set_debates(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.debates_ = value;
+}
+
+// int32 matches = 5;
+inline void Person::clear_matches() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.matches_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline ::int32_t Person::matches() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Person.matches)
+  return _internal_matches();
+}
+inline void Person::set_matches(::int32_t value) {
+  _internal_set_matches(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.Person.matches)
+}
+inline ::int32_t Person::_internal_matches() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.matches_;
+}
+inline void Person::_internal_set_matches(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.matches_ = value;
+}
+
+// int32 open_challenges = 6;
+inline void Person::clear_open_challenges() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.open_challenges_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline ::int32_t Person::open_challenges() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Person.open_challenges)
+  return _internal_open_challenges();
+}
+inline void Person::set_open_challenges(::int32_t value) {
+  _internal_set_open_challenges(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.Person.open_challenges)
+}
+inline ::int32_t Person::_internal_open_challenges() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.open_challenges_;
+}
+inline void Person::_internal_set_open_challenges(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.open_challenges_ = value;
+}
+
+// string display_name = 7;
+inline void Person::clear_display_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.display_name_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline const ::std::string& Person::display_name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Person.display_name)
+  return _internal_display_name();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Person::set_display_name(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  _impl_.display_name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.Person.display_name)
+}
+inline ::std::string* PROTOBUF_NONNULL Person::mutable_display_name()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::std::string* _s = _internal_mutable_display_name();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.Person.display_name)
+  return _s;
+}
+inline const ::std::string& Person::_internal_display_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.display_name_.Get();
+}
+inline void Person::_internal_set_display_name(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.display_name_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Person::_internal_mutable_display_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.display_name_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Person::release_display_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.Person.display_name)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  auto* released = _impl_.display_name_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.display_name_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Person::set_allocated_display_name(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  _impl_.display_name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.display_name_.IsDefault()) {
+    _impl_.display_name_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.Person.display_name)
+}
+
 // -------------------------------------------------------------------
 
 // DuelPage
 
-// int32 debate_id = 1 [json_name = "debateId"];
+// int32 debate_id = 1;
 inline void DuelPage::clear_debate_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.debate_id_ = 0;
@@ -4737,7 +7235,7 @@ inline void DuelPage::_internal_set_debate_id(::int32_t value) {
   _impl_.debate_id_ = value;
 }
 
-// .debate.DuelState state = 2 [json_name = "state"];
+// .debate.DuelState state = 2;
 inline bool DuelPage::has_state() const {
   bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
   PROTOBUF_ASSUME(!value || _impl_.state_ != nullptr);
@@ -4830,7 +7328,7 @@ inline void DuelPage::set_allocated_state(::debate::DuelState* PROTOBUF_NULLABLE
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.DuelPage.state)
 }
 
-// string defender_name = 3 [json_name = "defenderName"];
+// string defender_name = 3;
 inline void DuelPage::clear_defender_name() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.defender_name_.ClearToEmpty();
@@ -4895,7 +7393,7 @@ inline void DuelPage::set_allocated_defender_name(::std::string* PROTOBUF_NULLAB
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.DuelPage.defender_name)
 }
 
-// string attacker_name = 4 [json_name = "attackerName"];
+// string attacker_name = 4;
 inline void DuelPage::clear_attacker_name() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.attacker_name_.ClearToEmpty();
@@ -4960,7 +7458,7 @@ inline void DuelPage::set_allocated_attacker_name(::std::string* PROTOBUF_NULLAB
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.DuelPage.attacker_name)
 }
 
-// bool invited = 5 [json_name = "invited"];
+// bool invited = 5;
 inline void DuelPage::clear_invited() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.invited_ = false;
@@ -4985,7 +7483,7 @@ inline void DuelPage::_internal_set_invited(bool value) {
   _impl_.invited_ = value;
 }
 
-// int64 now = 6 [json_name = "now"];
+// int64 now = 6;
 inline void DuelPage::clear_now() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.now_ = ::int64_t{0};
@@ -5014,12 +7512,12 @@ inline void DuelPage::_internal_set_now(::int64_t value) {
 
 // ActivityReport
 
-// int64 generated_at_ms = 1 [json_name = "generatedAtMs"];
+// int64 generated_at_ms = 1;
 inline void ActivityReport::clear_generated_at_ms() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.generated_at_ms_ = ::int64_t{0};
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000040U);
+                  0x00000080U);
 }
 inline ::int64_t ActivityReport::generated_at_ms() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.ActivityReport.generated_at_ms)
@@ -5027,7 +7525,7 @@ inline ::int64_t ActivityReport::generated_at_ms() const {
 }
 inline void ActivityReport::set_generated_at_ms(::int64_t value) {
   _internal_set_generated_at_ms(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.ActivityReport.generated_at_ms)
 }
 inline ::int64_t ActivityReport::_internal_generated_at_ms() const {
@@ -5039,9 +7537,9 @@ inline void ActivityReport::_internal_set_generated_at_ms(::int64_t value) {
   _impl_.generated_at_ms_ = value;
 }
 
-// .moderator_to_vr.ActivitySummary last_day = 2 [json_name = "lastDay"];
+// .moderator_to_vr.ActivitySummary last_day = 2;
 inline bool ActivityReport::has_last_day() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
   PROTOBUF_ASSUME(!value || _impl_.last_day_ != nullptr);
   return value;
 }
@@ -5049,7 +7547,7 @@ inline void ActivityReport::clear_last_day() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.last_day_ != nullptr) _impl_.last_day_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000010U);
+                  0x00000020U);
 }
 inline const ::moderator_to_vr::ActivitySummary& ActivityReport::_internal_last_day() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -5068,16 +7566,16 @@ inline void ActivityReport::unsafe_arena_set_allocated_last_day(
   }
   _impl_.last_day_ = reinterpret_cast<::moderator_to_vr::ActivitySummary*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.ActivityReport.last_day)
 }
 inline ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE ActivityReport::release_last_day() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   ::moderator_to_vr::ActivitySummary* released = _impl_.last_day_;
   _impl_.last_day_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -5097,7 +7595,7 @@ inline ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE ActivityReport::uns
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:moderator_to_vr.ActivityReport.last_day)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   ::moderator_to_vr::ActivitySummary* temp = _impl_.last_day_;
   _impl_.last_day_ = nullptr;
   return temp;
@@ -5112,7 +7610,7 @@ inline ::moderator_to_vr::ActivitySummary* PROTOBUF_NONNULL ActivityReport::_int
 }
 inline ::moderator_to_vr::ActivitySummary* PROTOBUF_NONNULL ActivityReport::mutable_last_day()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   ::moderator_to_vr::ActivitySummary* _msg = _internal_mutable_last_day();
   // @@protoc_insertion_point(field_mutable:moderator_to_vr.ActivityReport.last_day)
   return _msg;
@@ -5129,18 +7627,18 @@ inline void ActivityReport::set_allocated_last_day(::moderator_to_vr::ActivitySu
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   }
 
   _impl_.last_day_ = reinterpret_cast<::moderator_to_vr::ActivitySummary*>(value);
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ActivityReport.last_day)
 }
 
-// .moderator_to_vr.ActivitySummary last_week = 3 [json_name = "lastWeek"];
+// .moderator_to_vr.ActivitySummary last_week = 3;
 inline bool ActivityReport::has_last_week() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
   PROTOBUF_ASSUME(!value || _impl_.last_week_ != nullptr);
   return value;
 }
@@ -5148,7 +7646,7 @@ inline void ActivityReport::clear_last_week() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.last_week_ != nullptr) _impl_.last_week_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000020U);
+                  0x00000040U);
 }
 inline const ::moderator_to_vr::ActivitySummary& ActivityReport::_internal_last_week() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
@@ -5167,16 +7665,16 @@ inline void ActivityReport::unsafe_arena_set_allocated_last_week(
   }
   _impl_.last_week_ = reinterpret_cast<::moderator_to_vr::ActivitySummary*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.ActivityReport.last_week)
 }
 inline ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE ActivityReport::release_last_week() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::moderator_to_vr::ActivitySummary* released = _impl_.last_week_;
   _impl_.last_week_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -5196,7 +7694,7 @@ inline ::moderator_to_vr::ActivitySummary* PROTOBUF_NULLABLE ActivityReport::uns
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:moderator_to_vr.ActivityReport.last_week)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::moderator_to_vr::ActivitySummary* temp = _impl_.last_week_;
   _impl_.last_week_ = nullptr;
   return temp;
@@ -5211,7 +7709,7 @@ inline ::moderator_to_vr::ActivitySummary* PROTOBUF_NONNULL ActivityReport::_int
 }
 inline ::moderator_to_vr::ActivitySummary* PROTOBUF_NONNULL ActivityReport::mutable_last_week()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   ::moderator_to_vr::ActivitySummary* _msg = _internal_mutable_last_week();
   // @@protoc_insertion_point(field_mutable:moderator_to_vr.ActivityReport.last_week)
   return _msg;
@@ -5228,16 +7726,16 @@ inline void ActivityReport::set_allocated_last_week(::moderator_to_vr::ActivityS
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
   }
 
   _impl_.last_week_ = reinterpret_cast<::moderator_to_vr::ActivitySummary*>(value);
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ActivityReport.last_week)
 }
 
-// repeated .moderator_to_vr.ActivityDay days = 4 [json_name = "days"];
+// repeated .moderator_to_vr.ActivityDay days = 4;
 inline int ActivityReport::_internal_days_size() const {
   return _internal_days().size();
 }
@@ -5293,7 +7791,7 @@ ActivityReport::_internal_mutable_days() {
   return &_impl_.days_;
 }
 
-// repeated .moderator_to_vr.ActivityTopDebate top_debates = 5 [json_name = "topDebates"];
+// repeated .moderator_to_vr.ActivityTopDebate top_debates = 5;
 inline int ActivityReport::_internal_top_debates_size() const {
   return _internal_top_debates().size();
 }
@@ -5349,7 +7847,7 @@ ActivityReport::_internal_mutable_top_debates() {
   return &_impl_.top_debates_;
 }
 
-// repeated .moderator_to_vr.ActivityEntry recent = 6 [json_name = "recent"];
+// repeated .moderator_to_vr.ActivityEntry recent = 6;
 inline int ActivityReport::_internal_recent_size() const {
   return _internal_recent().size();
 }
@@ -5405,12 +7903,12 @@ ActivityReport::_internal_mutable_recent() {
   return &_impl_.recent_;
 }
 
-// string filter = 7 [json_name = "filter"];
+// string filter = 7;
 inline void ActivityReport::clear_filter() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.filter_.ClearToEmpty();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000008U);
+                  0x00000010U);
 }
 inline const ::std::string& ActivityReport::filter() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -5420,13 +7918,13 @@ inline const ::std::string& ActivityReport::filter() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void ActivityReport::set_filter(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   _impl_.filter_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
   // @@protoc_insertion_point(field_set:moderator_to_vr.ActivityReport.filter)
 }
 inline ::std::string* PROTOBUF_NONNULL ActivityReport::mutable_filter()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   ::std::string* _s = _internal_mutable_filter();
   // @@protoc_insertion_point(field_mutable:moderator_to_vr.ActivityReport.filter)
   return _s;
@@ -5446,10 +7944,10 @@ inline ::std::string* PROTOBUF_NONNULL ActivityReport::_internal_mutable_filter(
 inline ::std::string* PROTOBUF_NULLABLE ActivityReport::release_filter() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:moderator_to_vr.ActivityReport.filter)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   auto* released = _impl_.filter_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.filter_.Set("", GetArena());
@@ -5459,9 +7957,9 @@ inline ::std::string* PROTOBUF_NULLABLE ActivityReport::release_filter() {
 inline void ActivityReport::set_allocated_filter(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   }
   _impl_.filter_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.filter_.IsDefault()) {
@@ -5470,11 +7968,546 @@ inline void ActivityReport::set_allocated_filter(::std::string* PROTOBUF_NULLABL
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ActivityReport.filter)
 }
 
+// repeated .moderator_to_vr.FeedbackItem feedback = 8;
+inline int ActivityReport::_internal_feedback_size() const {
+  return _internal_feedback().size();
+}
+inline int ActivityReport::feedback_size() const {
+  return _internal_feedback_size();
+}
+inline void ActivityReport::clear_feedback() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.feedback_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline ::moderator_to_vr::FeedbackItem* PROTOBUF_NONNULL ActivityReport::mutable_feedback(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.ActivityReport.feedback)
+  return _internal_mutable_feedback()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::moderator_to_vr::FeedbackItem>* PROTOBUF_NONNULL ActivityReport::mutable_feedback()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_mutable_list:moderator_to_vr.ActivityReport.feedback)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_feedback();
+}
+inline const ::moderator_to_vr::FeedbackItem& ActivityReport::feedback(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ActivityReport.feedback)
+  return _internal_feedback().Get(index);
+}
+inline ::moderator_to_vr::FeedbackItem* PROTOBUF_NONNULL ActivityReport::add_feedback()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::moderator_to_vr::FeedbackItem* _add =
+      _internal_mutable_feedback()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_add:moderator_to_vr.ActivityReport.feedback)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::FeedbackItem>& ActivityReport::feedback() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:moderator_to_vr.ActivityReport.feedback)
+  return _internal_feedback();
+}
+inline const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::FeedbackItem>&
+ActivityReport::_internal_feedback() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.feedback_;
+}
+inline ::google::protobuf::RepeatedPtrField<::moderator_to_vr::FeedbackItem>* PROTOBUF_NONNULL
+ActivityReport::_internal_mutable_feedback() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.feedback_;
+}
+
+// -------------------------------------------------------------------
+
+// FeedbackItem
+
+// int32 id = 1;
+inline void FeedbackItem::clear_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline ::int32_t FeedbackItem::id() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.FeedbackItem.id)
+  return _internal_id();
+}
+inline void FeedbackItem::set_id(::int32_t value) {
+  _internal_set_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.FeedbackItem.id)
+}
+inline ::int32_t FeedbackItem::_internal_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.id_;
+}
+inline void FeedbackItem::_internal_set_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.id_ = value;
+}
+
+// int64 at_ms = 2;
+inline void FeedbackItem::clear_at_ms() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.at_ms_ = ::int64_t{0};
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline ::int64_t FeedbackItem::at_ms() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.FeedbackItem.at_ms)
+  return _internal_at_ms();
+}
+inline void FeedbackItem::set_at_ms(::int64_t value) {
+  _internal_set_at_ms(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.FeedbackItem.at_ms)
+}
+inline ::int64_t FeedbackItem::_internal_at_ms() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.at_ms_;
+}
+inline void FeedbackItem::_internal_set_at_ms(::int64_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.at_ms_ = value;
+}
+
+// int32 user_id = 3;
+inline void FeedbackItem::clear_user_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.user_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline ::int32_t FeedbackItem::user_id() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.FeedbackItem.user_id)
+  return _internal_user_id();
+}
+inline void FeedbackItem::set_user_id(::int32_t value) {
+  _internal_set_user_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.FeedbackItem.user_id)
+}
+inline ::int32_t FeedbackItem::_internal_user_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.user_id_;
+}
+inline void FeedbackItem::_internal_set_user_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.user_id_ = value;
+}
+
+// string username = 4;
+inline void FeedbackItem::clear_username() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.username_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& FeedbackItem::username() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.FeedbackItem.username)
+  return _internal_username();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void FeedbackItem::set_username(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.username_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.FeedbackItem.username)
+}
+inline ::std::string* PROTOBUF_NONNULL FeedbackItem::mutable_username()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_username();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.FeedbackItem.username)
+  return _s;
+}
+inline const ::std::string& FeedbackItem::_internal_username() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.username_.Get();
+}
+inline void FeedbackItem::_internal_set_username(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.username_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL FeedbackItem::_internal_mutable_username() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.username_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE FeedbackItem::release_username() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.FeedbackItem.username)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.username_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.username_.Set("", GetArena());
+  }
+  return released;
+}
+inline void FeedbackItem::set_allocated_username(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.username_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.username_.IsDefault()) {
+    _impl_.username_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.FeedbackItem.username)
+}
+
+// bool member = 5;
+inline void FeedbackItem::clear_member() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.member_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline bool FeedbackItem::member() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.FeedbackItem.member)
+  return _internal_member();
+}
+inline void FeedbackItem::set_member(bool value) {
+  _internal_set_member(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.FeedbackItem.member)
+}
+inline bool FeedbackItem::_internal_member() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.member_;
+}
+inline void FeedbackItem::_internal_set_member(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.member_ = value;
+}
+
+// string page = 6;
+inline void FeedbackItem::clear_page() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.page_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline const ::std::string& FeedbackItem::page() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.FeedbackItem.page)
+  return _internal_page();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void FeedbackItem::set_page(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  _impl_.page_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.FeedbackItem.page)
+}
+inline ::std::string* PROTOBUF_NONNULL FeedbackItem::mutable_page()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::std::string* _s = _internal_mutable_page();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.FeedbackItem.page)
+  return _s;
+}
+inline const ::std::string& FeedbackItem::_internal_page() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.page_.Get();
+}
+inline void FeedbackItem::_internal_set_page(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.page_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL FeedbackItem::_internal_mutable_page() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.page_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE FeedbackItem::release_page() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.FeedbackItem.page)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  auto* released = _impl_.page_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.page_.Set("", GetArena());
+  }
+  return released;
+}
+inline void FeedbackItem::set_allocated_page(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  _impl_.page_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.page_.IsDefault()) {
+    _impl_.page_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.FeedbackItem.page)
+}
+
+// string theme = 7;
+inline void FeedbackItem::clear_theme() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.theme_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline const ::std::string& FeedbackItem::theme() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.FeedbackItem.theme)
+  return _internal_theme();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void FeedbackItem::set_theme(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  _impl_.theme_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.FeedbackItem.theme)
+}
+inline ::std::string* PROTOBUF_NONNULL FeedbackItem::mutable_theme()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::std::string* _s = _internal_mutable_theme();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.FeedbackItem.theme)
+  return _s;
+}
+inline const ::std::string& FeedbackItem::_internal_theme() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.theme_.Get();
+}
+inline void FeedbackItem::_internal_set_theme(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.theme_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL FeedbackItem::_internal_mutable_theme() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.theme_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE FeedbackItem::release_theme() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.FeedbackItem.theme)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  auto* released = _impl_.theme_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.theme_.Set("", GetArena());
+  }
+  return released;
+}
+inline void FeedbackItem::set_allocated_theme(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  _impl_.theme_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.theme_.IsDefault()) {
+    _impl_.theme_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.FeedbackItem.theme)
+}
+
+// int32 width = 8;
+inline void FeedbackItem::clear_width() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.width_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline ::int32_t FeedbackItem::width() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.FeedbackItem.width)
+  return _internal_width();
+}
+inline void FeedbackItem::set_width(::int32_t value) {
+  _internal_set_width(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.FeedbackItem.width)
+}
+inline ::int32_t FeedbackItem::_internal_width() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.width_;
+}
+inline void FeedbackItem::_internal_set_width(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.width_ = value;
+}
+
+// string text = 9;
+inline void FeedbackItem::clear_text() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.text_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline const ::std::string& FeedbackItem::text() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.FeedbackItem.text)
+  return _internal_text();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void FeedbackItem::set_text(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  _impl_.text_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.FeedbackItem.text)
+}
+inline ::std::string* PROTOBUF_NONNULL FeedbackItem::mutable_text()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::std::string* _s = _internal_mutable_text();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.FeedbackItem.text)
+  return _s;
+}
+inline const ::std::string& FeedbackItem::_internal_text() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.text_.Get();
+}
+inline void FeedbackItem::_internal_set_text(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.text_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL FeedbackItem::_internal_mutable_text() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.text_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE FeedbackItem::release_text() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.FeedbackItem.text)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  auto* released = _impl_.text_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.text_.Set("", GetArena());
+  }
+  return released;
+}
+inline void FeedbackItem::set_allocated_text(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+  _impl_.text_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.text_.IsDefault()) {
+    _impl_.text_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.FeedbackItem.text)
+}
+
+// string email = 10;
+inline void FeedbackItem::clear_email() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.email_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline const ::std::string& FeedbackItem::email() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.FeedbackItem.email)
+  return _internal_email();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void FeedbackItem::set_email(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  _impl_.email_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.FeedbackItem.email)
+}
+inline ::std::string* PROTOBUF_NONNULL FeedbackItem::mutable_email()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::std::string* _s = _internal_mutable_email();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.FeedbackItem.email)
+  return _s;
+}
+inline const ::std::string& FeedbackItem::_internal_email() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.email_.Get();
+}
+inline void FeedbackItem::_internal_set_email(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.email_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL FeedbackItem::_internal_mutable_email() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.email_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE FeedbackItem::release_email() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.FeedbackItem.email)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  auto* released = _impl_.email_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.email_.Set("", GetArena());
+  }
+  return released;
+}
+inline void FeedbackItem::set_allocated_email(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  }
+  _impl_.email_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.email_.IsDefault()) {
+    _impl_.email_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.FeedbackItem.email)
+}
+
+// bool done = 11;
+inline void FeedbackItem::clear_done() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.done_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000400U);
+}
+inline bool FeedbackItem::done() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.FeedbackItem.done)
+  return _internal_done();
+}
+inline void FeedbackItem::set_done(bool value) {
+  _internal_set_done(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.FeedbackItem.done)
+}
+inline bool FeedbackItem::_internal_done() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.done_;
+}
+inline void FeedbackItem::_internal_set_done(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.done_ = value;
+}
+
 // -------------------------------------------------------------------
 
 // ActivitySummary
 
-// int32 visitors = 1 [json_name = "visitors"];
+// int32 visitors = 1;
 inline void ActivitySummary::clear_visitors() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.visitors_ = 0;
@@ -5499,7 +8532,7 @@ inline void ActivitySummary::_internal_set_visitors(::int32_t value) {
   _impl_.visitors_ = value;
 }
 
-// int32 members = 2 [json_name = "members"];
+// int32 members = 2;
 inline void ActivitySummary::clear_members() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.members_ = 0;
@@ -5524,7 +8557,7 @@ inline void ActivitySummary::_internal_set_members(::int32_t value) {
   _impl_.members_ = value;
 }
 
-// int32 sign_ins = 3 [json_name = "signIns"];
+// int32 sign_ins = 3;
 inline void ActivitySummary::clear_sign_ins() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.sign_ins_ = 0;
@@ -5549,7 +8582,7 @@ inline void ActivitySummary::_internal_set_sign_ins(::int32_t value) {
   _impl_.sign_ins_ = value;
 }
 
-// int32 new_accounts = 4 [json_name = "newAccounts"];
+// int32 new_accounts = 4;
 inline void ActivitySummary::clear_new_accounts() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.new_accounts_ = 0;
@@ -5574,7 +8607,7 @@ inline void ActivitySummary::_internal_set_new_accounts(::int32_t value) {
   _impl_.new_accounts_ = value;
 }
 
-// int32 actions = 5 [json_name = "actions"];
+// int32 actions = 5;
 inline void ActivitySummary::clear_actions() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.actions_ = 0;
@@ -5599,7 +8632,7 @@ inline void ActivitySummary::_internal_set_actions(::int32_t value) {
   _impl_.actions_ = value;
 }
 
-// int32 agrees = 6 [json_name = "agrees"];
+// int32 agrees = 6;
 inline void ActivitySummary::clear_agrees() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.agrees_ = 0;
@@ -5624,7 +8657,7 @@ inline void ActivitySummary::_internal_set_agrees(::int32_t value) {
   _impl_.agrees_ = value;
 }
 
-// int32 challenges = 7 [json_name = "challenges"];
+// int32 challenges = 7;
 inline void ActivitySummary::clear_challenges() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.challenges_ = 0;
@@ -5649,7 +8682,7 @@ inline void ActivitySummary::_internal_set_challenges(::int32_t value) {
   _impl_.challenges_ = value;
 }
 
-// int32 claims = 8 [json_name = "claims"];
+// int32 claims = 8;
 inline void ActivitySummary::clear_claims() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.claims_ = 0;
@@ -5674,7 +8707,7 @@ inline void ActivitySummary::_internal_set_claims(::int32_t value) {
   _impl_.claims_ = value;
 }
 
-// int32 debates_opened = 9 [json_name = "debatesOpened"];
+// int32 debates_opened = 9;
 inline void ActivitySummary::clear_debates_opened() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.debates_opened_ = 0;
@@ -5703,7 +8736,7 @@ inline void ActivitySummary::_internal_set_debates_opened(::int32_t value) {
 
 // ActivityDay
 
-// string date = 1 [json_name = "date"];
+// string date = 1;
 inline void ActivityDay::clear_date() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.date_.ClearToEmpty();
@@ -5768,7 +8801,7 @@ inline void ActivityDay::set_allocated_date(::std::string* PROTOBUF_NULLABLE val
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ActivityDay.date)
 }
 
-// int32 visitors = 2 [json_name = "visitors"];
+// int32 visitors = 2;
 inline void ActivityDay::clear_visitors() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.visitors_ = 0;
@@ -5793,7 +8826,7 @@ inline void ActivityDay::_internal_set_visitors(::int32_t value) {
   _impl_.visitors_ = value;
 }
 
-// int32 members = 3 [json_name = "members"];
+// int32 members = 3;
 inline void ActivityDay::clear_members() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.members_ = 0;
@@ -5818,7 +8851,7 @@ inline void ActivityDay::_internal_set_members(::int32_t value) {
   _impl_.members_ = value;
 }
 
-// int32 sign_ins = 4 [json_name = "signIns"];
+// int32 sign_ins = 4;
 inline void ActivityDay::clear_sign_ins() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.sign_ins_ = 0;
@@ -5843,7 +8876,7 @@ inline void ActivityDay::_internal_set_sign_ins(::int32_t value) {
   _impl_.sign_ins_ = value;
 }
 
-// int32 new_accounts = 5 [json_name = "newAccounts"];
+// int32 new_accounts = 5;
 inline void ActivityDay::clear_new_accounts() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.new_accounts_ = 0;
@@ -5868,7 +8901,7 @@ inline void ActivityDay::_internal_set_new_accounts(::int32_t value) {
   _impl_.new_accounts_ = value;
 }
 
-// int32 actions = 6 [json_name = "actions"];
+// int32 actions = 6;
 inline void ActivityDay::clear_actions() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.actions_ = 0;
@@ -5897,7 +8930,7 @@ inline void ActivityDay::_internal_set_actions(::int32_t value) {
 
 // ActivityTopDebate
 
-// int32 debate_id = 1 [json_name = "debateId"];
+// int32 debate_id = 1;
 inline void ActivityTopDebate::clear_debate_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.debate_id_ = 0;
@@ -5922,7 +8955,7 @@ inline void ActivityTopDebate::_internal_set_debate_id(::int32_t value) {
   _impl_.debate_id_ = value;
 }
 
-// string title = 2 [json_name = "title"];
+// string title = 2;
 inline void ActivityTopDebate::clear_title() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.title_.ClearToEmpty();
@@ -5987,7 +9020,7 @@ inline void ActivityTopDebate::set_allocated_title(::std::string* PROTOBUF_NULLA
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ActivityTopDebate.title)
 }
 
-// int32 opens = 3 [json_name = "opens"];
+// int32 opens = 3;
 inline void ActivityTopDebate::clear_opens() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.opens_ = 0;
@@ -6012,7 +9045,7 @@ inline void ActivityTopDebate::_internal_set_opens(::int32_t value) {
   _impl_.opens_ = value;
 }
 
-// int32 people = 4 [json_name = "people"];
+// int32 people = 4;
 inline void ActivityTopDebate::clear_people() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.people_ = 0;
@@ -6041,7 +9074,7 @@ inline void ActivityTopDebate::_internal_set_people(::int32_t value) {
 
 // ActivityEntry
 
-// int64 at_ms = 1 [json_name = "atMs"];
+// int64 at_ms = 1;
 inline void ActivityEntry::clear_at_ms() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.at_ms_ = ::int64_t{0};
@@ -6066,7 +9099,7 @@ inline void ActivityEntry::_internal_set_at_ms(::int64_t value) {
   _impl_.at_ms_ = value;
 }
 
-// int32 user_id = 2 [json_name = "userId"];
+// int32 user_id = 2;
 inline void ActivityEntry::clear_user_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.user_id_ = 0;
@@ -6091,7 +9124,7 @@ inline void ActivityEntry::_internal_set_user_id(::int32_t value) {
   _impl_.user_id_ = value;
 }
 
-// string username = 3 [json_name = "username"];
+// string username = 3;
 inline void ActivityEntry::clear_username() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.username_.ClearToEmpty();
@@ -6156,7 +9189,7 @@ inline void ActivityEntry::set_allocated_username(::std::string* PROTOBUF_NULLAB
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ActivityEntry.username)
 }
 
-// bool member = 4 [json_name = "member"];
+// bool member = 4;
 inline void ActivityEntry::clear_member() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.member_ = false;
@@ -6181,7 +9214,7 @@ inline void ActivityEntry::_internal_set_member(bool value) {
   _impl_.member_ = value;
 }
 
-// string kind = 5 [json_name = "kind"];
+// string kind = 5;
 inline void ActivityEntry::clear_kind() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.kind_.ClearToEmpty();
@@ -6246,7 +9279,7 @@ inline void ActivityEntry::set_allocated_kind(::std::string* PROTOBUF_NULLABLE v
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ActivityEntry.kind)
 }
 
-// int32 debate_id = 6 [json_name = "debateId"];
+// int32 debate_id = 6;
 inline void ActivityEntry::clear_debate_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.debate_id_ = 0;
@@ -6271,7 +9304,7 @@ inline void ActivityEntry::_internal_set_debate_id(::int32_t value) {
   _impl_.debate_id_ = value;
 }
 
-// string debate_title = 7 [json_name = "debateTitle"];
+// string debate_title = 7;
 inline void ActivityEntry::clear_debate_title() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.debate_title_.ClearToEmpty();
@@ -6336,7 +9369,7 @@ inline void ActivityEntry::set_allocated_debate_title(::std::string* PROTOBUF_NU
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ActivityEntry.debate_title)
 }
 
-// int32 claim_id = 8 [json_name = "claimId"];
+// int32 claim_id = 8;
 inline void ActivityEntry::clear_claim_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.claim_id_ = 0;
@@ -6361,7 +9394,7 @@ inline void ActivityEntry::_internal_set_claim_id(::int32_t value) {
   _impl_.claim_id_ = value;
 }
 
-// string claim_text = 9 [json_name = "claimText"];
+// string claim_text = 9;
 inline void ActivityEntry::clear_claim_text() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.claim_text_.ClearToEmpty();
@@ -6426,7 +9459,7 @@ inline void ActivityEntry::set_allocated_claim_text(::std::string* PROTOBUF_NULL
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ActivityEntry.claim_text)
 }
 
-// string detail = 10 [json_name = "detail"];
+// string detail = 10;
 inline void ActivityEntry::clear_detail() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.detail_.ClearToEmpty();
@@ -6495,12 +9528,12 @@ inline void ActivityEntry::set_allocated_detail(::std::string* PROTOBUF_NULLABLE
 
 // Profile
 
-// int32 user_id = 1 [json_name = "userId"];
+// int32 user_id = 1;
 inline void Profile::clear_user_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.user_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000008U);
+                  0x00000100U);
 }
 inline ::int32_t Profile::user_id() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.user_id)
@@ -6508,7 +9541,7 @@ inline ::int32_t Profile::user_id() const {
 }
 inline void Profile::set_user_id(::int32_t value) {
   _internal_set_user_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.user_id)
 }
 inline ::int32_t Profile::_internal_user_id() const {
@@ -6520,12 +9553,12 @@ inline void Profile::_internal_set_user_id(::int32_t value) {
   _impl_.user_id_ = value;
 }
 
-// string username = 2 [json_name = "username"];
+// string username = 2;
 inline void Profile::clear_username() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.username_.ClearToEmpty();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000002U);
+                  0x00000010U);
 }
 inline const ::std::string& Profile::username() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6535,13 +9568,13 @@ inline const ::std::string& Profile::username() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void Profile::set_username(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   _impl_.username_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
   // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.username)
 }
 inline ::std::string* PROTOBUF_NONNULL Profile::mutable_username()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   ::std::string* _s = _internal_mutable_username();
   // @@protoc_insertion_point(field_mutable:moderator_to_vr.Profile.username)
   return _s;
@@ -6561,10 +9594,10 @@ inline ::std::string* PROTOBUF_NONNULL Profile::_internal_mutable_username() {
 inline ::std::string* PROTOBUF_NULLABLE Profile::release_username() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:moderator_to_vr.Profile.username)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   auto* released = _impl_.username_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.username_.Set("", GetArena());
@@ -6574,9 +9607,9 @@ inline ::std::string* PROTOBUF_NULLABLE Profile::release_username() {
 inline void Profile::set_allocated_username(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
   }
   _impl_.username_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.username_.IsDefault()) {
@@ -6585,12 +9618,12 @@ inline void Profile::set_allocated_username(::std::string* PROTOBUF_NULLABLE val
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.Profile.username)
 }
 
-// string kind = 3 [json_name = "kind"];
+// string kind = 3;
 inline void Profile::clear_kind() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.kind_.ClearToEmpty();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000004U);
+                  0x00000020U);
 }
 inline const ::std::string& Profile::kind() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
@@ -6600,13 +9633,13 @@ inline const ::std::string& Profile::kind() const
 template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void Profile::set_kind(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   _impl_.kind_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
   // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.kind)
 }
 inline ::std::string* PROTOBUF_NONNULL Profile::mutable_kind()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   ::std::string* _s = _internal_mutable_kind();
   // @@protoc_insertion_point(field_mutable:moderator_to_vr.Profile.kind)
   return _s;
@@ -6626,10 +9659,10 @@ inline ::std::string* PROTOBUF_NONNULL Profile::_internal_mutable_kind() {
 inline ::std::string* PROTOBUF_NULLABLE Profile::release_kind() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:moderator_to_vr.Profile.kind)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000020U)) {
     return nullptr;
   }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   auto* released = _impl_.kind_.Release();
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
     _impl_.kind_.Set("", GetArena());
@@ -6639,9 +9672,9 @@ inline ::std::string* PROTOBUF_NULLABLE Profile::release_kind() {
 inline void Profile::set_allocated_kind(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
   }
   _impl_.kind_.SetAllocated(value, GetArena());
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.kind_.IsDefault()) {
@@ -6650,12 +9683,12 @@ inline void Profile::set_allocated_kind(::std::string* PROTOBUF_NULLABLE value) 
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.Profile.kind)
 }
 
-// int64 joined_at = 4 [json_name = "joinedAt"];
+// int64 joined_at = 4;
 inline void Profile::clear_joined_at() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.joined_at_ = ::int64_t{0};
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000020U);
+                  0x00000400U);
 }
 inline ::int64_t Profile::joined_at() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.joined_at)
@@ -6663,7 +9696,7 @@ inline ::int64_t Profile::joined_at() const {
 }
 inline void Profile::set_joined_at(::int64_t value) {
   _internal_set_joined_at(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.joined_at)
 }
 inline ::int64_t Profile::_internal_joined_at() const {
@@ -6675,12 +9708,12 @@ inline void Profile::_internal_set_joined_at(::int64_t value) {
   _impl_.joined_at_ = value;
 }
 
-// int32 debates = 5 [json_name = "debates"];
+// int32 debates = 5;
 inline void Profile::clear_debates() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.debates_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000010U);
+                  0x00000200U);
 }
 inline ::int32_t Profile::debates() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.debates)
@@ -6688,7 +9721,7 @@ inline ::int32_t Profile::debates() const {
 }
 inline void Profile::set_debates(::int32_t value) {
   _internal_set_debates(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.debates)
 }
 inline ::int32_t Profile::_internal_debates() const {
@@ -6700,12 +9733,12 @@ inline void Profile::_internal_set_debates(::int32_t value) {
   _impl_.debates_ = value;
 }
 
-// int32 claims = 6 [json_name = "claims"];
+// int32 claims = 6;
 inline void Profile::clear_claims() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.claims_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000040U);
+                  0x00000800U);
 }
 inline ::int32_t Profile::claims() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.claims)
@@ -6713,7 +9746,7 @@ inline ::int32_t Profile::claims() const {
 }
 inline void Profile::set_claims(::int32_t value) {
   _internal_set_claims(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.claims)
 }
 inline ::int32_t Profile::_internal_claims() const {
@@ -6725,12 +9758,12 @@ inline void Profile::_internal_set_claims(::int32_t value) {
   _impl_.claims_ = value;
 }
 
-// int32 challenges = 7 [json_name = "challenges"];
+// int32 challenges = 7;
 inline void Profile::clear_challenges() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.challenges_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000080U);
+                  0x00001000U);
 }
 inline ::int32_t Profile::challenges() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.challenges)
@@ -6738,7 +9771,7 @@ inline ::int32_t Profile::challenges() const {
 }
 inline void Profile::set_challenges(::int32_t value) {
   _internal_set_challenges(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.challenges)
 }
 inline ::int32_t Profile::_internal_challenges() const {
@@ -6750,12 +9783,12 @@ inline void Profile::_internal_set_challenges(::int32_t value) {
   _impl_.challenges_ = value;
 }
 
-// int32 agreements = 8 [json_name = "agreements"];
+// int32 agreements = 8;
 inline void Profile::clear_agreements() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.agreements_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000100U);
+                  0x00002000U);
 }
 inline ::int32_t Profile::agreements() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.agreements)
@@ -6763,7 +9796,7 @@ inline ::int32_t Profile::agreements() const {
 }
 inline void Profile::set_agreements(::int32_t value) {
   _internal_set_agreements(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.agreements)
 }
 inline ::int32_t Profile::_internal_agreements() const {
@@ -6775,12 +9808,12 @@ inline void Profile::_internal_set_agreements(::int32_t value) {
   _impl_.agreements_ = value;
 }
 
-// int32 concessions = 9 [json_name = "concessions"];
+// int32 concessions = 9;
 inline void Profile::clear_concessions() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.concessions_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000200U);
+                  0x00004000U);
 }
 inline ::int32_t Profile::concessions() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.concessions)
@@ -6788,7 +9821,7 @@ inline ::int32_t Profile::concessions() const {
 }
 inline void Profile::set_concessions(::int32_t value) {
   _internal_set_concessions(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.concessions)
 }
 inline ::int32_t Profile::_internal_concessions() const {
@@ -6800,12 +9833,12 @@ inline void Profile::_internal_set_concessions(::int32_t value) {
   _impl_.concessions_ = value;
 }
 
-// int32 open_challenges = 10 [json_name = "openChallenges"];
+// int32 open_challenges = 10;
 inline void Profile::clear_open_challenges() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.open_challenges_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000400U);
+                  0x00008000U);
 }
 inline ::int32_t Profile::open_challenges() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.open_challenges)
@@ -6813,7 +9846,7 @@ inline ::int32_t Profile::open_challenges() const {
 }
 inline void Profile::set_open_challenges(::int32_t value) {
   _internal_set_open_challenges(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.open_challenges)
 }
 inline ::int32_t Profile::_internal_open_challenges() const {
@@ -6825,7 +9858,7 @@ inline void Profile::_internal_set_open_challenges(::int32_t value) {
   _impl_.open_challenges_ = value;
 }
 
-// repeated int32 debate_ids = 11 [json_name = "debateIds"];
+// repeated int32 debate_ids = 11;
 inline int Profile::_internal_debate_ids_size() const {
   return _internal_debate_ids().size();
 }
@@ -6875,12 +9908,12 @@ Profile::_internal_mutable_debate_ids() {
   return &_impl_.debate_ids_;
 }
 
-// bool own = 12 [json_name = "own"];
+// bool own = 12;
 inline void Profile::clear_own() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.own_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000800U);
+                  0x00010000U);
 }
 inline bool Profile::own() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.own)
@@ -6888,7 +9921,7 @@ inline bool Profile::own() const {
 }
 inline void Profile::set_own(bool value) {
   _internal_set_own(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.own)
 }
 inline bool Profile::_internal_own() const {
@@ -6900,11 +9933,946 @@ inline void Profile::_internal_set_own(bool value) {
   _impl_.own_ = value;
 }
 
+// repeated .moderator_to_vr.ProfileRole roles = 13;
+inline int Profile::_internal_roles_size() const {
+  return _internal_roles().size();
+}
+inline int Profile::roles_size() const {
+  return _internal_roles_size();
+}
+inline void Profile::clear_roles() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.roles_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline ::moderator_to_vr::ProfileRole* PROTOBUF_NONNULL Profile::mutable_roles(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.Profile.roles)
+  return _internal_mutable_roles()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileRole>* PROTOBUF_NONNULL Profile::mutable_roles()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_mutable_list:moderator_to_vr.Profile.roles)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_roles();
+}
+inline const ::moderator_to_vr::ProfileRole& Profile::roles(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.roles)
+  return _internal_roles().Get(index);
+}
+inline ::moderator_to_vr::ProfileRole* PROTOBUF_NONNULL Profile::add_roles()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::moderator_to_vr::ProfileRole* _add =
+      _internal_mutable_roles()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_add:moderator_to_vr.Profile.roles)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileRole>& Profile::roles() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:moderator_to_vr.Profile.roles)
+  return _internal_roles();
+}
+inline const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileRole>&
+Profile::_internal_roles() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.roles_;
+}
+inline ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileRole>* PROTOBUF_NONNULL
+Profile::_internal_mutable_roles() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.roles_;
+}
+
+// repeated .moderator_to_vr.ProfileWaiting waiting = 14;
+inline int Profile::_internal_waiting_size() const {
+  return _internal_waiting().size();
+}
+inline int Profile::waiting_size() const {
+  return _internal_waiting_size();
+}
+inline void Profile::clear_waiting() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.waiting_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline ::moderator_to_vr::ProfileWaiting* PROTOBUF_NONNULL Profile::mutable_waiting(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.Profile.waiting)
+  return _internal_mutable_waiting()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileWaiting>* PROTOBUF_NONNULL Profile::mutable_waiting()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_mutable_list:moderator_to_vr.Profile.waiting)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_waiting();
+}
+inline const ::moderator_to_vr::ProfileWaiting& Profile::waiting(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.waiting)
+  return _internal_waiting().Get(index);
+}
+inline ::moderator_to_vr::ProfileWaiting* PROTOBUF_NONNULL Profile::add_waiting()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::moderator_to_vr::ProfileWaiting* _add =
+      _internal_mutable_waiting()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_add:moderator_to_vr.Profile.waiting)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileWaiting>& Profile::waiting() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:moderator_to_vr.Profile.waiting)
+  return _internal_waiting();
+}
+inline const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileWaiting>&
+Profile::_internal_waiting() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.waiting_;
+}
+inline ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileWaiting>* PROTOBUF_NONNULL
+Profile::_internal_mutable_waiting() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.waiting_;
+}
+
+// repeated .moderator_to_vr.ProfileMatch matches = 15;
+inline int Profile::_internal_matches_size() const {
+  return _internal_matches().size();
+}
+inline int Profile::matches_size() const {
+  return _internal_matches_size();
+}
+inline void Profile::clear_matches() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.matches_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline ::moderator_to_vr::ProfileMatch* PROTOBUF_NONNULL Profile::mutable_matches(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.Profile.matches)
+  return _internal_mutable_matches()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileMatch>* PROTOBUF_NONNULL Profile::mutable_matches()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_mutable_list:moderator_to_vr.Profile.matches)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_matches();
+}
+inline const ::moderator_to_vr::ProfileMatch& Profile::matches(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.matches)
+  return _internal_matches().Get(index);
+}
+inline ::moderator_to_vr::ProfileMatch* PROTOBUF_NONNULL Profile::add_matches()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::moderator_to_vr::ProfileMatch* _add =
+      _internal_mutable_matches()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_add:moderator_to_vr.Profile.matches)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileMatch>& Profile::matches() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:moderator_to_vr.Profile.matches)
+  return _internal_matches();
+}
+inline const ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileMatch>&
+Profile::_internal_matches() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.matches_;
+}
+inline ::google::protobuf::RepeatedPtrField<::moderator_to_vr::ProfileMatch>* PROTOBUF_NONNULL
+Profile::_internal_mutable_matches() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.matches_;
+}
+
+// string display_name = 16;
+inline void Profile::clear_display_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.display_name_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline const ::std::string& Profile::display_name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.display_name)
+  return _internal_display_name();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Profile::set_display_name(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  _impl_.display_name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.display_name)
+}
+inline ::std::string* PROTOBUF_NONNULL Profile::mutable_display_name()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ::std::string* _s = _internal_mutable_display_name();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.Profile.display_name)
+  return _s;
+}
+inline const ::std::string& Profile::_internal_display_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.display_name_.Get();
+}
+inline void Profile::_internal_set_display_name(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.display_name_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Profile::_internal_mutable_display_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.display_name_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Profile::release_display_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.Profile.display_name)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000040U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  auto* released = _impl_.display_name_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.display_name_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Profile::set_allocated_display_name(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  }
+  _impl_.display_name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.display_name_.IsDefault()) {
+    _impl_.display_name_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.Profile.display_name)
+}
+
+// string email = 17;
+inline void Profile::clear_email() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.email_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline const ::std::string& Profile::email() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.email)
+  return _internal_email();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Profile::set_email(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  _impl_.email_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.email)
+}
+inline ::std::string* PROTOBUF_NONNULL Profile::mutable_email()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ::std::string* _s = _internal_mutable_email();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.Profile.email)
+  return _s;
+}
+inline const ::std::string& Profile::_internal_email() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.email_.Get();
+}
+inline void Profile::_internal_set_email(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.email_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Profile::_internal_mutable_email() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.email_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Profile::release_email() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.Profile.email)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000080U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  auto* released = _impl_.email_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.email_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Profile::set_allocated_email(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  }
+  _impl_.email_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.email_.IsDefault()) {
+    _impl_.email_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.Profile.email)
+}
+
+// bool google_connected = 18;
+inline void Profile::clear_google_connected() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.google_connected_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00020000U);
+}
+inline bool Profile::google_connected() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.google_connected)
+  return _internal_google_connected();
+}
+inline void Profile::set_google_connected(bool value) {
+  _internal_set_google_connected(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00020000U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.google_connected)
+}
+inline bool Profile::_internal_google_connected() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.google_connected_;
+}
+inline void Profile::_internal_set_google_connected(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.google_connected_ = value;
+}
+
+// int64 closed_at = 19;
+inline void Profile::clear_closed_at() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.closed_at_ = ::int64_t{0};
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00040000U);
+}
+inline ::int64_t Profile::closed_at() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.Profile.closed_at)
+  return _internal_closed_at();
+}
+inline void Profile::set_closed_at(::int64_t value) {
+  _internal_set_closed_at(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00040000U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.Profile.closed_at)
+}
+inline ::int64_t Profile::_internal_closed_at() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.closed_at_;
+}
+inline void Profile::_internal_set_closed_at(::int64_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.closed_at_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// ProfileRole
+
+// int32 debate_id = 1;
+inline void ProfileRole::clear_debate_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.debate_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline ::int32_t ProfileRole::debate_id() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileRole.debate_id)
+  return _internal_debate_id();
+}
+inline void ProfileRole::set_debate_id(::int32_t value) {
+  _internal_set_debate_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileRole.debate_id)
+}
+inline ::int32_t ProfileRole::_internal_debate_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.debate_id_;
+}
+inline void ProfileRole::_internal_set_debate_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.debate_id_ = value;
+}
+
+// string role = 2;
+inline void ProfileRole::clear_role() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.role_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& ProfileRole::role() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileRole.role)
+  return _internal_role();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void ProfileRole::set_role(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.role_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileRole.role)
+}
+inline ::std::string* PROTOBUF_NONNULL ProfileRole::mutable_role()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_role();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.ProfileRole.role)
+  return _s;
+}
+inline const ::std::string& ProfileRole::_internal_role() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.role_.Get();
+}
+inline void ProfileRole::_internal_set_role(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.role_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL ProfileRole::_internal_mutable_role() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.role_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE ProfileRole::release_role() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.ProfileRole.role)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.role_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.role_.Set("", GetArena());
+  }
+  return released;
+}
+inline void ProfileRole::set_allocated_role(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.role_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.role_.IsDefault()) {
+    _impl_.role_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ProfileRole.role)
+}
+
+// int32 waiting = 3;
+inline void ProfileRole::clear_waiting() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.waiting_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline ::int32_t ProfileRole::waiting() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileRole.waiting)
+  return _internal_waiting();
+}
+inline void ProfileRole::set_waiting(::int32_t value) {
+  _internal_set_waiting(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileRole.waiting)
+}
+inline ::int32_t ProfileRole::_internal_waiting() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.waiting_;
+}
+inline void ProfileRole::_internal_set_waiting(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.waiting_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// ProfileWaiting
+
+// int32 debate_id = 1;
+inline void ProfileWaiting::clear_debate_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.debate_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline ::int32_t ProfileWaiting::debate_id() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileWaiting.debate_id)
+  return _internal_debate_id();
+}
+inline void ProfileWaiting::set_debate_id(::int32_t value) {
+  _internal_set_debate_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileWaiting.debate_id)
+}
+inline ::int32_t ProfileWaiting::_internal_debate_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.debate_id_;
+}
+inline void ProfileWaiting::_internal_set_debate_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.debate_id_ = value;
+}
+
+// int32 claim_id = 2;
+inline void ProfileWaiting::clear_claim_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.claim_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline ::int32_t ProfileWaiting::claim_id() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileWaiting.claim_id)
+  return _internal_claim_id();
+}
+inline void ProfileWaiting::set_claim_id(::int32_t value) {
+  _internal_set_claim_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileWaiting.claim_id)
+}
+inline ::int32_t ProfileWaiting::_internal_claim_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.claim_id_;
+}
+inline void ProfileWaiting::_internal_set_claim_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.claim_id_ = value;
+}
+
+// string text = 3;
+inline void ProfileWaiting::clear_text() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.text_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& ProfileWaiting::text() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileWaiting.text)
+  return _internal_text();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void ProfileWaiting::set_text(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.text_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileWaiting.text)
+}
+inline ::std::string* PROTOBUF_NONNULL ProfileWaiting::mutable_text()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_text();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.ProfileWaiting.text)
+  return _s;
+}
+inline const ::std::string& ProfileWaiting::_internal_text() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.text_.Get();
+}
+inline void ProfileWaiting::_internal_set_text(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.text_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL ProfileWaiting::_internal_mutable_text() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.text_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE ProfileWaiting::release_text() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.ProfileWaiting.text)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.text_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.text_.Set("", GetArena());
+  }
+  return released;
+}
+inline void ProfileWaiting::set_allocated_text(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.text_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.text_.IsDefault()) {
+    _impl_.text_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ProfileWaiting.text)
+}
+
+// -------------------------------------------------------------------
+
+// ProfileMatch
+
+// int32 debate_id = 1;
+inline void ProfileMatch::clear_debate_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.debate_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline ::int32_t ProfileMatch::debate_id() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileMatch.debate_id)
+  return _internal_debate_id();
+}
+inline void ProfileMatch::set_debate_id(::int32_t value) {
+  _internal_set_debate_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileMatch.debate_id)
+}
+inline ::int32_t ProfileMatch::_internal_debate_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.debate_id_;
+}
+inline void ProfileMatch::_internal_set_debate_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.debate_id_ = value;
+}
+
+// string claim = 2;
+inline void ProfileMatch::clear_claim() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.claim_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& ProfileMatch::claim() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileMatch.claim)
+  return _internal_claim();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void ProfileMatch::set_claim(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.claim_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileMatch.claim)
+}
+inline ::std::string* PROTOBUF_NONNULL ProfileMatch::mutable_claim()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_claim();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.ProfileMatch.claim)
+  return _s;
+}
+inline const ::std::string& ProfileMatch::_internal_claim() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.claim_.Get();
+}
+inline void ProfileMatch::_internal_set_claim(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.claim_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL ProfileMatch::_internal_mutable_claim() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.claim_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE ProfileMatch::release_claim() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.ProfileMatch.claim)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.claim_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.claim_.Set("", GetArena());
+  }
+  return released;
+}
+inline void ProfileMatch::set_allocated_claim(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.claim_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.claim_.IsDefault()) {
+    _impl_.claim_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ProfileMatch.claim)
+}
+
+// bool defending = 3;
+inline void ProfileMatch::clear_defending() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.defending_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline bool ProfileMatch::defending() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileMatch.defending)
+  return _internal_defending();
+}
+inline void ProfileMatch::set_defending(bool value) {
+  _internal_set_defending(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileMatch.defending)
+}
+inline bool ProfileMatch::_internal_defending() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.defending_;
+}
+inline void ProfileMatch::_internal_set_defending(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.defending_ = value;
+}
+
+// string opponent = 4;
+inline void ProfileMatch::clear_opponent() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.opponent_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline const ::std::string& ProfileMatch::opponent() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileMatch.opponent)
+  return _internal_opponent();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void ProfileMatch::set_opponent(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  _impl_.opponent_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileMatch.opponent)
+}
+inline ::std::string* PROTOBUF_NONNULL ProfileMatch::mutable_opponent()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::std::string* _s = _internal_mutable_opponent();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.ProfileMatch.opponent)
+  return _s;
+}
+inline const ::std::string& ProfileMatch::_internal_opponent() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.opponent_.Get();
+}
+inline void ProfileMatch::_internal_set_opponent(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.opponent_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL ProfileMatch::_internal_mutable_opponent() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.opponent_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE ProfileMatch::release_opponent() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.ProfileMatch.opponent)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  auto* released = _impl_.opponent_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.opponent_.Set("", GetArena());
+  }
+  return released;
+}
+inline void ProfileMatch::set_allocated_opponent(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  _impl_.opponent_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.opponent_.IsDefault()) {
+    _impl_.opponent_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ProfileMatch.opponent)
+}
+
+// .debate.DuelState.Phase phase = 5;
+inline void ProfileMatch::clear_phase() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.phase_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline ::debate::DuelState_Phase ProfileMatch::phase() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileMatch.phase)
+  return _internal_phase();
+}
+inline void ProfileMatch::set_phase(::debate::DuelState_Phase value) {
+  _internal_set_phase(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileMatch.phase)
+}
+inline ::debate::DuelState_Phase ProfileMatch::_internal_phase() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::debate::DuelState_Phase>(_impl_.phase_);
+}
+inline void ProfileMatch::_internal_set_phase(::debate::DuelState_Phase value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.phase_ = value;
+}
+
+// .debate.DuelState.Ending ending = 6;
+inline void ProfileMatch::clear_ending() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ending_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline ::debate::DuelState_Ending ProfileMatch::ending() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileMatch.ending)
+  return _internal_ending();
+}
+inline void ProfileMatch::set_ending(::debate::DuelState_Ending value) {
+  _internal_set_ending(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileMatch.ending)
+}
+inline ::debate::DuelState_Ending ProfileMatch::_internal_ending() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::debate::DuelState_Ending>(_impl_.ending_);
+}
+inline void ProfileMatch::_internal_set_ending(::debate::DuelState_Ending value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ending_ = value;
+}
+
+// bool ended_by_them = 7;
+inline void ProfileMatch::clear_ended_by_them() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ended_by_them_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline bool ProfileMatch::ended_by_them() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileMatch.ended_by_them)
+  return _internal_ended_by_them();
+}
+inline void ProfileMatch::set_ended_by_them(bool value) {
+  _internal_set_ended_by_them(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileMatch.ended_by_them)
+}
+inline bool ProfileMatch::_internal_ended_by_them() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.ended_by_them_;
+}
+inline void ProfileMatch::_internal_set_ended_by_them(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ended_by_them_ = value;
+}
+
+// int32 turn_number = 8;
+inline void ProfileMatch::clear_turn_number() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.turn_number_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline ::int32_t ProfileMatch::turn_number() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileMatch.turn_number)
+  return _internal_turn_number();
+}
+inline void ProfileMatch::set_turn_number(::int32_t value) {
+  _internal_set_turn_number(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileMatch.turn_number)
+}
+inline ::int32_t ProfileMatch::_internal_turn_number() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.turn_number_;
+}
+inline void ProfileMatch::_internal_set_turn_number(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.turn_number_ = value;
+}
+
+// string line = 9;
+inline void ProfileMatch::clear_line() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.line_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline const ::std::string& ProfileMatch::line() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ProfileMatch.line)
+  return _internal_line();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void ProfileMatch::set_line(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  _impl_.line_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ProfileMatch.line)
+}
+inline ::std::string* PROTOBUF_NONNULL ProfileMatch::mutable_line()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::std::string* _s = _internal_mutable_line();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.ProfileMatch.line)
+  return _s;
+}
+inline const ::std::string& ProfileMatch::_internal_line() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.line_.Get();
+}
+inline void ProfileMatch::_internal_set_line(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.line_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL ProfileMatch::_internal_mutable_line() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.line_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE ProfileMatch::release_line() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.ProfileMatch.line)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  auto* released = _impl_.line_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.line_.Set("", GetArena());
+  }
+  return released;
+}
+inline void ProfileMatch::set_allocated_line(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  _impl_.line_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.line_.IsDefault()) {
+    _impl_.line_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ProfileMatch.line)
+}
+
 // -------------------------------------------------------------------
 
 // PersonTally
 
-// int32 user_id = 1 [json_name = "userId"];
+// int32 user_id = 1;
 inline void PersonTally::clear_user_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.user_id_ = 0;
@@ -6929,7 +10897,7 @@ inline void PersonTally::_internal_set_user_id(::int32_t value) {
   _impl_.user_id_ = value;
 }
 
-// int32 claims = 2 [json_name = "claims"];
+// int32 claims = 2;
 inline void PersonTally::clear_claims() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.claims_ = 0;
@@ -6954,7 +10922,7 @@ inline void PersonTally::_internal_set_claims(::int32_t value) {
   _impl_.claims_ = value;
 }
 
-// int32 challenges = 3 [json_name = "challenges"];
+// int32 challenges = 3;
 inline void PersonTally::clear_challenges() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.challenges_ = 0;
@@ -6979,7 +10947,7 @@ inline void PersonTally::_internal_set_challenges(::int32_t value) {
   _impl_.challenges_ = value;
 }
 
-// int32 agreements = 4 [json_name = "agreements"];
+// int32 agreements = 4;
 inline void PersonTally::clear_agreements() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.agreements_ = 0;
@@ -7004,7 +10972,7 @@ inline void PersonTally::_internal_set_agreements(::int32_t value) {
   _impl_.agreements_ = value;
 }
 
-// int32 concessions = 5 [json_name = "concessions"];
+// int32 concessions = 5;
 inline void PersonTally::clear_concessions() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.concessions_ = 0;
@@ -7029,7 +10997,7 @@ inline void PersonTally::_internal_set_concessions(::int32_t value) {
   _impl_.concessions_ = value;
 }
 
-// int32 voiced = 6 [json_name = "voiced"];
+// int32 voiced = 6;
 inline void PersonTally::clear_voiced() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.voiced_ = 0;
@@ -7058,12 +11026,12 @@ inline void PersonTally::_internal_set_voiced(::int32_t value) {
 
 // DebateTopic
 
-// int32 id = 1 [json_name = "id"];
+// int32 id = 1;
 inline void DebateTopic::clear_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00004000U);
+                  0x00008000U);
 }
 inline ::int32_t DebateTopic::id() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.id)
@@ -7071,7 +11039,7 @@ inline ::int32_t DebateTopic::id() const {
 }
 inline void DebateTopic::set_id(::int32_t value) {
   _internal_set_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.DebateTopic.id)
 }
 inline ::int32_t DebateTopic::_internal_id() const {
@@ -7083,7 +11051,7 @@ inline void DebateTopic::_internal_set_id(::int32_t value) {
   _impl_.id_ = value;
 }
 
-// string topic = 2 [json_name = "topic"];
+// string topic = 2;
 inline void DebateTopic::clear_topic() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.topic_.ClearToEmpty();
@@ -7148,12 +11116,12 @@ inline void DebateTopic::set_allocated_topic(::std::string* PROTOBUF_NULLABLE va
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.DebateTopic.topic)
 }
 
-// int32 creator_id = 3 [json_name = "creatorId"];
+// int32 creator_id = 3;
 inline void DebateTopic::clear_creator_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.creator_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00008000U);
+                  0x00010000U);
 }
 inline ::int32_t DebateTopic::creator_id() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.creator_id)
@@ -7161,7 +11129,7 @@ inline ::int32_t DebateTopic::creator_id() const {
 }
 inline void DebateTopic::set_creator_id(::int32_t value) {
   _internal_set_creator_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.DebateTopic.creator_id)
 }
 inline ::int32_t DebateTopic::_internal_creator_id() const {
@@ -7173,12 +11141,12 @@ inline void DebateTopic::_internal_set_creator_id(::int32_t value) {
   _impl_.creator_id_ = value;
 }
 
-// bool is_challenge = 4 [json_name = "isChallenge"];
+// bool is_challenge = 4;
 inline void DebateTopic::clear_is_challenge() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.is_challenge_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00100000U);
+                  0x00200000U);
 }
 inline bool DebateTopic::is_challenge() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.is_challenge)
@@ -7186,7 +11154,7 @@ inline bool DebateTopic::is_challenge() const {
 }
 inline void DebateTopic::set_is_challenge(bool value) {
   _internal_set_is_challenge(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00100000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00200000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.DebateTopic.is_challenge)
 }
 inline bool DebateTopic::_internal_is_challenge() const {
@@ -7198,7 +11166,7 @@ inline void DebateTopic::_internal_set_is_challenge(bool value) {
   _impl_.is_challenge_ = value;
 }
 
-// string claim_its_challenging = 5 [json_name = "claimItsChallenging"];
+// string claim_its_challenging = 5;
 inline void DebateTopic::clear_claim_its_challenging() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.claim_its_challenging_.ClearToEmpty();
@@ -7263,7 +11231,7 @@ inline void DebateTopic::set_allocated_claim_its_challenging(::std::string* PROT
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.DebateTopic.claim_its_challenging)
 }
 
-// string root_text = 6 [json_name = "rootText"];
+// string root_text = 6;
 inline void DebateTopic::clear_root_text() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.root_text_.ClearToEmpty();
@@ -7328,7 +11296,7 @@ inline void DebateTopic::set_allocated_root_text(::std::string* PROTOBUF_NULLABL
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.DebateTopic.root_text)
 }
 
-// string root_holder = 7 [json_name = "rootHolder"];
+// string root_holder = 7;
 inline void DebateTopic::clear_root_holder() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.root_holder_.ClearToEmpty();
@@ -7393,12 +11361,12 @@ inline void DebateTopic::set_allocated_root_holder(::std::string* PROTOBUF_NULLA
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.DebateTopic.root_holder)
 }
 
-// bool unresolved = 8 [json_name = "unresolved"];
+// bool unresolved = 8;
 inline void DebateTopic::clear_unresolved() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.unresolved_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00200000U);
+                  0x00400000U);
 }
 inline bool DebateTopic::unresolved() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.unresolved)
@@ -7406,7 +11374,7 @@ inline bool DebateTopic::unresolved() const {
 }
 inline void DebateTopic::set_unresolved(bool value) {
   _internal_set_unresolved(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00200000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00400000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.DebateTopic.unresolved)
 }
 inline bool DebateTopic::_internal_unresolved() const {
@@ -7418,7 +11386,7 @@ inline void DebateTopic::_internal_set_unresolved(bool value) {
   _impl_.unresolved_ = value;
 }
 
-// string hinge_text = 9 [json_name = "hingeText"];
+// string hinge_text = 9;
 inline void DebateTopic::clear_hinge_text() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.hinge_text_.ClearToEmpty();
@@ -7483,12 +11451,12 @@ inline void DebateTopic::set_allocated_hinge_text(::std::string* PROTOBUF_NULLAB
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.DebateTopic.hinge_text)
 }
 
-// int32 claim_count = 10 [json_name = "claimCount"];
+// int32 claim_count = 10;
 inline void DebateTopic::clear_claim_count() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.claim_count_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00010000U);
+                  0x00020000U);
 }
 inline ::int32_t DebateTopic::claim_count() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.claim_count)
@@ -7496,7 +11464,7 @@ inline ::int32_t DebateTopic::claim_count() const {
 }
 inline void DebateTopic::set_claim_count(::int32_t value) {
   _internal_set_claim_count(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00020000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.DebateTopic.claim_count)
 }
 inline ::int32_t DebateTopic::_internal_claim_count() const {
@@ -7508,12 +11476,12 @@ inline void DebateTopic::_internal_set_claim_count(::int32_t value) {
   _impl_.claim_count_ = value;
 }
 
-// int32 stance_count = 11 [json_name = "stanceCount"];
+// int32 stance_count = 11;
 inline void DebateTopic::clear_stance_count() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.stance_count_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00020000U);
+                  0x00040000U);
 }
 inline ::int32_t DebateTopic::stance_count() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.stance_count)
@@ -7521,7 +11489,7 @@ inline ::int32_t DebateTopic::stance_count() const {
 }
 inline void DebateTopic::set_stance_count(::int32_t value) {
   _internal_set_stance_count(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00020000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00040000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.DebateTopic.stance_count)
 }
 inline ::int32_t DebateTopic::_internal_stance_count() const {
@@ -7533,12 +11501,12 @@ inline void DebateTopic::_internal_set_stance_count(::int32_t value) {
   _impl_.stance_count_ = value;
 }
 
-// int32 open_challenge_count = 12 [json_name = "openChallengeCount"];
+// int32 open_challenge_count = 12;
 inline void DebateTopic::clear_open_challenge_count() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.open_challenge_count_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00080000U);
+                  0x00100000U);
 }
 inline ::int32_t DebateTopic::open_challenge_count() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.open_challenge_count)
@@ -7546,7 +11514,7 @@ inline ::int32_t DebateTopic::open_challenge_count() const {
 }
 inline void DebateTopic::set_open_challenge_count(::int32_t value) {
   _internal_set_open_challenge_count(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00080000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00100000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.DebateTopic.open_challenge_count)
 }
 inline ::int32_t DebateTopic::_internal_open_challenge_count() const {
@@ -7558,7 +11526,7 @@ inline void DebateTopic::_internal_set_open_challenge_count(::int32_t value) {
   _impl_.open_challenge_count_ = value;
 }
 
-// repeated string involved = 13 [json_name = "involved"];
+// repeated string involved = 13;
 inline int DebateTopic::_internal_involved_size() const {
   return _internal_involved().size();
 }
@@ -7630,12 +11598,12 @@ DebateTopic::_internal_mutable_involved() {
   return &_impl_.involved_;
 }
 
-// int64 last_moved_at = 14 [json_name = "lastMovedAt"];
+// int64 last_moved_at = 14;
 inline void DebateTopic::clear_last_moved_at() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.last_moved_at_ = ::int64_t{0};
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00040000U);
+                  0x00080000U);
 }
 inline ::int64_t DebateTopic::last_moved_at() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.last_moved_at)
@@ -7643,7 +11611,7 @@ inline ::int64_t DebateTopic::last_moved_at() const {
 }
 inline void DebateTopic::set_last_moved_at(::int64_t value) {
   _internal_set_last_moved_at(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00040000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00080000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.DebateTopic.last_moved_at)
 }
 inline ::int64_t DebateTopic::_internal_last_moved_at() const {
@@ -7655,12 +11623,12 @@ inline void DebateTopic::_internal_set_last_moved_at(::int64_t value) {
   _impl_.last_moved_at_ = value;
 }
 
-// int32 people_count = 15 [json_name = "peopleCount"];
+// int32 people_count = 15;
 inline void DebateTopic::clear_people_count() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.people_count_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x01000000U);
+                  0x02000000U);
 }
 inline ::int32_t DebateTopic::people_count() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.people_count)
@@ -7668,7 +11636,7 @@ inline ::int32_t DebateTopic::people_count() const {
 }
 inline void DebateTopic::set_people_count(::int32_t value) {
   _internal_set_people_count(value);
-  SetHasBit(_impl_._has_bits_[0], 0x01000000U);
+  SetHasBit(_impl_._has_bits_[0], 0x02000000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.DebateTopic.people_count)
 }
 inline ::int32_t DebateTopic::_internal_people_count() const {
@@ -7680,7 +11648,7 @@ inline void DebateTopic::_internal_set_people_count(::int32_t value) {
   _impl_.people_count_ = value;
 }
 
-// repeated .moderator_to_vr.OwingParty owing = 16 [json_name = "owing"];
+// repeated .moderator_to_vr.OwingParty owing = 16;
 inline int DebateTopic::_internal_owing_size() const {
   return _internal_owing().size();
 }
@@ -7736,7 +11704,7 @@ DebateTopic::_internal_mutable_owing() {
   return &_impl_.owing_;
 }
 
-// repeated .moderator_to_vr.OwedReply owed = 17 [json_name = "owed"];
+// repeated .moderator_to_vr.OwedReply owed = 17;
 inline int DebateTopic::_internal_owed_size() const {
   return _internal_owed().size();
 }
@@ -7792,7 +11760,7 @@ DebateTopic::_internal_mutable_owed() {
   return &_impl_.owed_;
 }
 
-// repeated int32 member_ids = 18 [json_name = "memberIds"];
+// repeated int32 member_ids = 18;
 inline int DebateTopic::_internal_member_ids_size() const {
   return _internal_member_ids().size();
 }
@@ -7842,7 +11810,7 @@ DebateTopic::_internal_mutable_member_ids() {
   return &_impl_.member_ids_;
 }
 
-// repeated .moderator_to_vr.RecentMove recent_moves = 19 [json_name = "recentMoves"];
+// repeated .moderator_to_vr.RecentMove recent_moves = 19;
 inline int DebateTopic::_internal_recent_moves_size() const {
   return _internal_recent_moves().size();
 }
@@ -7898,7 +11866,7 @@ DebateTopic::_internal_mutable_recent_moves() {
   return &_impl_.recent_moves_;
 }
 
-// repeated string claim_texts = 20 [json_name = "claimTexts"];
+// repeated string claim_texts = 20;
 inline int DebateTopic::_internal_claim_texts_size() const {
   return _internal_claim_texts().size();
 }
@@ -7970,12 +11938,12 @@ DebateTopic::_internal_mutable_claim_texts() {
   return &_impl_.claim_texts_;
 }
 
-// bool search_match = 21 [json_name = "searchMatch"];
+// bool search_match = 21;
 inline void DebateTopic::clear_search_match() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.search_match_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00400000U);
+                  0x00800000U);
 }
 inline bool DebateTopic::search_match() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.search_match)
@@ -7983,7 +11951,7 @@ inline bool DebateTopic::search_match() const {
 }
 inline void DebateTopic::set_search_match(bool value) {
   _internal_set_search_match(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00400000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00800000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.DebateTopic.search_match)
 }
 inline bool DebateTopic::_internal_search_match() const {
@@ -7995,7 +11963,7 @@ inline void DebateTopic::_internal_set_search_match(bool value) {
   _impl_.search_match_ = value;
 }
 
-// repeated string matched_claims = 22 [json_name = "matchedClaims"];
+// repeated string matched_claims = 22;
 inline int DebateTopic::_internal_matched_claims_size() const {
   return _internal_matched_claims().size();
 }
@@ -8067,7 +12035,7 @@ DebateTopic::_internal_mutable_matched_claims() {
   return &_impl_.matched_claims_;
 }
 
-// repeated .moderator_to_vr.PersonTally tallies = 23 [json_name = "tallies"];
+// repeated .moderator_to_vr.PersonTally tallies = 23;
 inline int DebateTopic::_internal_tallies_size() const {
   return _internal_tallies().size();
 }
@@ -8123,7 +12091,7 @@ DebateTopic::_internal_mutable_tallies() {
   return &_impl_.tallies_;
 }
 
-// string duel_line = 24 [json_name = "duelLine"];
+// string duel_line = 24;
 inline void DebateTopic::clear_duel_line() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.duel_line_.ClearToEmpty();
@@ -8188,12 +12156,12 @@ inline void DebateTopic::set_allocated_duel_line(::std::string* PROTOBUF_NULLABL
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.DebateTopic.duel_line)
 }
 
-// bool duel_your_turn = 25 [json_name = "duelYourTurn"];
+// bool duel_your_turn = 25;
 inline void DebateTopic::clear_duel_your_turn() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.duel_your_turn_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00800000U);
+                  0x01000000U);
 }
 inline bool DebateTopic::duel_your_turn() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.duel_your_turn)
@@ -8201,7 +12169,7 @@ inline bool DebateTopic::duel_your_turn() const {
 }
 inline void DebateTopic::set_duel_your_turn(bool value) {
   _internal_set_duel_your_turn(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00800000U);
+  SetHasBit(_impl_._has_bits_[0], 0x01000000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.DebateTopic.duel_your_turn)
 }
 inline bool DebateTopic::_internal_duel_your_turn() const {
@@ -8213,12 +12181,12 @@ inline void DebateTopic::_internal_set_duel_your_turn(bool value) {
   _impl_.duel_your_turn_ = value;
 }
 
-// bool duel_waiting = 26 [json_name = "duelWaiting"];
+// bool duel_waiting = 26;
 inline void DebateTopic::clear_duel_waiting() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.duel_waiting_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x02000000U);
+                  0x04000000U);
 }
 inline bool DebateTopic::duel_waiting() const {
   // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.duel_waiting)
@@ -8226,7 +12194,7 @@ inline bool DebateTopic::duel_waiting() const {
 }
 inline void DebateTopic::set_duel_waiting(bool value) {
   _internal_set_duel_waiting(value);
-  SetHasBit(_impl_._has_bits_[0], 0x02000000U);
+  SetHasBit(_impl_._has_bits_[0], 0x04000000U);
   // @@protoc_insertion_point(field_set:moderator_to_vr.DebateTopic.duel_waiting)
 }
 inline bool DebateTopic::_internal_duel_waiting() const {
@@ -8238,11 +12206,973 @@ inline void DebateTopic::_internal_set_duel_waiting(bool value) {
   _impl_.duel_waiting_ = value;
 }
 
+// .moderator_to_vr.StepExample step_example = 27;
+inline bool DebateTopic::has_step_example() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00004000U);
+  PROTOBUF_ASSUME(!value || _impl_.step_example_ != nullptr);
+  return value;
+}
+inline void DebateTopic::clear_step_example() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.step_example_ != nullptr) _impl_.step_example_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00004000U);
+}
+inline const ::moderator_to_vr::StepExample& DebateTopic::_internal_step_example() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::moderator_to_vr::StepExample* p = _impl_.step_example_;
+  return p != nullptr ? *p : reinterpret_cast<const ::moderator_to_vr::StepExample&>(::moderator_to_vr::_StepExample_default_instance_);
+}
+inline const ::moderator_to_vr::StepExample& DebateTopic::step_example() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.step_example)
+  return _internal_step_example();
+}
+inline void DebateTopic::unsafe_arena_set_allocated_step_example(
+    ::moderator_to_vr::StepExample* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.step_example_);
+  }
+  _impl_.step_example_ = reinterpret_cast<::moderator_to_vr::StepExample*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.DebateTopic.step_example)
+}
+inline ::moderator_to_vr::StepExample* PROTOBUF_NULLABLE DebateTopic::release_step_example() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
+  ::moderator_to_vr::StepExample* released = _impl_.step_example_;
+  _impl_.step_example_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::moderator_to_vr::StepExample* PROTOBUF_NULLABLE DebateTopic::unsafe_arena_release_step_example() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.DebateTopic.step_example)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
+  ::moderator_to_vr::StepExample* temp = _impl_.step_example_;
+  _impl_.step_example_ = nullptr;
+  return temp;
+}
+inline ::moderator_to_vr::StepExample* PROTOBUF_NONNULL DebateTopic::_internal_mutable_step_example() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.step_example_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::moderator_to_vr::StepExample>(GetArena());
+    _impl_.step_example_ = reinterpret_cast<::moderator_to_vr::StepExample*>(p);
+  }
+  return _impl_.step_example_;
+}
+inline ::moderator_to_vr::StepExample* PROTOBUF_NONNULL DebateTopic::mutable_step_example()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  ::moderator_to_vr::StepExample* _msg = _internal_mutable_step_example();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.DebateTopic.step_example)
+  return _msg;
+}
+inline void DebateTopic::set_allocated_step_example(::moderator_to_vr::StepExample* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.step_example_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00004000U);
+  }
+
+  _impl_.step_example_ = reinterpret_cast<::moderator_to_vr::StepExample*>(value);
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.DebateTopic.step_example)
+}
+
+// bool others_added = 28;
+inline void DebateTopic::clear_others_added() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.others_added_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x08000000U);
+}
+inline bool DebateTopic::others_added() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.DebateTopic.others_added)
+  return _internal_others_added();
+}
+inline void DebateTopic::set_others_added(bool value) {
+  _internal_set_others_added(value);
+  SetHasBit(_impl_._has_bits_[0], 0x08000000U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.DebateTopic.others_added)
+}
+inline bool DebateTopic::_internal_others_added() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.others_added_;
+}
+inline void DebateTopic::_internal_set_others_added(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.others_added_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// ExampleClaim
+
+// int32 claim_id = 1;
+inline void ExampleClaim::clear_claim_id() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.claim_id_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline ::int32_t ExampleClaim::claim_id() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ExampleClaim.claim_id)
+  return _internal_claim_id();
+}
+inline void ExampleClaim::set_claim_id(::int32_t value) {
+  _internal_set_claim_id(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ExampleClaim.claim_id)
+}
+inline ::int32_t ExampleClaim::_internal_claim_id() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.claim_id_;
+}
+inline void ExampleClaim::_internal_set_claim_id(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.claim_id_ = value;
+}
+
+// string text = 2;
+inline void ExampleClaim::clear_text() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.text_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& ExampleClaim::text() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ExampleClaim.text)
+  return _internal_text();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void ExampleClaim::set_text(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.text_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ExampleClaim.text)
+}
+inline ::std::string* PROTOBUF_NONNULL ExampleClaim::mutable_text()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_text();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.ExampleClaim.text)
+  return _s;
+}
+inline const ::std::string& ExampleClaim::_internal_text() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.text_.Get();
+}
+inline void ExampleClaim::_internal_set_text(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.text_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL ExampleClaim::_internal_mutable_text() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.text_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE ExampleClaim::release_text() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.ExampleClaim.text)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.text_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.text_.Set("", GetArena());
+  }
+  return released;
+}
+inline void ExampleClaim::set_allocated_text(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.text_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.text_.IsDefault()) {
+    _impl_.text_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ExampleClaim.text)
+}
+
+// string who = 3;
+inline void ExampleClaim::clear_who() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.who_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline const ::std::string& ExampleClaim::who() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ExampleClaim.who)
+  return _internal_who();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void ExampleClaim::set_who(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  _impl_.who_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ExampleClaim.who)
+}
+inline ::std::string* PROTOBUF_NONNULL ExampleClaim::mutable_who()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::std::string* _s = _internal_mutable_who();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.ExampleClaim.who)
+  return _s;
+}
+inline const ::std::string& ExampleClaim::_internal_who() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.who_.Get();
+}
+inline void ExampleClaim::_internal_set_who(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.who_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL ExampleClaim::_internal_mutable_who() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.who_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE ExampleClaim::release_who() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.ExampleClaim.who)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  auto* released = _impl_.who_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.who_.Set("", GetArena());
+  }
+  return released;
+}
+inline void ExampleClaim::set_allocated_who(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  _impl_.who_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.who_.IsDefault()) {
+    _impl_.who_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ExampleClaim.who)
+}
+
+// string quote = 4;
+inline void ExampleClaim::clear_quote() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.quote_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline const ::std::string& ExampleClaim::quote() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ExampleClaim.quote)
+  return _internal_quote();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void ExampleClaim::set_quote(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  _impl_.quote_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ExampleClaim.quote)
+}
+inline ::std::string* PROTOBUF_NONNULL ExampleClaim::mutable_quote()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::std::string* _s = _internal_mutable_quote();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.ExampleClaim.quote)
+  return _s;
+}
+inline const ::std::string& ExampleClaim::_internal_quote() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.quote_.Get();
+}
+inline void ExampleClaim::_internal_set_quote(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.quote_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL ExampleClaim::_internal_mutable_quote() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.quote_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE ExampleClaim::release_quote() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.ExampleClaim.quote)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  auto* released = _impl_.quote_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.quote_.Set("", GetArena());
+  }
+  return released;
+}
+inline void ExampleClaim::set_allocated_quote(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  _impl_.quote_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.quote_.IsDefault()) {
+    _impl_.quote_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ExampleClaim.quote)
+}
+
+// string url = 5;
+inline void ExampleClaim::clear_url() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.url_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline const ::std::string& ExampleClaim::url() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.ExampleClaim.url)
+  return _internal_url();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void ExampleClaim::set_url(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  _impl_.url_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:moderator_to_vr.ExampleClaim.url)
+}
+inline ::std::string* PROTOBUF_NONNULL ExampleClaim::mutable_url()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::std::string* _s = _internal_mutable_url();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.ExampleClaim.url)
+  return _s;
+}
+inline const ::std::string& ExampleClaim::_internal_url() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.url_.Get();
+}
+inline void ExampleClaim::_internal_set_url(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.url_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL ExampleClaim::_internal_mutable_url() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.url_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE ExampleClaim::release_url() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.ExampleClaim.url)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  auto* released = _impl_.url_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.url_.Set("", GetArena());
+  }
+  return released;
+}
+inline void ExampleClaim::set_allocated_url(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+  _impl_.url_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.url_.IsDefault()) {
+    _impl_.url_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.ExampleClaim.url)
+}
+
+// -------------------------------------------------------------------
+
+// StepExample
+
+// .moderator_to_vr.ExampleClaim premise = 1;
+inline bool StepExample::has_premise() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  PROTOBUF_ASSUME(!value || _impl_.premise_ != nullptr);
+  return value;
+}
+inline void StepExample::clear_premise() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.premise_ != nullptr) _impl_.premise_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::moderator_to_vr::ExampleClaim& StepExample::_internal_premise() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::moderator_to_vr::ExampleClaim* p = _impl_.premise_;
+  return p != nullptr ? *p : reinterpret_cast<const ::moderator_to_vr::ExampleClaim&>(::moderator_to_vr::_ExampleClaim_default_instance_);
+}
+inline const ::moderator_to_vr::ExampleClaim& StepExample::premise() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.StepExample.premise)
+  return _internal_premise();
+}
+inline void StepExample::unsafe_arena_set_allocated_premise(
+    ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.premise_);
+  }
+  _impl_.premise_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.StepExample.premise)
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE StepExample::release_premise() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::moderator_to_vr::ExampleClaim* released = _impl_.premise_;
+  _impl_.premise_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE StepExample::unsafe_arena_release_premise() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.StepExample.premise)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::moderator_to_vr::ExampleClaim* temp = _impl_.premise_;
+  _impl_.premise_ = nullptr;
+  return temp;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL StepExample::_internal_mutable_premise() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.premise_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::moderator_to_vr::ExampleClaim>(GetArena());
+    _impl_.premise_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(p);
+  }
+  return _impl_.premise_;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL StepExample::mutable_premise()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::moderator_to_vr::ExampleClaim* _msg = _internal_mutable_premise();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.StepExample.premise)
+  return _msg;
+}
+inline void StepExample::set_allocated_premise(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.premise_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+
+  _impl_.premise_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(value);
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.StepExample.premise)
+}
+
+// .moderator_to_vr.ExampleClaim conclusion = 2;
+inline bool StepExample::has_conclusion() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.conclusion_ != nullptr);
+  return value;
+}
+inline void StepExample::clear_conclusion() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.conclusion_ != nullptr) _impl_.conclusion_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline const ::moderator_to_vr::ExampleClaim& StepExample::_internal_conclusion() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::moderator_to_vr::ExampleClaim* p = _impl_.conclusion_;
+  return p != nullptr ? *p : reinterpret_cast<const ::moderator_to_vr::ExampleClaim&>(::moderator_to_vr::_ExampleClaim_default_instance_);
+}
+inline const ::moderator_to_vr::ExampleClaim& StepExample::conclusion() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.StepExample.conclusion)
+  return _internal_conclusion();
+}
+inline void StepExample::unsafe_arena_set_allocated_conclusion(
+    ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.conclusion_);
+  }
+  _impl_.conclusion_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.StepExample.conclusion)
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE StepExample::release_conclusion() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::moderator_to_vr::ExampleClaim* released = _impl_.conclusion_;
+  _impl_.conclusion_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE StepExample::unsafe_arena_release_conclusion() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.StepExample.conclusion)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::moderator_to_vr::ExampleClaim* temp = _impl_.conclusion_;
+  _impl_.conclusion_ = nullptr;
+  return temp;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL StepExample::_internal_mutable_conclusion() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.conclusion_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::moderator_to_vr::ExampleClaim>(GetArena());
+    _impl_.conclusion_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(p);
+  }
+  return _impl_.conclusion_;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL StepExample::mutable_conclusion()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::moderator_to_vr::ExampleClaim* _msg = _internal_mutable_conclusion();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.StepExample.conclusion)
+  return _msg;
+}
+inline void StepExample::set_allocated_conclusion(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.conclusion_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.conclusion_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(value);
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.StepExample.conclusion)
+}
+
+// .moderator_to_vr.ExampleClaim challenge = 3;
+inline bool StepExample::has_challenge() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  PROTOBUF_ASSUME(!value || _impl_.challenge_ != nullptr);
+  return value;
+}
+inline void StepExample::clear_challenge() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.challenge_ != nullptr) _impl_.challenge_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline const ::moderator_to_vr::ExampleClaim& StepExample::_internal_challenge() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::moderator_to_vr::ExampleClaim* p = _impl_.challenge_;
+  return p != nullptr ? *p : reinterpret_cast<const ::moderator_to_vr::ExampleClaim&>(::moderator_to_vr::_ExampleClaim_default_instance_);
+}
+inline const ::moderator_to_vr::ExampleClaim& StepExample::challenge() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.StepExample.challenge)
+  return _internal_challenge();
+}
+inline void StepExample::unsafe_arena_set_allocated_challenge(
+    ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.challenge_);
+  }
+  _impl_.challenge_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.StepExample.challenge)
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE StepExample::release_challenge() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::moderator_to_vr::ExampleClaim* released = _impl_.challenge_;
+  _impl_.challenge_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE StepExample::unsafe_arena_release_challenge() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.StepExample.challenge)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::moderator_to_vr::ExampleClaim* temp = _impl_.challenge_;
+  _impl_.challenge_ = nullptr;
+  return temp;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL StepExample::_internal_mutable_challenge() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.challenge_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::moderator_to_vr::ExampleClaim>(GetArena());
+    _impl_.challenge_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(p);
+  }
+  return _impl_.challenge_;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL StepExample::mutable_challenge()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::moderator_to_vr::ExampleClaim* _msg = _internal_mutable_challenge();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.StepExample.challenge)
+  return _msg;
+}
+inline void StepExample::set_allocated_challenge(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.challenge_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+
+  _impl_.challenge_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(value);
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.StepExample.challenge)
+}
+
+// bool premise_challenged = 4;
+inline void StepExample::clear_premise_challenged() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.premise_challenged_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline bool StepExample::premise_challenged() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.StepExample.premise_challenged)
+  return _internal_premise_challenged();
+}
+inline void StepExample::set_premise_challenged(bool value) {
+  _internal_set_premise_challenged(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.StepExample.premise_challenged)
+}
+inline bool StepExample::_internal_premise_challenged() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.premise_challenged_;
+}
+inline void StepExample::_internal_set_premise_challenged(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.premise_challenged_ = value;
+}
+
+// .moderator_to_vr.ExampleClaim reply = 5;
+inline bool StepExample::has_reply() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  PROTOBUF_ASSUME(!value || _impl_.reply_ != nullptr);
+  return value;
+}
+inline void StepExample::clear_reply() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.reply_ != nullptr) _impl_.reply_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline const ::moderator_to_vr::ExampleClaim& StepExample::_internal_reply() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::moderator_to_vr::ExampleClaim* p = _impl_.reply_;
+  return p != nullptr ? *p : reinterpret_cast<const ::moderator_to_vr::ExampleClaim&>(::moderator_to_vr::_ExampleClaim_default_instance_);
+}
+inline const ::moderator_to_vr::ExampleClaim& StepExample::reply() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.StepExample.reply)
+  return _internal_reply();
+}
+inline void StepExample::unsafe_arena_set_allocated_reply(
+    ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.reply_);
+  }
+  _impl_.reply_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.StepExample.reply)
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE StepExample::release_reply() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::moderator_to_vr::ExampleClaim* released = _impl_.reply_;
+  _impl_.reply_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE StepExample::unsafe_arena_release_reply() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.StepExample.reply)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::moderator_to_vr::ExampleClaim* temp = _impl_.reply_;
+  _impl_.reply_ = nullptr;
+  return temp;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL StepExample::_internal_mutable_reply() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.reply_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::moderator_to_vr::ExampleClaim>(GetArena());
+    _impl_.reply_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(p);
+  }
+  return _impl_.reply_;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL StepExample::mutable_reply()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::moderator_to_vr::ExampleClaim* _msg = _internal_mutable_reply();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.StepExample.reply)
+  return _msg;
+}
+inline void StepExample::set_allocated_reply(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.reply_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+
+  _impl_.reply_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(value);
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.StepExample.reply)
+}
+
+// bool reply_to_reason = 6;
+inline void StepExample::clear_reply_to_reason() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.reply_to_reason_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline bool StepExample::reply_to_reason() const {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.StepExample.reply_to_reason)
+  return _internal_reply_to_reason();
+}
+inline void StepExample::set_reply_to_reason(bool value) {
+  _internal_set_reply_to_reason(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:moderator_to_vr.StepExample.reply_to_reason)
+}
+inline bool StepExample::_internal_reply_to_reason() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.reply_to_reason_;
+}
+inline void StepExample::_internal_set_reply_to_reason(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.reply_to_reason_ = value;
+}
+
+// .moderator_to_vr.ExampleClaim reason = 7;
+inline bool StepExample::has_reason() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  PROTOBUF_ASSUME(!value || _impl_.reason_ != nullptr);
+  return value;
+}
+inline void StepExample::clear_reason() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.reason_ != nullptr) _impl_.reason_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline const ::moderator_to_vr::ExampleClaim& StepExample::_internal_reason() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::moderator_to_vr::ExampleClaim* p = _impl_.reason_;
+  return p != nullptr ? *p : reinterpret_cast<const ::moderator_to_vr::ExampleClaim&>(::moderator_to_vr::_ExampleClaim_default_instance_);
+}
+inline const ::moderator_to_vr::ExampleClaim& StepExample::reason() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:moderator_to_vr.StepExample.reason)
+  return _internal_reason();
+}
+inline void StepExample::unsafe_arena_set_allocated_reason(
+    ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.reason_);
+  }
+  _impl_.reason_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:moderator_to_vr.StepExample.reason)
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE StepExample::release_reason() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::moderator_to_vr::ExampleClaim* released = _impl_.reason_;
+  _impl_.reason_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE StepExample::unsafe_arena_release_reason() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:moderator_to_vr.StepExample.reason)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::moderator_to_vr::ExampleClaim* temp = _impl_.reason_;
+  _impl_.reason_ = nullptr;
+  return temp;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL StepExample::_internal_mutable_reason() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.reason_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::moderator_to_vr::ExampleClaim>(GetArena());
+    _impl_.reason_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(p);
+  }
+  return _impl_.reason_;
+}
+inline ::moderator_to_vr::ExampleClaim* PROTOBUF_NONNULL StepExample::mutable_reason()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::moderator_to_vr::ExampleClaim* _msg = _internal_mutable_reason();
+  // @@protoc_insertion_point(field_mutable:moderator_to_vr.StepExample.reason)
+  return _msg;
+}
+inline void StepExample::set_allocated_reason(::moderator_to_vr::ExampleClaim* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.reason_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  }
+
+  _impl_.reason_ = reinterpret_cast<::moderator_to_vr::ExampleClaim*>(value);
+  // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.StepExample.reason)
+}
+
 // -------------------------------------------------------------------
 
 // OwingParty
 
-// string who = 1 [json_name = "who"];
+// string who = 1;
 inline void OwingParty::clear_who() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.who_.ClearToEmpty();
@@ -8307,7 +13237,7 @@ inline void OwingParty::set_allocated_who(::std::string* PROTOBUF_NULLABLE value
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.OwingParty.who)
 }
 
-// int32 count = 2 [json_name = "count"];
+// int32 count = 2;
 inline void OwingParty::clear_count() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.count_ = 0;
@@ -8336,7 +13266,7 @@ inline void OwingParty::_internal_set_count(::int32_t value) {
 
 // OwedReply
 
-// string who = 1 [json_name = "who"];
+// string who = 1;
 inline void OwedReply::clear_who() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.who_.ClearToEmpty();
@@ -8401,7 +13331,7 @@ inline void OwedReply::set_allocated_who(::std::string* PROTOBUF_NULLABLE value)
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.OwedReply.who)
 }
 
-// int32 claim_id = 2 [json_name = "claimId"];
+// int32 claim_id = 2;
 inline void OwedReply::clear_claim_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.claim_id_ = 0;
@@ -8426,7 +13356,7 @@ inline void OwedReply::_internal_set_claim_id(::int32_t value) {
   _impl_.claim_id_ = value;
 }
 
-// string text = 3 [json_name = "text"];
+// string text = 3;
 inline void OwedReply::clear_text() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.text_.ClearToEmpty();
@@ -8495,7 +13425,7 @@ inline void OwedReply::set_allocated_text(::std::string* PROTOBUF_NULLABLE value
 
 // RecentMove
 
-// string who = 1 [json_name = "who"];
+// string who = 1;
 inline void RecentMove::clear_who() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.who_.ClearToEmpty();
@@ -8560,7 +13490,7 @@ inline void RecentMove::set_allocated_who(::std::string* PROTOBUF_NULLABLE value
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.RecentMove.who)
 }
 
-// string verb = 2 [json_name = "verb"];
+// string verb = 2;
 inline void RecentMove::clear_verb() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.verb_.ClearToEmpty();
@@ -8625,7 +13555,7 @@ inline void RecentMove::set_allocated_verb(::std::string* PROTOBUF_NULLABLE valu
   // @@protoc_insertion_point(field_set_allocated:moderator_to_vr.RecentMove.verb)
 }
 
-// int64 at = 3 [json_name = "at"];
+// int64 at = 3;
 inline void RecentMove::clear_at() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.at_ = ::int64_t{0};
@@ -8650,7 +13580,7 @@ inline void RecentMove::_internal_set_at(::int64_t value) {
   _impl_.at_ = value;
 }
 
-// int32 seq = 4 [json_name = "seq"];
+// int32 seq = 4;
 inline void RecentMove::clear_seq() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.seq_ = 0;
@@ -8679,7 +13609,7 @@ inline void RecentMove::_internal_set_seq(::int32_t value) {
 
 // DebateList
 
-// repeated .moderator_to_vr.DebateTopic topics = 1 [json_name = "topics"];
+// repeated .moderator_to_vr.DebateTopic topics = 1;
 inline int DebateList::_internal_topics_size() const {
   return _internal_topics().size();
 }

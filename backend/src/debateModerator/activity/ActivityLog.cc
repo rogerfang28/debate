@@ -1,5 +1,6 @@
 #include "ActivityLog.h"
 
+#include <algorithm>
 #include <chrono>
 #include <exception>
 #include <map>
@@ -9,6 +10,7 @@
 #include "user.pb.h"
 #include "../../utils/AnonymousUser.h"
 #include "../../utils/Log.h"
+#include "../../utils/UsernamePolicy.h"
 
 namespace {
 
@@ -146,6 +148,67 @@ void ActivityLog::forgetName(int userId, const std::string& closedName) {
     }
 }
 
+namespace {
+std::string trimmed(const std::string& s) {
+    const size_t a = s.find_first_not_of(" \t\r\n");
+    if (a == std::string::npos) return "";
+    const size_t b = s.find_last_not_of(" \t\r\n");
+    return s.substr(a, b - a + 1);
+}
+// Characters, not bytes: a UTF-8 continuation byte starts 10xxxxxx.
+int charCount(const std::string& s) {
+    int n = 0;
+    for (unsigned char c : s) n += (c & 0xC0) != 0x80;
+    return n;
+}
+}  // namespace
+
+std::string ActivityLog::addFeedback(int userId, const std::string& username, bool member, const std::string& page,
+                                     const std::string& theme, int width, const std::string& text,
+                                     const std::string& email, int64_t nowMs) {
+    if (nowMs == 0) nowMs = NowMs();
+    const std::string body = trimmed(text);
+    const std::string mail = trimmed(email);
+    if (body.empty()) return "Write something first.";
+    if (charCount(body) > kFeedbackMaxChars) {
+        return "That's too long: please keep it under 2,000 characters.";
+    }
+    if (!mail.empty() && (static_cast<int>(mail.size()) > kFeedbackMaxEmail || mail.find('@') == std::string::npos ||
+                          mail.find_first_of(" \t\r\n<>") != std::string::npos)) {
+        return "That email doesn't look right. Leave it empty if you don't want a reply.";
+    }
+    {
+        std::lock_guard<std::mutex> lock(feedbackMutex_);
+        std::vector<int64_t>& times = feedbackTimes_[userId];
+        const int64_t hourAgo = nowMs - 60LL * 60 * 1000;
+        times.erase(std::remove_if(times.begin(), times.end(), [&](int64_t t) { return t < hourAgo; }), times.end());
+        if (static_cast<int>(times.size()) >= kFeedbackPerHour) {
+            return "Thanks, that's plenty for now. Please try again in an hour.";
+        }
+        if (db_.activity.feedbackSince(nowMs - kDayMs) >= kFeedbackPerDay) {
+            Log::warn("[ActivityLog] Site-wide feedback limit reached; dropped one from user " + std::to_string(userId));
+            return "Feedback is full for today. Please try again tomorrow.";
+        }
+        ActivityDatabase::Feedback f;
+        f.atMs = nowMs;
+        f.userId = userId;
+        f.username = username;
+        f.member = member;
+        f.page = page;
+        f.theme = theme;
+        f.width = width > 0 && width < 100000 ? width : 0;
+        f.text = body;
+        f.email = mail;
+        if (!db_.activity.insertFeedback(f)) return "That didn't go through. Please try again.";
+        times.push_back(nowMs);
+    }
+    return "";
+}
+
+bool ActivityLog::toggleFeedbackDone(int id) {
+    return id > 0 && db_.activity.toggleFeedbackDone(id);
+}
+
 int ActivityLog::prune(int64_t nowMs) {
     const int removed = db_.activity.deleteBefore(nowMs - kRetentionMs);
     Log::info("[ActivityLog] Removed " + std::to_string(removed) + " activity row(s) older than 90 days.");
@@ -157,6 +220,21 @@ moderator_to_vr::ActivityReport ActivityLog::report(int64_t nowMs, const std::st
     const std::string which = filter == "members" || filter == "visitors" ? filter : "all";
     out.set_generated_at_ms(nowMs);
     out.set_filter(which);
+
+    for (const auto& f : db_.activity.feedback(kFeedbackShown)) {
+        moderator_to_vr::FeedbackItem* item = out.add_feedback();
+        item->set_id(f.id);
+        item->set_at_ms(f.atMs);
+        item->set_user_id(f.userId);
+        item->set_username(f.username);
+        item->set_member(f.member);
+        item->set_page(f.page);
+        item->set_theme(f.theme);
+        item->set_width(f.width);
+        item->set_text(f.text);
+        item->set_email(f.email);
+        item->set_done(f.done);
+    }
 
     fill(out.mutable_last_day(), db_.activity.totalsSince(nowMs - kDayMs));
     fill(out.mutable_last_week(), db_.activity.totalsSince(nowMs - 7 * kDayMs));
@@ -201,6 +279,13 @@ moderator_to_vr::ActivityReport ActivityLog::report(int64_t nowMs, const std::st
     auto nameOf = [&](int userId) -> std::string {
         auto it = names.find(userId);
         if (it != names.end()) return it->second;
+        // A closed account's handle stays on its public record, never in
+        // this log (the privacy page promises it is removed).
+        user::User u;
+        const std::vector<uint8_t> bytes = db_.users.getUserProtobuf(userId);
+        if (!bytes.empty() && u.ParseFromArray(bytes.data(), static_cast<int>(bytes.size())) && u.closed_at() > 0) {
+            return names[userId] = username_policy::DeletedName(userId);
+        }
         return names[userId] = db_.users.getUsername(userId);
     };
 

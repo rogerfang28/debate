@@ -310,6 +310,12 @@ message DuelTurn {
     CONCEDE           = 3;  // gave up target_claim_id (or, see on_step, its step)
     NO_MORE           = 4;  // the attacker has no further challenge
     NO_ANSWER         = 5;  // the clock ran out on actor_id
+    SUPPORT           = 6;  // a reason under target_claim_id, the actor's own claim
+    PASS              = 7;  // a turn ended with nothing to do and nothing done
+    GIVE_UP           = 8;  // the actor gave up claim_id, one of their own (never the main claim)
+    AGREE             = 9;  // the actor agreed claim_id, the opponent's, is true (its step still open)
+    CONCEDE_DEBATE    = 10; // the actor gave up the whole match
+    TIMED_OUT         = 11; // the clock ran out on actor_id and the turn passed (settings)
   }
   int32 actor_id = 1;
   Kind  kind     = 2;
@@ -321,10 +327,56 @@ message DuelTurn {
   int32 target_claim_id = 6;
   // A concession to a CHALLENGE_STEP: the claim itself was not given up.
   bool  on_step = 7;
+  // The turn this was part of (1, 2, ...). 0 in a match from before turns
+  // held several moves: there, every move was a turn of its own.
+  int32 turn_number = 8;
 }
 
-// A 1v1 match: one defender, one attacker, one open challenge at a time, and
-// a clock on whoever has to move. The rules are utils/Duel.h.
+// One move in the turn being written: the player's own, unseen by anyone
+// else until they end the turn. Targets are published claims only.
+message DuelDraftMove {
+  int32 id = 1;                 // unique within the match
+  DuelTurn.Kind kind = 2;       // CHALLENGE_CLAIM | CHALLENGE_STEP | SUPPORT | CONCEDE | GIVE_UP | AGREE
+  // CHALLENGE_*: the opponent's claim challenged. SUPPORT: the player's own
+  // claim the reason is for. CONCEDE: the opponent's challenge given way to.
+  // GIVE_UP: the player's own claim given up. AGREE: the opponent's claim
+  // agreed with.
+  int32 target_claim_id = 3;
+  string claim = 4;
+  string description = 5;
+  string source_url = 6;
+  string source_excerpt = 7;
+  // The claim the move wrote (a challenge or reason is written the ordinary
+  // way at once, and only its writer sees it until the turn ends), and the
+  // relation it was added with. 0 for a concession, which is made at the end
+  // of the turn.
+  int32 claim_id = 8;
+  int32 relation_id = 9;
+}
+
+// How a 1v1 match is played, chosen by its creator before anyone accepts and
+// fixed once someone does. Every field's zero is the rule matches had before
+// settings existed, so an old match reads the same.
+message DuelSettings {
+  // Seconds per turn. 0: the default (48 hours). -1: no limit.
+  int64 turn_seconds = 1;
+  // When time runs out: false, the match ends ("didn't answer"); true, the
+  // turn passes to the other player and its unsent moves are dropped.
+  bool timeout_passes = 2;
+  // false: you can't end your turn while a challenge against you is
+  // unanswered. true: you can; it stays unanswered, for all to see.
+  bool answers_optional = 3;
+  // New challenges a turn. 0: the default (3). -1: no limit.
+  int32 challenges_per_turn = 4;
+  // 0: no limit. Otherwise the match ends after this many turns, with no
+  // winner named.
+  int32 turn_limit = 5;
+  // false: the attacker takes the first turn; true: the defender does.
+  bool defender_first = 6;
+}
+
+// A 1v1 match: one defender, one attacker, turns of several moves each, and
+// a clock on whoever is taking their turn. The rules are utils/Duel.h.
 message DuelState {
   enum Phase {
     DUEL_PHASE_UNSPECIFIED = 0;
@@ -337,6 +389,8 @@ message DuelState {
     MAIN_CLAIM_CONCEDED   = 1;
     NO_FURTHER_CHALLENGE  = 2;
     DID_NOT_ANSWER        = 3;  // says nothing about the claim
+    DEBATE_CONCEDED       = 4;  // the attacker gave up the match
+    TURN_LIMIT            = 5;  // the turns ran out; no winner is named
   }
   int32  defender_id = 1;
   int32  attacker_id = 2;
@@ -345,14 +399,25 @@ message DuelState {
   // Who has to move, and by when (Unix seconds).
   int32  turn_user_id = 5;
   int64  deadline     = 6;
-  // The challenge to answer: its claim. 0 when there is none, which only
-  // happens on the attacker's turn (they must challenge the main claim).
+  // Matches from before turns held several moves: the one challenge to
+  // answer. No longer set; what a player owes is worked out from `turns`.
   int32  open_claim_id = 7;
   int32  main_claim_id = 8;
   Ending ending        = 9;
   int32  ended_by      = 10;  // who conceded, stopped, or ran out of time
   int64  ended_at      = 11;
   repeated DuelTurn turns = 12;
+  // Turns ended so far.
+  int32  turn_number = 13;
+  // The turn being written by turn_user_id. Only they are ever sent it.
+  repeated DuelDraftMove draft = 14;
+  // Changes made to drafts, ever: with turns, says which page a press is from.
+  int32  draft_edits = 15;
+  int32  next_draft_id = 16;
+  // Claims written in a turn and never sent: taken out, or still in the turn
+  // when the match ended. Nobody sees them.
+  repeated int32 unsent_claim_ids = 17;
+  DuelSettings settings = 18;
 }
 
 message Debate {

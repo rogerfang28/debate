@@ -1,3 +1,4 @@
+#include "../../../../../utils/Spacing.h"
 #include "BriefView.h"
 
 #include "../StepView/StepView.h"
@@ -11,11 +12,11 @@
 #include "../../../../../utils/OneSided.h"
 #include "../../../../../utils/BriefLayout.h"
 #include "../../../../../utils/PartState.h"
-#include "../LayoutSwitch.h"
 #include "../../../../../utils/SiteSwitches.h"
 #include "../../../../../utils/Branch.h"
 #include "../../../../../utils/BasisRegistry.h"
 #include "../../../../../utils/ClaimVoice.h"
+#include "../../../../utils/UserNameResolver.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -89,14 +90,14 @@ std::string splitAfterCount(int forN, int againstN) {
 ui::Component card(const std::string& id, const std::string& caption) {
     ui::Component c = ComponentGenerator::createContainer(id, "w-full", "", "", "", "", "", "");
     css(&c, {
-        {"display", "flex"}, {"flex-direction", "column"}, {"gap", "8px"},
+        {"display", "flex"}, {"flex-direction", "column"}, {"gap", spacing::Step(2)},
         {"background", "var(--panel)"},
         // Each side separately: a card that marks itself overrides
         // border-left, and a "border" shorthand in the same unordered map
         // could flatten it.
         {"border-top", "1px solid var(--line)"}, {"border-right", "1px solid var(--line)"},
         {"border-bottom", "1px solid var(--line)"}, {"border-left", "1px solid var(--line)"},
-        {"border-radius", "var(--radius)"}, {"padding", "16px 18px"},
+        {"border-radius", "var(--radius)"}, {"padding", spacing::Pad(4, 4)},
     });
     if (!caption.empty()) {
         ComponentGenerator::addChild(&c, text(id + "Caption", caption, kCaption));
@@ -134,7 +135,7 @@ ui::Component crumb(const std::string& id, const std::string& label) {
 ui::Component row(const std::string& id) {
     ui::Component r = ComponentGenerator::createContainer(id, "w-full", "", "", "", "", "", "");
     css(&r, {{"display", "flex"}, {"flex-direction", "row"}, {"justify-content", "space-between"},
-             {"align-items", "center"}, {"flex-wrap", "wrap"}, {"gap", "0.5rem"}});
+             {"align-items", "center"}, {"flex-wrap", "wrap"}, {"gap", spacing::Step(2)}});
     return r;
 }
 
@@ -211,7 +212,7 @@ ui::Component explainer(const std::string& id, const std::string& words, const R
     if (!simple) return t;
     ui::Component hint = ComponentGenerator::createContainer(id + "Hint", "", "", "", "", "", "", "");
     ComponentGenerator::addAttribute(&hint, "data-fold", "hint");
-    css(&hint, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", "6px"}});
+    css(&hint, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", spacing::Step(1)}});
     ComponentGenerator::addChild(&hint, t);
     return hint;
 }
@@ -306,16 +307,30 @@ void addSide(ui::Component* parent, const std::string& id, const std::string& na
 
 ui::Page BriefView::GenerateBriefPage(
     const rendering_info::FullDebateViewInfo& fullDebateInfo,
-    const debate::Collection& collectionProto,
+    const debate::Collection& storedCollection,
     VRUserDatabase& userDb,
     const user::User& viewerUser
 ) {
+    // The Brief is all words about people, so it works in the names readers
+    // see (display names, else usernames). Those are unique like usernames
+    // (AccountService::SetDisplayName), so matching by them is as sound.
+    // Claim statuses are stored by username: this copy is keyed by shown
+    // name instead, so every name below is the same kind of name.
+    ShownNames shown(userDb);
+    debate::Collection collectionProto = storedCollection;
+    for (auto& entry : *collectionProto.mutable_claims_by_id()) {
+        debate::Claim& claim = entry.second;
+        if (claim.user_statuses().empty()) continue;
+        google::protobuf::Map<std::string, debate::ClaimStatus> byShownName;
+        for (const auto& status : claim.user_statuses()) byShownName[shown.ofName(status.first)] = status.second;
+        *claim.mutable_user_statuses() = byShownName;
+    }
     ui::Page page;
     page.set_page_id("debate");
     page.set_title("commit: " GIT_COMMIT_HASH);
 
-    const std::string viewerName = fullDebateInfo.viewer_username();
-    auto nameOf = [&](int id) -> std::string { return id > 0 ? userDb.getUsername(id) : std::string(); };
+    const std::string viewerName = shown.ofName(fullDebateInfo.viewer_username());
+    auto nameOf = [&](int id) -> std::string { return shown.ofId(id); };
     auto voiceOf = [&](int claimId) -> std::string {
         auto it = collectionProto.claims_by_id().find(claimId);
         return it == collectionProto.claims_by_id().end() ? std::string() : nameOf(ClaimVoiceId(it->second));
@@ -373,7 +388,7 @@ ui::Page BriefView::GenerateBriefPage(
     // ---- Top bar: the tabs, under the site header (which has the way home) ----
     ui::Component topBar = ComponentGenerator::createContainer("briefTopBar", "w-full", "", "", "", "", "", "");
     css(&topBar, {{"display", "flex"}, {"flex-direction", "row"}, {"justify-content", "space-between"},
-                  {"align-items", "center"}, {"flex-wrap", "wrap"}, {"gap", "0.5rem"}});
+                  {"align-items", "center"}, {"flex-wrap", "wrap"}, {"gap", spacing::Step(2)}});
     ComponentGenerator::addChild(&topBar, StepView::BuildDebateTabs(true));
     ComponentGenerator::addChild(&container, topBar);
 
@@ -382,13 +397,8 @@ ui::Page BriefView::GenerateBriefPage(
     ui::Component contentRow = ComponentGenerator::createContainer("briefContentRow", "w-full", "", "", "", "", "", "");
     ui::Component column = ComponentGenerator::createContainer("briefColumn", "", "", "", "", "", "", "");
     ComponentGenerator::addAttribute(&column, "data-region", "page");
-    css(&column, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", "14px"},
+    css(&column, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", spacing::Step(3)},
                   {"max-width", "820px"}});
-
-    // ---- Before / after switch (a temporary comparison aid; LayoutSwitch.h) ----
-    if (brief_layout::SwitchedOn(layoutDebateId) && site_switches::LayoutSwitchOn()) {
-        ComponentGenerator::addChild(&column, layout_switch::Build("briefLayoutSwitch", simple));
-    }
 
     // ---- Where this branch sits (focus only)------------------------------------
     // "Part of: Topic > ... > parent", each part a way back up; which side of
@@ -400,7 +410,7 @@ ui::Page BriefView::GenerateBriefPage(
             ui::Component where = card("briefWhere", "");
             ui::Component crumbs = ComponentGenerator::createContainer("briefWhereCrumbs", "w-full", "", "", "", "", "", "");
             css(&crumbs, {{"display", "flex"}, {"flex-direction", "row"}, {"flex-wrap", "wrap"},
-                          {"align-items", "baseline"}, {"gap", "0.35rem"}});
+                          {"align-items", "baseline"}, {"gap", spacing::Step(1)}});
             ComponentGenerator::addChild(&crumbs, text("briefWhereLabel", "Part of:", kMuted));
             for (size_t i = 0; i + 1 < path.size(); ++i) {
                 if (i > 0) ComponentGenerator::addChild(&crumbs, text("briefWhereSep_" + std::to_string(i), "\xE2\x80\xBA", kMuted));
@@ -471,11 +481,11 @@ ui::Page BriefView::GenerateBriefPage(
         auto part = parts.find(claimId);
         if (!onesided::detail::ConclusionAllowed(words, part == parts.end() ? nullptr : &part->second)) return;
         ui::Component box = ComponentGenerator::createContainer(id, "w-full", "", "", "", "", "", "");
-        css(&box, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", "6px"},
+        css(&box, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", spacing::Step(1)},
                    {"background", "var(--panel-2, var(--panel))"}, {"border-radius", "var(--radius)"},
                    {"border-top", "1px solid var(--line)"}, {"border-right", "1px solid var(--line)"},
                    {"border-bottom", "1px solid var(--line)"}, {"border-left", "3px solid var(--line-strong)"},
-                   {"padding", "12px 14px"}});
+                   {"padding", spacing::Pad(3, 3)}});
         ComponentGenerator::addChild(&box, text(id + "Caption", "Conclusion", kCaption));
         // On a page drawn around another claim, say which part this is.
         if (nameIt) ComponentGenerator::addChild(&box, text(id + "On", "On the claim you opened: " + it->second.sentence(), kBody));
@@ -500,13 +510,13 @@ ui::Page BriefView::GenerateBriefPage(
     ui::Component more = ComponentGenerator::createContainer("briefMore", "w-full", "", "", "", "", "", "");
     ComponentGenerator::addAttribute(&more, "data-fold", "closed");
     ComponentGenerator::addAttribute(&more, "data-fold-title", "More detail");
-    css(&more, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", "14px"}});
+    css(&more, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", spacing::Step(3)}});
     ui::Component* sink = simple ? &more : &column;
 
     // ---- Title ------------------------------------------------------------------
     {
         ui::Component title = ComponentGenerator::createContainer("briefTitle", "w-full", "", "", "", "", "", "");
-        css(&title, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", "0.25rem"}});
+        css(&title, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", spacing::Step(1)}});
         ComponentGenerator::addChild(&title, text("briefTitleCaption", focused ? "One part of the debate" : "The brief", kCaption));
         // The debate's own name, when it has one apart from its main claim: a
         // heading only, never part of anything computed.
@@ -517,7 +527,7 @@ ui::Page BriefView::GenerateBriefPage(
         }
         ComponentGenerator::addChild(&title, text("briefTitleText", facts.rootText,
             {{"color", "var(--text)"}, {"font-size", "24px"}, {"font-weight", "650"},
-             {"line-height", "1.25"}, {"letter-spacing", "-0.01em"}, {"margin", "4px 0 0"}}));
+             {"line-height", "1.25"}, {"letter-spacing", "-0.01em"}, {"margin", spacing::Pad(1, 0, 0, 0)}}));
         if (!facts.rootHolder.empty()) {
             ComponentGenerator::addChild(&title, text("briefTitleWho", "Claimed by " + facts.rootHolder + (facts.rootHolder.back() == '.' ? "" : "."), kMuted));
         }
@@ -574,11 +584,11 @@ ui::Page BriefView::GenerateBriefPage(
                 ComponentGenerator::addAttribute(&line, "data-click", "true");
                 ComponentGenerator::addAttribute(&line, "title", "Read this part");
                 css(&line, {{"display", "flex"}, {"flex-direction", "row"}, {"justify-content", "space-between"},
-                            {"align-items", "baseline"}, {"gap", "12px"}, {"padding", "9px 4px"},
+                            {"align-items", "baseline"}, {"gap", spacing::Step(3)}, {"padding", spacing::Pad(2, 1)},
                             {"border-top", "1px solid var(--line)"}, {"overflow", "visible"}});
                 ui::Component left = ComponentGenerator::createContainer("briefPartLeft_" + sid, "", "", "", "", "", "", "");
                 css(&left, {{"display", "flex"}, {"flex-direction", "row"}, {"flex-wrap", "wrap"},
-                            {"align-items", "baseline"}, {"gap", "4px 10px"}, {"min-width", "0"}, {"overflow", "visible"}});
+                            {"align-items", "baseline"}, {"gap", spacing::Pad(1, 2)}, {"min-width", "0"}, {"overflow", "visible"}});
                 ComponentGenerator::addChild(&left, text("briefPartLabel_" + sid, label,
                     {{"color", "var(--text)"}, {"font-size", "14.5px"}, {"font-weight", "500"}, {"margin", "0"}}));
                 if (!c->second.printed_size().empty()) {
@@ -670,8 +680,8 @@ ui::Page BriefView::GenerateBriefPage(
                 if (n++ == kShown) break;
                 const std::string sid = std::to_string(p->claimId);
                 ui::Component item = ComponentGenerator::createContainer("briefStartItem_" + sid, "w-full", "", "", "", "", "", "");
-                css(&item, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", "0.3rem"},
-                            {"padding", "8px 0 8px 12px"}, {"border-left", "2px solid var(--line-strong)"}});
+                css(&item, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", spacing::Step(1)},
+                            {"padding", spacing::Pad(2, 0, 2, 3)}, {"border-left", "2px solid var(--line-strong)"}});
                 ComponentGenerator::addChild(&item, text("briefStartLabel_" + sid,
                     "\xE2\x97\x86 " + p->label() + (p->waitingLine().empty() ? "" : " \xC2\xB7 " + p->waitingLine()),
                     {{"color", "var(--text)"}, {"font-size", "13px"}, {"font-weight", "650"}, {"margin", "0"}}));
@@ -708,8 +718,8 @@ ui::Page BriefView::GenerateBriefPage(
                 if (n++ == kShown) break;
                 const std::string sid = std::to_string(p->claimId);
                 ui::Component item = ComponentGenerator::createContainer("briefArguedItem_" + sid, "w-full", "", "", "", "", "", "");
-                css(&item, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", "0.3rem"},
-                            {"padding", "8px 0 8px 12px"}, {"border-left", "2px solid var(--line-strong)"}});
+                css(&item, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", spacing::Step(1)},
+                            {"padding", spacing::Pad(2, 0, 2, 3)}, {"border-left", "2px solid var(--line-strong)"}});
                 ComponentGenerator::addChild(&item, text("briefArguedLabel_" + sid, p->label(),
                     {{"color", "var(--text)"}, {"font-size", "13px"}, {"font-weight", "650"}, {"margin", "0"}}));
                 ComponentGenerator::addChild(&item, text("briefArguedClaim_" + sid, partLine(*p), kBody));
@@ -810,7 +820,7 @@ ui::Page BriefView::GenerateBriefPage(
         ui::Component subdebates = card("briefSubdebates", "Subdebates");
         ComponentGenerator::addChild(&subdebates, explainer("briefSubdebatesNote",
             "What has become of each side's claims. Green: defended, so every challenge to it was answered. Red: being challenged, solid where nobody has replied at all, pale where a reply was itself challenged. Pink: conceded, the only way a claim is defeated. Grey: never challenged. A subdebate is won only when its own claim is conceded; until then it is open, however many challenges are still waiting for a reply. This shows who has been answered, not who is right.",
-            {{"color", "var(--text-3)"}, {"font-size", "12.5px"}, {"line-height", "1.4"}, {"margin", "0 0 0.5rem"}}, simple));
+            {{"color", "var(--text-3)"}, {"font-size", "12.5px"}, {"line-height", "1.4"}, {"margin", spacing::Pad(0, 0, 2, 0)}}, simple));
 
         const std::map<int, SubdebateScore> scores = scoresOf();
         auto rankOf = [&](const DebateBrief::Subdebate& sub) {
@@ -844,7 +854,7 @@ ui::Page BriefView::GenerateBriefPage(
                 addSide(&subdebates, id + "Against", "Claims against it", s.againstTopic);
             }
             ui::Component footer = row(id + "Footer");
-            css(&footer, {{"margin", "0 0 0.5rem"}});
+            css(&footer, {{"margin", spacing::Pad(0, 0, 2, 0)}});
             const bool waiting = !sub.waitingOn.empty();
             ComponentGenerator::addChild(&footer, text(id + "State",
                 waiting ? hasOrHave(sub.waitingOn) + (sub.repliedBelow ? " not replied directly." : " not replied yet.") : "Nothing waiting for a reply.",
@@ -885,7 +895,7 @@ ui::Page BriefView::GenerateBriefPage(
                 }
                 const bool picked = s.claimId == focus.highlight;
                 ui::Component item = ComponentGenerator::createContainer("briefFocusItem_" + sid, "w-full", "", "", "", "", "", "");
-                css(&item, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", "0.3rem"},
+                css(&item, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", spacing::Step(1)},
                             {"margin-left", std::to_string((r.depth - 1) * 18) + "px"},
                             {"border-left", picked ? "3px solid var(--accent)" : std::string("2px solid ") +
                                 (s.against ? "var(--open)" : "var(--line-strong)")},
@@ -981,7 +991,7 @@ ui::Page BriefView::GenerateBriefPage(
             auto line = [&](const std::string& id, const std::string& label, const std::string& names, const std::string& color) {
                 if (names.empty()) return;
                 ui::Component r = ComponentGenerator::createContainer(id, "", "", "", "", "", "", "");
-                css(&r, {{"display", "flex"}, {"flex-direction", "row"}, {"gap", "0.6rem"}, {"align-items", "baseline"}, {"flex-wrap", "wrap"}});
+                css(&r, {{"display", "flex"}, {"flex-direction", "row"}, {"gap", spacing::Step(2)}, {"align-items", "baseline"}, {"flex-wrap", "wrap"}});
                 ComponentGenerator::addChild(&r, text(id + "Label", label,
                     {{"color", color}, {"font-size", "13px"}, {"font-weight", "500"}, {"margin", "0"}, {"min-width", "8rem"}}));
                 ComponentGenerator::addChild(&r, text(id + "Names", names + ".", kBody));
@@ -1003,10 +1013,10 @@ ui::Page BriefView::GenerateBriefPage(
     // ---- The exchanges (whole debate) --------------------------------------------
     if (!focused && !facts.sites.empty()) {
         ui::Component heading = ComponentGenerator::createContainer("briefSitesHeading", "w-full", "", "", "", "", "", "");
-        css(&heading, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", "0.2rem"}, {"margin-top", "0.5rem"}});
+        css(&heading, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", spacing::Step(1)}, {"margin-top", spacing::Step(2)}});
         ComponentGenerator::addChild(&heading, text("briefSitesCaption", "The exchanges", kCaption));
         ComponentGenerator::addChild(&heading, explainer("briefSitesIntro",
-            "Each disagreement as the back-and-forth it was. A red dot means someone has not replied yet.", kMuted, simple));
+            "Each disagreement as the back-and-forth it was. An orange dot means someone has not replied yet.", kMuted, simple));
         ComponentGenerator::addChild(sink, heading);
 
         // Where to start: the nearest exchange still waiting on someone.
@@ -1033,8 +1043,8 @@ ui::Page BriefView::GenerateBriefPage(
             // The exchange. The first line is the claim; then each challenge
             // to it, and each reply to a challenge.
             ui::Component exchange = ComponentGenerator::createContainer("briefSiteMoves_" + sid, "w-full", "", "", "", "", "", "");
-            css(&exchange, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", "0.35rem"},
-                            {"border-left", "2px solid var(--line-strong)"}, {"padding-left", "12px"}});
+            css(&exchange, {{"display", "flex"}, {"flex-direction", "column"}, {"gap", spacing::Step(1)},
+                            {"border-left", "2px solid var(--line-strong)"}, {"padding-left", spacing::Step(3)}});
             // Each move keyed by its claim (unique within a site: a challenge
             // is placed once), not its position, so a reply added mid-site
             // does not renumber the moves after it.
@@ -1070,13 +1080,13 @@ ui::Page BriefView::GenerateBriefPage(
             }
             ui::Component footer = row("briefSiteFooter_" + sid);
             ui::Component status = ComponentGenerator::createContainer("briefSiteStatusLine_" + sid, "", "", "", "", "", "", "");
-            css(&status, {{"display", "flex"}, {"flex-direction", "row"}, {"align-items", "center"}, {"gap", "8px"}});
+            css(&status, {{"display", "flex"}, {"flex-direction", "row"}, {"align-items", "center"}, {"gap", spacing::Step(2)}});
             ComponentGenerator::addChild(&status, dot("briefSiteDot_" + sid, dotColor));
             ComponentGenerator::addChild(&status, text("briefSiteStatus_" + sid, dotWords,
                 {{"color", dotColor}, {"font-size", "14px"}, {"font-weight", "500"}, {"margin", "0"}}));
             ComponentGenerator::addChild(&footer, status);
             ui::Component buttons = ComponentGenerator::createContainer("briefSiteButtons_" + sid, "", "", "", "", "", "", "");
-            css(&buttons, {{"display", "flex"}, {"flex-direction", "row"}, {"gap", "0.5rem"}});
+            css(&buttons, {{"display", "flex"}, {"flex-direction", "row"}, {"gap", spacing::Step(2)}});
             if (site.id != facts.rootClaimId) {
                 ComponentGenerator::addChild(&buttons, smallButton("briefFocus_site_" + sid, "Read this on its own"));
             }
@@ -1112,7 +1122,7 @@ ui::Page BriefView::GenerateBriefPage(
                     const std::string cid = std::to_string(id);
                     const std::string by = voiceOf(id);
                     ui::Component r = row("briefOwedRow_" + holder + "_" + cid);
-                    css(&r, {{"padding-left", "0.75rem"}});
+                    css(&r, {{"padding-left", spacing::Step(3)}});
                     ComponentGenerator::addChild(&r, text("briefOwedItem_" + holder + "_" + cid,
                         "\xE2\x80\xA2 " + (by.empty() ? std::string() : by + ": ") + sentenceOf(id) +
                             DebateBrief::WaitingNote(facts, holder, id), kBody));
@@ -1155,6 +1165,20 @@ ui::Page BriefView::GenerateBriefPage(
 
     // The simple layout's fold, last.
     if (simple && (more.children_size() > 0)) ComponentGenerator::addChild(&column, more);
+
+    // A quiet way to say what's confusing here: the feedback form opens over
+    // the page (LayoutGenerator), which it notes as where it came from.
+    {
+        ui::Component foot = ComponentGenerator::createContainer("briefFeedbackFoot", "", "", "", "", "", "", "");
+        css(&foot, {{"display", "flex"}, {"flex-direction", "row"}, {"justify-content", "center"},
+                    {"margin-top", spacing::Step(4)}});
+        ui::Component link = ComponentGenerator::createButton("openFeedback_brief", "Confusing or broken? Send feedback",
+                                                             "", "", "", "", "", "", "text-xs");
+        css(&link, {{"background", "transparent"}, {"border", "none"}, {"padding", "0"},
+                    {"color", "var(--text-3)"}, {"font-size", "12px"}, {"cursor", "pointer"}});
+        ComponentGenerator::addChild(&foot, link);
+        ComponentGenerator::addChild(&column, foot);
+    }
 
     ComponentGenerator::addChild(&contentRow, column);
 

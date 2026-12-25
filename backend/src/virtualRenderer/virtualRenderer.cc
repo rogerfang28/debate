@@ -18,7 +18,6 @@
 #include "../utils/Log.h"
 #include "../utils/DemoMode.h"
 #include "../utils/AnonymousUser.h"
-#include "../utils/BriefLayout.h"
 #include "../utils/Duel.h"
 #include "../utils/pathUtils.h"
 #include "./utils/parseCookie.h"
@@ -156,15 +155,12 @@ ui::Page VirtualRenderer::handleClientMessage(const client_message::ClientMessag
 
     debate_event::DebateEvent evt = ClientMessageParser::parseMessage(client_message, user_id);
 
-    // ?layout=full in the reader's address: the Brief's full layout for this
-    // request (see BriefLayout.h). Set on every request, so it never lingers.
-    // ?join=<code>: the invite to a 1v1 match, likewise.
-    brief_layout::fullRequested = false;
+    // ?join=<code>: the invite to a 1v1 match. Set on every request, so it
+    // never lingers.
     duel::RequestedInvite().clear();
     bool pageLoad = false;  // the page was just opened or reloaded
     for (const auto& comp : client_message.page_data().components()) {
         if (comp.id() == "pageLoad") pageLoad = true;
-        if (comp.id() == "briefLayout") brief_layout::fullRequested = comp.value() == "full";
         if (comp.id() == "duelInvite") duel::RequestedInvite() = comp.value();
     }
     
@@ -181,7 +177,21 @@ ui::Page VirtualRenderer::handleClientMessage(const client_message::ClientMessag
     // change; their press reaches the moderator, which does nothing with it.
     if (evt.user().is_logged_in() && !anonymous_user::IsAnonymousUsername(evt.user().username())) {
         const int uid = evt.user().user_id();
-        if (evt.type() == debate_event::RENAME_ACCOUNT) {
+        if (evt.type() == debate_event::CONNECT_GOOGLE) {
+            // Google proves the address is theirs; the account service checks
+            // nobody else has it. The moderator shows the result in Settings.
+            std::string error;
+            try {
+                const auto info = GoogleJWTVerifier::verify(evt.login().google_id_token());
+                if (info.sub.empty()) throw std::runtime_error("the token names no Google account");
+                error = moderator.accounts().ConnectGoogle(uid, info.sub, info.email);
+            } catch (const std::exception& e) {
+                Log::error("[VirtualRenderer] Connect Google failed: " + std::string(e.what()));
+                error = "Google couldn't confirm that account. Please try again.";
+            }
+            evt.clear_login();
+            evt.mutable_explore_option()->set_value(error);
+        } else if (evt.type() == debate_event::RENAME_ACCOUNT) {
             const std::string error = moderator.renameAccount(uid, evt.rename_account().new_username());
             const std::string current = userDb.getUsername(uid);
             if (error.empty() && !current.empty() && current != evt.user().username()) {
@@ -293,8 +303,16 @@ std::string VirtualRenderer::handleAuthEvents(debate_event::DebateEvent& evt, co
     // A signed session is one this server issued, but it can still name a
     // user that is gone (a database swapped or reset since). It counts only
     // if it names a user that exists, by the name it was issued with.
+    // A closed account keeps its name, so its old sessions (another device)
+    // are refused by its closed mark instead.
+    auto closedAccount = [&](int id) {
+        const std::vector<uint8_t> bytes = userDb.getUserProtobuf(id);
+        user::User u;
+        return !bytes.empty() && u.ParseFromArray(bytes.data(), static_cast<int>(bytes.size())) && u.closed_at() > 0;
+    };
     if (resolvedUserId > 0 &&
-        (resolvedUsername.empty() || userDb.getUsername(resolvedUserId) != resolvedUsername)) {
+        (resolvedUsername.empty() || userDb.getUsername(resolvedUserId) != resolvedUsername ||
+         closedAccount(resolvedUserId))) {
         Log::warn("[VirtualRenderer] Cookie user_id=" + std::to_string(resolvedUserId) +
                   " does not match a user; treating the request as having no session.");
         resolvedUserId = 0;
@@ -448,7 +466,12 @@ std::string VirtualRenderer::handleAuthEvents(debate_event::DebateEvent& evt, co
                         storedHash = existing.password_hash();
                     }
 
-                    if (storedHash.empty()) {
+                    if (existing.closed_at() > 0) {
+                        Log::warn("[VirtualRenderer] Password sign-in refused for closed account '" +
+                                  finalUsername + "'.");
+                        authSucceeded = false;
+                        loginError = "That account was closed. Please choose a different username.";
+                    } else if (storedHash.empty()) {
                         // An account with no password cannot be opened with
                         // one. It used to take whatever password came first,
                         // so anyone who typed a Google user's email (or any

@@ -27,8 +27,43 @@ export function pathOf(page: PageData | null): string {
   return (page?.urlPath as string) || "";
 }
 
+/** The about page's address (the home page's About tab). */
+export const ABOUT_PATH = "/about";
+
+export function isAboutPath(path: string): boolean {
+  return path.replace(/\/+$/, "") === ABOUT_PATH;
+}
+
+/** A person's profile: "/person/12" -> 12, else null. */
+const PERSON_PATH = /^\/person\/(\d+)\/?$/;
+
+/** A member's profile by handle: "/user/@roger" -> "roger", else null. */
+const USER_PATH = /^\/user\/@([A-Za-z0-9_.-]+)\/?$/;
+export function handleIn(path: string): string | null {
+  const m = USER_PATH.exec(path);
+  return m ? m[1] : null;
+}
+export function personIdIn(path: string): number | null {
+  const m = PERSON_PATH.exec(path);
+  return m ? Number(m[1]) : null;
+}
+
+/** The New debate page's address. */
+export const NEW_PATH = "/new";
+
+export function isNewPath(path: string): boolean {
+  return path.replace(/\/+$/, "") === NEW_PATH;
+}
+
 /** Whether a page is the one an address asks for. */
 export function pageMatches(page: PageData | null, path: string): boolean {
+  if (isAboutPath(path)) return pathOf(page) === ABOUT_PATH;
+  if (isNewPath(path)) return pathOf(page) === NEW_PATH;
+  // Handles ignore case: /user/@Roger is /user/@roger.
+  const handle = handleIn(path);
+  if (handle !== null) return pathOf(page).toLowerCase() === `/user/@${handle}`.toLowerCase();
+  const person = personIdIn(path);
+  if (person !== null) return pathOf(page) === `/person/${person}`;
   const id = debateIdIn(path);
   if (id !== null) {
     const claim = claimIdIn(path);
@@ -38,16 +73,26 @@ export function pageMatches(page: PageData | null, path: string): boolean {
 }
 
 /**
- * Ask the server for the page an address names: a debate opens on its Brief,
+ * Ask the server for the page an address names ("/new" is "+ New debate": a
+ * guest gets the sign-in modal for it): a debate opens on its Brief,
  * as the home page's "Read the brief" does, and a claim in it on that claim's
  * part of the Brief; anything else goes home. Returns
  * the server's page, or null if it didn't answer.
  */
 export async function openPath(path: string, fromPageId: string): Promise<PageData | null> {
+  // "+ New debate" is a hub button: from any other page (a debate the
+  // server remembers a signed-in reader was on), go to the hub first.
+  if (isNewPath(path) && fromPageId && fromPageId !== "home") {
+    const hub = await openPath("/", fromPageId);
+    if (!hub) return null;
+    fromPageId = (hub.pageId as string) || "home";
+  }
   const id = debateIdIn(path);
   const claim = claimIdIn(path);
   const componentId =
-    id === null ? "homeTab_home" : claim !== null ? `openFocus_link_${id}_${claim}` : `openBrief_link_${id}`;
+    isAboutPath(path) ? "homeTab_about" : isNewPath(path) ? "startDebateButton"
+    : personIdIn(path) !== null ? `openProfile_link_${personIdIn(path)}`
+    : handleIn(path) !== null ? `openProfile_handle_${handleIn(path)}` : id === null ? "homeTab_home" : claim !== null ? `openFocus_link_${id}_${claim}` : `openBrief_link_${id}`;
   return postClientMessageToCPP({
     componentId,
     eventType: "onClick",
@@ -65,4 +110,14 @@ export function pushPathOf(page: PageData | null): void {
   query.delete("join");
   const rest = query.toString();
   window.history.pushState(null, "", path + (rest ? `?${rest}` : ""));
+}
+
+/**
+ * Whether `page`, just opened for the address `path`, is what it names. As
+ * pageMatches, and a member's /person/<id> comes back as their /user/@handle
+ * (only after opening it: before, any profile on screen would pass).
+ */
+export function openedAs(page: PageData | null, path: string): boolean {
+  if (pageMatches(page, path)) return true;
+  return personIdIn(path) !== null && handleIn(pathOf(page)) !== null;
 }

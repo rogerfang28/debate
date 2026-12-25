@@ -220,14 +220,20 @@ class User final : public ::google::protobuf::Message
     kEmailFieldNumber = 7,
     kPasswordHashFieldNumber = 8,
     kPendingActionFieldNumber = 10,
+    kThemeFieldNumber = 12,
+    kFeedbackNoticeFieldNumber = 15,
+    kFeedbackDraftFieldNumber = 16,
+    kFeedbackEmailDraftFieldNumber = 17,
     kEngagementFieldNumber = 3,
     kCurrentScopeFieldNumber = 4,
     kCollectionSpecFieldNumber = 5,
     kUserIdFieldNumber = 1,
     kSignInOpenFieldNumber = 9,
+    kFeedbackOpenFieldNumber = 14,
     kJoinedAtFieldNumber = 11,
+    kClosedAtFieldNumber = 13,
   };
-  // string username = 2 [json_name = "username"];
+  // string username = 2;
   void clear_username() ;
   const ::std::string& username() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -242,7 +248,7 @@ class User final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_username();
 
   public:
-  // string google_sub = 6 [json_name = "googleSub"];
+  // string google_sub = 6;
   void clear_google_sub() ;
   const ::std::string& google_sub() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -257,7 +263,7 @@ class User final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_google_sub();
 
   public:
-  // string email = 7 [json_name = "email"];
+  // string email = 7;
   void clear_email() ;
   const ::std::string& email() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -272,7 +278,7 @@ class User final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_email();
 
   public:
-  // string password_hash = 8 [json_name = "passwordHash"];
+  // string password_hash = 8;
   void clear_password_hash() ;
   const ::std::string& password_hash() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -287,7 +293,7 @@ class User final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_password_hash();
 
   public:
-  // bytes pending_action = 10 [json_name = "pendingAction"];
+  // bytes pending_action = 10;
   void clear_pending_action() ;
   const ::std::string& pending_action() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -302,7 +308,67 @@ class User final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_pending_action();
 
   public:
-  // .user_engagement.UserEngagement engagement = 3 [json_name = "engagement"];
+  // string theme = 12;
+  void clear_theme() ;
+  const ::std::string& theme() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_theme(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_theme();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_theme();
+  void set_allocated_theme(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_theme() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_theme(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_theme();
+
+  public:
+  // string feedback_notice = 15;
+  void clear_feedback_notice() ;
+  const ::std::string& feedback_notice() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_feedback_notice(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_feedback_notice();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_feedback_notice();
+  void set_allocated_feedback_notice(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_feedback_notice() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_feedback_notice(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_feedback_notice();
+
+  public:
+  // string feedback_draft = 16;
+  void clear_feedback_draft() ;
+  const ::std::string& feedback_draft() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_feedback_draft(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_feedback_draft();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_feedback_draft();
+  void set_allocated_feedback_draft(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_feedback_draft() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_feedback_draft(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_feedback_draft();
+
+  public:
+  // string feedback_email_draft = 17;
+  void clear_feedback_email_draft() ;
+  const ::std::string& feedback_email_draft() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_feedback_email_draft(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_feedback_email_draft();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_feedback_email_draft();
+  void set_allocated_feedback_email_draft(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_feedback_email_draft() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_feedback_email_draft(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_feedback_email_draft();
+
+  public:
+  // .user_engagement.UserEngagement engagement = 3;
   bool has_engagement() const;
   void clear_engagement() ;
   const ::user_engagement::UserEngagement& engagement() const;
@@ -317,7 +383,7 @@ class User final : public ::google::protobuf::Message
   ::user_engagement::UserEngagement* PROTOBUF_NONNULL _internal_mutable_engagement();
 
   public:
-  // .debate.Scope current_scope = 4 [json_name = "currentScope"];
+  // .debate.Scope current_scope = 4;
   bool has_current_scope() const;
   void clear_current_scope() ;
   const ::debate::Scope& current_scope() const;
@@ -332,7 +398,7 @@ class User final : public ::google::protobuf::Message
   ::debate::Scope* PROTOBUF_NONNULL _internal_mutable_current_scope();
 
   public:
-  // .debate.CollectionSpecification collection_spec = 5 [json_name = "collectionSpec"];
+  // .debate.CollectionSpecification collection_spec = 5;
   bool has_collection_spec() const;
   void clear_collection_spec() ;
   const ::debate::CollectionSpecification& collection_spec() const;
@@ -347,7 +413,7 @@ class User final : public ::google::protobuf::Message
   ::debate::CollectionSpecification* PROTOBUF_NONNULL _internal_mutable_collection_spec();
 
   public:
-  // int32 user_id = 1 [json_name = "userId"];
+  // int32 user_id = 1;
   void clear_user_id() ;
   ::int32_t user_id() const;
   void set_user_id(::int32_t value);
@@ -357,7 +423,7 @@ class User final : public ::google::protobuf::Message
   void _internal_set_user_id(::int32_t value);
 
   public:
-  // bool sign_in_open = 9 [json_name = "signInOpen"];
+  // bool sign_in_open = 9;
   void clear_sign_in_open() ;
   bool sign_in_open() const;
   void set_sign_in_open(bool value);
@@ -367,7 +433,17 @@ class User final : public ::google::protobuf::Message
   void _internal_set_sign_in_open(bool value);
 
   public:
-  // int64 joined_at = 11 [json_name = "joinedAt"];
+  // bool feedback_open = 14;
+  void clear_feedback_open() ;
+  bool feedback_open() const;
+  void set_feedback_open(bool value);
+
+  private:
+  bool _internal_feedback_open() const;
+  void _internal_set_feedback_open(bool value);
+
+  public:
+  // int64 joined_at = 11;
   void clear_joined_at() ;
   ::int64_t joined_at() const;
   void set_joined_at(::int64_t value);
@@ -377,12 +453,22 @@ class User final : public ::google::protobuf::Message
   void _internal_set_joined_at(::int64_t value);
 
   public:
+  // int64 closed_at = 13;
+  void clear_closed_at() ;
+  ::int64_t closed_at() const;
+  void set_closed_at(::int64_t value);
+
+  private:
+  ::int64_t _internal_closed_at() const;
+  void _internal_set_closed_at(::int64_t value);
+
+  public:
   // @@protoc_insertion_point(class_scope:user.User)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 11,
-                                   3, 62,
+  static const ::google::protobuf::internal::TcParseTable<5, 17,
+                                   3, 124,
                                    2>
       _table_;
 
@@ -408,12 +494,18 @@ class User final : public ::google::protobuf::Message
     ::google::protobuf::internal::ArenaStringPtr email_;
     ::google::protobuf::internal::ArenaStringPtr password_hash_;
     ::google::protobuf::internal::ArenaStringPtr pending_action_;
+    ::google::protobuf::internal::ArenaStringPtr theme_;
+    ::google::protobuf::internal::ArenaStringPtr feedback_notice_;
+    ::google::protobuf::internal::ArenaStringPtr feedback_draft_;
+    ::google::protobuf::internal::ArenaStringPtr feedback_email_draft_;
     ::user_engagement::UserEngagement* PROTOBUF_NULLABLE engagement_;
     ::debate::Scope* PROTOBUF_NULLABLE current_scope_;
     ::debate::CollectionSpecification* PROTOBUF_NULLABLE collection_spec_;
     ::int32_t user_id_;
     bool sign_in_open_;
+    bool feedback_open_;
     ::int64_t joined_at_;
+    ::int64_t closed_at_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -438,12 +530,12 @@ extern const ::google::protobuf::internal::ClassDataFull User_class_data_;
 
 // User
 
-// int32 user_id = 1 [json_name = "userId"];
+// int32 user_id = 1;
 inline void User::clear_user_id() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.user_id_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000100U);
+                  0x00001000U);
 }
 inline ::int32_t User::user_id() const {
   // @@protoc_insertion_point(field_get:user.User.user_id)
@@ -451,7 +543,7 @@ inline ::int32_t User::user_id() const {
 }
 inline void User::set_user_id(::int32_t value) {
   _internal_set_user_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
   // @@protoc_insertion_point(field_set:user.User.user_id)
 }
 inline ::int32_t User::_internal_user_id() const {
@@ -463,7 +555,7 @@ inline void User::_internal_set_user_id(::int32_t value) {
   _impl_.user_id_ = value;
 }
 
-// string username = 2 [json_name = "username"];
+// string username = 2;
 inline void User::clear_username() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.username_.ClearToEmpty();
@@ -528,9 +620,9 @@ inline void User::set_allocated_username(::std::string* PROTOBUF_NULLABLE value)
   // @@protoc_insertion_point(field_set_allocated:user.User.username)
 }
 
-// .user_engagement.UserEngagement engagement = 3 [json_name = "engagement"];
+// .user_engagement.UserEngagement engagement = 3;
 inline bool User::has_engagement() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
   PROTOBUF_ASSUME(!value || _impl_.engagement_ != nullptr);
   return value;
 }
@@ -551,16 +643,16 @@ inline void User::unsafe_arena_set_allocated_engagement(
   }
   _impl_.engagement_ = reinterpret_cast<::user_engagement::UserEngagement*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:user.User.engagement)
 }
 inline ::user_engagement::UserEngagement* PROTOBUF_NULLABLE User::release_engagement() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   ::user_engagement::UserEngagement* released = _impl_.engagement_;
   _impl_.engagement_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -580,7 +672,7 @@ inline ::user_engagement::UserEngagement* PROTOBUF_NULLABLE User::unsafe_arena_r
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:user.User.engagement)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   ::user_engagement::UserEngagement* temp = _impl_.engagement_;
   _impl_.engagement_ = nullptr;
   return temp;
@@ -595,7 +687,7 @@ inline ::user_engagement::UserEngagement* PROTOBUF_NONNULL User::_internal_mutab
 }
 inline ::user_engagement::UserEngagement* PROTOBUF_NONNULL User::mutable_engagement()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   ::user_engagement::UserEngagement* _msg = _internal_mutable_engagement();
   // @@protoc_insertion_point(field_mutable:user.User.engagement)
   return _msg;
@@ -612,18 +704,18 @@ inline void User::set_allocated_engagement(::user_engagement::UserEngagement* PR
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
   }
 
   _impl_.engagement_ = reinterpret_cast<::user_engagement::UserEngagement*>(value);
   // @@protoc_insertion_point(field_set_allocated:user.User.engagement)
 }
 
-// .debate.Scope current_scope = 4 [json_name = "currentScope"];
+// .debate.Scope current_scope = 4;
 inline bool User::has_current_scope() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000400U);
   PROTOBUF_ASSUME(!value || _impl_.current_scope_ != nullptr);
   return value;
 }
@@ -644,16 +736,16 @@ inline void User::unsafe_arena_set_allocated_current_scope(
   }
   _impl_.current_scope_ = reinterpret_cast<::debate::Scope*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000400U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:user.User.current_scope)
 }
 inline ::debate::Scope* PROTOBUF_NULLABLE User::release_current_scope() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
   ::debate::Scope* released = _impl_.current_scope_;
   _impl_.current_scope_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -673,7 +765,7 @@ inline ::debate::Scope* PROTOBUF_NULLABLE User::unsafe_arena_release_current_sco
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:user.User.current_scope)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
   ::debate::Scope* temp = _impl_.current_scope_;
   _impl_.current_scope_ = nullptr;
   return temp;
@@ -688,7 +780,7 @@ inline ::debate::Scope* PROTOBUF_NONNULL User::_internal_mutable_current_scope()
 }
 inline ::debate::Scope* PROTOBUF_NONNULL User::mutable_current_scope()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
   ::debate::Scope* _msg = _internal_mutable_current_scope();
   // @@protoc_insertion_point(field_mutable:user.User.current_scope)
   return _msg;
@@ -705,18 +797,18 @@ inline void User::set_allocated_current_scope(::debate::Scope* PROTOBUF_NULLABLE
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000400U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
   }
 
   _impl_.current_scope_ = reinterpret_cast<::debate::Scope*>(value);
   // @@protoc_insertion_point(field_set_allocated:user.User.current_scope)
 }
 
-// .debate.CollectionSpecification collection_spec = 5 [json_name = "collectionSpec"];
+// .debate.CollectionSpecification collection_spec = 5;
 inline bool User::has_collection_spec() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000800U);
   PROTOBUF_ASSUME(!value || _impl_.collection_spec_ != nullptr);
   return value;
 }
@@ -737,16 +829,16 @@ inline void User::unsafe_arena_set_allocated_collection_spec(
   }
   _impl_.collection_spec_ = reinterpret_cast<::debate::CollectionSpecification*>(value);
   if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000800U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:user.User.collection_spec)
 }
 inline ::debate::CollectionSpecification* PROTOBUF_NULLABLE User::release_collection_spec() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
   ::debate::CollectionSpecification* released = _impl_.collection_spec_;
   _impl_.collection_spec_ = nullptr;
   if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
@@ -766,7 +858,7 @@ inline ::debate::CollectionSpecification* PROTOBUF_NULLABLE User::unsafe_arena_r
   ::google::protobuf::internal::TSanWrite(&_impl_);
   // @@protoc_insertion_point(field_release:user.User.collection_spec)
 
-  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
   ::debate::CollectionSpecification* temp = _impl_.collection_spec_;
   _impl_.collection_spec_ = nullptr;
   return temp;
@@ -781,7 +873,7 @@ inline ::debate::CollectionSpecification* PROTOBUF_NONNULL User::_internal_mutab
 }
 inline ::debate::CollectionSpecification* PROTOBUF_NONNULL User::mutable_collection_spec()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
   ::debate::CollectionSpecification* _msg = _internal_mutable_collection_spec();
   // @@protoc_insertion_point(field_mutable:user.User.collection_spec)
   return _msg;
@@ -798,16 +890,16 @@ inline void User::set_allocated_collection_spec(::debate::CollectionSpecificatio
     if (message_arena != submessage_arena) {
       value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
     }
-    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+    SetHasBit(_impl_._has_bits_[0], 0x00000800U);
   } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+    ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
   }
 
   _impl_.collection_spec_ = reinterpret_cast<::debate::CollectionSpecification*>(value);
   // @@protoc_insertion_point(field_set_allocated:user.User.collection_spec)
 }
 
-// string google_sub = 6 [json_name = "googleSub"];
+// string google_sub = 6;
 inline void User::clear_google_sub() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.google_sub_.ClearToEmpty();
@@ -872,7 +964,7 @@ inline void User::set_allocated_google_sub(::std::string* PROTOBUF_NULLABLE valu
   // @@protoc_insertion_point(field_set_allocated:user.User.google_sub)
 }
 
-// string email = 7 [json_name = "email"];
+// string email = 7;
 inline void User::clear_email() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.email_.ClearToEmpty();
@@ -937,7 +1029,7 @@ inline void User::set_allocated_email(::std::string* PROTOBUF_NULLABLE value) {
   // @@protoc_insertion_point(field_set_allocated:user.User.email)
 }
 
-// string password_hash = 8 [json_name = "passwordHash"];
+// string password_hash = 8;
 inline void User::clear_password_hash() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.password_hash_.ClearToEmpty();
@@ -1002,12 +1094,12 @@ inline void User::set_allocated_password_hash(::std::string* PROTOBUF_NULLABLE v
   // @@protoc_insertion_point(field_set_allocated:user.User.password_hash)
 }
 
-// bool sign_in_open = 9 [json_name = "signInOpen"];
+// bool sign_in_open = 9;
 inline void User::clear_sign_in_open() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.sign_in_open_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000200U);
+                  0x00002000U);
 }
 inline bool User::sign_in_open() const {
   // @@protoc_insertion_point(field_get:user.User.sign_in_open)
@@ -1015,7 +1107,7 @@ inline bool User::sign_in_open() const {
 }
 inline void User::set_sign_in_open(bool value) {
   _internal_set_sign_in_open(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
   // @@protoc_insertion_point(field_set:user.User.sign_in_open)
 }
 inline bool User::_internal_sign_in_open() const {
@@ -1027,7 +1119,7 @@ inline void User::_internal_set_sign_in_open(bool value) {
   _impl_.sign_in_open_ = value;
 }
 
-// bytes pending_action = 10 [json_name = "pendingAction"];
+// bytes pending_action = 10;
 inline void User::clear_pending_action() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.pending_action_.ClearToEmpty();
@@ -1092,12 +1184,12 @@ inline void User::set_allocated_pending_action(::std::string* PROTOBUF_NULLABLE 
   // @@protoc_insertion_point(field_set_allocated:user.User.pending_action)
 }
 
-// int64 joined_at = 11 [json_name = "joinedAt"];
+// int64 joined_at = 11;
 inline void User::clear_joined_at() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.joined_at_ = ::int64_t{0};
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000400U);
+                  0x00008000U);
 }
 inline ::int64_t User::joined_at() const {
   // @@protoc_insertion_point(field_get:user.User.joined_at)
@@ -1105,7 +1197,7 @@ inline ::int64_t User::joined_at() const {
 }
 inline void User::set_joined_at(::int64_t value) {
   _internal_set_joined_at(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
   // @@protoc_insertion_point(field_set:user.User.joined_at)
 }
 inline ::int64_t User::_internal_joined_at() const {
@@ -1115,6 +1207,316 @@ inline ::int64_t User::_internal_joined_at() const {
 inline void User::_internal_set_joined_at(::int64_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.joined_at_ = value;
+}
+
+// string theme = 12;
+inline void User::clear_theme() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.theme_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline const ::std::string& User::theme() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:user.User.theme)
+  return _internal_theme();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void User::set_theme(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  _impl_.theme_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:user.User.theme)
+}
+inline ::std::string* PROTOBUF_NONNULL User::mutable_theme()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ::std::string* _s = _internal_mutable_theme();
+  // @@protoc_insertion_point(field_mutable:user.User.theme)
+  return _s;
+}
+inline const ::std::string& User::_internal_theme() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.theme_.Get();
+}
+inline void User::_internal_set_theme(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.theme_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL User::_internal_mutable_theme() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.theme_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE User::release_theme() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:user.User.theme)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000020U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  auto* released = _impl_.theme_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.theme_.Set("", GetArena());
+  }
+  return released;
+}
+inline void User::set_allocated_theme(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  }
+  _impl_.theme_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.theme_.IsDefault()) {
+    _impl_.theme_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:user.User.theme)
+}
+
+// int64 closed_at = 13;
+inline void User::clear_closed_at() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.closed_at_ = ::int64_t{0};
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00010000U);
+}
+inline ::int64_t User::closed_at() const {
+  // @@protoc_insertion_point(field_get:user.User.closed_at)
+  return _internal_closed_at();
+}
+inline void User::set_closed_at(::int64_t value) {
+  _internal_set_closed_at(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
+  // @@protoc_insertion_point(field_set:user.User.closed_at)
+}
+inline ::int64_t User::_internal_closed_at() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.closed_at_;
+}
+inline void User::_internal_set_closed_at(::int64_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.closed_at_ = value;
+}
+
+// bool feedback_open = 14;
+inline void User::clear_feedback_open() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.feedback_open_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00004000U);
+}
+inline bool User::feedback_open() const {
+  // @@protoc_insertion_point(field_get:user.User.feedback_open)
+  return _internal_feedback_open();
+}
+inline void User::set_feedback_open(bool value) {
+  _internal_set_feedback_open(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  // @@protoc_insertion_point(field_set:user.User.feedback_open)
+}
+inline bool User::_internal_feedback_open() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.feedback_open_;
+}
+inline void User::_internal_set_feedback_open(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.feedback_open_ = value;
+}
+
+// string feedback_notice = 15;
+inline void User::clear_feedback_notice() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.feedback_notice_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline const ::std::string& User::feedback_notice() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:user.User.feedback_notice)
+  return _internal_feedback_notice();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void User::set_feedback_notice(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  _impl_.feedback_notice_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:user.User.feedback_notice)
+}
+inline ::std::string* PROTOBUF_NONNULL User::mutable_feedback_notice()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ::std::string* _s = _internal_mutable_feedback_notice();
+  // @@protoc_insertion_point(field_mutable:user.User.feedback_notice)
+  return _s;
+}
+inline const ::std::string& User::_internal_feedback_notice() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.feedback_notice_.Get();
+}
+inline void User::_internal_set_feedback_notice(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.feedback_notice_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL User::_internal_mutable_feedback_notice() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.feedback_notice_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE User::release_feedback_notice() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:user.User.feedback_notice)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000040U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  auto* released = _impl_.feedback_notice_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.feedback_notice_.Set("", GetArena());
+  }
+  return released;
+}
+inline void User::set_allocated_feedback_notice(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  }
+  _impl_.feedback_notice_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.feedback_notice_.IsDefault()) {
+    _impl_.feedback_notice_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:user.User.feedback_notice)
+}
+
+// string feedback_draft = 16;
+inline void User::clear_feedback_draft() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.feedback_draft_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline const ::std::string& User::feedback_draft() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:user.User.feedback_draft)
+  return _internal_feedback_draft();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void User::set_feedback_draft(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  _impl_.feedback_draft_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:user.User.feedback_draft)
+}
+inline ::std::string* PROTOBUF_NONNULL User::mutable_feedback_draft()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ::std::string* _s = _internal_mutable_feedback_draft();
+  // @@protoc_insertion_point(field_mutable:user.User.feedback_draft)
+  return _s;
+}
+inline const ::std::string& User::_internal_feedback_draft() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.feedback_draft_.Get();
+}
+inline void User::_internal_set_feedback_draft(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.feedback_draft_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL User::_internal_mutable_feedback_draft() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.feedback_draft_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE User::release_feedback_draft() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:user.User.feedback_draft)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000080U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  auto* released = _impl_.feedback_draft_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.feedback_draft_.Set("", GetArena());
+  }
+  return released;
+}
+inline void User::set_allocated_feedback_draft(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  }
+  _impl_.feedback_draft_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.feedback_draft_.IsDefault()) {
+    _impl_.feedback_draft_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:user.User.feedback_draft)
+}
+
+// string feedback_email_draft = 17;
+inline void User::clear_feedback_email_draft() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.feedback_email_draft_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline const ::std::string& User::feedback_email_draft() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:user.User.feedback_email_draft)
+  return _internal_feedback_email_draft();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void User::set_feedback_email_draft(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  _impl_.feedback_email_draft_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:user.User.feedback_email_draft)
+}
+inline ::std::string* PROTOBUF_NONNULL User::mutable_feedback_email_draft()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ::std::string* _s = _internal_mutable_feedback_email_draft();
+  // @@protoc_insertion_point(field_mutable:user.User.feedback_email_draft)
+  return _s;
+}
+inline const ::std::string& User::_internal_feedback_email_draft() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.feedback_email_draft_.Get();
+}
+inline void User::_internal_set_feedback_email_draft(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.feedback_email_draft_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL User::_internal_mutable_feedback_email_draft() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.feedback_email_draft_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE User::release_feedback_email_draft() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:user.User.feedback_email_draft)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000100U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  auto* released = _impl_.feedback_email_draft_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.feedback_email_draft_.Set("", GetArena());
+  }
+  return released;
+}
+inline void User::set_allocated_feedback_email_draft(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  }
+  _impl_.feedback_email_draft_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.feedback_email_draft_.IsDefault()) {
+    _impl_.feedback_email_draft_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:user.User.feedback_email_draft)
 }
 
 #ifdef __GNUC__

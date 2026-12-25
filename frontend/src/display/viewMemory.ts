@@ -68,6 +68,9 @@ export function restoreScroll(snap: ScrollSnapshot): void {
 // box id -> the events that SEND it (component id, or "id:eventName").
 const DRAFT_BOXES: Record<string, string[]> = {
   chatQuestionInput: ["askChatButton", "chatQuestionInput:onSubmit"],
+  // The New debate page's pasted source: kept while the reader switches
+  // between writing the claim and generating it; Cancel drops it too.
+  generatePassageInput: ["generateDebateButton", "closeCreateDebateButton"],
 };
 
 const drafts = new Map<string, string>();

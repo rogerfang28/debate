@@ -29,6 +29,15 @@ public:
      bool deleteUser(int user_id);
     bool userExists(int user_id);
     std::string getUsername(int id);
+    // The name shown for someone: their display name, or their username
+    // when they set none ("" when there is no such account). Raw: a closed
+    // account's "deleted-<id>" comes back as it is.
+    std::string getDisplayName(int id);
+    // Only the display name they set ("" for none).
+    std::string getOwnDisplayName(int id);
+    bool setDisplayName(int id, const std::string& name);
+    // The account whose username is `name`, ignoring case; -1 if none.
+    int getUserIdIgnoringCase(const std::string& name);
     int getUserId(const std::string& username);
 
 private:

@@ -115,12 +115,19 @@ export interface RelationGroup {
 // its pill in turn, at any depth. Nothing is a midpoint; nothing floats.
 //
 // Pure, so it can be reasoned about (and tested) without React.
-const GAP_X = 200;             // a claim's slot width
-const PILL_SLOT_X = 120;       // a pill's slot width when it is a leaf
+// The gaps, in map units. The defaults suit a 160-wide card; the map's
+// readable 280-wide cards pass their own (GraphComponent's CARD_SPACING).
+export interface LayoutSpacing {
+  claimSlot: number;     // a claim's slot width
+  pillSlot: number;      // a pill's slot width when it is a leaf
+  claimToPill: number;   // claim centre -> pill centre below it
+  pillToClaim: number;   // pill centre -> claim centre below it
+  pillToPill: number;    // pill centre -> the undercutting pill below it
+}
+const DEFAULT_SPACING: LayoutSpacing = {
+  claimSlot: 200, pillSlot: 120, claimToPill: 90, pillToClaim: 95, pillToPill: 70,
+};
 const TOP_Y = 60;
-const ROW_CLAIM_TO_PILL = 90;  // claim centre -> pill centre below it
-const ROW_PILL_TO_CLAIM = 95;  // pill centre -> claim centre below it
-const ROW_PILL_TO_PILL = 70;   // pill centre -> the undercutting pill below it
 const ROW_SAME_KIND = 170;     // claim -> claim; should not occur, kept as a safe fallback
 
 export function layoutDebate(
@@ -129,9 +136,15 @@ export function layoutDebate(
   width: number,
   // FULL CLAIM TRIAL: how much taller than usual a claim's card is (0 when
   // left out). Half goes above its centre and half below, so the gaps hold.
-  extraHeightOf: (claimId: string) => number = () => 0
+  extraHeightOf: (claimId: string) => number = () => 0,
+  spacing: LayoutSpacing = DEFAULT_SPACING
 ): { positionedNodes: GraphNode[]; relationGroups: RelationGroup[] } {
   if (nodes.length === 0) return { positionedNodes: [], relationGroups: [] };
+  const GAP_X = spacing.claimSlot;
+  const PILL_SLOT_X = spacing.pillSlot;
+  const ROW_CLAIM_TO_PILL = spacing.claimToPill;
+  const ROW_PILL_TO_CLAIM = spacing.pillToClaim;
+  const ROW_PILL_TO_PILL = spacing.pillToPill;
 
   const claimById = new Map<string, GraphNode>();
   nodes.forEach((n) => claimById.set(n.id, { ...n }));

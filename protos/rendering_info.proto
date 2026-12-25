@@ -64,6 +64,8 @@ message FullDebateViewInfo {
 	int32 viewer_current_claim_id = 6;
 	// See user_engagement.DebatingInfo.viewer_held_claim_ids.
 	repeated int32 viewer_held_claim_ids = 7;
+	// See user_engagement.DebatingInfo.viewer_locked_claim_ids.
+	repeated int32 viewer_locked_claim_ids = 20;
 	// See user_engagement.DebatingInfo.conceded_relation_ids; aligned by index.
 	repeated int32 conceded_relation_ids = 8;
 	repeated int32 conceder_ids = 9;
@@ -73,6 +75,18 @@ message FullDebateViewInfo {
 	repeated int32 vote_agree = 12;
 	repeated int32 vote_disagree = 13;
 	repeated int32 viewer_rejected_claim_ids = 14;
+
+	// In a 1v1 match: the viewer's own moves not sent yet (drawn dashed,
+	// "Not sent yet"); whether the page is a match; and whether the viewer
+	// may not change anything now (not a player, not their turn, or over).
+	repeated int32 pending_claim_ids = 15;
+	bool in_match = 16;
+	bool match_locked = 17;
+	// In a 1v1 match, as the viewer's page reads it (their unsent moves
+	// counted): claims given up by whoever made them, and the opponent's
+	// claims the viewer agreed are true.
+	repeated int32 match_given_ids = 18;
+	repeated int32 match_agreed_ids = 19;
 }
 
 // A per-user matrix of claim statuses — used for visualization only.
@@ -182,6 +196,9 @@ message HomePageRenderingInfo {
 
 	// The admin's activity log, when it is open on their own profile.
 	moderator_to_vr.ActivityReport activity = 9;
+	// Explore's People list; see moderator_to_vr.ModeratorToVRMessage.people.
+	repeated moderator_to_vr.Person people = 10;
+	int32 people_total = 11;
 }
 
 message HomeDebateTopicRenderInfo {
@@ -212,6 +229,9 @@ message HomeDebateTopicRenderInfo {
 	string duel_line = 22;
 	bool duel_your_turn = 23;
 	bool duel_waiting = 24;
+	moderator_to_vr.StepExample step_example = 25;
+	// See moderator_to_vr.DebateTopic.others_added: its creator can no longer delete it.
+	bool others_added = 26;
 }
 
 message ClaimRenderInfo {

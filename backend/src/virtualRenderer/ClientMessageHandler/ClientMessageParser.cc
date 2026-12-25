@@ -2,6 +2,7 @@
 #include <string>
 #include <iostream>
 #include <chrono>
+#include <cstdlib>
 #include <ctime>
 #include "client_message.pb.h"
 #include "debate_event.pb.h"
@@ -44,6 +45,34 @@ debate_event::DebateEvent ClientMessageParser::parseMessage(const client_message
     if (LoginPageEventParser::IsSessionComponent(componentId)) {
         event = LoginPageEventParser::ParseLoginPageEvent(componentId, eventType, message);
     }
+    // The theme toggle, on every page's header: setTheme_<name>.
+    else if (componentId.rfind("setTheme_", 0) == 0 && eventType == "onClick") {
+        event.set_type(debate_event::SET_THEME);
+        event.mutable_set_theme()->set_theme(componentId.substr(std::string("setTheme_").size()));
+    }
+    // Feedback, from any page: openFeedback_<where> (the footer, the account
+    // menu, the Brief), the form's Send (or Ctrl+Enter in its box) and
+    // Close, and the admin's feedbackDone_<id> on the Activity view.
+    else if (componentId.rfind("openFeedback_", 0) == 0 && eventType == "onClick") {
+        event.set_type(debate_event::FEEDBACK_OPEN);
+    }
+    else if (componentId == "feedbackCloseButton" && eventType == "onClick") {
+        event.set_type(debate_event::FEEDBACK_CLOSE);
+    }
+    else if ((componentId == "feedbackSendButton" && eventType == "onClick") ||
+             ((componentId == "feedbackText" || componentId == "feedbackEmail") && eventType == "onSubmit")) {
+        event.set_type(debate_event::FEEDBACK_SEND);
+        auto* f = event.mutable_send_feedback();
+        for (const auto& comp : message.page_data().components()) {
+            if (comp.id() == "feedbackText") f->set_text(comp.value());
+            else if (comp.id() == "feedbackEmail") f->set_email(comp.value());
+            else if (comp.id() == "clientWidth") f->set_width(std::atoi(comp.value().c_str()));
+        }
+    }
+    else if (componentId.rfind("feedbackDone_", 0) == 0 && eventType == "onClick") {
+        event.set_type(debate_event::FEEDBACK_DONE);
+        event.mutable_explore_option()->set_value(componentId.substr(std::string("feedbackDone_").size()));
+    }
     // The header's home tabs are on every page too; they mean the same
     // thing as on the home page.
     else if (componentId.rfind("homeTab_", 0) == 0) {
@@ -52,6 +81,10 @@ debate_event::DebateEvent ClientMessageParser::parseMessage(const client_message
     // A person's name is a link to their profile wherever it is shown: the
     // claim inspector on a debate page, the header on every page.
     else if (componentId.rfind("openProfile_", 0) == 0) {
+        event = HomePageEventParser::ParseHomePageEvent(componentId, eventType, message);
+    }
+    // The header menu's Settings, on every page too.
+    else if (componentId == "menuSettings") {
         event = HomePageEventParser::ParseHomePageEvent(componentId, eventType, message);
     }
     // Opening a debate on its Brief works from any page: a shared /debate/<id>

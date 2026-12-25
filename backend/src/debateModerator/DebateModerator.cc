@@ -1,5 +1,6 @@
 // should take in debate event protobuf and handle it and give back information
 #include "DebateModerator.h"
+#include "../utils/Themes.h"
 #include "debate.pb.h"
 // #include "debate_list.pb.h"
 #include "user.pb.h"
@@ -39,12 +40,15 @@
 #include "event-handlers/TutorialHandler/TutorialHandler.h"
 #include "event-handlers/ImportHandler/ImportHandler.h"
 #include "event-handlers/DuelHandler/DuelHandler.h"
+#include "../utils/Duel.h"
 
 #include "buildResponse/homePageResponse/HomePageResponseGenerator.h"
 #include "buildResponse/debatePageResponse/DebatePageResponseGenerator.h"
 #include "../utils/Log.h"
 #include "../utils/DemoMode.h"
 #include "../utils/AnonymousUser.h"
+#include "../utils/SiteSwitches.h"
+#include "../utils/UsernamePolicy.h"
 #include "../utils/AiAvailability.h"
 #include "../utils/Admins.h"
 #include <cctype>
@@ -123,8 +127,8 @@ bool isViewerBlockedEvent(debate_event::EventType type) {
     }
 }
 
-// The presses no 1v1 match takes from anyone: every ordinary change to a
-// debate, and the model's work on one. What makes a new debate, or deletes one
+// The presses a 1v1 match decides on (DuelHandler::Ordinary): every ordinary
+// change to a debate, and the model's work on one. What makes a new debate, or deletes one
 // (DebateWrapper::deleteDebate has its own rule for a match), is not here.
 bool isClosedInDuel(debate_event::EventType type) {
     switch (type) {
@@ -153,6 +157,7 @@ bool isAdminEvent(debate_event::EventType type) {
         case debate_event::ACTIVITY_OPEN:
         case debate_event::ACTIVITY_CLOSE:
         case debate_event::ACTIVITY_FILTER:
+        case debate_event::FEEDBACK_DONE:
             return true;
         default:
             return false;
@@ -217,6 +222,12 @@ bool leavesDebatesUnchanged(debate_event::EventType type) {
         case debate_event::LOGIN:
         case debate_event::LOGOUT:
         case debate_event::GO_HOME:
+        case debate_event::SET_THEME:
+        case debate_event::FEEDBACK_OPEN:
+        case debate_event::FEEDBACK_CLOSE:
+        case debate_event::FEEDBACK_SEND:
+        case debate_event::FEEDBACK_DONE:
+        case debate_event::CREATE_DRAFT:
         case debate_event::ENTER_DEBATE:
         case debate_event::OPEN_DEBATE_BRIEF:
         case debate_event::OPEN_DEBATE_CLAIM:
@@ -224,6 +235,10 @@ bool leavesDebatesUnchanged(debate_event::EventType type) {
         case debate_event::EXPLORE_SEARCH:
         case debate_event::EXPLORE_FILTER:
         case debate_event::EXPLORE_SORT:
+        case debate_event::EXPLORE_MODE:
+        case debate_event::PEOPLE_SEARCH:
+        case debate_event::PROFILE_TAB:
+        case debate_event::CONNECT_GOOGLE:
         case debate_event::GO_TO_PARENT:
         case debate_event::GO_TO_CLAIM:
         case debate_event::SELECT_CLAIM:
@@ -257,6 +272,22 @@ bool leavesDebatesUnchanged(debate_event::EventType type) {
     }
 }
 
+// Where a person is, as the address their page has (LayoutGenerator's
+// PagePath and friends, in short): what feedback says it was sent from.
+std::string feedbackPage(const user::User& u) {
+    const user_engagement::UserEngagement& e = u.engagement();
+    if (e.current_action() == user_engagement::ACTION_DEBATING) {
+        return "/debate/" + std::to_string(e.debating_info().debate_id());
+    }
+    const user_engagement::HomeView& v = e.home_view();
+    if (v.activity_open()) return "/ (admin Activity)";
+    if (v.profile_user_id() > 0) return "/person/" + std::to_string(v.profile_user_id());
+    if (v.create_open()) return "/new";
+    if (v.home_tab() == "about") return "/about";
+    if (v.home_tab() == "explore") return "/ (Explore)";
+    return "/";
+}
+
 // Leaves whatever profile was open: the reader has chosen a tab, searched,
 // or gone home.
 void closeProfile(user_engagement::HomeView* view) {
@@ -269,6 +300,7 @@ void closeProfile(user_engagement::HomeView* view) {
     view->clear_import_preview();
     view->clear_activity_open();
     view->clear_activity_filter();
+    view->clear_profile_tab();
 }
 
 // The home page's tabs and Explore's controls: go home, and remember the
@@ -415,9 +447,9 @@ void DebateModerator::apply(debate_event::DebateEvent& event) {
         event.set_type(debate_event::NONE);
     }
 
-    // 1v1 matches (utils/Duel.h). Their own presses go to DuelHandler; every
-    // ordinary change that would land in one is dropped here, before anything
-    // below can act on it. The lock is held to the end of this event.
+    // 1v1 matches (utils/Duel.h). Their own presses go to DuelHandler, and so
+    // does every ordinary change that would land in one, before anything below
+    // can act on it. The lock is held to the end of this event.
     std::unique_lock<std::recursive_mutex> duelLock;
     if (DuelHandler::IsDuelEvent(event.type())) {
         duelLock = DuelHandler::Lock();
@@ -429,11 +461,24 @@ void DebateModerator::apply(debate_event::DebateEvent& event) {
     }
     if (event.type() == debate_event::DELETE_DEBATE || event.type() == debate_event::CLEAR_DEBATES) {
         duelLock = DuelHandler::Lock();  // not while somebody is taking the seat
-    } else if (isClosedInDuel(event.type()) &&
-               DuelHandler::BlocksOrdinaryChange(event, user_id, debateWrapper)) {
-        Log::info("[DebateModerator] Event type " + std::to_string(event.type()) +
-                  " refused from user " + std::to_string(user_id) + ": it would change a 1v1 match.");
-        event.set_type(debate_event::NONE);
+    } else if (isClosedInDuel(event.type())) {
+        // A match is played with the ordinary buttons: DuelHandler takes the
+        // press as a move of the player's turn, lets it through (a form opening
+        // or closing), or refuses it.
+        duelLock = DuelHandler::Lock();
+        switch (DuelHandler::Ordinary(event, user_id, static_cast<int64_t>(std::time(nullptr)), debateWrapper,
+                                      dbWrapper, [&](debate_event::DebateEvent& step) { runLogged(user_id, step); })) {
+            case DuelHandler::Outcome::kHandled: {
+                std::lock_guard<std::mutex> cards(homeCardCacheMutex);
+                homeCardCache.clear();
+                return;
+            }
+            case DuelHandler::Outcome::kRefused:
+                event.set_type(debate_event::NONE);
+                break;
+            default:
+                break;
+        }
     }
 
     // A concession made for a voice -- Dream giving up a claim the reader
@@ -558,9 +603,13 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
             break;
         case debate_event::CREATE_DEBATE: {
             Log::info("[DebateModerator] Event Type: CREATE_DEBATE");
-            // The dialog has done its job either way.
+            // The page has done its job either way. Its rules are the ones the
+            // creator pressed (HomeView.create_draft), read before it goes.
+            debate::DuelSettings rules;
             updateHomeView(user_id, debateWrapper, [&](user_engagement::HomeView* view) {
+                rules = view->create_draft().settings();
                 view->set_create_open(false);
+                view->clear_create_draft();
             });
             debate::Source rootSource;
             rootSource.set_url(event.create_debate().source_url());
@@ -569,9 +618,10 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
             if (event.create_debate().one_on_one()) {
                 // The creator defends it in their own name. Into it at once:
                 // that is where the invite link is.
-                const int id = DebateHandler::AddDebate(event.create_debate().debate_topic(), user_id, debateWrapper);
+                const int id = DebateHandler::AddDebate(event.create_debate().debate_topic(), user_id, debateWrapper,
+                                                        0, nullptr, event.create_debate().debate_name());
                 if (id > 0) {
-                    DuelHandler::MakeDuel(id, user_id, debateWrapper);
+                    DuelHandler::MakeDuel(id, user_id, debateWrapper, &rules);
                     MoveUserHandler::EnterDebate(id, user_id, debateWrapper);
                 }
                 break;
@@ -604,6 +654,50 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
                 BriefHandler::Open(user_id, debateWrapper);
             }
             break;
+        case debate_event::FEEDBACK_OPEN:
+        case debate_event::FEEDBACK_CLOSE: {
+            // The feedback form, over the page they are on (page unchanged).
+            user::User u = debateWrapper.getUserProtobuf(user_id);
+            u.set_feedback_open(event.type() == debate_event::FEEDBACK_OPEN);
+            u.clear_feedback_notice();
+            u.clear_feedback_draft();
+            u.clear_feedback_email_draft();
+            debateWrapper.updateUserProtobuf(user_id, u);
+            break;
+        }
+        case debate_event::FEEDBACK_SEND: {
+            // Stored with where they were, their handle and theme; no IP.
+            user::User u = debateWrapper.getUserProtobuf(user_id);
+            const std::string name = dbWrapper.users.getUsername(user_id);
+            const bool member = !anonymous_user::IsAnonymousUsername(name);
+            const std::string why = activityLog.addFeedback(
+                user_id, name, member, feedbackPage(u), u.theme().empty() ? "dark" : u.theme(),
+                event.send_feedback().width(), event.send_feedback().text(), event.send_feedback().email());
+            Log::info("[DebateModerator] Event Type: FEEDBACK_SEND (" + (why.empty() ? std::string("stored") : why) + ")");
+            u.set_feedback_open(true);
+            u.set_feedback_notice(why.empty() ? "sent" : why);
+            u.set_feedback_draft(why.empty() ? "" : event.send_feedback().text().substr(0, 8000));
+            u.set_feedback_email_draft(why.empty() ? "" : event.send_feedback().email().substr(0, 400));
+            debateWrapper.updateUserProtobuf(user_id, u);
+            break;
+        }
+        case debate_event::FEEDBACK_DONE: {
+            // The admin's "Mark done" on the Activity view; the view stays.
+            const int id = std::atoi(event.explore_option().value().c_str());
+            Log::info("[DebateModerator] Event Type: FEEDBACK_DONE (" + std::to_string(id) + ")");
+            activityLog.toggleFeedbackDone(id);
+            break;
+        }
+        case debate_event::SET_THEME: {
+            // The reader's colours: kept on their record, page unchanged.
+            const std::string& theme = event.set_theme().theme();
+            if (themes::IsTheme(theme)) {
+                user::User u = debateWrapper.getUserProtobuf(user_id);
+                u.set_theme(theme);
+                debateWrapper.updateUserProtobuf(user_id, u);
+            }
+            break;
+        }
         case debate_event::GO_HOME:
             Log::info("[DebateModerator] Event Type: GO_HOME");
             updateHomeView(user_id, debateWrapper, closeProfile);
@@ -613,16 +707,46 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
             updateHomeView(user_id, debateWrapper, [&](user_engagement::HomeView* view) {
                 closeProfile(view);
                 view->set_home_tab(event.home_tab().tab());
+                // A tab leaves the New debate page (what was typed is kept).
+                view->set_create_open(false);
             });
             break;
-        case debate_event::OPEN_PROFILE:
-            Log::info("[DebateModerator] Event Type: OPEN_PROFILE (user_id=" +
-                      std::to_string(event.open_profile().user_id()) + ")");
+        case debate_event::OPEN_PROFILE: {
+            // By id, or by handle from a /user/@<handle> link (-1 if nobody
+            // has it: the page says there is no profile there).
+            int target = event.open_profile().user_id();
+            if (target <= 0 && !event.open_profile().handle().empty()) {
+                target = dbWrapper.users.getUserIdIgnoringCase(event.open_profile().handle());
+            }
+            Log::info("[DebateModerator] Event Type: OPEN_PROFILE (user_id=" + std::to_string(target) + ")");
             updateHomeView(user_id, debateWrapper, [&](user_engagement::HomeView* view) {
                 closeProfile(view);
-                view->set_profile_user_id(event.open_profile().user_id());
+                view->set_create_open(false);
+                view->set_profile_user_id(target);
             });
             break;
+        }
+        case debate_event::SET_DISPLAY_NAME:
+        case debate_event::CONNECT_GOOGLE: {
+            // Settings. The display name is set here; Connect Google was
+            // carried out by the virtual renderer, which sends its result.
+            const bool google = event.type() == debate_event::CONNECT_GOOGLE;
+            if (anonymous_user::IsAnonymousUsername(dbWrapper.users.getUsername(user_id))) break;
+            const std::string value = event.explore_option().value();
+            const std::string error = google ? value : accountService.SetDisplayName(user_id, value);
+            Log::info(std::string("[DebateModerator] Event Type: ") + (google ? "CONNECT_GOOGLE" : "SET_DISPLAY_NAME") +
+                      (error.empty() ? " (done)" : " (refused: " + error + ")"));
+            updateHomeView(user_id, debateWrapper, [&](user_engagement::HomeView* view) {
+                closeProfile(view);
+                view->set_create_open(false);
+                view->set_profile_user_id(user_id);
+                view->set_profile_tab("settings");
+                view->set_profile_panel(google ? (error.empty() ? "connected" : "google") : (error.empty() ? "" : "displayname"));
+                view->set_profile_error(error);
+                if (!google && !error.empty()) view->set_profile_draft(value);
+            });
+            break;
+        }
         case debate_event::PROFILE_PANEL: {
             // Change username / Delete account, on your own profile only.
             const std::string panel = event.explore_option().value();
@@ -630,7 +754,7 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
             if (anonymous_user::IsAnonymousUsername(dbWrapper.users.getUsername(user_id))) break;
             updateHomeView(user_id, debateWrapper, [&](user_engagement::HomeView* view) {
                 if (view->profile_user_id() != user_id) return;
-                view->set_profile_panel(panel == "rename" || panel == "delete" ? panel : "");
+                view->set_profile_panel(panel == "rename" || panel == "delete" || panel == "displayname" ? panel : "");
                 view->clear_profile_error();
                 view->clear_profile_draft();
             });
@@ -681,8 +805,90 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
         case debate_event::CLOSE_CREATE_DEBATE: {
             const bool open = event.type() == debate_event::OPEN_CREATE_DEBATE;
             Log::info(std::string("[DebateModerator] Event Type: ") + (open ? "OPEN_CREATE_DEBATE" : "CLOSE_CREATE_DEBATE"));
+            // "Challenge X to a 1v1" on a profile: the page opens on a match,
+            // with X noted as the one meant (they still join by the link).
+            const std::string choice = event.create_debate().draft_choice();
+            int opponent = 0;
+            std::string opponentName;
+            if (open && site_switches::DuelsOn() && choice.rfind("opponent_", 0) == 0) {
+                opponent = std::atoi(choice.substr(std::string("opponent_").size()).c_str());
+                const user::User them = opponent > 0 && opponent != user_id ? debateWrapper.getUserProtobuf(opponent)
+                                                                            : user::User();
+                const bool member = !them.username().empty() &&
+                                    (!them.password_hash().empty() || !them.google_sub().empty()) &&
+                                    !anonymous_user::IsAnonymousUsername(them.username()) &&
+                                    !username_policy::IsDeletedName(them.username());
+                if (member) opponentName = them.username();
+                else opponent = 0;
+            }
             updateHomeView(user_id, debateWrapper, [&](user_engagement::HomeView* view) {
                 view->set_create_open(open);
+                // Cancel throws the page's draft away; a tab only leaves it.
+                if (!open) view->clear_create_draft();
+                if (open && opponent == 0) {
+                    // "+ New debate" itself names nobody.
+                    view->mutable_create_draft()->clear_opponent_id();
+                    view->mutable_create_draft()->clear_opponent_name();
+                }
+                if (opponent > 0) {
+                    closeProfile(view);
+                    view->mutable_create_draft()->set_match(true);
+                    view->mutable_create_draft()->set_opponent_id(opponent);
+                    view->mutable_create_draft()->set_opponent_name(opponentName);
+                }
+            });
+            // And what the last generation said, unless one is still running:
+            // an old error or note would otherwise hold the page open.
+            if (!open && !debateWrapper.getUserProtobuf(user_id).engagement().ai_job().pending()) {
+                AiAuthorHandler::DismissNotice(user_id, debateWrapper);
+            }
+            break;
+        }
+        case debate_event::CREATE_DRAFT: {
+            // A choice on the New debate page, with what the boxes held.
+            const std::string choice = event.create_debate().draft_choice();
+            Log::info("[DebateModerator] Event Type: CREATE_DRAFT (" + choice + ")");
+            const size_t split = choice.find('_');
+            const std::string what = choice.substr(0, split);
+            const std::string value = split == std::string::npos ? "" : choice.substr(split + 1);
+            const long long number = std::atoll(value.c_str());
+            updateHomeView(user_id, debateWrapper, [&](user_engagement::HomeView* view) {
+                user_engagement::CreateDraft* d = view->mutable_create_draft();
+                const debate_event::CreateDebate& typed = event.create_debate();
+                if (d->generate()) {
+                    d->set_generate_topic(typed.generate_topic());
+                } else {
+                    d->set_claim(typed.debate_topic());
+                    d->set_title(typed.debate_name());
+                }
+                if (d->quoting() && !d->generate()) {
+                    d->set_voice(typed.voice());
+                    d->set_source_url(typed.source_url());
+                }
+                debate::DuelSettings* x = d->mutable_settings();
+                bool rule = true;
+                if (what == "kind") { d->set_match(value == "match"); rule = false; }
+                else if (what == "said") { d->set_quoting(value == "quote"); rule = false; }
+                else if (what == "write") { d->set_generate(value == "ai"); rule = false; }
+                else if (what == "preset") {
+                    rule = false;
+                    if (value == "quick" || value == "standard" || value == "relaxed") {
+                        *x = duel::Preset(value);
+                        d->set_preset(value);
+                    } else if (value == "custom") {
+                        d->set_preset("custom");
+                    }
+                }
+                else if (what == "time") x->set_turn_seconds(number);
+                else if (what == "timeout") x->set_timeout_passes(number != 0);
+                else if (what == "answer") x->set_answers_optional(number != 0);
+                else if (what == "cap") x->set_challenges_per_turn(static_cast<int>(number));
+                else if (what == "limit") x->set_turn_limit(static_cast<int>(number));
+                else if (what == "first") x->set_defender_first(number != 0);
+                else rule = false;
+                // Only the choices offered; anything else puts back the preset.
+                if (!duel::SettingsProblem(*x).empty()) *x = duel::Preset(d->preset());
+                if (rule) d->set_preset("custom");
             });
             break;
         }
@@ -692,14 +898,55 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
                 closeProfile(view);
                 view->set_home_tab("explore");
                 view->set_explore_query(event.explore_search().query());
+                view->set_explore_people(false);
             });
             break;
+        case debate_event::EXPLORE_MODE:
+        case debate_event::PEOPLE_SEARCH:
+            // Explore's Debates | People switch, and the People search.
+            Log::info("[DebateModerator] Event Type: " +
+                      std::string(event.type() == debate_event::EXPLORE_MODE ? "EXPLORE_MODE" : "PEOPLE_SEARCH"));
+            updateHomeView(user_id, debateWrapper, [&](user_engagement::HomeView* view) {
+                closeProfile(view);
+                view->set_home_tab("explore");
+                view->set_create_open(false);
+                if (event.type() == debate_event::EXPLORE_MODE) {
+                    view->set_explore_people(event.explore_option().value() == "people");
+                } else {
+                    view->set_explore_people(true);
+                    view->set_people_query(event.explore_search().query());
+                }
+            });
+            break;
+        case debate_event::PROFILE_TAB: {
+            // A profile's tab. "settings:own" is the header menu's Settings:
+            // your own profile, on its Settings tab.
+            const std::string tab = event.explore_option().value();
+            Log::info("[DebateModerator] Event Type: PROFILE_TAB (" + tab + ")");
+            if (anonymous_user::IsAnonymousUsername(dbWrapper.users.getUsername(user_id)) && tab == "settings:own") break;
+            updateHomeView(user_id, debateWrapper, [&](user_engagement::HomeView* view) {
+                if (tab == "settings:own") {
+                    closeProfile(view);
+                    view->set_create_open(false);
+                    view->set_profile_user_id(user_id);
+                    view->set_profile_tab("settings");
+                    return;
+                }
+                if (view->profile_user_id() <= 0) return;
+                if (tab == "settings" && view->profile_user_id() != user_id) return;
+                view->set_profile_tab(tab == "matches" || tab == "waiting" || tab == "settings" ? tab : "");
+                view->clear_profile_panel();
+                view->clear_profile_error();
+            });
+            break;
+        }
         case debate_event::EXPLORE_FILTER:
             Log::info("[DebateModerator] Event Type: EXPLORE_FILTER (" + event.explore_option().value() + ")");
             updateHomeView(user_id, debateWrapper, [&](user_engagement::HomeView* view) {
                 closeProfile(view);
                 view->set_home_tab("explore");
                 view->set_explore_filter(event.explore_option().value());
+                view->set_explore_people(false);
             });
             break;
         case debate_event::EXPLORE_SORT:
@@ -708,6 +955,7 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
                 closeProfile(view);
                 view->set_home_tab("explore");
                 view->set_explore_sort(event.explore_option().value());
+                view->set_explore_people(false);
             });
             break;
         case debate_event::OPEN_DEBATE_CLAIM:
@@ -1278,8 +1526,9 @@ bool DebateModerator::deleteAccount(int userId) {
             std::lock_guard<std::mutex> lock(homeCardCacheMutex);
             homeCardCache.clear();
         }
-        // The log keeps no old name of a closed account either.
-        const std::string closedName = dbWrapper.users.getUsername(userId);
+        // The admin's activity log keeps no name of a closed account (the
+        // privacy page says so); its public record keeps the handle.
+        const std::string closedName = username_policy::DeletedName(userId);
         activityLog.forgetName(userId, closedName);
         activityLog.record("delete_account", userId, closedName);
     }

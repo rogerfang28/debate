@@ -114,7 +114,8 @@ const ComponentRenderer: React.FC<ComponentRendererProps> = ({ component }) => {
   }
 
   // Special case: Google login button — rendered by dedicated component
-  if (component.id === GoogleLoginButtonId) {
+  // (and Settings' Connect Google, the same button sending to another place)
+  if (component.id === GoogleLoginButtonId || component.id === "googleConnectButton") {
     return (
       <GoogleLoginComponent
         component={component}

@@ -16,7 +16,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file user.proto.
  */
 export const file_user: GenFile = /*@__PURE__*/
-  fileDesc("Cgp1c2VyLnByb3RvEgR1c2VyIrkCCgRVc2VyEg8KB3VzZXJfaWQYASABKAUSEAoIdXNlcm5hbWUYAiABKAkSMwoKZW5nYWdlbWVudBgDIAEoCzIfLnVzZXJfZW5nYWdlbWVudC5Vc2VyRW5nYWdlbWVudBIkCg1jdXJyZW50X3Njb3BlGAQgASgLMg0uZGViYXRlLlNjb3BlEjgKD2NvbGxlY3Rpb25fc3BlYxgFIAEoCzIfLmRlYmF0ZS5Db2xsZWN0aW9uU3BlY2lmaWNhdGlvbhISCgpnb29nbGVfc3ViGAYgASgJEg0KBWVtYWlsGAcgASgJEhUKDXBhc3N3b3JkX2hhc2gYCCABKAkSFAoMc2lnbl9pbl9vcGVuGAkgASgIEhYKDnBlbmRpbmdfYWN0aW9uGAogASgMEhEKCWpvaW5lZF9hdBgLIAEoA2IGcHJvdG8z", [file_user_engagement, file_scope, file_collection]);
+  fileDesc("Cgp1c2VyLnByb3RvEgR1c2VyIsEDCgRVc2VyEg8KB3VzZXJfaWQYASABKAUSEAoIdXNlcm5hbWUYAiABKAkSMwoKZW5nYWdlbWVudBgDIAEoCzIfLnVzZXJfZW5nYWdlbWVudC5Vc2VyRW5nYWdlbWVudBIkCg1jdXJyZW50X3Njb3BlGAQgASgLMg0uZGViYXRlLlNjb3BlEjgKD2NvbGxlY3Rpb25fc3BlYxgFIAEoCzIfLmRlYmF0ZS5Db2xsZWN0aW9uU3BlY2lmaWNhdGlvbhISCgpnb29nbGVfc3ViGAYgASgJEg0KBWVtYWlsGAcgASgJEhUKDXBhc3N3b3JkX2hhc2gYCCABKAkSFAoMc2lnbl9pbl9vcGVuGAkgASgIEhYKDnBlbmRpbmdfYWN0aW9uGAogASgMEhEKCWpvaW5lZF9hdBgLIAEoAxINCgV0aGVtZRgMIAEoCRIRCgljbG9zZWRfYXQYDSABKAMSFQoNZmVlZGJhY2tfb3BlbhgOIAEoCBIXCg9mZWVkYmFja19ub3RpY2UYDyABKAkSFgoOZmVlZGJhY2tfZHJhZnQYECABKAkSHAoUZmVlZGJhY2tfZW1haWxfZHJhZnQYESABKAliBnByb3RvMw", [file_user_engagement, file_scope, file_collection]);
 
 /**
  * @generated from message user.User
@@ -94,6 +94,49 @@ export type User = Message<"user.User"> & {
    * @generated from field: int64 joined_at = 11;
    */
   joinedAt: bigint;
+
+  /**
+   * The colour theme the person picked (utils/Themes.h); empty: the default,
+   * or whatever their browser remembered before they signed in.
+   *
+   * @generated from field: string theme = 12;
+   */
+  theme: string;
+
+  /**
+   * When the person closed the account, as Unix seconds; 0 while open. A
+   * closed account keeps its username (its handle, never given to anyone
+   * else) on its claims and a read-only profile with its record, so leaving
+   * can't hide how a debate went. Everything private is erased and nobody
+   * can sign in to it (AccountService::Delete).
+   *
+   * @generated from field: int64 closed_at = 13;
+   */
+  closedAt: bigint;
+
+  /**
+   * The feedback form, drawn over whatever page this person is on (like
+   * the sign-in modal). feedback_notice is "sent" once it went through, or
+   * why it did not; feedback_draft keeps what they typed when it did not.
+   *
+   * @generated from field: bool feedback_open = 14;
+   */
+  feedbackOpen: boolean;
+
+  /**
+   * @generated from field: string feedback_notice = 15;
+   */
+  feedbackNotice: string;
+
+  /**
+   * @generated from field: string feedback_draft = 16;
+   */
+  feedbackDraft: string;
+
+  /**
+   * @generated from field: string feedback_email_draft = 17;
+   */
+  feedbackEmailDraft: string;
 };
 
 /**

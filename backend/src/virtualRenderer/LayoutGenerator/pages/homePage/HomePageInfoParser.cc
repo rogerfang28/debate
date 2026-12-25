@@ -63,6 +63,8 @@ rendering_info::HomePageRenderingInfo HomePageInfoParser::ParseFromResponse(cons
         outTopic->set_duel_line(topic.duel_line());
         outTopic->set_duel_your_turn(topic.duel_your_turn());
         outTopic->set_duel_waiting(topic.duel_waiting());
+        outTopic->set_others_added(topic.others_added());
+        if (topic.has_step_example()) *outTopic->mutable_step_example() = topic.step_example();
     }
     *info.mutable_home_view() = userProto.engagement().home_view();
     info.set_viewer_is_admin(admins::IsAdmin(userProto.username()));
@@ -72,6 +74,8 @@ rendering_info::HomePageRenderingInfo HomePageInfoParser::ParseFromResponse(cons
     if (responseMessage.has_activity()) {
         *info.mutable_activity() = responseMessage.activity();
     }
+    *info.mutable_people() = responseMessage.people();
+    info.set_people_total(responseMessage.people_total());
 
     return info;
 }

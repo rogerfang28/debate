@@ -1,4 +1,5 @@
 #include "AccountService.h"
+#include <ctime>
 
 #include <filesystem>
 #include <set>
@@ -47,6 +48,11 @@ bool samePath(const std::string& a, const std::string& b) {
 AccountService::AccountService(DatabaseWrapper& db, Database& usersDb, Database& debatesDb)
     : db_(db), usersDb_(usersDb), debatesDb_(debatesDb) {}
 
+bool AccountService::IsClosed(int userId) {
+    user::User u;
+    return parseUser(db_.users.getUserProtobuf(userId), &u) && u.closed_at() > 0;
+}
+
 bool AccountService::IsTaken(const std::string& name, int exceptUserId) {
     return db_.users.findIdIgnoringCase(name, exceptUserId) != -1;
 }
@@ -90,7 +96,7 @@ std::string AccountService::UniqueNameFromEmail(const std::string& email) {
 std::string AccountService::Rename(int userId, const std::string& newName) {
     const std::string oldName = db_.users.getUsername(userId);
     if (oldName.empty()) return "That account doesn't exist.";
-    if (anonymous_user::IsAnonymousUsername(oldName) || username_policy::IsDeletedName(oldName)) {
+    if (anonymous_user::IsAnonymousUsername(oldName) || username_policy::IsDeletedName(oldName) || IsClosed(userId)) {
         return "This account can't be renamed.";
     }
     if (newName == oldName) return "";
@@ -103,34 +109,89 @@ std::string AccountService::Rename(int userId, const std::string& newName) {
     return "";
 }
 
+std::string AccountService::SetDisplayName(int userId, const std::string& raw) {
+    const std::string handle = db_.users.getUsername(userId);
+    if (handle.empty()) return "That account doesn't exist.";
+    if (anonymous_user::IsAnonymousUsername(handle) || username_policy::IsDeletedName(handle) || IsClosed(userId)) {
+        return "This account can't have a display name.";
+    }
+    const std::string name = username_policy::Trim(raw);
+    if (name.empty() || name == handle) {
+        // Back to showing the handle.
+        return db_.users.setDisplayName(userId, "") ? "" : "That couldn't be saved. Please try again.";
+    }
+    const std::string shape = username_policy::DisplayNameError(name);
+    if (!shape.empty()) return shape;
+    // Unique, like handles: the Brief and the map tell people apart by the
+    // name they show, and nobody can show as someone else.
+    if (IsTaken(name, userId)) return "Someone already goes by that name. Pick another.";
+    if (!db_.users.setDisplayName(userId, name)) return "That couldn't be saved. Please try again.";
+    Log::info("[Accounts] user_id=" + std::to_string(userId) + " set a display name");
+    return "";
+}
+
+std::string AccountService::ConnectGoogle(int userId, const std::string& sub, const std::string& email) {
+    const std::string handle = db_.users.getUsername(userId);
+    user::User me;
+    if (handle.empty() || anonymous_user::IsAnonymousUsername(handle) || username_policy::IsDeletedName(handle) ||
+        !parseUser(db_.users.getUserProtobuf(userId), &me)) {
+        return "This account can't connect an email.";
+    }
+    if (me.closed_at() > 0) return "This account can't connect an email.";
+    if (sub.empty() || email.empty()) return "Google didn't share an email for that account.";
+    if (!me.google_sub().empty()) return "A Google account is already connected.";
+    const int bySub = FindByGoogleSub(sub);
+    if (bySub != -1 && bySub != userId) {
+        return "That Google account already signs in to another DebateTool account.";
+    }
+    const std::string wanted = username_policy::Lower(email);
+    for (const auto& [id, name] : db_.users.listUsers()) {
+        if (id == userId || username_policy::IsDeletedName(name)) continue;
+        user::User other;
+        if (parseUser(db_.users.getUserProtobuf(id), &other) && username_policy::Lower(other.email()) == wanted) {
+            return "That email is already on another DebateTool account.";
+        }
+    }
+    me.set_google_sub(sub);
+    me.set_email(email);
+    if (!db_.users.updateUserProtobuf(userId, serialize(me))) return "That couldn't be saved. Please try again.";
+    Log::info("[Accounts] user_id=" + std::to_string(userId) + " connected a Google account");
+    return "";
+}
+
 bool AccountService::Delete(int userId) {
     const std::string oldName = db_.users.getUsername(userId);
     if (oldName.empty() || anonymous_user::IsAnonymousUsername(oldName) ||
         username_policy::IsDeletedName(oldName)) {
         return false;
     }
-    const std::string closedName = username_policy::DeletedName(userId);
-    if (IsTaken(closedName, userId)) {
-        Log::error("[Accounts] Cannot close user_id=" + std::to_string(userId) + ": the name " + closedName +
-                   " is already in use.");
-        return false;
-    }
+    user::User before;
+    parseUser(db_.users.getUserProtobuf(userId), &before);
+    if (before.closed_at() > 0) return false;
 
-    // A fresh record: nothing of the old one survives but the id.
+    // A fresh record: the id, the handle, when they joined and when they
+    // left. The handle stays on their claims and their profile stays,
+    // read-only, with its record: closing an account doesn't hide how its
+    // debates went. The email, password, Google link, place on the site and
+    // AI chats are erased, and nobody can sign in to it again. The handle is
+    // never free for anyone else.
     user::User closed;
     closed.set_user_id(userId);
-    closed.set_username(closedName);
+    closed.set_username(oldName);
+    closed.set_joined_at(before.joined_at());
+    closed.set_closed_at(static_cast<int64_t>(std::time(nullptr)));
     closed.mutable_engagement()->set_current_action(user_engagement::ACTION_HOME);
-    if (!db_.users.updateUsername(userId, closedName) ||
-        !db_.users.updateUserProtobuf(userId, serialize(closed))) {
+    if (!db_.users.updateUserProtobuf(userId, serialize(closed))) {
         Log::error("[Accounts] Closing user_id=" + std::to_string(userId) + " failed to write the record.");
         return false;
     }
     db_.chats.clearAllForUser(userId);
-    if (hasLegacyTable()) legacyRename(oldName, closedName, /*scrub=*/true);
+    // The display name may be a real name; the handle is what stays.
+    db_.users.setDisplayName(userId, "");
+    if (hasLegacyTable()) legacyRename(oldName, oldName, /*scrub=*/true);
     // Membership rows stay: a debate's page is built from its members'
     // claims, and the claims stay.
-    Log::info("[Accounts] user_id=" + std::to_string(userId) + " closed their account; now " + closedName);
+    Log::info("[Accounts] user_id=" + std::to_string(userId) + " closed their account; it keeps its handle");
     return true;
 }
 

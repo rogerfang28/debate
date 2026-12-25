@@ -40,6 +40,58 @@ const renderChildren = (nested: any[], parentId: string | undefined) => {
   ));
 };
 
+// data-menu="<label>": a button (an avatar with data-menu-initial, coloured
+// by data-menu-tone, then the label) that opens the children as a dropdown
+// (the header's account menu). Opening is the reader's business; a press
+// on an item is that item's own event, and closes the menu.
+const MenuPanel: React.FC<{ component: any; className?: string; style?: React.CSSProperties }> = ({
+  component, className, style,
+}) => {
+  const nested = component.children || component.components || [];
+  const attributes = component.attributes || {};
+  const [open, setOpen] = useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", away);
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("mousedown", away);
+      document.removeEventListener("keydown", key);
+    };
+  }, [open]);
+  const menuId = `${component.id || "menu"}Items`;
+  return (
+    <div id={component.id} ref={ref} className={className} style={{ ...style, position: "relative", overflow: "visible" }}>
+      <button
+        type="button"
+        className="menu-trigger"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((was) => !was)}
+      >
+        <span className={`avatar avatar-sm tone-${attributes["data-menu-tone"] || "0"}`} aria-hidden="true">
+          {(Array.from(String(attributes["data-menu"] || "?"))[0] || "?").toUpperCase()}
+        </span>
+        <span className="menu-label">{attributes["data-menu"]}</span>
+        <span className="menu-caret" aria-hidden="true">{"\u25BE"}</span>
+      </button>
+      {open && (
+        <div id={menuId} role="menu" className="menu-pop" onClick={(e) => {
+          if ((e.target as HTMLElement).closest("button")) setOpen(false);
+        }}>
+          {renderChildren(nested, component.id)}
+        </div>
+      )}
+    </div>
+  );
+};
+
 // A folding section: a caption and a chevron over the panel's body. Open by
 // default only for "Who has not replied yet" -- the one thing a reader needs at a
 // glance; the rest wait to be asked for.
@@ -170,7 +222,8 @@ function renderRegion(region: string, component: any, className: string | undefi
 // titled data-fold-title. Opening and closing is the reader's business, so it
 // never goes to the server; the page keeps it while it is rebuilt.
 const ContainerComponent: React.FC<BaseComponentProps> = ({ component, className, style }) => {
-  const isFlex = className?.includes('flex');
+  // "own-style": the stylesheet lays it out (index.css .hub-*, .about-*).
+  const isFlex = className?.includes('flex') || /(^|\s)own-style(\s|$)/.test(className || "");
   const isGrid = className?.includes('grid');
   // Support both "children" (from protobuf) and "components" (from pbtxt) for nesting
   const nested = component.children || component.components || [];
@@ -188,6 +241,9 @@ const ContainerComponent: React.FC<BaseComponentProps> = ({ component, className
   };
 
   const region: string | undefined = attributes["data-region"];
+  if (attributes["data-menu"]) {
+    return <MenuPanel component={component} className={className} style={style} />;
+  }
   if (attributes["data-section"]) {
     return <SectionPanel component={component} className={className} style={style} title={attributes["data-section"]} />;
   }
@@ -246,14 +302,14 @@ const ContainerComponent: React.FC<BaseComponentProps> = ({ component, className
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "0.5rem",
+            gap: "var(--space-2)",
             background: "transparent",
             border: "none",
             borderTop: "1px solid var(--line)",
             borderRadius: 0,
             justifyContent: "flex-start",
             width: "100%",
-            padding: "0.75rem 0 0.25rem",
+            padding: "var(--space-3) 0 var(--space-1)",
             color: "var(--text-2)",
             fontSize: "12px",
             fontWeight: 600,
@@ -290,10 +346,11 @@ const ContainerComponent: React.FC<BaseComponentProps> = ({ component, className
           }
         : {})}
       style={{
+        // A plain container is a column. Its gap is the server's to say
+        // (LayoutGenerator's DefaultGaps, utils/Spacing.h); none is added here.
         ...(!isFlex && !isGrid && !placed ? {
           display: 'flex',
           flexDirection: 'column' as const,
-          gap: '0.75rem',
         } : {}),
         ...style,
         ...(placed ? {} : { overflow: style?.overflow || 'hidden' }),

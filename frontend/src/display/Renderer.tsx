@@ -4,7 +4,8 @@ import { snapshotScroll, restoreScroll, type ScrollSnapshot } from "./viewMemory
 import postClientMessageToCPP from "../backendCommunicator/postClientMessageToCPP.ts";
 import { fromJson } from "@bufbuild/protobuf";
 import { PageSchema } from "../../../src/gen/ts/layout_pb.ts";
-import { claimIdIn, debateIdIn, openPath, pageMatches, pushPathOf } from "./route.ts";
+import { applyTheme, currentTheme } from "./theme.ts";
+import { claimIdIn, debateIdIn, isAboutPath, isNewPath, openPath, openedAs, pageMatches, personIdIn, handleIn, pushPathOf } from "./route.ts";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 declare global {
@@ -62,6 +63,13 @@ const Renderer: React.FC = () => {
   useEffect(() => {
     if (data && !holdAddress.current && !notFound) pushPathOf(data);
   }, [data, notFound]);
+
+  // The theme kept on the reader's account, when they picked one: it follows
+  // them to a new browser (display/theme.ts).
+  useEffect(() => {
+    const theme = (data as PageData | null)?.theme;
+    if (theme && theme !== currentTheme()) applyTheme(theme);
+  }, [data]);
 
   // Every new page goes through here: where each scroller stands is noted
   // just before it is applied, and put back right after it renders (before
@@ -125,12 +133,17 @@ const Renderer: React.FC = () => {
         let info: PageData | null = await postClientMessageToCPP({ data: { pageLoad: "1" } });
         if (!mounted) return;
         // A shared /debate/<id> address: open that debate, unless the visitor
-        // is already in it (a reload keeps whichever tab they were on).
+        // is already in it (a reload keeps whichever tab they were on). "/" is
+        // an address too: the hub, not whichever debate the server remembers
+        // a signed-in reader was last on.
         const path = window.location.pathname;
-        if (info && debateIdIn(path) !== null && !pageMatches(info, path)) {
+        const isHome = path === "/" || path === "";
+        if (info && (isHome || debateIdIn(path) !== null || isAboutPath(path) || isNewPath(path) || personIdIn(path) !== null || handleIn(path) !== null) && !pageMatches(info, path)) {
           const opened = await openPath(path, (info.pageId as string) || "home");
           if (!mounted) return;
-          if (opened && pageMatches(opened, path)) info = opened;
+          if (opened && openedAs(opened, path)) info = opened;
+          // A guest asked to sign in first: the page they are on, with the modal.
+          else if (opened && isNewPath(path)) info = opened;
           else setNotFound(path);
         }
         if (info) {
@@ -167,7 +180,7 @@ const Renderer: React.FC = () => {
       holdAddress.current = true;
       try {
         const page = await openPath(path, (dataRef.current?.pageId as string) || "home");
-        if (page && pageMatches(page, path)) {
+        if (page && openedAs(page, path)) {
           setNotFound(null);
           showPage(page);
         } else if (debateIdIn(path) !== null) {
@@ -346,7 +359,9 @@ const Renderer: React.FC = () => {
       {notFound && (
         <div className="flex flex-col items-center justify-center h-screen gap-4 text-center px-4">
           <p className="text-base" style={{ color: 'var(--text-primary)' }}>
-            {claimIdIn(notFound) !== null
+            {handleIn(notFound) !== null
+              ? "Nobody has that handle. They may have changed it."
+              : claimIdIn(notFound) !== null
               ? "That claim isn't in this debate, or the debate doesn't exist or isn't public."
               : "This debate doesn't exist or isn't public."}
           </p>

@@ -6,7 +6,7 @@ bool LoginPageEventParser::IsSessionComponent(const std::string& componentId) {
     return componentId == "goHomeButton" || componentId == "openSignInButton" ||
            componentId == "closeSignInButton" || componentId == "signInSubmitButton" ||
            componentId == "guestButton" || componentId == "googleLoginButton" ||
-           componentId == "logoutButton";
+           componentId == "logoutButton" || componentId == "googleConnectButton";
 }
 
 debate_event::DebateEvent LoginPageEventParser::ParseLoginPageEvent(
@@ -56,6 +56,14 @@ debate_event::DebateEvent LoginPageEventParser::ParseLoginPageEvent(
         if (loginEvent->google_id_token().empty()) {
             Log::error("  Google login without token — falling back to unspecified event.");
             event.set_type(debate_event::EVENT_KIND_UNSPECIFIED);
+        }
+    }
+    else if (componentId == "googleConnectButton" && eventType == "onGoogleConnect") {
+        // Settings' Connect Google: the token, for VirtualRenderer to verify
+        // and link to the signed-in account (never a sign-in).
+        event.set_type(debate_event::CONNECT_GOOGLE);
+        for (const auto& comp : message.page_data().components()) {
+            if (comp.id() == "google_id_token") event.mutable_login()->set_google_id_token(comp.value());
         }
     }
     else if (isGuestClick) {

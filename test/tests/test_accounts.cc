@@ -25,6 +25,7 @@
 #include "debateModerator/accounts/AccountService.h"
 #include "utils/DebateWrapper.h"
 #include "utils/UsernamePolicy.h"
+#include "utils/DebateLock.h"
 
 #ifdef _WIN32
 #include <process.h>
@@ -316,7 +317,71 @@ TEST_F(AccountServiceTest, RenameFollowsTheRules) {
     EXPECT_NE(accounts_->Rename(visitor, "visitorname"), "") << "a visitor has no account to rename";
 }
 
-TEST_F(AccountServiceTest, DeleteWipesTheAccountButKeepsMembership) {
+TEST(UsernamePolicyTest, DisplayNameShape) {
+    EXPECT_EQ(username_policy::DisplayNameError("Roger Fang"), "");
+    EXPECT_EQ(username_policy::DisplayNameError("  \xC3\x89mile Zola  "), "") << "trimmed; letters beyond ASCII";
+    EXPECT_NE(username_policy::DisplayNameError("   "), "");
+    EXPECT_NE(username_policy::DisplayNameError("two\nlines"), "");
+    EXPECT_NE(username_policy::DisplayNameError(std::string(41, 'a')), "");
+    EXPECT_EQ(username_policy::DisplayNameError(std::string(40, 'a')), "");
+    // 40 two-byte characters are 40 characters, not 80.
+    std::string accents;
+    for (int i = 0; i < 40; ++i) accents += "\xC3\xA9";
+    EXPECT_EQ(username_policy::DisplayNameError(accents), "");
+    EXPECT_NE(username_policy::DisplayNameError("Deleted account"), "");
+    EXPECT_NE(username_policy::DisplayNameError("visitor-12ab"), "");
+}
+
+TEST_F(AccountServiceTest, DisplayNamesAreUniqueAcrossHandlesAndNames) {
+    const int bob = addUser("bob", "", "", "pbkdf2$1$00$00");
+    const int ann = addUser("ann", "", "", "pbkdf2$1$00$00");
+    addUser("Roy Spencer");  // a quoted person
+
+    EXPECT_EQ(accounts_->SetDisplayName(bob, "  Robert Smith "), "");
+    EXPECT_EQ(wrapper_->users.getDisplayName(bob), "Robert Smith");
+    EXPECT_EQ(wrapper_->users.getUsername(bob), "bob") << "the handle stays";
+    EXPECT_EQ(wrapper_->users.getDisplayName(ann), "ann") << "no display name: the handle shows";
+
+    EXPECT_NE(accounts_->SetDisplayName(ann, "robert smith"), "") << "another's display name, ignoring case";
+    EXPECT_NE(accounts_->SetDisplayName(ann, "BOB"), "") << "another's handle";
+    EXPECT_NE(accounts_->SetDisplayName(ann, "roy spencer"), "") << "a quoted person's name";
+    EXPECT_NE(accounts_->CheckNewName("robert smith"), "") << "a handle can't be someone's display name";
+
+    EXPECT_EQ(accounts_->SetDisplayName(bob, "ROBERT SMITH"), "") << "your own, in another case";
+    EXPECT_EQ(accounts_->SetDisplayName(bob, ""), "");
+    EXPECT_EQ(wrapper_->users.getDisplayName(bob), "bob") << "empty puts the handle back";
+}
+
+TEST_F(AccountServiceTest, DeleteClearsTheDisplayName) {
+    const int bob = addUser("bob", "", "", "pbkdf2$1$00$00");
+    ASSERT_EQ(accounts_->SetDisplayName(bob, "Robert"), "");
+    ASSERT_TRUE(accounts_->Delete(bob));
+    EXPECT_EQ(wrapper_->users.getOwnDisplayName(bob), "");
+    EXPECT_EQ(wrapper_->users.getDisplayName(bob), "bob") << "the handle stays on its record";
+    EXPECT_NE(accounts_->SetDisplayName(bob, "Robert"), "") << "a closed account can't change it";
+}
+
+TEST_F(AccountServiceTest, ConnectGoogleChecksSubAndEmail) {
+    const int bob = addUser("bob", "", "", "pbkdf2$1$00$00");
+    const int ann = addUser("ann", "sub-ann", "ann@gmail.com");
+    const int cat = addUser("cat", "", "", "pbkdf2$1$00$00");
+
+    EXPECT_NE(accounts_->ConnectGoogle(bob, "sub-ann", "ann@gmail.com"), "") << "that Google account is ann's";
+    EXPECT_NE(accounts_->ConnectGoogle(bob, "sub-other", "ANN@gmail.com"), "") << "that email is on ann's account";
+    EXPECT_NE(accounts_->ConnectGoogle(ann, "sub-new", "new@gmail.com"), "") << "ann already has one";
+    EXPECT_EQ(userOf(bob).google_sub(), "");
+
+    EXPECT_EQ(accounts_->ConnectGoogle(bob, "sub-bob", "bob@gmail.com"), "");
+    EXPECT_EQ(userOf(bob).google_sub(), "sub-bob");
+    EXPECT_EQ(userOf(bob).email(), "bob@gmail.com");
+    EXPECT_EQ(userOf(bob).password_hash(), "pbkdf2$1$00$00") << "the password still works";
+    EXPECT_EQ(accounts_->FindByGoogleSub("sub-bob"), bob) << "and now Google signs in to it";
+    EXPECT_NE(accounts_->ConnectGoogle(cat, "sub-cat", "bob@gmail.com"), "");
+}
+
+// Closing keeps the handle and the record (Roger, Dec 23): someone losing a
+// debate can't erase or hide it by leaving. Only private data goes.
+TEST_F(AccountServiceTest, DeleteWipesTheAccountButKeepsHandleAndMembership) {
     const int bob = addUser("bob", "sub-bob", "bob@gmail.com", "pbkdf2$1$00$00", 1700000000);
     user::User u = userOf(bob);
     u.mutable_engagement()->mutable_home_view()->set_explore_query("secret search");
@@ -328,22 +393,26 @@ TEST_F(AccountServiceTest, DeleteWipesTheAccountButKeepsMembership) {
 
     ASSERT_TRUE(accounts_->Delete(bob));
 
-    EXPECT_EQ(wrapper_->users.getUsername(bob), "deleted-" + std::to_string(bob));
+    EXPECT_EQ(wrapper_->users.getUsername(bob), "bob");
     const user::User closed = userOf(bob);
-    EXPECT_EQ(closed.username(), "deleted-" + std::to_string(bob));
+    EXPECT_EQ(closed.username(), "bob");
+    EXPECT_GT(closed.closed_at(), 0);
+    EXPECT_TRUE(accounts_->IsClosed(bob));
     EXPECT_EQ(closed.email(), "");
     EXPECT_EQ(closed.google_sub(), "");
     EXPECT_EQ(closed.password_hash(), "");
-    EXPECT_EQ(closed.joined_at(), 0);
+    EXPECT_EQ(closed.joined_at(), 1700000000) << "the record keeps when they joined";
     EXPECT_EQ(closed.engagement().home_view().explore_query(), "");
     EXPECT_TRUE(wrapper_->chats.list(bob, 5).empty());
     EXPECT_TRUE(wrapper_->chats.list(bob, 6).empty());
     EXPECT_TRUE(wrapper_->debateMembers.isMember(5, bob)) << "their claims are built from membership";
-    EXPECT_EQ(legacyNames(), std::vector<std::string>{"deleted-" + std::to_string(bob)});
+    EXPECT_EQ(legacyNames(), std::vector<std::string>{"bob"});
 
     EXPECT_EQ(accounts_->FindByGoogleSub("sub-bob"), -1) << "Google can never find it again";
     EXPECT_FALSE(accounts_->Delete(bob)) << "already closed";
     EXPECT_NE(accounts_->Rename(bob, "phoenix"), "") << "a closed account stays closed";
+    EXPECT_NE(accounts_->CheckNewName("bob"), "") << "nobody else can take the handle";
+    EXPECT_NE(accounts_->ConnectGoogle(bob, "sub-new", "new@gmail.com"), "");
 }
 
 TEST_F(AccountServiceTest, SweepRemovesOnlyOldUnusedVisitors) {
@@ -536,14 +605,19 @@ TEST_F(ProfileTest, RenameKeepsEverythingAndRefusesInPlace) {
     EXPECT_EQ(profileOf(bob_, alice_).open_challenges(), 1) << "still waiting on alice, from robert";
 }
 
-TEST_F(ProfileTest, ADeletedAccountHasNoProfileButItsClaimsStay) {
+// Closing an account doesn't hide its record (Roger, Dec 23).
+TEST_F(ProfileTest, AClosedAccountKeepsItsHandleRecordAndClaims) {
     const int debateId = buildDebate();
     const size_t claimsBefore = moderator_->getDebateWrapper().getStatementsForDebate(debateId).size();
+    const moderator_to_vr::Profile before = profileOf(alice_, bob_);
     ASSERT_TRUE(moderator_->deleteAccount(bob_));
     const moderator_to_vr::Profile bob = profileOf(alice_, bob_);
-    EXPECT_EQ(bob.kind(), "deleted");
-    EXPECT_EQ(bob.username(), "") << "nothing about a closed account is shown";
-    EXPECT_EQ(bob.debates(), 0);
+    EXPECT_EQ(bob.kind(), "closed");
+    EXPECT_EQ(bob.username(), "bob") << "the handle stays";
+    EXPECT_GT(bob.closed_at(), 0);
+    EXPECT_EQ(bob.debates(), before.debates()) << "and so does the record";
+    EXPECT_EQ(bob.challenges(), before.challenges());
+    EXPECT_EQ(bob.email(), "");
     EXPECT_EQ(moderator_->getDebateWrapper().getStatementsForDebate(debateId).size(), claimsBefore);
     EXPECT_EQ(profileOf(alice_, alice_).open_challenges(), 1) << "the challenge still stands";
 }
@@ -555,6 +629,24 @@ TEST_F(ProfileTest, ChoosingATabClosesTheProfile) {
     tab.mutable_home_tab()->set_tab("explore");
     send(tab);
     EXPECT_EQ(moderator_->getDebateWrapper().getUserProtobuf(alice_).engagement().home_view().profile_user_id(), 0);
+}
+
+// The colour theme is kept on the account, so it follows the reader to
+// another browser; a name that is no theme is ignored.
+TEST_F(ProfileTest, ThemeIsKeptOnTheAccount) {
+    auto pick = as(alice_, debate_event::SET_THEME);
+    pick.mutable_set_theme()->set_theme("light");
+    EXPECT_EQ(send(pick).user().theme(), "light");
+    EXPECT_EQ(moderator_->getDebateWrapper().getUserProtobuf(alice_).theme(), "light");
+    EXPECT_EQ(moderator_->getDebateWrapper().getUserProtobuf(bob_).theme(), "");
+
+    auto junk = as(alice_, debate_event::SET_THEME);
+    junk.mutable_set_theme()->set_theme("neon");
+    send(junk);
+    EXPECT_EQ(moderator_->getDebateWrapper().getUserProtobuf(alice_).theme(), "light");
+
+    // Every later page carries it.
+    EXPECT_EQ(send(as(alice_, debate_event::GO_HOME)).user().theme(), "light");
 }
 
 TEST_F(ProfileTest, ProfilePanelIsYourOwnProfileOnly) {
@@ -580,4 +672,60 @@ TEST_F(ProfileTest, SameAccountMadeByConcurrentRequestsIsOneAccount) {
     const int expected = moderator_->getUserId("visitor-0badcafe");
     ASSERT_GT(expected, 0);
     for (const int id : ids) EXPECT_EQ(id, expected);
+}
+
+// ---- What others touched can't be deleted (Roger, Dec 23) -------------------
+
+namespace {
+debate::Move moveBy(int actor, debate::TargetType type, int target) {
+    debate::Move m;
+    m.set_actor_id(actor);
+    m.set_target_type(type);
+    m.set_target_id(target);
+    return m;
+}
+debate::Relationship relation(int id, int from, int toClaim, int toRelation, int creator) {
+    debate::Relationship r;
+    r.set_id(id);
+    r.add_from_claim_ids(from);
+    if (toClaim > 0) r.set_to_claim_id(toClaim);
+    if (toRelation > 0) r.set_to_relation_id(toRelation);
+    r.set_creator_id(creator);
+    return r;
+}
+}  // namespace
+
+TEST(DebateLockTest, ADebateLocksOnceAnyoneElseMoves) {
+    const int me = 7;
+    EXPECT_FALSE(debate_lock::OthersAdded({}, me));
+    EXPECT_FALSE(debate_lock::OthersAdded({moveBy(me, debate::TARGET_CLAIM, 1)}, me));
+    EXPECT_TRUE(debate_lock::OthersAdded({moveBy(me, debate::TARGET_CLAIM, 1), moveBy(8, debate::TARGET_CLAIM, 1)}, me));
+}
+
+TEST(DebateLockTest, AClaimLocksOnceSomeoneElseAnswersOrMarksIt) {
+    const int me = 7, other = 8;
+    debate::Collection c;
+    (*c.mutable_claims_by_id())[1].set_id(1);
+    (*c.mutable_claims_by_id())[2].set_id(2);
+    (*c.mutable_claims_by_id())[3].set_id(3);
+    // My reason (2) under my claim (1).
+    (*c.mutable_links_by_id())[10] = relation(10, 2, 1, 0, me);
+    EXPECT_FALSE(debate_lock::OthersTouchedClaim(c, {}, 1, me)) << "only my own work so far";
+
+    // Someone agrees with claim 1: locked. Claim 2 isn't.
+    EXPECT_TRUE(debate_lock::OthersTouchedClaim(c, {moveBy(other, debate::TARGET_CLAIM, 1)}, 1, me));
+    EXPECT_FALSE(debate_lock::OthersTouchedClaim(c, {moveBy(other, debate::TARGET_CLAIM, 1)}, 2, me));
+
+    // Someone challenges the step 2 -> 1: both ends lock.
+    (*c.mutable_links_by_id())[11] = relation(11, 3, 0, 10, other);
+    EXPECT_TRUE(debate_lock::OthersTouchedClaim(c, {}, 1, me));
+    EXPECT_TRUE(debate_lock::OthersTouchedClaim(c, {}, 2, me));
+}
+
+TEST(DebateLockTest, AReplyToMyClaimLocksIt) {
+    const int me = 7, other = 8;
+    debate::Collection c;
+    (*c.mutable_claims_by_id())[1].set_id(1);
+    (*c.mutable_links_by_id())[10] = relation(10, 2, 1, 0, other);
+    EXPECT_TRUE(debate_lock::OthersTouchedClaim(c, {}, 1, me));
 }

@@ -1,4 +1,5 @@
 #include "ChallengeHandler.h"
+#include "../DeleteClaimHandler/DeleteClaimHandler.h"
 #include "../../../utils/BasisRegistry.h"
 #include "../../../utils/SubdebateTally.h"
 
@@ -326,6 +327,8 @@ void ChallengeHandler::DeleteChallenge(const int& challenge_id, const int& user_
         Log::warn("[DeleteChallengeHandler] User: " + std::to_string(user_id) + " attempted to delete challenge claim ID: " + std::to_string(challenge_claim_id) + " but is not the creator.");
         return;
     }
+    // Not once anyone has answered it or taken a position on it.
+    if (!DeleteClaimHandler::MayDelete(challenge_claim_id, user_id, debateWrapper)) return;
 
     int challengeLinkId = -1;
     int challengedClaimId = -1;

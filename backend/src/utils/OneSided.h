@@ -263,6 +263,20 @@ inline bool ConclusionAllowed(const std::string& text, const Part* part) {
 
 }  // namespace detail
 
+// The parts' names as a reader sees them (display names). FindParts works
+// in usernames, which claim statuses are stored under; this is for after,
+// just before the parts are written out. A field naming no account (a list,
+// a label) comes back as it was.
+inline void ShowNames(std::map<int, Part>& parts, const std::function<std::string(const std::string&)>& shown) {
+    for (auto& entry : parts) {
+        Part& p = entry.second;
+        for (std::string* name : {&p.holder, &p.replier, &p.answered, &p.waitingOn, &p.lastBy, &p.agreedBy,
+                                  &p.agreedWith, &p.checkableBy, &p.concededBy}) {
+            *name = shown(*name);
+        }
+    }
+}
+
 // Every part of the debate, by its claim.
 inline std::map<int, Part> FindParts(const debate::Collection& c, const std::vector<Concession>& concessions,
                                      const std::function<std::string(int)>& nameOf) {

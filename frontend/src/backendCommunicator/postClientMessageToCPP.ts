@@ -61,13 +61,12 @@ export default async function postClientMessageToCPP(
         create(ComponentDataSchema, { id: "visitorName", value: getOrCreateVisitorName(), type: "" })
       );
     }
-    // ?layout=full in the address asks for the Brief's full layout where a
-    // debate has the simple one (the server's BriefLayout.h). The address keeps
-    // it as the page moves, so every message carries it.
+    // Feedback says how wide the window was, to make layout reports
+    // readable (the server stores it with the feedback; nothing else).
+    if (/^feedback(SendButton|Text|Email)$/.test(eventData.componentId ?? "")) {
+      components.push(create(ComponentDataSchema, { id: "clientWidth", value: String(window.innerWidth), type: "" }));
+    }
     try {
-      if (new URLSearchParams(window.location.search).get("layout") === "full") {
-        components.push(create(ComponentDataSchema, { id: "briefLayout", value: "full", type: "" }));
-      }
       // ?join=<code>: the invite to a 1v1 match. The server shows Accept, and
       // takes the press, only with the right one.
       const invite = new URLSearchParams(window.location.search).get("join");

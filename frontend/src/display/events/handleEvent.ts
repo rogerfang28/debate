@@ -6,13 +6,16 @@ import { draftsSentBy } from "../viewMemory.ts";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 (window as any).googleLoginCallback = async (credential: string) => {
   console.log("[GoogleAuth] Got ID token from Google, sending to backend...");
+  // Settings' Connect Google links the account to the signed-in one
+  // instead of signing in (GoogleLoginComponent sets the target).
+  const connect = (window as any).googleCredentialTarget === "googleConnectButton";
   try {
     const page = await postClientMessageToCPP({
-      componentId: "googleLoginButton",
-      eventType: "onGoogleLogin",
+      componentId: connect ? "googleConnectButton" : "googleLoginButton",
+      eventType: connect ? "onGoogleConnect" : "onGoogleLogin",
       actionId: "google",
-      eventName: "onGoogleLogin",
-      data: { _pageId: "login", google_id_token: credential },
+      eventName: connect ? "onGoogleConnect" : "onGoogleLogin",
+      data: { _pageId: connect ? "home" : "login", google_id_token: credential },
       timestamp: Date.now(),
     });
     if (page && window.applyPageData) {
@@ -78,7 +81,7 @@ export default async function handleEvent(
     );
 
     // Skip normal handling for Google login button — it's handled by Google JS SDK
-    if (component.id === "googleLoginButton") {
+    if (component.id === "googleLoginButton" || component.id === "googleConnectButton") {
       console.log("[GoogleAuth] Google button click — skipped normal handler");
       return;
     }

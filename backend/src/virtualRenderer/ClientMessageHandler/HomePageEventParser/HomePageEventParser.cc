@@ -4,6 +4,20 @@
 #include "../../../utils/Log.h"
 #include "../../../utils/SiteSwitches.h"
 
+namespace {
+// What the New debate page's boxes hold: the claim, the title, and (when
+// quoting someone) their name and the link. A box not on the page is empty.
+void readCreateBoxes(const client_message::ClientMessage& message, debate_event::CreateDebate* create) {
+    for (const auto& comp : message.page_data().components()) {
+        if (comp.id() == "topicInput") create->set_debate_topic(comp.value());
+        else if (comp.id() == "createTitleInput") create->set_debate_name(comp.value());
+        else if (comp.id() == "createVoiceInput") create->set_voice(comp.value());
+        else if (comp.id() == "createSourceInput") create->set_source_url(comp.value());
+        else if (comp.id() == "generateTopicInput") create->set_generate_topic(comp.value());
+    }
+}
+}  // namespace
+
 debate_event::DebateEvent HomePageEventParser::ParseHomePageEvent(
     const std::string& componentId,
     const std::string& eventType,
@@ -14,22 +28,23 @@ debate_event::DebateEvent HomePageEventParser::ParseHomePageEvent(
     // * Submit a debate topic, creates a new debate
     if (componentId == "submitButton" && eventType == "onClick") {
         event.set_type(debate_event::CREATE_DEBATE);
-        auto* create = event.mutable_create_debate();
-        for (const auto& comp : message.page_data().components()) {
-            if (comp.id() == "topicInput") {
-                create->set_debate_topic(comp.value());
-                Log::debug("  CREATE_DEBATE: topic = " + comp.value());
-                break;
-            }
-        }
+        readCreateBoxes(message, event.mutable_create_debate());
+        Log::debug("  CREATE_DEBATE: topic = " + event.create_debate().debate_topic());
     } 
-    // * The same claim, as a 1v1 match its creator defends
+    // * The same claim, as a 1v1 match its creator defends, with the rules
+    // pressed on the page (kept by the moderator, HomeView.create_draft)
     else if (componentId == "submitDuelButton" && eventType == "onClick" && site_switches::DuelsOn()) {
         event.set_type(debate_event::CREATE_DEBATE);
+        readCreateBoxes(message, event.mutable_create_debate());
+        event.mutable_create_debate()->clear_voice();
+        event.mutable_create_debate()->clear_source_url();
         event.mutable_create_debate()->set_one_on_one(true);
-        for (const auto& comp : message.page_data().components()) {
-            if (comp.id() == "topicInput") event.mutable_create_debate()->set_debate_topic(comp.value());
-        }
+    }
+    // * A choice on the New debate page: createChoice_<what>_<value>
+    else if (componentId.rfind("createChoice_", 0) == 0 && eventType == "onClick") {
+        event.set_type(debate_event::CREATE_DRAFT);
+        readCreateBoxes(message, event.mutable_create_debate());
+        event.mutable_create_debate()->set_draft_choice(componentId.substr(std::string("createChoice_").size()));
     }
     // * Build a whole debate from a passage, with the AI
     else if (componentId == "generateDebateButton" && eventType == "onClick") {
@@ -148,6 +163,12 @@ debate_event::DebateEvent HomePageEventParser::ParseHomePageEvent(
     }
 
     // * A person's name: openProfile_<where>_<user id>.
+    // * A /user/@<handle> link: openProfile_handle_<handle> (a handle may
+    // itself contain '_').
+    else if (componentId.rfind("openProfile_handle_", 0) == 0 && eventType == "onClick") {
+        event.set_type(debate_event::OPEN_PROFILE);
+        event.mutable_open_profile()->set_handle(componentId.substr(std::string("openProfile_handle_").size()));
+    }
     else if (componentId.rfind("openProfile_", 0) == 0 && eventType == "onClick") {
         event.set_type(debate_event::OPEN_PROFILE);
         const std::string userId = componentId.substr(componentId.rfind('_') + 1);
@@ -158,11 +179,22 @@ debate_event::DebateEvent HomePageEventParser::ParseHomePageEvent(
     // * Your own profile: Change username and Delete account open an inline
     // step; Cancel / Keep closes it.
     else if ((componentId == "profileRenameButton" || componentId == "profileDeleteButton" ||
-              componentId == "profileRenameCancel" || componentId == "profileDeleteCancel") &&
+              componentId == "profileRenameCancel" || componentId == "profileDeleteCancel" ||
+              componentId == "profileDisplayNameButton" || componentId == "profileDisplayNameCancel" ||
+              componentId == "profileGoogleDismiss") &&
              eventType == "onClick") {
         event.set_type(debate_event::PROFILE_PANEL);
         event.mutable_explore_option()->set_value(
-            componentId == "profileRenameButton" ? "rename" : componentId == "profileDeleteButton" ? "delete" : "");
+            componentId == "profileRenameButton" ? "rename" : componentId == "profileDeleteButton" ? "delete"
+            : componentId == "profileDisplayNameButton" ? "displayname" : "");
+    }
+    // * Settings: save the display name.
+    else if ((componentId == "profileDisplayNameSave" && eventType == "onClick") ||
+             (componentId == "profileDisplayNameInput" && eventType == "onSubmit")) {
+        event.set_type(debate_event::SET_DISPLAY_NAME);
+        for (const auto& comp : message.page_data().components()) {
+            if (comp.id() == "profileDisplayNameInput") event.mutable_explore_option()->set_value(comp.value());
+        }
     }
     else if ((componentId == "profileRenameSave" && eventType == "onClick") ||
              (componentId == "profileRenameInput" && eventType == "onSubmit")) {
@@ -224,6 +256,41 @@ debate_event::DebateEvent HomePageEventParser::ParseHomePageEvent(
     // in the open dialog as themselves.
     else if (componentId == "startDebateButton" && eventType == "onClick") {
         event.set_type(debate_event::OPEN_CREATE_DEBATE);
+    }
+    // * "Challenge X to a 1v1" on a profile: challengeUser_<user id>. The New
+    // debate page, on a match, with X noted.
+    else if (componentId.rfind("challengeUser_", 0) == 0 && eventType == "onClick") {
+        event.set_type(debate_event::OPEN_CREATE_DEBATE);
+        event.mutable_create_debate()->set_draft_choice(
+            "opponent_" + componentId.substr(std::string("challengeUser_").size()));
+    }
+    // * Explore's Debates | People switch, and the People search.
+    else if (componentId.rfind("exploreMode_", 0) == 0 && eventType == "onClick") {
+        event.set_type(debate_event::EXPLORE_MODE);
+        const std::string mode = componentId.substr(std::string("exploreMode_").size());
+        event.mutable_explore_option()->set_value(mode.substr(0, mode.find('_')));
+    }
+    else if ((componentId == "peopleSearchButton" && eventType == "onClick") ||
+             (componentId == "peopleSearchInput" && eventType == "onSubmit") ||
+             (componentId == "peopleClearSearch" && eventType == "onClick")) {
+        event.set_type(debate_event::PEOPLE_SEARCH);
+        event.mutable_explore_search();
+        if (componentId != "peopleClearSearch") {
+            for (const auto& comp : message.page_data().components()) {
+                if (comp.id() == "peopleSearchInput") event.mutable_explore_search()->set_query(comp.value());
+            }
+        }
+    }
+    // * A profile's tabs (profileTab_<"debates"|matches|waiting|settings>),
+    // and the header menu's Settings: your own profile on that tab.
+    else if (componentId.rfind("profileTab_", 0) == 0 && eventType == "onClick") {
+        event.set_type(debate_event::PROFILE_TAB);
+        const std::string tab = componentId.substr(std::string("profileTab_").size());
+        event.mutable_explore_option()->set_value(tab == "debates" ? "" : tab);
+    }
+    else if (componentId == "menuSettings" && eventType == "onClick") {
+        event.set_type(debate_event::PROFILE_TAB);
+        event.mutable_explore_option()->set_value("settings:own");
     }
     else if (componentId == "closeCreateDebateButton" && eventType == "onClick") {
         event.set_type(debate_event::CLOSE_CREATE_DEBATE);

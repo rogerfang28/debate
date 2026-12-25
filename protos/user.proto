@@ -34,4 +34,23 @@ message User {
   // was recorded -- their profile says "Early member". Visitors older than
   // three days are swept by it (AccountService::SweepVisitors).
   int64 joined_at = 11;
+
+  // The colour theme the person picked (utils/Themes.h); empty: the default,
+  // or whatever their browser remembered before they signed in.
+  string theme = 12;
+
+  // When the person closed the account, as Unix seconds; 0 while open. A
+  // closed account keeps its username (its handle, never given to anyone
+  // else) on its claims and a read-only profile with its record, so leaving
+  // can't hide how a debate went. Everything private is erased and nobody
+  // can sign in to it (AccountService::Delete).
+  int64 closed_at = 13;
+
+  // The feedback form, drawn over whatever page this person is on (like
+  // the sign-in modal). feedback_notice is "sent" once it went through, or
+  // why it did not; feedback_draft keeps what they typed when it did not.
+  bool feedback_open = 14;
+  string feedback_notice = 15;
+  string feedback_draft = 16;
+  string feedback_email_draft = 17;
 }

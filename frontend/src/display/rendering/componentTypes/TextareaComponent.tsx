@@ -80,7 +80,7 @@ const TextareaComponent: React.FC<TextareaComponentProps> = ({ component, classN
         onInput={handleInput}
         id={component.id}
         name={component.name}
-        defaultValue={component.value as string || ""}
+        defaultValue={(component.value as string) || (component.attributes || {})["data-value"] || ""}
         className={layoutClasses(className)}
         style={{
           ...style,

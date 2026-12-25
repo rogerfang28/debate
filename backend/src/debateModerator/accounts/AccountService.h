@@ -28,6 +28,8 @@ public:
 
     // Why `name` cannot be a NEW username ("" when it can): the rules in
     // utils/UsernamePolicy.h and uniqueness.
+    // Closed by its owner (User.closed_at): read-only, nobody signs in.
+    bool IsClosed(int userId);
     std::string CheckNewName(const std::string& name, int exceptUserId = 0);
 
     // ---- Google ---------------------------------------------------------
@@ -45,11 +47,27 @@ public:
     // Renames `userId` to `newName`, checked against the rules. "" on
     // success, else why not. Renaming to the same name is a success.
     std::string Rename(int userId, const std::string& newName);
-    // Closes the account: email, password, Google link, saved view state and
-    // AI chat history are wiped; it is renamed "deleted-<id>" so it can never
-    // be signed into again. Its claims stay (other people's debates hang off
-    // them) and show as "Deleted account". False if there is nothing to close
-    // (no such account, a visitor, already closed).
+
+    // Sets the name shown for `userId` (their username stays their handle).
+    // Empty, or their own username, puts the handle back. Refused: a bad
+    // shape (username_policy::DisplayNameError) and a name another account
+    // has, as its username or display name (IsTaken): every name shown is
+    // one person's, and nobody shows as someone else or a quoted person.
+    // "" on success, else why not.
+    std::string SetDisplayName(int userId, const std::string& name);
+
+    // Links a Google account (already verified by the caller) to `userId`,
+    // which gives it its email and lets it sign in with Google. Refused if
+    // it has one already, if that Google account signs in to another
+    // account, or if another account has that email. "" on success.
+    std::string ConnectGoogle(int userId, const std::string& sub, const std::string& email);
+    // Closes the account: email, password, Google link, display name, saved
+    // view state and AI chat history are wiped, and it is marked closed
+    // (User.closed_at), so it can never be signed into again. It keeps its
+    // handle: its claims stay under it and its profile stays, read-only, so
+    // leaving doesn't hide how its debates went. False if there is nothing
+    // to close (no such account, a visitor, already closed). Accounts closed
+    // before Dec 2026 were renamed "deleted-<id>" and show as "Deleted account".
     bool Delete(int userId);
 
     // ---- Run by the server -------------------------------------------------
