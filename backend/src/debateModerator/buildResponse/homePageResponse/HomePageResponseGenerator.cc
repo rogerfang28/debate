@@ -1,5 +1,6 @@
 #include "HomePageResponseGenerator.h"
 #include "../../../utils/pathUtils.h"
+#include "../../../utils/SiteAccounts.h"
 #include "debate.pb.h"
 #include "user_engagement.pb.h"
 #include <iostream>
@@ -348,7 +349,8 @@ public:
         if (target_ <= 0) return;
         const std::string& name = account_.username();
         std::string kind = "member";
-        if (name.empty()) {
+        if (name.empty() || site_accounts::IsHidden(name)) {
+            // A site account (the importer's) has no profile to show.
             kind = "missing";
         } else if (anonymous_user::IsAnonymousUsername(name)) {
             kind = "visitor";
@@ -420,7 +422,8 @@ public:
         for (const int id : ids) {
             const user::User u = dw.getUserProtobuf(id);
             const std::string& name = u.username();
-            if (name.empty() || anonymous_user::IsAnonymousUsername(name) || username_policy::IsDeletedName(name)) {
+            if (name.empty() || anonymous_user::IsAnonymousUsername(name) || username_policy::IsDeletedName(name) ||
+                site_accounts::IsHidden(name)) {
                 continue;
             }
             const std::string shown = dw.getShownName(id);

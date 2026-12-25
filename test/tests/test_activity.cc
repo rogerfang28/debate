@@ -169,7 +169,8 @@ TEST_F(ActivityTest, OpeningADebateAndItsBriefAreRecorded) {
     EXPECT_EQ(opens[0].debateId, debateId);
     EXPECT_EQ(opens[1].userId, bob_);
     EXPECT_TRUE(opens[1].member);
-    EXPECT_EQ(opens[1].detail, "brief");
+    EXPECT_EQ(opens[1].detail, "card") << "a card or a link; it opens the Debate tab";
+    EXPECT_FALSE(userOf(bob_).current_scope().full_debate().brief_view()) << "on the Debate tab, not the Brief";
     ASSERT_EQ(rowsOf("brief").size(), 1u);
     EXPECT_EQ(rowsOf("brief")[0].debateId, debateId);
     EXPECT_GT(opens[0].atMs, ActivityLog::NowMs() - kHour);

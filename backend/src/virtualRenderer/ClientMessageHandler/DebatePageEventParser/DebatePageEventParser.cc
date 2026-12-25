@@ -39,7 +39,7 @@ debate_event::DebateEvent DebatePageEventParser::ParseDebatePageEvent(
     } else if (componentId == "briefTabButton" && eventType == "onClick") {
         event.set_type(debate_event::GO_TO_BRIEF);
         Log::debug("  GO_TO_BRIEF for user: " + std::to_string(user_id));
-    } else if (componentId == "debateTabButton" && eventType == "onClick") {
+    } else if ((componentId == "debateTabButton" || componentId == "briefOpenMapButton") && eventType == "onClick") {
         event.set_type(debate_event::GO_TO_OVERVIEW);
         Log::debug("  GO_TO_OVERVIEW (tab) for user: " + std::to_string(user_id));
     } else if (componentId == "generateBriefButton" && eventType == "onClick") {
