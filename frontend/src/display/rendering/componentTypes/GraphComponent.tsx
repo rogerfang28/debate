@@ -3,16 +3,8 @@ import * as d3 from "d3";
 import { BaseComponentProps } from "./TextComponent";
 import handleEvent from "../../events/handleEvent";
 import type { GraphNode, GraphEdge } from "./graphLayout";
-import {
-  layoutDebate,
-  isSupportEdge,
-  isChallengeEdge,
-  JUNCTION_HEIGHT,
-  JUNCTION_DOT_RADIUS,
-  JUNCTION_CHAR_WIDTH,
-  JUNCTION_PADDING_X,
-} from "./graphLayout";
-import { focusOf, navigationFor, placeConnectionCards, lineKey, CONCEDES_LABEL, SUBDEBATE_LABEL } from "./connectionCards";
+import { layoutDebate, isChallengeEdge } from "./graphLayout";
+import { focusOf, navigationFor, placeConnectionCards, lineKey, CONCEDES_LABEL } from "./connectionCards";
 import type { CardTarget } from "./connectionCards";
 import {
   treeFromEdges, firstView, foldedView, openClaim, foldClaim, openPath, pathTo, reachable, markerOf,
@@ -21,7 +13,14 @@ import type { Opens } from "./mapFolding";
 // OUTLINE TRIAL: the Debate tab as an outline (OutlineView.tsx).
 import OutlineView, { outlineRows } from "./OutlineView";
 // STATUS TRIAL: each claim's state as a dot and a word (ClaimState.tsx).
-import { StateLegend, stateLook, stepNotes } from "./ClaimState";
+import { stateLook, stepNotes } from "./ClaimState";
+// The map redesign (Roger, Dec 24): readable cards, one signal each, the step
+// as a visible "so" (mapCards.ts).
+import {
+  CARD_W, EDGE_W, PAD_X, PAD_Y, TEXT_FONT, TEXT_LH, META_FONT, META_LH, META_GAP, TEXT_W, SO_R, WORD_PILL_H,
+  CARD_SPACING, BASE_CARD_H, measureCard, wrapToWidth, textWidth, jointWord, STEP_WORDS, CLAIM_CHALLENGE_WORDS, forgetMeasures,
+} from "./mapCards";
+import type { CardLook } from "./mapCards";
 const VIEW_STORAGE_KEY = "debate.mapViewTrial";
 
 interface DebateGraphProps extends BaseComponentProps {
@@ -34,77 +33,12 @@ interface DebateGraphProps extends BaseComponentProps {
   onNodeClick?: (node: GraphNode) => void;
 }
 
-// ── Color / shape mappings ────────────────────────────────────────────
-
-// Theme tokens (index.css). Every node is the raised surface; its border
-// says where it stands: green held true, red held false, the accent for the
-// main claim, a quiet line otherwise. A CHALLENGE claim is orange, body and
-// border, so "this is a challenge" never looks like "this is held false".
-// The fill is opaque on purpose -- nodes are drawn over the line ends and
-// hide them.
-const STATUS_COLORS: Record<string, { fill: string; stroke: string }> = {
-  TRUE_CLAIM:     { fill: "var(--panel-2)", stroke: "var(--settled)" },
-  FALSE_CLAIM:    { fill: "var(--panel-2)", stroke: "var(--open)" },
-  UNDETERMINED:  { fill: "var(--panel-2)", stroke: "var(--line-strong)" },
-};
-
-const DEFAULT_NODE_COLOR = { fill: "var(--panel-2)", stroke: "var(--accent)" };
-const ROOT_STROKE = "var(--accent)";
-const CURRENT_STROKE = "var(--warn)";
-
-// The colour of a claim's status, as the node's "Status:" line and the
-// legend show it: green true, red false, grey undetermined. The connection
-// cards wear this, so a card says at a glance where its claim stands.
+// The colour of a claim's status, for the side cards (connectionCards.ts):
+// green true, red false, grey undetermined.
 function statusColorOf(node: GraphNode): string {
   return node.status === "TRUE_CLAIM" ? "var(--settled)" :
     node.status === "FALSE_CLAIM" ? "var(--open)" :
     "var(--text-3)";
-}
-
-// A node's border when nothing is highlighting it: a challenge is orange
-// whatever its status, a concession fuchsia, a group and the main claim wear
-// the accent (the main claim until it is settled), and anything else shows its
-// status.
-// `challengeOrange` false (CHALLENGE COLOUR TRIAL, the simple layout): a
-// challenge's border shows its status like any other claim's; its body is orange.
-function restingStroke(node: GraphNode, challengeOrange = true): string {
-  const colors = STATUS_COLORS[node.status || ""] || DEFAULT_NODE_COLOR;
-  if (node.type === "challenge" && challengeOrange) return "var(--challenge)";
-  if (node.type === "concession") return "var(--concede)";
-  if (node.type === "group") return ROOT_STROKE;
-  if (node.isRoot && (node.status || "UNDETERMINED") === "UNDETERMINED") return ROOT_STROKE;
-  return colors.stroke;
-}
-
-const EDGE_COLORS: Record<string, string> = {
-  challenges: "var(--challenge)",
-  counters:   "var(--challenge)",
-  NORMAL:     "var(--text-3)",
-  PARENT_CHILD: "var(--text-3)",
-  CHALLENGE:  "var(--challenge)",
-};
-
-// ── Per-author color badge ─────────────────────────────────────────────
-// Deterministic (not order-of-appearance) so a given username always gets
-// the same color across reloads/debates, independent of node status color.
-
-const AUTHOR_PALETTE = [
-  "#60a5fa", "#f472b6", "#facc15", "#34d399",
-  "#a78bfa", "#fb923c", "#22d3ee", "#f87171",
-];
-
-function hashString(s: string): number {
-  let hash = 0;
-  for (let i = 0; i < s.length; i++) {
-    hash = (hash << 5) - hash + s.charCodeAt(i);
-    hash |= 0;
-  }
-  return Math.abs(hash);
-}
-
-function colorForAuthor(username: string): string {
-  if (!username) return "var(--text-3)";
-  return AUTHOR_PALETTE[hashString(username) % AUTHOR_PALETTE.length];
 }
 
 // What has become of one side's claims in a subdebate (SubdebateTally.h).
@@ -118,8 +52,6 @@ interface SubdebateSide {
   untouched: number;
 }
 
-const NODE_WIDTH = 160;
-const NODE_HEIGHT = 80;
 
 // ── The camera, remembered ────────────────────────────────────────────
 //
@@ -156,21 +88,6 @@ const REFLOW_MS = 380;
 // Past this many claims a re-flow jumps instead of gliding.
 const REFLOW_MAX_NODES = 220;
 const FLY_MS = 450;
-// Fly-to is a mode: on, a click flies to the claim, lights its connections
-// and draws the edge cards; off, a click only selects, as the graph always
-// did. The choice is the viewer's, kept in their browser.
-const FLY_STORAGE_KEY = "debate.graphFly";
-// The key (what the colours and the dashed line mean, and whose colour is
-// whose) is folded behind a button so it never covers the graph; the reader
-// opens it when they need it, and their browser remembers which way it was.
-const KEY_STORAGE_KEY = "debate.graphKey";
-const readKeyOpen = (): boolean => {
-  try {
-    return localStorage.getItem(KEY_STORAGE_KEY) === "open";
-  } catch {
-    return false;
-  }
-};
 // The selected claim's connections as cards at the pane's edge: a switch of
 // its own, apart from Focus. Off until the reader asks for it, so the first
 // view is plain.
@@ -182,6 +99,10 @@ const readSideCards = (): boolean => {
     return false;
   }
 };
+// Focus: selecting a claim flies the camera to it and dims what is not
+// connected to it. On unless the reader turned it off; their browser keeps
+// the choice.
+const FLY_STORAGE_KEY = "debate.graphFly";
 const readFlyMode = (): boolean => {
   try {
     return localStorage.getItem(FLY_STORAGE_KEY) !== "off";
@@ -189,6 +110,20 @@ const readFlyMode = (): boolean => {
     return true;
   }
 };
+// The key (what the edges, the "so" and the lines mean) is folded behind a
+// button so it never covers the map; the reader opens it when they need it,
+// and their browser remembers which way it was.
+const KEY_STORAGE_KEY = "debate.graphKey";
+const readKeyOpen = (): boolean => {
+  try {
+    return localStorage.getItem(KEY_STORAGE_KEY) === "open";
+  } catch {
+    return false;
+  }
+};
+// Semantic zoom: zoomed far out, a card shows fewer, bigger words. The ⌸
+// button turns it off, and the cards then just shrink.
+const SEMANTIC_ZOOM_DEFAULT = true;
 // On-screen scale a flight lands at, converted into the transform's units
 // the same way the opening view converts MIN_READABLE_SCALE. 1 is above the
 // "full" semantic-zoom tier (0.85), so the node shows its sentence, author and
@@ -204,26 +139,9 @@ const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 const LAYOUT_WIDTH = 800;
 
 
-// ══════════════════════════════════════════════════════════════════════
-// EXPERIMENT: SEMANTIC ZOOM  ── everything for it is fenced by these
-// banners, so it can be removed by deleting the fenced blocks and the two
-// call sites they mention. Nothing outside them changed behaviour.
-//
-// The problem: at the zoom needed to fit a real debate, a node is ~55x28
-// css px and its text renders at ~3.8px. No font size fixes that -- a box
-// that small cannot hold a sentence. So instead of shrinking text, change
-// WHAT a node shows at each scale.
-//
-// Safe to drop text because reading already lives elsewhere: the side
-// panel shows the selected claim in full, and hovering any node shows a
-// tooltip. Zoomed out the graph becomes a map you navigate; zoomed in it
-// becomes a document you read.
-//
-// Toggle lives in the graph controls (⌸). Default ON so the difference is
-// visible; flip SEMANTIC_ZOOM_DEFAULT to false to ship the old look.
-// ══════════════════════════════════════════════════════════════════════
-const SEMANTIC_ZOOM_DEFAULT = true;
-
+// Zoomed far out (Fit all on a big debate) a card can't be read at 14px, so
+// it shows fewer words, bigger, and drops its bottom line. On open the map is
+// always at the readable scale.
 type DetailTier = "map" | "compact" | "full";
 
 // Thresholds are in FINAL on-screen scale, so they mean the same thing
@@ -235,66 +153,6 @@ function tierForScale(scale: number): DetailTier {
 }
 // ══════════════════════ END EXPERIMENT (constants) ════════════════════
 
-const ROOT_WIDTH = 180;
-const ROOT_HEIGHT = 88;
-const CHARS_PER_LINE = 20;
-const MAX_LINES = 3;
-const LINE_HEIGHT = 12;
-// FULL CLAIM TRIAL: a simple-layout debate with no short labels shows each
-// claim whole, on a card as wide as its slot allows and as tall as it needs.
-const FULL_CLAIM_WIDTH = 180;
-const FULL_CLAIM_CHARS = 27;
-
-// ── Text wrapping helper ──────────────────────────────────────────────
-
-function wrapText(text: string, maxCharsPerLine: number, maxLines: number): string[] {
-  // Split into words, then force-break any word longer than a line on its
-  // own (e.g. a continuous run with no spaces) into fixed-size chunks so it
-  // still wraps instead of overflowing the node.
-  const rawWords = text.split(/\s+/).filter(Boolean);
-  const words: string[] = [];
-  for (const word of rawWords) {
-    if (word.length <= maxCharsPerLine) {
-      words.push(word);
-    } else {
-      for (let i = 0; i < word.length; i += maxCharsPerLine) {
-        words.push(word.slice(i, i + maxCharsPerLine));
-      }
-    }
-  }
-
-  const lines: string[] = [];
-  let current = "";
-  let wordIndex = 0;
-
-  for (; wordIndex < words.length; wordIndex++) {
-    const word = words[wordIndex];
-    const test = current ? `${current} ${word}` : word;
-    if (test.length > maxCharsPerLine && current) {
-      lines.push(current);
-      current = word;
-      if (lines.length === maxLines) {
-        wordIndex++;
-        break;
-      }
-    } else {
-      current = test;
-    }
-  }
-  if (lines.length < maxLines && current) {
-    lines.push(current);
-    wordIndex = words.length;
-  }
-
-  if (wordIndex < words.length && lines.length > 0) {
-    const last = lines[lines.length - 1];
-    lines[lines.length - 1] =
-      last.length > maxCharsPerLine - 1 ? last.slice(0, maxCharsPerLine - 1) + "…" : last + "…";
-  }
-
-  return lines.slice(0, maxLines);
-}
-
 // ── Component ─────────────────────────────────────────────────────────
 
 const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, onNodeClick }) => {
@@ -302,37 +160,11 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
   const containerRef = useRef<HTMLDivElement>(null);
   const [dims, setDims] = useState({ width: 800, height: 600 });
 
-  // ═══════════ EXPERIMENT: SEMANTIC ZOOM (state) ═══════════
-  const [semanticZoom, setSemanticZoom] = useState(SEMANTIC_ZOOM_DEFAULT);
-  const [flyMode, setFlyMode] = useState(readFlyMode);
-  const [keyOpen, setKeyOpen] = useState(readKeyOpen);
-  const toggleKey = useCallback(() => {
-    setKeyOpen((v) => {
-      try {
-        localStorage.setItem(KEY_STORAGE_KEY, v ? "closed" : "open");
-      } catch {
-        // storage blocked: the choice lasts for this page
-      }
-      return !v;
-    });
-  }, []);
   const [sideCards, setSideCards] = useState(readSideCards);
   const toggleSideCards = useCallback(() => {
     setSideCards((v) => {
       try {
         localStorage.setItem(CARDS_STORAGE_KEY, v ? "off" : "on");
-      } catch {
-        // storage blocked: the choice lasts for this page
-      }
-      return !v;
-    });
-  }, []);
-  const flyModeRef = useRef(flyMode);
-  flyModeRef.current = flyMode;
-  const toggleFlyMode = useCallback(() => {
-    setFlyMode((v) => {
-      try {
-        localStorage.setItem(FLY_STORAGE_KEY, v ? "off" : "on");
       } catch {
         // storage blocked: the choice lasts for this page
       }
@@ -346,7 +178,31 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
   // The scale itself is needed to counter-scale text. Quantised so a wheel
   // gesture re-renders a handful of times rather than on every tick.
   const [zoomScale, setZoomScale] = useState(1);
-  // ═══════════ END EXPERIMENT (state) ═══════════
+  const [semanticZoom, setSemanticZoom] = useState(SEMANTIC_ZOOM_DEFAULT);
+  const [flyMode, setFlyMode] = useState(readFlyMode);
+  const flyModeRef = useRef(flyMode);
+  flyModeRef.current = flyMode;
+  const toggleFlyMode = useCallback(() => {
+    setFlyMode((v) => {
+      try {
+        localStorage.setItem(FLY_STORAGE_KEY, v ? "off" : "on");
+      } catch {
+        // storage blocked: the choice lasts for this page
+      }
+      return !v;
+    });
+  }, []);
+  const [keyOpen, setKeyOpen] = useState(readKeyOpen);
+  const toggleKey = useCallback(() => {
+    setKeyOpen((v) => {
+      try {
+        localStorage.setItem(KEY_STORAGE_KEY, v ? "closed" : "open");
+      } catch {
+        // storage blocked: the choice lasts for this page
+      }
+      return !v;
+    });
+  }, []);
   const [selectedId, setSelectedId] = useState<string | null>(component.selectedNodeId || null);
   const selectedIdRef = useRef(selectedId);
   selectedIdRef.current = selectedId;
@@ -358,7 +214,6 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
   useEffect(() => {
     setSelectedId(component.selectedNodeId || null);
   }, [component.selectedNodeId]);
-  const [tooltip, setTooltip] = useState<{ text: string; x: number; y: number } | null>(null);
 
   // ── Folding: the map opens folded, and the reader opens claims in place ──
   // (see mapFolding.ts). What opening a claim shows is the server's rule
@@ -401,24 +256,15 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
   }, [component]);
   // STATUS TRIAL: challenges aimed at a step, said on both cards.
   const steps = useMemo(() => stepNotes(allEdges), [component]);
-  // FULL CLAIM TRIAL: each card's height, by claim; null where labels are used.
-  const fullClaimHeights = useMemo<Map<string, number> | null>(() => {
-    if (!simpleMap || Object.keys(simpleMap.labels).length > 0) return null;
-    return new Map(allNodes.map((n) => {
-      const part = simpleMap.parts[n.id];
-      const under = 1 + (simpleMap.states[n.id] ? 1 : 0) + (part?.size ? 1 : 0) + (steps[n.id]?.length ?? 0);
-      const lines = wrapText(n.text, FULL_CLAIM_CHARS, Infinity).length;
-      return [n.id, Math.max(NODE_HEIGHT, (lines + under) * LINE_HEIGHT + 32)] as const;
-    }));
-  }, [component, simpleMap, steps]);
   const [optionsOpen, setOptionsOpen] = useState(false);
-  // OUTLINE TRIAL: where the simple layout is on, the Debate tab opens as an
+  // OUTLINE TRIAL: where the simple layout is on, the Debate tab can show an
   // outline; "View: Outline | Map" flips it, and the reader's pick is kept.
   const [outlinePicked, setOutlinePicked] = useState<boolean>(() => {
     try {
-      return localStorage.getItem(VIEW_STORAGE_KEY) !== "map";
+      // The map first (Roger, Dec 25); the outline once the reader picks it.
+      return localStorage.getItem(VIEW_STORAGE_KEY) === "outline";
     } catch {
-      return true;
+      return false;
     }
   });
   const pickOutline = useCallback((on: boolean) => {
@@ -573,12 +419,30 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
     return out;
   }, [component]);
 
+  // The links someone says don't follow: their "so" turns amber, folded or not.
+  const stepChallenged = useMemo(() => {
+    const out = new Set<string>();
+    for (const e of allEdges) {
+      if (e.targetRelationId && e.targetRelationId > 0 && isChallengeEdge(e.type)) out.add(`r${e.targetRelationId}`);
+    }
+    return out;
+  }, [component]);
+
   // Claims given up by their author (a CONCEDE move): claim id -> who.
   const concededBy = useMemo<Record<string, string>>(() => {
     try {
       return JSON.parse(((component as any).attributes || {})["data-conceded"] || "{}");
     } catch {
       return {};
+    }
+  }, [component]);
+  // A 1v1 match: the reader's own moves not sent yet (data-pending, set only
+  // by a match), drawn with a dashed border and "Not sent yet".
+  const pendingIds = useMemo<Set<string>>(() => {
+    try {
+      return new Set<string>(JSON.parse(((component as any).attributes || {})["data-pending"] || "[]"));
+    } catch {
+      return new Set<string>();
     }
   }, [component]);
 
@@ -631,8 +495,6 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
     if (g.untouched > 0) parts.push({ text: `${g.untouched} not challenged` });
     return parts;
   };
-  const leadColor = (lead: number | undefined) =>
-    (lead ?? 0) > 0 ? "var(--accent)" : (lead ?? 0) < 0 ? "var(--challenge)" : "var(--text-3)";
   // A card's line on a small map, where the full one would wrap: for–against.
   const shortScore = (id: string) => {
     const s = subdebateScores[id];
@@ -651,18 +513,60 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
       (sum("conceded") > 0 ? `, Con ${pair("conceded")}` : "");
   };
 
-  // ── Unique authors present, in first-seen order, for the legend ──
-  const uniqueAuthors = useMemo(() => {
-    const seen = new Set<string>();
-    const list: string[] = [];
-    for (const n of nodes) {
-      if (n.type !== "group" && n.creatorUsername && !seen.has(n.creatorUsername)) {
-        seen.add(n.creatorUsername);
-        list.push(n.creatorUsername);
-      }
+  // ── Each claim's state word: the card's edge, dot and word ──
+  // The simple layout's own words first (a part's top keeps its part's word),
+  // then every map's (data-states).
+  const dataStates = useMemo<Record<string, string>>(() => {
+    try {
+      return JSON.parse(attr("data-states") || "{}");
+    } catch {
+      return {};
     }
-    return list;
-  }, [nodes]);
+  }, [component]);
+  const stateOf = (id: string) => simpleMap?.states[id] ?? dataStates[id] ?? "Not challenged";
+  // Its look: the colour of the edge and dot, and the bottom line's words.
+  const edgeColorOf = (node: GraphNode) =>
+    concededBy[node.id] ? "var(--concede)" : stateLook(stateOf(node.id)).color;
+  const metaOf = (node: GraphNode): string => {
+    const sub = subdebates[node.id];
+    if (sub) return [sub[0], sub[1]].filter(Boolean).join(" · ");
+    const word = pendingIds.has(node.id) ? "Not sent yet"
+      : concededBy[node.id] ? `Conceded by ${concededBy[node.id]}` : stateOf(node.id);
+    const name = node.creatorUsername || `#${node.id}`;
+    // One signal: the state word. A subdebate's scoreboard stays in the Brief
+    // and the side cards, not on its card.
+    const size = simpleMap?.parts[node.id]?.size;
+    return [word, node.type === "concession" ? `Concession by ${name}` : name, size].filter(Boolean).join(" · ");
+  };
+  const textOf = (node: GraphNode) => simpleMap?.labels[node.id] ?? node.text;
+  // Every card, measured: its wrapped text and bottom line, and its height.
+  // Bumped when web fonts finish loading, so cards are measured again in the
+  // font they are drawn in.
+  const [fontsTick, setFontsTick] = useState(0);
+  useEffect(() => {
+    const fonts = (document as any).fonts;
+    if (!fonts) return;
+    const again = () => { forgetMeasures(); setFontsTick((t) => t + 1); };
+    fonts.ready?.then(again);
+    fonts.addEventListener?.("loadingdone", again);
+    return () => fonts.removeEventListener?.("loadingdone", again);
+  }, []);
+  const cardLooks = useMemo<Map<string, CardLook>>(
+    () => new Map(allNodes.map((n) => [n.id, measureCard(textOf(n), metaOf(n))] as const)),
+    [component, simpleMap, dataStates, concededBy, pendingIds, subdebates, fontsTick]
+  );
+  // The one small tag a card may carry. The main claim says so; a part where
+  // the record runs one way says "Start here" with its state (OneSided.h,
+  // the Brief's list); the reply that does the work in one says "Key reply".
+  const tagOf = (node: GraphNode): { words: string; strong: boolean } | null => {
+    const part = oneSided[node.id];
+    if (part?.state === "one" && !concededBy[node.id]) {
+      return { words: `Start here · ${part.short || part.label}`, strong: true };
+    }
+    if (node.isRoot) return { words: "Main claim", strong: true };
+    if (keyReplyOf[node.id]) return { words: "Key reply", strong: false };
+    return null;
+  };
 
   // ── Track container size for responsive SVG ───────────────────────
   useEffect(() => {
@@ -686,8 +590,9 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
   // ── Layout: claims and relations together (see layoutDebate) ──────
   const laidOut = useMemo(() => layoutDebate(
     nodes, edges, LAYOUT_WIDTH,
-    fullClaimHeights ? (id) => (fullClaimHeights.get(id) ?? NODE_HEIGHT) - NODE_HEIGHT : undefined
-  ), [nodes, edges, fullClaimHeights]);
+    (id) => (cardLooks.get(id)?.height ?? BASE_CARD_H) - BASE_CARD_H,
+    CARD_SPACING
+  ), [nodes, edges, cardLooks]);
   const layoutKey = `${component.id ?? "graph"}:${fullRootId}`;
 
   // ── Re-flow: opening or folding glides the claims to their new places ──
@@ -872,69 +777,41 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
 
   // Fit the whole graph into the pane. Shared by the button and the auto-fit
   // below so there is one definition of "fitted".
-  // Below this on-screen scale a node is a few pixels wide and its label is
-  // dropped entirely, so the graph shows shapes and no words. Measured: a
-  // 22-claim debate in a 314px pane fits at 0.10, which renders nothing
-  // readable at all.
-  // ON-SCREEN scale, not transform scale. Those are different numbers: the
-  // SVG's viewBox is wider than the pane it renders into, so a transform of
-  // 0.35 came out as 0.153 on screen -- one truncated word per node. Measured
-  // on a 22-claim debate: 0.15 gives "Fauci...", 0.8 gives "Fauci's May 2021
-  // testimony that NIH...". 0.6 is the compromise -- several words per node
-  // with a useful number of nodes still in view.
-  const MIN_READABLE_SCALE = 0.6;
-
-  // Opening view. Deliberately NOT fit-to-view.
-  //
-  // Fitting everything is the right behaviour for the Fit button, where the
-  // user asked to see the whole shape. It is the wrong behaviour on arrival: a
-  // large debate fits only by shrinking past the point where any label can be
-  // drawn, so the first thing a reader sees is twenty-two blank boxes. Reading
-  // six claims and panning beats seeing twenty-two illegibly.
-  //
-  // So this fits if the result would be readable, and otherwise opens at a
-  // readable scale anchored on the root, which is where the argument starts.
+  // Opening view: always readable (Roger, Dec 24). The map opens at the scale
+  // where a card's text is its real 14px, with the main claim at the top
+  // middle of the pane. A debate bigger than the pane scrolls; Fit all zooms
+  // out to show the whole shape.
   const openReadable = useCallback(() => {
     const svg = d3.select(svgRef.current);
     const zoom = zoomRef.current;
-    const rootEl = svg.select<SVGGElement>("g.graph-root").node();
-    if (!svg.node() || !zoom || !rootEl) return;
-
-    const bounds = rootEl.getBBox();
-    if (!bounds.width || !bounds.height) return;
-
-    const padding = 40;
-    const fitScale = Math.min(
-      (dims.width - padding * 2) / bounds.width,
-      (dims.height - padding * 2) / bounds.height,
-      1.5
-    );
-
-    const elForFit = svgRef.current;
-    const vbForFit = elForFit?.viewBox?.baseVal;
-    const fitRatio =
-      vbForFit && vbForFit.width ? elForFit!.getBoundingClientRect().width / vbForFit.width : 1;
-    if (fitScale * fitRatio >= MIN_READABLE_SCALE) {
-      fitToViewRef.current(0);
-      return;
-    }
-
-    // Too big to fit legibly: anchor on the root claim instead. Centring the
-    // whole bounding box would put the middle of a wide tree on screen, which
-    // is rarely where the argument begins.
-    //
-    // Converted out of on-screen units into the transform's own, because the
-    // two differ by however much the viewBox is scaled into the pane.
+    if (!svg.node() || !zoom) return;
     const el = svgRef.current;
     const vb = el?.viewBox?.baseVal;
     const ratio = vb && vb.width ? el!.getBoundingClientRect().width / vb.width : 1;
-    const scale = ratio > 0 ? MIN_READABLE_SCALE / ratio : MIN_READABLE_SCALE;
+    const scale = ratio > 0 ? 1 / ratio : 1;
     const root = positionedNodes.find((n) => n.isRoot) ?? positionedNodes[0];
     if (!root) return;
+    const rootTop = (root.y ?? 0) - (cardLooks.get(root.id)?.height ?? BASE_CARD_H) / 2;
     const tx = dims.width / 2 - (root.x ?? 0) * scale;
-    const ty = dims.height / 3 - (root.y ?? 0) * scale;
+    // Under the controls' buttons (not an open Options menu), with room for
+    // the main claim's tag.
+    const bar = controlsRef.current;
+    const barTop = bar?.getBoundingClientRect().top ?? 0;
+    const buttonsBottom = bar
+      ? Math.max(0, ...[...bar.children]
+        .filter((c) => !(c as HTMLElement).hasAttribute("data-map-options-menu"))
+        .map((c) => c.getBoundingClientRect().bottom - barTop))
+      : controlsHeight;
+    const ty = buttonsBottom + 40 - rootTop * scale;
     zoom.transform(svg, d3.zoomIdentity.translate(tx, ty).scale(scale));
-  }, [dims.width, dims.height, positionedNodes]);
+  }, [dims.width, dims.height, positionedNodes, cardLooks, controlsHeight]);
+
+  // Reset zoom: back to the opening view, readable with the main claim at
+  // the top middle.
+  const resetZoom = useCallback(() => {
+    cancelFlight();
+    openReadable();
+  }, [cancelFlight, openReadable]);
 
   const fitToView = useCallback((duration = 400) => {
     const svg = d3.select(svgRef.current);
@@ -953,11 +830,13 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
     const padding = 40;
     const scale = Math.min(
       (dims.width - padding * 2) / bounds.width,
-      (dims.height - padding * 2) / bounds.height,
-      1.5 // never zoom IN past readable on a small debate
+      (dims.height - controlsHeight - 16 - padding * 2) / bounds.height,
+      1 // never zoom IN past the cards' real size
     );
     const tx = dims.width / 2 - (bounds.x + bounds.width / 2) * scale;
-    const ty = dims.height / 2 - (bounds.y + bounds.height / 2) * scale;
+    // Under the controls, then centred in what is left.
+    const top = controlsHeight + 16;
+    const ty = top + (dims.height - top) / 2 - (bounds.y + bounds.height / 2) * scale;
     const target = d3.zoomIdentity.translate(tx, ty).scale(scale);
 
     // Applied directly rather than through a transition.
@@ -969,7 +848,7 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
       svg.transition().duration(duration).call(zoom.transform, target);
     }
     zoom.transform(svg, target);
-  }, [dims.width, dims.height, cancelFlight]);
+  }, [dims.width, dims.height, cancelFlight, controlsHeight]);
 
   // ── Fly to a claim ────────────────────────────────────────────────
   //
@@ -1100,6 +979,10 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
   // back instead of a fresh fit (see `cameras`).
   useLayoutEffect(() => {
     if (!nodeSet) return;
+    // Not until the pane has its measured size: the first render's 800x600
+    // placeholder would open the map at the wrong scale and off centre.
+    const pane = containerRef.current;
+    if (!pane || Math.abs(pane.clientWidth - dims.width) > 1 || Math.abs(pane.clientHeight - dims.height) > 1) return;
     cameraKeyRef.current = cameraKey;
     const keepCamera = keepCameraRef.current;
     keepCameraRef.current = false;
@@ -1166,7 +1049,7 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
     // and each cleanup cancelled the pending frame before it could fire -- so
     // the fit was scheduled repeatedly and never once executed. fitToView is
     // read through a ref instead, so the retry survives re-renders.
-  }, [cameraKey, nodeSet]);
+  }, [cameraKey, nodeSet, dims.width, dims.height]);
 
   // ── Click handler — selects the claim server-side (SELECT_CLAIM), which
   // moves the "current claim" highlight to it on next render.
@@ -1355,6 +1238,27 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
     [cameraKey, flyTo]
   );
 
+  // A control's look: a small rounded chip, lit when on.
+  const chipStyle = (on: boolean, solid = false): React.CSSProperties => ({
+    whiteSpace: "nowrap",
+    height: "28px",
+    padding: "0 0.65rem",
+    borderRadius: "9999px",
+    border: `1px solid ${on ? "var(--accent)" : "var(--border-default)"}`,
+    background: on ? (solid ? "var(--accent)" : "var(--accent-soft)") : "var(--surface-elevated)",
+    color: on ? (solid ? "#fff" : "var(--accent-hover)") : "var(--text-secondary)",
+    fontWeight: on && solid ? 700 : 400,
+    cursor: "pointer",
+    fontSize: "12px",
+    boxShadow: "var(--shadow-lg)",
+  });
+  // The key's lines: only the states on the cards drawn, in a fixed order.
+  const LEGEND_ORDER = ["Reply waiting", "Open", "Answered", "Not challenged", "Agreed", "Conceded"];
+  const legendWords = LEGEND_ORDER.filter((w) =>
+    positionedNodes.some((n) => !concededBy[n.id] && stateOf(n.id) === w) ||
+    (w === "Conceded" && positionedNodes.some((n) => concededBy[n.id])));
+  const legendStep = relationGroups.some((g) => stepChallenged.has(g.key) || g.undercutForViewer);
+
   // ── No-data state ─────────────────────────────────────────────────
   if (nodes.length === 0 && edges.length === 0) {
     return (
@@ -1387,7 +1291,8 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
       className={`node-graph ${className || ""}`}
       style={{
         ...style,
-        background: "var(--surface-card)",
+        // The map is the page's own colour, so its cards stand up off it.
+        background: "var(--bg)",
         border: "1px solid var(--border-subtle)",
         borderRadius: "var(--radius-lg)",
         overflow: "hidden",
@@ -1406,705 +1311,223 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
         height={dims.height}
         viewBox={`0 0 ${dims.width} ${dims.height}`}
         style={{ display: "block", width: "100%", height: "100%" }}
+        // A click on the empty map clears a card's path (a drag doesn't click).
       >
-        <defs>
-          {/* Glow filter for selected / current nodes */}
-          <filter id={`${component.id}-glow`} x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="4" result="coloredBlur" />
-            <feMerge>
-              <feMergeNode in="coloredBlur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          {/* Arrow markers */}
-          <marker
-            id={`${component.id}-arrow`}
-            markerWidth="10"
-            markerHeight="7"
-            refX="9"
-            refY="3.5"
-            orient="auto"
-          >
-            <polygon points="0 0, 10 3.5, 0 7" fill="var(--text-3)" />
-          </marker>
-          <marker
-            id={`${component.id}-arrow-challenge`}
-            markerWidth="10"
-            markerHeight="7"
-            refX="9"
-            refY="3.5"
-            orient="auto"
-          >
-            <polygon points="0 0, 10 3.5, 0 7" fill="var(--challenge)" />
-          </marker>
-          <marker
-            id={`${component.id}-arrow-support`}
-            markerWidth="10"
-            markerHeight="7"
-            refX="9"
-            refY="3.5"
-            orient="auto"
-          >
-            <polygon points="0 0, 10 3.5, 0 7" fill="var(--settled)" />
-          </marker>
-        </defs>
-
         <g className="graph-root">
-          {/* ── Relation lines. All lines first, so every node -- claim box or
-              pill -- is drawn on top of them and hides the line ends. That is
-              what makes arrowheads unnecessary: rows carry the direction. */}
+          {/* ── Lines. All lines first, so the cards and joints on top hide
+              their ends. A support is a quiet solid line; a challenge is a
+              dashed amber one; a concession wears its own colour. */}
           {relationGroups.map((group) => {
             const isChallenge = isChallengeEdge(group.type);
-            // A concession's link wears the concession's colour.
-            const color = isChallenge
-              ? EDGE_COLORS.challenges
-              : group.label === CONCEDES_LABEL
-                ? "var(--concede)"
-                : group.label === SUBDEBATE_LABEL
-                ? EDGE_COLORS.NORMAL
-                : isSupportEdge(group.type)
-                ? EDGE_COLORS.PARENT_CHILD
-                : EDGE_COLORS.NORMAL;
-            // The selected claim's connections light up: the accent, or a
-            // brighter red for a challenge. Restyling only; nothing moves.
             const concedes = group.label === CONCEDES_LABEL;
-            const litColor = isChallenge ? EDGE_COLORS.challenges : concedes ? "var(--concede)" : "var(--accent)";
-            const lit = (end: string) => !!focus?.litLines.has(lineKey(group.key, end));
-            // A hovered connection's lines get a halo under them.
+            const color = isChallenge ? "var(--open)" : concedes ? "var(--concede)" : "var(--line-strong)";
+            // Focus dims the lines that don't touch the selection.
+            const faded = (end: string) => !!focus && !focus.litLines.has(lineKey(group.key, end));
             const halo = (end: string, x1: number, y1: number, x2: number, y2: number) =>
               hotLines.has(lineKey(group.key, end)) && (
-                <line
-                  key={`halo-${end}`}
-                  x1={x1} y1={y1} x2={x2} y2={y2}
-                  stroke="var(--accent-hover)"
-                  strokeWidth={9}
-                  strokeOpacity={0.35}
-                  strokeLinecap="round"
-                  style={{ pointerEvents: "none" }}
-                />
+                <line key={`halo-${end}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--accent-hover)"
+                  strokeWidth={9} strokeOpacity={0.35} strokeLinecap="round" style={{ pointerEvents: "none" }} />
               );
-            // A lit line is a way to its connection, like the card: a wide,
-            // invisible hit line over it outlines the connection on hover and
-            // flies there on a press. The pill's segment is shared by all its
-            // sources; with more than one, a press selects the argument (pill).
+            // With side cards on, a line is a way to its connection, like its card.
             const hit = (end: string, x1: number, y1: number, x2: number, y2: number) => {
-              const ids = focus?.claimsOn.get(lineKey(group.key, end));
+              const ids = links?.claimsOn.get(lineKey(group.key, end));
               if (!ids || ids.length === 0) return null;
               const goTo = ids.length === 1 ? ids[0] : group.selectable ? group.key : null;
               return (
-                <line
-                  key={`hit-${end}`}
-                  x1={x1} y1={y1} x2={x2} y2={y2}
-                  stroke="transparent"
-                  strokeWidth={14}
+                <line key={`hit-${end}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="transparent" strokeWidth={14}
                   style={{ cursor: goTo ? "pointer" : "default", pointerEvents: "stroke" }}
                   onPointerEnter={() => setHoverIds(ids)}
                   onPointerLeave={() => setHoverIds([])}
                   onClick={(e) => {
                     e.stopPropagation();
                     if (goTo) selectAndFly(goTo);
-                  }}
-                />
+                  }} />
               );
             };
             return (
-              <g key={`lines-${group.key}`}>
-                {group.sources.map((source) =>
-                  halo(source.id, source.x ?? 100, source.y ?? 100, group.x, group.y))}
+              <g key={`lines-${group.key}`} style={{ pointerEvents: "none" }}>
+                {group.sources.map((source) => halo(source.id, source.x ?? 0, source.y ?? 0, group.x, group.y))}
                 {halo("out", group.x, group.y, group.tx, group.ty)}
-                {/* Every source feeds INTO the pill: a plain segment, the same
-                    for evidence into a support and a challenger into a challenge. */}
                 {group.sources.map((source) => (
-                  <line
-                    key={source.id}
-                    x1={source.x ?? 100}
-                    y1={source.y ?? 100}
-                    x2={group.x}
-                    y2={group.y}
-                    stroke={lit(source.id) ? litColor : color}
-                    strokeWidth={lit(source.id) || concedes ? 2.5 : 1.5}
-                    strokeOpacity={lit(source.id) || concedes ? 1 : 0.7}
-                  />
+                  <line key={source.id} x1={source.x ?? 0} y1={source.y ?? 0} x2={group.x} y2={group.y}
+                    stroke={color} strokeWidth={2} strokeDasharray={isChallenge ? "6 5" : undefined}
+                    opacity={faded(source.id) ? 0.4 : 1} style={{ transition: "opacity 150ms" }} />
                 ))}
-                {/* The pill's own segment, into whatever it is about: a claim,
-                    or another pill. Dashed for a challenge. */}
-                <line
-                  x1={group.x}
-                  y1={group.y}
-                  x2={group.tx}
-                  y2={group.ty}
-                  stroke={lit("out") ? litColor : color}
-                  strokeWidth={(isChallenge || concedes ? 2.5 : 1.5) + (lit("out") ? 1 : 0)}
-                  strokeOpacity={lit("out") || concedes ? 1 : 0.7}
-                  strokeDasharray={isChallenge ? "6,3" : "none"}
-                />
-                {group.sources.map((source) =>
-                  hit(source.id, source.x ?? 100, source.y ?? 100, group.x, group.y))}
-                {hit("out", group.x, group.y, group.tx, group.ty)}
+                <line x1={group.x} y1={group.y} x2={group.tx} y2={group.ty}
+                  stroke={color} strokeWidth={2} strokeDasharray={isChallenge ? "6 5" : undefined}
+                  opacity={faded("out") ? 0.4 : 1} style={{ transition: "opacity 150ms" }} />
+                <g style={{ pointerEvents: "auto" }}>
+                  {group.sources.map((source) => hit(source.id, source.x ?? 0, source.y ?? 0, group.x, group.y))}
+                  {hit("out", group.x, group.y, group.tx, group.ty)}
+                </g>
               </g>
             );
           })}
 
-          {/* ── Pills (relation nodes) ─────────────────────────────── */}
+          {/* ── Joints: what each link is. A step is a round "so", amber once
+              someone says it doesn't follow; another kind of support says its
+              kind in plain words; a challenge says "doesn't follow" (at a
+              step) or "challenges" (at a claim) on its dashed line. */}
           {relationGroups.map((group) => {
             const isChallenge = isChallengeEdge(group.type);
-            // A concession's link wears the concession's colour.
-            const color = isChallenge
-              ? EDGE_COLORS.challenges
-              : group.label === CONCEDES_LABEL
-                ? "var(--concede)"
-                : group.label === SUBDEBATE_LABEL
-                ? EDGE_COLORS.NORMAL
-                : isSupportEdge(group.type)
-                ? EDGE_COLORS.PARENT_CHILD
-                : EDGE_COLORS.NORMAL;
-            // ═══ EXPERIMENT: SEMANTIC ZOOM ─ basis labels vanish on the map ═══
-            // A concession's pill stays: it is the turn in the argument.
             const concedes = group.label === CONCEDES_LABEL;
-            // LINK PILLS TRIAL: the simple layout shows them too, as the old one does.
-            // To take them off it again: `((semanticZoom && detailTier === "map") || simpleMap)`.
-            const label = (semanticZoom && detailTier === "map") && !concedes ? "" : group.label;
-            const jw = label.length * JUNCTION_CHAR_WIDTH + JUNCTION_PADDING_X * 2;
-            // A selected pill wears the same solid yellow outline a current
-            // claim does. Its own colour (support/challenge) stays in the text.
-            const isSelectedJunction = selectedId === group.key;
-            const junctionStroke = isSelectedJunction ? CURRENT_STROKE : color;
-            const junctionStrokeWidth = isSelectedJunction ? 3 : 1.5;
-            const ringW = (label ? jw : JUNCTION_DOT_RADIUS * 2) + 10;
-            const ringH = (label ? JUNCTION_HEIGHT : JUNCTION_DOT_RADIUS * 2) + 10;
-
+            const isSelected = selectedId === group.key;
+            const challenged = stepChallenged.has(group.key) || group.undercutForViewer;
+            const faded = !!focus && !focus.litGroups.has(group.key) && !isSelected;
+            const words = isChallenge
+              ? (group.targetRelationKey ? STEP_WORDS : CLAIM_CHALLENGE_WORDS)
+              : concedes ? "concedes" : jointWord(group.label);
+            const ink = isChallenge || challenged ? "var(--open)" : concedes ? "var(--concede)" : "var(--text-2)";
+            const ring = isSelected ? "var(--accent)" : challenged ? "var(--open)" : concedes ? "var(--concede)" : "var(--line-strong)";
+            const fill = challenged ? "var(--open-soft)" : "var(--panel)";
+            let shape: React.ReactNode;
+            let hitW: number, hitH: number;
+            if (isChallenge) {
+              // A label on the dashed line, over a patch of the map's own colour.
+              const lw = textWidth(words, 12, 600) + 12;
+              hitW = lw; hitH = 20;
+              shape = (
+                <>
+                  <rect x={-lw / 2} y={-10} width={lw} height={20} rx={4} fill="var(--bg)"
+                    stroke={isSelected ? "var(--accent)" : "none"} strokeWidth={2} />
+                  <text textAnchor="middle" dominantBaseline="central" fontSize={12} fontWeight={600} fill={ink}
+                    style={{ userSelect: "none" }}>{words}</text>
+                </>
+              );
+            } else if (words === "so") {
+              hitW = hitH = SO_R * 2;
+              shape = (
+                <>
+                  <circle r={SO_R} fill={fill} stroke={ring} strokeWidth={2} />
+                  <text textAnchor="middle" dominantBaseline="central" fontSize={12.5} fontWeight={700} fill={ink}
+                    style={{ userSelect: "none" }}>so</text>
+                </>
+              );
+            } else {
+              const pw = textWidth(words, 12, 600) + 20;
+              hitW = pw; hitH = WORD_PILL_H;
+              shape = (
+                <>
+                  <rect x={-pw / 2} y={-WORD_PILL_H / 2} width={pw} height={WORD_PILL_H} rx={WORD_PILL_H / 2}
+                    fill={concedes ? "var(--concede-panel)" : fill} stroke={ring} strokeWidth={2} />
+                  <text textAnchor="middle" dominantBaseline="central" fontSize={12} fontWeight={600} fill={ink}
+                    style={{ userSelect: "none" }}>{words}</text>
+                </>
+              );
+            }
             return (
               <g
                 key={group.key}
                 transform={`translate(${group.x},${group.y})`}
                 className="graph-junction"
-                opacity={focus && !focus.litGroups.has(group.key) && !isSelectedJunction ? (concedes ? 0.85 : 0.45) : 1}
+                data-joint={isChallenge ? (group.targetRelationKey ? "step-challenge" : "challenge") : words === "so" ? (challenged ? "so-challenged" : "so") : "word"}
+                opacity={faded ? (concedes ? 0.85 : 0.45) : 1}
                 style={{ cursor: group.selectable ? "pointer" : "default", transition: "opacity 150ms" }}
                 onClick={(e) => {
+                  e.stopPropagation();
                   if (group.selectable) handleJunctionClick(group.key, e);
                 }}
               >
-                {/* Hit area. A pill is ~20px tall and shrinks with the zoom;
-                    without padding it is unclickable at Fit. Transparent, not
-                    "none": it must catch the click and draw nothing. */}
-                <rect
-                  x={-jw / 2 - 8}
-                  y={-JUNCTION_HEIGHT / 2 - 8}
-                  width={jw + 16}
-                  height={JUNCTION_HEIGHT + 16}
-                  fill="transparent"
-                />
-                {/* Undercut for the viewer: this argument carries nothing for
-                    them until the challenge against it is answered. */}
-                {group.undercutForViewer && (
-                  <rect
-                    x={-ringW / 2}
-                    y={-ringH / 2}
-                    width={ringW}
-                    height={ringH}
-                    rx={ringH / 2}
-                    fill="none"
-                    stroke={EDGE_COLORS.challenges}
-                    strokeWidth={2}
-                    strokeDasharray="4,3"
-                  />
-                )}
-                {label ? (
-                  <>
-                    <rect
-                      x={-jw / 2}
-                      y={-JUNCTION_HEIGHT / 2}
-                      width={jw}
-                      height={JUNCTION_HEIGHT}
-                      rx={JUNCTION_HEIGHT / 2}
-                      fill={concedes ? "var(--concede)" : "var(--bg)"}
-                      stroke={junctionStroke}
-                      strokeWidth={junctionStrokeWidth}
-                    />
-                    <text
-                      textAnchor="middle"
-                      dominantBaseline="central"
-                      fontSize={9}
-                      fontWeight={concedes ? 700 : 600}
-                      fill={concedes ? "var(--bg)" : color}
-                      style={{ pointerEvents: "none", letterSpacing: "0.03em" }}
-                    >
-                      {label}
-                    </text>
-                  </>
-                ) : (
-                  // No basis chosen: a plain dot. Still a node -- it has to be,
-                  // so sources converge on it and so it can be a target.
-                  <circle
-                    r={JUNCTION_DOT_RADIUS}
-                    fill="var(--bg)"
-                    stroke={junctionStroke}
-                    strokeWidth={junctionStrokeWidth}
-                  />
-                )}
+                {/* A bigger target than the shape, for a finger. */}
+                <rect x={-hitW / 2 - 8} y={-hitH / 2 - 8} width={hitW + 16} height={hitH + 16} fill="transparent" />
+                {shape}
               </g>
             );
           })}
 
-          {/* ── Nodes ─────────────────────────────────────────────── */}
+          {/* ── Cards ─────────────────────────────────────────────── */}
           {positionedNodes.map((node) => {
-            const cx = node.x ?? 100;
-            const cy = node.y ?? 100;
-            const fullHeight = fullClaimHeights?.get(node.id);
-            const w = fullHeight ? FULL_CLAIM_WIDTH : node.isRoot ? ROOT_WIDTH : NODE_WIDTH;
-            const h = fullHeight ?? (node.isRoot ? ROOT_HEIGHT : NODE_HEIGHT);
-            const isSelected = node.id === selectedId;
-            // Selecting a pill also focuses the claim it argues for (so the
-            // panel and modal have it), but only ONE thing should wear the
-            // highlight -- the pill. The claim's own colours stay.
-            const linkSelected = !!selectedId && selectedId.startsWith("r");
-            const isCurrent = node.isCurrent && !linkSelected;
-            const colors = STATUS_COLORS[node.status || ""] || DEFAULT_NODE_COLOR;
-            // CHALLENGE COLOUR TRIAL: on the simple layout the orange body says
-            // "a challenge" and the border is left to its status.
-            const isChallenge = node.type === "challenge";
-            // Challenge (root) claims get an orange-tinted body and border; the
-            // current/selected highlight still takes precedence when active.
-            // A concession has its own tint and weight; a claim given up keeps
-            // its body but wears a broken fuchsia border.
-            const isConcession = node.type === "concession";
-            const isConceded = !!concededBy[node.id];
-            const fill = isChallenge ? "var(--challenge-panel)" : isConcession ? "var(--concede-panel)" : colors.fill;
-            const stroke = isCurrent ? CURRENT_STROKE : isConceded ? "var(--concede)" : restingStroke(node, !simpleMap);
-            const strokeWidth = isCurrent ? 4 : isSelected || isChallenge || isConcession || isConceded ? 3 : 2;
-            // ═══════════ EXPERIMENT: SEMANTIC ZOOM (per-node detail) ═══════════
-            // `tier` is "full" whenever the experiment is off, so every branch
-            // below collapses to the original behaviour.
-            // The simple layout's labels are short and never cut: full detail.
-            const tier: DetailTier = semanticZoom && !simpleMap ? detailTier : "full";
-
-            // Text is COUNTER-SCALED below "full": the font grows as the graph
-            // shrinks, so a label stays about the same size on screen however
-            // far you zoom out. Simply hiding text made the zoomed-out view
-            // legible-by-omission, which is not the same as useful -- you could
-            // see the shape of the argument but not what any of it said.
-            //
-            // The trade is characters, not pixels: bigger glyphs in a fixed
-            // node mean fewer of them, so the label shortens as you zoom out
-            // rather than becoming unreadable.
-            const effScale = semanticZoom ? Math.max(zoomScale, 0.05) : 1;
-            // The cap matters: counter-scaling only works while the glyphs
-            // still fit the node, and the node is shrinking too. Past 6x the
-            // box is a few screen pixels wide and no font size rescues it.
-            const fontScale = tier === "full" ? 1 : Math.min(1 / effScale, 6);
-            const bodyFontSize = 10 * fontScale;
-            // Once the counter-scale is capped out, the on-screen size starts
-            // falling again. Below ~7px the label is noise rather than
-            // information, so drop it and let colour and shape carry the view.
-            const labelLegible = tier === "full" || bodyFontSize * effScale >= 7;
-            // 0.55em is about the average glyph width for this face.
-            const charsThatFit = Math.max(
-              4,
-              Math.floor((node.isRoot ? ROOT_WIDTH : NODE_WIDTH) / (bodyFontSize * 0.55)) - 1
-            );
-            const cardText = simpleMap?.labels[node.id] ?? node.text;
-            const simplePart = simpleMap?.parts[node.id];
-            const simpleState = simpleMap?.states[node.id]; // STATUS TRIAL
-            const lines = !labelLegible
-              ? []
-              : tier === "full"
-                ? wrapText(cardText, fullHeight ? FULL_CLAIM_CHARS : CHARS_PER_LINE, fullHeight ? Infinity : MAX_LINES)
-                : wrapText(cardText, charsThatFit, 2);
-            // ═══════════ END EXPERIMENT (per-node detail) ═══════════
-            // Center the whole block (sentence + creator + status) based on
-            // this node's actual line count, instead of reserving fixed
-            // room for MAX_LINES -- keeps everything close together
-            // regardless of how long the sentence is.
-            const sentenceGap = 4;
-            const lineH = tier === "full" ? LINE_HEIGHT : LINE_HEIGHT * fontScale;
-            const contentHeight =
-              tier === "full"
-                ? lines.length * LINE_HEIGHT + sentenceGap +
-                  (simpleMap ? 1 + (simpleState ? 1 : 0) + (simplePart?.size ? 1 : 0) + (steps[node.id]?.length ?? 0) : 2) * LINE_HEIGHT
-                : lines.length * lineH;
-            const sentenceTop = -contentHeight / 2 + lineH * 0.8;
-            const creatorY = sentenceTop + (lines.length - 1) * LINE_HEIGHT + sentenceGap + LINE_HEIGHT;
-            const statusY = creatorY + LINE_HEIGHT;
-            const statusLabel =
-              node.status === "TRUE_CLAIM" ? "Status: True" :
-              node.status === "FALSE_CLAIM" ? "Status: False" :
-              "Status: Undetermined";
-            const statusColor = statusColorOf(node);
-
-            // Claims unrelated to the selection step back.
-            const dimmed = !!focus && !isSelected && !focus.connectedIds.has(node.id);
+            const cx = node.x ?? 0;
+            const cy = node.y ?? 0;
+            const look = cardLooks.get(node.id) ?? measureCard(textOf(node), metaOf(node));
+            const w = CARD_W;
+            const h = look.height;
+            const x0 = -w / 2, y0 = -h / 2;
+            const isSelected = node.id === selectedId && !(selectedId ?? "").startsWith("r");
+            const isPending = pendingIds.has(node.id);
+            // Focus dims what is not connected to the selection.
+            const faded = !!focus && !isSelected && !focus.connectedIds.has(node.id);
+            const edge = edgeColorOf(node);
+            const state = stateLook(stateOf(node.id));
+            const tag = tagOf(node);
+            const textX = x0 + EDGE_W + PAD_X;
+            // Zoomed far out: fewer words, bigger, and no bottom line.
+            const far = semanticZoom && detailTier === "map";
+            const farFont = Math.min(TEXT_FONT / Math.max(zoomScale, 0.05), TEXT_FONT * 3);
+            const lines = far
+              ? wrapToWidth(textOf(node), TEXT_W, farFont, 600, Math.max(1, Math.floor((h - PAD_Y * 2) / (farFont * 1.3))))
+              : look.lines;
+            const lineH = far ? farFont * 1.3 : TEXT_LH;
+            const metaTop = y0 + PAD_Y + look.lines.length * TEXT_LH + META_GAP;
+            const r = 10;
+            const bodyPath = `M ${x0 + EDGE_W} ${y0} H ${x0 + w - r} A ${r} ${r} 0 0 1 ${x0 + w} ${y0 + r} ` +
+              `V ${y0 + h - r} A ${r} ${r} 0 0 1 ${x0 + w - r} ${y0 + h} H ${x0 + EDGE_W} Z`;
             return (
               <g
                 key={node.id}
                 className="graph-node"
                 data-claim-id={node.id}
-                opacity={dimmed ? (isConcession || isConceded ? 0.85 : 0.45) : 1}
+                data-claim-state={stateOf(node.id)}
+                opacity={faded ? (node.type === "concession" || concededBy[node.id] ? 0.85 : 0.45) : 1}
                 style={{ cursor: "pointer", transition: "opacity 150ms" }}
                 transform={`translate(${cx},${cy})`}
                 onClick={(e) => handleNodeClick(node, e)}
-                onPointerEnter={(e) => {
-                  const rect = containerRef.current?.getBoundingClientRect();
-                  setTooltip({
-                    text: node.text,
-                    x: e.clientX - (rect?.left ?? 0),
-                    y: e.clientY - (rect?.top ?? 0),
-                  });
+                onPointerEnter={() => {
                   if (links?.connectedIds.has(node.id)) setHoverIds([node.id]);
                 }}
                 onPointerLeave={() => {
-                  setTooltip(null);
                   if (hot.has(node.id)) setHoverIds([]);
                 }}
               >
-                {/* Hovered connection: outlined, as its card and line are */}
                 {hot.has(node.id) && (
-                  <rect
-                    x={-w / 2 - 6}
-                    y={-h / 2 - 6}
-                    width={w + 12}
-                    height={h + 12}
-                    rx={13}
-                    ry={13}
-                    fill="none"
-                    stroke="var(--accent-hover)"
-                    strokeWidth={2.5}
-                    style={{ pointerEvents: "none" }}
-                  />
+                  <rect x={x0 - 6} y={y0 - 6} width={w + 12} height={h + 12} rx={14} fill="none"
+                    stroke="var(--accent-hover)" strokeWidth={2.5} style={{ pointerEvents: "none" }} />
                 )}
-                {/* Glow ring */}
-                {(isSelected || isCurrent) && (
-                  <rect
-                    x={-w / 2 - 8}
-                    y={-h / 2 - 8}
-                    width={w + 16}
-                    height={h + 16}
-                    rx={14}
-                    ry={14}
-                    fill="none"
-                    stroke={isCurrent ? CURRENT_STROKE : colors.stroke}
-                    strokeWidth="2"
-                    strokeOpacity="0.4"
-                    filter={`url(#${component.id}-glow)`}
-                  />
-                )}
-                {/* Node body */}
-                <rect
-                  x={-w / 2}
-                  y={-h / 2}
-                  width={w}
-                  height={h}
-                  rx={10}
-                  ry={10}
-                  fill={fill}
-                  stroke={stroke}
-                  strokeWidth={strokeWidth}
-                  strokeDasharray={isConceded && !isCurrent ? "6,3" : undefined}
-                />
-                {/* Claim sentence (wrapped, up to MAX_LINES), top-anchored */}
-                <text
-                  textAnchor="middle"
-                  fill="var(--text-primary)"
-                  fontSize={bodyFontSize}
-                  fontWeight="500"
-                  style={{ pointerEvents: "none", userSelect: "none" }}
-                >
+                {/* The edge is the card's state; the body sits over the rest. */}
+                <rect x={x0} y={y0} width={w} height={h} rx={r} fill={edge} data-card-edge={node.id} />
+                <path d={bodyPath} fill="var(--panel)" />
+                <rect x={x0} y={y0} width={w} height={h} rx={r} fill="none"
+                  stroke={isSelected ? "var(--accent)" : "var(--line)"} strokeWidth={isSelected ? 2 : 1}
+                  strokeDasharray={isPending ? "5 4" : undefined} />
+                <text fill="var(--text)" fontSize={far ? farFont : TEXT_FONT} fontWeight={600}
+                  style={{ pointerEvents: "none", userSelect: "none" }}>
                   {lines.map((line, i) => (
-                    <tspan key={i} x={0} y={sentenceTop + i * lineH}>
-                      {line}
-                    </tspan>
+                    <tspan key={i} x={textX} y={y0 + PAD_Y + lineH * 0.78 + i * lineH}>{line}</tspan>
                   ))}
                 </text>
-                {/* Author badge — colored dot + initial, top-left corner.
-                    Separate visual channel from the status color (node fill/
-                    border) so the two don't compete for the same signal. */}
-                {node.creatorUsername && !subdebates[node.id] && !simpleMap && (
-                  <g style={{ pointerEvents: "none" }}>
-                    <circle
-                      cx={-w / 2 + 12}
-                      cy={-h / 2 + 12}
-                      r={7}
-                      fill={colorForAuthor(node.creatorUsername)}
-                      stroke="var(--surface-card)"
-                      strokeWidth={1.5}
-                    />
-                    <text
-                      x={-w / 2 + 12}
-                      y={-h / 2 + 12}
-                      textAnchor="middle"
-                      dominantBaseline="central"
-                      fontSize="8"
-                      fontWeight="700"
-                      fill="var(--bg)"
-                      style={{ userSelect: "none" }}
-                    >
-                      {node.creatorUsername.charAt(0).toUpperCase()}
+                {!far && (
+                  <g style={{ pointerEvents: "none" }} data-card-meta={node.id}>
+                    <circle cx={textX + 4} cy={metaTop + META_LH / 2} r={4}
+                      fill={state.hollow ? "none" : edge} stroke={edge} strokeWidth={1.6} />
+                    <text fill="var(--text-2)" fontSize={META_FONT} style={{ userSelect: "none" }}>
+                      {look.meta.map((line, i) => (
+                        <tspan key={i} x={textX + 14} y={metaTop + META_LH * 0.74 + i * META_LH}>{line}</tspan>
+                      ))}
                     </text>
                   </g>
                 )}
-                {/* Conceded, or the concession itself: a tag straddling the
-                    top edge, so either reads at any zoom. */}
-                {(isConceded || isConcession) && (() => {
-                  // A subdebate whose own claim was given up: say who won with it.
-                  const won = isConceded && subdebateScores[node.id]?.won ? ` · ${subdebateScores[node.id].leadWords}` : "";
-                  const label = isConceded ? `Conceded by ${concededBy[node.id]}${won}` : "Concession";
-                  const tagW = label.length * 4.6 + 14;
+                {tag && (() => {
+                  const tw = textWidth(tag.words, 11.5, 700) + 16;
                   return (
-                    <g style={{ pointerEvents: "none" }} transform={`translate(0, ${-h / 2})`}>
-                      <rect x={-tagW / 2} y={-7} width={tagW} height={14} rx={7} ry={7}
-                        fill="var(--concede)" />
-                      <text textAnchor="middle" dominantBaseline="central" fontSize="8" fontWeight="700"
-                        fill="var(--bg)" style={{ userSelect: "none" }}>
-                        {label}
+                    <g style={{ pointerEvents: "none" }} transform={`translate(${x0 + 12}, ${y0 - 10})`} data-card-tag={node.id}>
+                      <rect width={tw} height={20} rx={10}
+                        fill={tag.strong ? "var(--accent)" : "var(--panel)"}
+                        stroke={tag.strong ? "none" : "var(--accent)"} strokeWidth={1.5} />
+                      <text x={tw / 2} y={10} textAnchor="middle" dominantBaseline="central" fontSize={11.5} fontWeight={700}
+                        fill={tag.strong ? "#fff" : "var(--accent-hover)"} style={{ userSelect: "none" }}>
+                        {tag.words}
                       </text>
                     </g>
                   );
                 })()}
-                {/* Where it stands: a pill straddling the top edge. On a subdebate
-                    it is grey while open and the winning side's colour once its
-                    claim is conceded; on a topic it counts its subdebates won,
-                    open and never challenged. A conceded subdebate says it on its
-                    Conceded tag. Drawn at a fixed size in map units, like the
-                    box, so it shrinks with the map instead of keeping its size
-                    on screen. */}
-                {/* A part where the record runs one way: a second frame round
-                    the card, and a pill naming the state of the record in
-                    words ("Start here · Answer agreed by both sides"). Folded,
-                    a tag above the card's right edge says the key reply is
-                    inside. Shape and words, not colour alone. */}
-                {!isConceded && oneSided[node.id]?.state === "one" && (() => {
-                  const part = oneSided[node.id];
-                  const pillFont = 8;
-                  const pillH = 14;
-                  const label = `◆ Start here · ${part.short || part.label}`;
-                  const pillW = label.length * pillFont * 0.56 + 16;
-                  const folded = !!part.deciding && !shown.has(part.deciding);
-                  const tag = "◆ Key reply folded inside";
-                  const tagW = tag.length * 7.5 * 0.56 + 12;
-                  return (
-                    <g style={{ pointerEvents: "none" }}>
-                      <title>{`Start here: ${part.label}${part.waiting ? `. ${part.waiting}.` : "."}`}</title>
-                      <rect x={-w / 2 - 5} y={-h / 2 - 5} width={w + 10} height={h + 10} rx={13} ry={13}
-                        fill="none" stroke="var(--settled)" strokeWidth={1.5} data-onesided-frame={node.id} />
-                      <g transform={`translate(0, ${-h / 2})`}>
-                        <rect x={-pillW / 2} y={-pillH / 2} width={pillW} height={pillH} rx={pillH / 2} ry={pillH / 2}
-                          fill="var(--panel-2)" stroke="var(--settled)" strokeWidth={1.25} />
-                        <text textAnchor="middle" dominantBaseline="central" fontSize={pillFont} fontWeight="700"
-                          fill="var(--text)" style={{ userSelect: "none" }} data-onesided-pill={node.id}>
-                          {label}
-                        </text>
-                      </g>
-                      {folded && (
-                        <g transform={`translate(${w / 2 - tagW}, ${-h / 2 - 22})`}>
-                          <rect x={0} y={0} width={tagW} height={12} rx={6} ry={6}
-                            fill="var(--panel)" stroke="var(--line-strong)" strokeWidth={1} />
-                          <text x={tagW / 2} y={6} textAnchor="middle" dominantBaseline="central" fontSize={7.5}
-                            fontWeight="600" fill="var(--text-2)" style={{ userSelect: "none" }} data-onesided-folded={node.id}>
-                            {tag}
-                          </text>
-                        </g>
-                      )}
-                    </g>
-                  );
-                })()}
-                {/* The reply that does the work in a part marked above: a
-                    dashed frame and a "Key reply" tag on its top edge. */}
-                {keyReplyOf[node.id] && (() => {
-                  const label = "◆ Key reply";
-                  const tagW = label.length * 8 * 0.6 + 14;
-                  return (
-                    <g style={{ pointerEvents: "none" }}>
-                      <rect x={-w / 2 - 5} y={-h / 2 - 5} width={w + 10} height={h + 10} rx={13} ry={13}
-                        fill="none" stroke="var(--settled)" strokeWidth={2} strokeDasharray="5,3" />
-                      <g transform={`translate(${-w / 2 + 10 + tagW / 2}, ${-h / 2 - 5})`}>
-                        <rect x={-tagW / 2} y={-7} width={tagW} height={14} rx={7} ry={7}
-                          fill="var(--settled)" />
-                        <text textAnchor="middle" dominantBaseline="central" fontSize="8" fontWeight="700"
-                          fill="var(--bg)" style={{ userSelect: "none" }} data-key-reply={node.id}>
-                          {label}
-                        </text>
-                      </g>
-                    </g>
-                  );
-                })()}
-                {!isConceded && oneSided[node.id]?.state !== "one" && ((subdebateScores[node.id] && !simpleMap) || groupLeads[node.id]) && (() => {
-                  const pillFont = 8;
-                  const pillH = 14;
-                  // The simple layout says a part's state on the card itself.
-                  const score = simpleMap ? undefined : subdebateScores[node.id];
-                  if (score) {
-                    const label = score.leadWords ?? "";
-                    if (!label) return null;
-                    const pillW = label.length * pillFont * 0.6 + 14;
-                    return (
-                      <g style={{ pointerEvents: "none" }} transform={`translate(0, ${-h / 2})`}>
-                        <rect x={-pillW / 2} y={-pillH / 2} width={pillW} height={pillH} rx={pillH / 2} ry={pillH / 2}
-                          fill={isAgreed(score.leadWords) ? "var(--settled)" : leadColor(score.lead)} />
-                        <text textAnchor="middle" dominantBaseline="central" fontSize={pillFont} fontWeight="700"
-                          fill="var(--bg)" style={{ userSelect: "none" }}>
-                          {label}
-                        </text>
-                      </g>
-                    );
-                  }
-                  const g = groupLeads[node.id];
-                  const parts = groupParts(g);
-                  const plain = `Subdebates: ${parts.map((part) => part.text).join(" · ")}`;
-                  const pillW = plain.length * pillFont * 0.56 + 14;
-                  return (
-                    <g style={{ pointerEvents: "none" }} transform={`translate(0, ${-h / 2})`}>
-                      <rect x={-pillW / 2} y={-pillH / 2} width={pillW} height={pillH} rx={pillH / 2} ry={pillH / 2}
-                        fill="var(--panel-2)" stroke="var(--line-strong)" strokeWidth={1} />
-                      <text textAnchor="middle" dominantBaseline="central" fontSize={pillFont} fontWeight="700"
-                        fill="var(--text)" style={{ userSelect: "none" }}>
-                        {"Subdebates: "}
-                        {parts.map((part, i) => (
-                          <tspan key={part.text} fill={part.color ?? "var(--text)"}>{(i > 0 ? " · " : "") + part.text}</tspan>
-                        ))}
-                      </text>
-                    </g>
-                  );
-                })()}
-                {/* A subdebate: what has become of each side's claims, along the
-                    box's bottom edge. Two bars, for the topic (blue tick) over
-                    against it (orange tick), each as shares of its own side, so
-                    the side with more claims doesn't draw a bigger bar. The tag
-                    under them says it in numbers. All of it is a fixed size in
-                    map units, like the box, so it shrinks with the map. */}
-                {subdebateScores[node.id] && !simpleMap && (() => {
-                  const score = subdebateScores[node.id];
-                  const barH = 3;
-                  const gap = 1;
-                  const tick = 4;
-                  const barW = w - 16 - tick - gap;
-                  const barX = -w / 2 + 8 + tick + gap;
-                  const row = (side: SubdebateSide, y: number, tickColor: string) => {
-                    let x = barX;
-                    const unanswered = side.unanswered ?? 0;
-                    // Answered but challenged again is pale; no reply at all is solid.
-                    const parts: [number, string, number][] = [
-                      [side.defended, "var(--settled)", 1],
-                      [side.challenged - unanswered, "var(--open)", 0.5],
-                      [unanswered, "var(--open)", 1],
-                      [side.conceded, "var(--concede)", 1],
-                      [side.untouched, "var(--text-3)", 1],
-                    ];
-                    return (
-                      <>
-                        <rect x={-w / 2 + 8} y={y} width={tick} height={barH} fill={tickColor} />
-                        {side.claims === 0
-                          ? <rect x={barX} y={y} width={barW} height={barH} fill="var(--panel)" />
-                          : parts.map(([count, color, opacity], i) => {
-                              const width = (barW * count) / side.claims;
-                              const rect = count > 0 ? <rect key={i} x={x} y={y} width={width} height={barH} fill={color} fillOpacity={opacity} /> : null;
-                              x += width;
-                              return rect;
-                            })}
-                      </>
-                    );
-                  };
-                  const barsTop = h / 2 - barH - gap / 2;
-                  const barsBottom = h / 2 + barH + gap / 2;
-                  const tagFont = 8;
-                  const tagLineH = 11;
-                  const sideWords = (side: SubdebateSide) =>
-                    `${side.defended} defended, ${side.challenged} challenged` +
-                    `${(side.unanswered ?? 0) > 0 ? ` (${side.unanswered} no reply)` : ""}` +
-                    `${side.conceded > 0 ? `, ${side.conceded} conceded` : ""}`;
-                  const forLine = `For ${sideWords(score.for)}`;
-                  const againstLine = `Against ${sideWords(score.against)}`;
-                  const tagW = Math.max(forLine.length, againstLine.length) * tagFont * 0.56 + 12;
-                  const tagH = 2 * tagLineH + 4;
-                  const tagTop = barsBottom + gap;
-                  return (
-                    <g style={{ pointerEvents: "none" }}>
-                      {row(score.for, barsTop, "var(--accent)")}
-                      {row(score.against, barsTop + barH + gap, "var(--challenge)")}
-                      <g>
-                        <rect x={-tagW / 2} y={tagTop} width={tagW} height={tagH} rx={8}
-                          fill="var(--panel-2)" stroke="var(--line-strong)" strokeWidth={1} />
-                        <text textAnchor="middle" fontSize={tagFont} fontWeight="700" fill="var(--text)" style={{ userSelect: "none" }}>
-                          <tspan x={0} y={tagTop + 2 + tagLineH * 0.8} fill="var(--accent-hover)">{forLine}</tspan>
-                          <tspan x={0} y={tagTop + 2 + tagLineH * 1.8} fill="var(--challenge)">{againstLine}</tspan>
-                        </text>
-                      </g>
-                    </g>
-                  );
-                })()}
-                {/* Created by / Status — only at "full".
-                    ═══ EXPERIMENT: SEMANTIC ZOOM ═══
-                    At 8px these are the first things to become illegible, and
-                    both are already carried by other channels: the author by
-                    the coloured badge above, the status by the node's own
-                    fill and border. Dropping them loses no information at a
-                    scale where they could not be read anyway. */}
-                {tier === "full" && simpleMap && (
-                  <>
-                    <text textAnchor="middle" y={creatorY} fill="var(--text-muted)" fontSize="8"
-                      style={{ pointerEvents: "none" }} data-simple-by={node.id}>
-                      {`By: ${node.creatorUsername || `#${node.id}`}`}
-                    </text>
-                    {/* STATUS TRIAL: the dot and word the outline shows. */}
-                    {simpleState && (() => {
-                      const look = stateLook(simpleState);
-                      return (
-                        <g style={{ pointerEvents: "none" }} data-simple-state={node.id}>
-                          <circle cx={-simpleState.length * 2.35 - 4} cy={statusY - 3} r={2.9}
-                            fill={look.hollow ? "none" : look.color} stroke={look.color} strokeWidth={1.4} />
-                          <text textAnchor="middle" x={3} y={statusY} fontSize="8.5" fontWeight="700" fill="var(--text-2)">
-                            {simpleState}
-                          </text>
-                        </g>
-                      );
-                    })()}
-                    {(steps[node.id] ?? []).map((words, i) => (
-                      <text key={words} textAnchor="middle" fontSize="8.5" fontWeight="700" fill="var(--challenge)"
-                        y={creatorY + ((simpleState ? 1 : 0) + (simplePart?.size ? 1 : 0) + 1 + i) * LINE_HEIGHT}
-                        style={{ pointerEvents: "none" }} data-simple-step={node.id}>
-                        {words}
-                      </text>
-                    ))}
-                    {simplePart?.size && (
-                      <text textAnchor="middle" y={statusY + LINE_HEIGHT} fill="var(--text-muted)" fontSize="8"
-                        style={{ pointerEvents: "none" }} data-simple-size={node.id}>
-                        {simplePart.size}
-                      </text>
-                    )}
-                  </>
-                )}
-                {tier === "full" && !simpleMap && (
-                  <>
-                    <text
-                      textAnchor="middle"
-                      y={creatorY}
-                      fill="var(--text-muted)"
-                      fontSize="8"
-                      style={{ pointerEvents: "none" }}
-                    >
-                      {subdebates[node.id] ? subdebates[node.id][0] : `By: ${node.creatorUsername || `#${node.id}`}`}
-                    </text>
-                    <text
-                      textAnchor="middle"
-                      y={statusY}
-                      fill={subdebates[node.id] ? "var(--text-2)" : statusColor}
-                      fontSize="8"
-                      fontWeight="600"
-                      style={{ pointerEvents: "none" }}
-                    >
-                      {subdebates[node.id] ? subdebates[node.id][1] : statusLabel}
-                    </text>
-                  </>
-                )}
                 {/* Open or fold: on the right edge, "+N" for the claims folded
                     under it, "−" once its replies show. The only way to open
-                    or fold a claim: pressing it neither selects nor moves the
-                    camera. A claim with nothing under it has none. */}
+                    or fold a claim. A claim with nothing under it has none. */}
                 {markers.has(node.id) && (() => {
                   const m = markers.get(node.id)!;
                   const label = m.open ? "−" : `+${m.hidden}`;
                   const mw = Math.max(28, label.length * 8.5 + 14);
                   const mh = 24;
-                  // About a fingertip on screen whatever the zoom, but never so
-                  // wide it reaches the next claim.
                   const hitR = Math.min(34, Math.max(22, 22 / Math.max(zoomScale, 0.1)));
                   return (
                     <g
@@ -2119,14 +1542,12 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                         openOrFold(node.id, m.open);
                       }}
                     >
-                      <title>{m.open ? "Fold away the replies under this claim" : `Open: ${m.hidden} claim${m.hidden === 1 ? "" : "s"} under this`}</title>
-                      {/* A bigger target than the pill, for a finger */}
                       <circle r={hitR} fill="transparent" />
                       <rect x={-mw / 2} y={-mh / 2} width={mw} height={mh} rx={mh / 2} ry={mh / 2}
                         fill={m.open ? "var(--panel-2)" : "var(--accent)"}
                         stroke={m.open ? "var(--line-strong)" : "var(--accent)"} strokeWidth={1.5} />
                       <text textAnchor="middle" dominantBaseline="central" fontSize={m.open ? 16 : 12} fontWeight="700"
-                        fill={m.open ? "var(--text)" : "var(--bg)"} style={{ userSelect: "none", pointerEvents: "none" }}>
+                        fill={m.open ? "var(--text)" : "#fff"} style={{ userSelect: "none", pointerEvents: "none" }}>
                         {label}
                       </text>
                     </g>
@@ -2142,29 +1563,6 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
           by React: they move with the camera on every frame. */}
       <div ref={cardsHostRef} className="graph-cards" />
 
-      {/* Tooltip */}
-      {tooltip && (
-        <div
-          className="graph-tooltip"
-          style={{
-            position: "absolute",
-            left: tooltip.x + 12,
-            top: tooltip.y - 10,
-            background: "var(--surface-elevated)",
-            border: "1px solid var(--border-default)",
-            borderRadius: "var(--radius-md)",
-            padding: "0.5rem 0.75rem",
-            fontSize: "0.8125rem",
-            color: "var(--text-primary)",
-            maxWidth: "280px",
-            pointerEvents: "none",
-            zIndex: 100,
-            boxShadow: "var(--shadow-lg)",
-          }}
-        >
-          {tooltip.text}
-        </div>
-      )}
 
       {/* OUTLINE TRIAL: the outline, over the map, when it is the view. */}
       {outlineShowing && simpleMap && (
@@ -2183,23 +1581,23 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
         />
       )}
 
-      {/* The map's switches: Focus and Side cards, each on its own, and
-          opening or folding the whole map at once. */}
+      {/* The map's switches, top right: Focus and Side cards, and opening or
+          folding the whole map. The simple layout keeps its switches behind
+          one Options control. */}
       {allNodes.length > 0 && (
         <div
           data-fold-controls
           ref={controlsRef}
           style={{
             position: "absolute",
-            // Top right: the Key is top left, and the chat bar and the zoom
-            // controls take the bottom on a phone. Wraps on a narrow map.
             top: "0.75rem",
             right: "0.75rem",
-            // The simple layout has no Key button to leave room for.
+            // The Key button is top left, outside the simple layout.
             maxWidth: simpleMap ? "calc(100% - 1.5rem)" : "calc(100% - 6.5rem)",
             display: "flex",
             flexWrap: "wrap",
             justifyContent: "flex-end",
+            alignItems: "flex-start",
             gap: "0.375rem",
             zIndex: 3,
           }}
@@ -2212,26 +1610,8 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                 { id: "outline", words: "Outline", on: outlinePicked },
                 { id: "map", words: "Map", on: !outlinePicked },
               ].map((v) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  data-view-choice={v.id}
-                  aria-pressed={v.on}
-                  onClick={() => pickOutline(v.id === "outline")}
-                  style={{
-                    whiteSpace: "nowrap",
-                    height: "28px",
-                    padding: "0 0.65rem",
-                    borderRadius: "9999px",
-                    border: `1px solid ${v.on ? "var(--accent)" : "var(--border-default)"}`,
-                    background: v.on ? "var(--accent)" : "var(--surface-elevated)",
-                    color: v.on ? "var(--bg, #fff)" : "var(--text-secondary)",
-                    fontWeight: v.on ? 700 : 400,
-                    cursor: "pointer",
-                    fontSize: "12px",
-                    boxShadow: "var(--shadow-lg)",
-                  }}
-                >
+                <button key={v.id} type="button" data-view-choice={v.id} aria-pressed={v.on}
+                  onClick={() => pickOutline(v.id === "outline")} style={chipStyle(v.on, true)}>
                   {v.words}
                 </button>
               ))}
@@ -2247,25 +1627,8 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                 ? "Side cards are on: the selected claim's connections show as cards at the edge. Click to hide them."
                 : "Side cards are off. Click to show the selected claim's connections as cards at the edge." },
           ].map((t) => (
-            <button
-              key={t.id}
-              data-map-switch={t.id}
-              aria-pressed={t.on}
-              title={t.title}
-              onClick={t.act}
-              style={{
-                whiteSpace: "nowrap",
-                height: "28px",
-                padding: "0 0.65rem",
-                borderRadius: "9999px",
-                border: `1px solid ${t.on ? "var(--accent)" : "var(--border-default)"}`,
-                background: t.on ? "var(--accent-soft)" : "var(--surface-elevated)",
-                color: t.on ? "var(--accent-hover)" : "var(--text-secondary)",
-                cursor: "pointer",
-                fontSize: "12px",
-                boxShadow: "var(--shadow-lg)",
-              }}
-            >
+            <button key={t.id} type="button" data-map-switch={t.id} aria-pressed={t.on} title={t.title}
+              onClick={t.act} style={chipStyle(t.on)}>
               {t.on ? "✓ " : ""}{t.words}
             </button>
           ))}
@@ -2273,52 +1636,17 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
             { id: "open", words: dims.width >= 420 && !simpleMap ? "Open everything" : "Open all", act: openEverything, off: everythingOpen },
             { id: "fold", words: dims.width >= 420 && !simpleMap ? "Fold everything" : "Fold all", act: foldEverything, off: false },
           ].map((b) => (
-            <button
-              key={b.id}
-              data-fold-all={b.id}
-              disabled={b.off}
-              onClick={b.act}
-              style={{
-                whiteSpace: "nowrap",
-                height: "28px",
-                padding: "0 0.65rem",
-                borderRadius: "9999px",
-                border: "1px solid var(--border-default)",
-                background: "var(--surface-elevated)",
-                color: b.off ? "var(--text-3)" : "var(--text-secondary)",
-                cursor: b.off ? "default" : "pointer",
-                fontSize: "12px",
-                boxShadow: "var(--shadow-lg)",
-              }}
-            >
+            <button key={b.id} type="button" data-fold-all={b.id} disabled={b.off} onClick={b.act}
+              style={{ ...chipStyle(false), color: b.off ? "var(--text-3)" : "var(--text-secondary)", cursor: b.off ? "default" : "pointer" }}>
               {b.words}
             </button>
           ))}
-          {/* The simple layout: everything else behind one Options control
-              (the map's own switches, so not on the outline). */}
           {simpleMap && !outlineShowing && (
-            <button
-              type="button"
-              data-map-options
-              aria-expanded={optionsOpen}
-              onClick={() => setOptionsOpen((was) => !was)}
-              style={{
-                whiteSpace: "nowrap",
-                height: "28px",
-                padding: "0 0.65rem",
-                borderRadius: "9999px",
-                border: `1px solid ${optionsOpen ? "var(--accent)" : "var(--border-default)"}`,
-                background: optionsOpen ? "var(--accent-soft)" : "var(--surface-elevated)",
-                color: optionsOpen ? "var(--accent-hover)" : "var(--text-secondary)",
-                cursor: "pointer",
-                fontSize: "12px",
-                boxShadow: "var(--shadow-lg)",
-              }}
-            >
+            <button type="button" data-map-options aria-expanded={optionsOpen}
+              onClick={() => setOptionsOpen((was) => !was)} style={chipStyle(optionsOpen)}>
               Options {optionsOpen ? "▴" : "▾"}
             </button>
           )}
-          {simpleMap && <StateLegend words={Object.values(simpleMap.states)} steps={Object.keys(steps).length > 0} />}
           {simpleMap && !outlineShowing && optionsOpen && (
             <div
               data-map-options-menu
@@ -2344,13 +1672,7 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
                 { id: "key", words: "Key", on: keyOpen, act: toggleKey },
                 { id: "text", words: "Text view instead of map", on: false,
                   act: () => window.dispatchEvent(new CustomEvent("shell:view", { detail: "text" })) },
-                { id: "reset", words: "Reset zoom", on: false, act: () => {
-                    const svg = d3.select(svgRef.current);
-                    const zoom = zoomRef.current;
-                    if (!svg.node() || !zoom) return;
-                    cancelFlight();
-                    svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity.translate(0, 0).scale(1));
-                  } },
+                { id: "reset", words: "Reset zoom", on: false, act: resetZoom },
                 { id: "fit", words: "Fit whole debate in view", on: false, act: () => fitToView() },
               ].map((o) => (
                 <button
@@ -2380,120 +1702,109 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
         </div>
       )}
 
-      {/* Controls (in the simple layout, under Options) */}
-      <div
-        style={{
-          display: simpleMap ? "none" : "flex",
-          position: "absolute",
-          bottom: "0.75rem",
-          right: "0.75rem",
-          gap: "0.375rem",
-          zIndex: 3,
-        }}
-      >
-        {/* ═══════════ EXPERIMENT: SEMANTIC ZOOM (toggle) ═══════════
-            Delete this button to remove the control; the feature then sits
-            permanently at SEMANTIC_ZOOM_DEFAULT. */}
-        <button
-          onClick={() => setSemanticZoom((v) => !v)}
-          className="graph-zoom-btn"
-          title={
-            semanticZoom
-              ? `Semantic zoom ON (${detailTier}) — click for classic view`
-              : "Semantic zoom OFF — click to simplify nodes when zoomed out"
-          }
-          style={{
-            width: "28px",
-            height: "28px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: semanticZoom ? "var(--accent-soft)" : "var(--surface-elevated)",
-            border: `1px solid ${semanticZoom ? "var(--accent)" : "var(--border-default)"}`,
-            borderRadius: "var(--radius-sm)",
-            cursor: "pointer",
-            color: semanticZoom ? "var(--accent-hover)" : "var(--text-secondary)",
-            fontSize: "0.8125rem",
-          }}
-        >
-          ⌸
-        </button>
-        {/* ═══════════ END EXPERIMENT (toggle) ═══════════ */}
-        <button
-          onClick={() => {
-            const svg = d3.select(svgRef.current);
-            const zoom = zoomRef.current;
-            if (!svg.node() || !zoom) return;
-            cancelFlight();
-            svg
-              .transition()
-              .duration(300)
-              .call(zoom.transform, d3.zoomIdentity.translate(0, 0).scale(1));
-          }}
-          className="graph-zoom-btn"
-          title="Reset zoom to 100%"
-          style={{
-            width: "28px",
-            height: "28px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "var(--surface-elevated)",
-            border: "1px solid var(--border-default)",
-            borderRadius: "var(--radius-sm)",
-            cursor: "pointer",
-            color: "var(--text-secondary)",
-            fontSize: "0.8125rem",
-          }}
-        >
-          ⟲
-        </button>
-        <button
-          onClick={() => fitToView()}
-          className="graph-zoom-btn"
-          title="Fit whole debate in view"
-          style={{
-            width: "28px",
-            height: "28px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "var(--surface-elevated)",
-            border: "1px solid var(--border-default)",
-            borderRadius: "var(--radius-sm)",
-            cursor: "pointer",
-            color: "var(--text-secondary)",
-            fontSize: "0.8125rem",
-          }}
-        >
-          ⊞
-        </button>
-      </div>
+      {/* Zoom controls, bottom left: the "Ask the AI" bar takes the bottom
+          right (in the simple layout they are under Options):
+          semantic zoom on or off, reset, and fit the whole debate. */}
+      {!simpleMap && !outlineShowing && allNodes.length > 0 && (
+        <div data-zoom-controls style={{ position: "absolute", bottom: "0.75rem", left: "0.75rem", display: "flex", gap: "0.375rem", zIndex: 3 }}>
+          {[
+            { id: "semantic", glyph: "⌸", on: semanticZoom, act: () => setSemanticZoom((v) => !v),
+              title: semanticZoom
+                ? `Semantic zoom ON (${detailTier}) — click for classic view`
+                : "Semantic zoom OFF — click to simplify cards when zoomed out" },
+            { id: "reset", glyph: "⟲", on: false, act: resetZoom, title: "Reset zoom" },
+            { id: "fit", glyph: "⊞", on: false, act: () => fitToView(), title: "Fit whole debate in view" },
+          ].map((z) => (
+            <button key={z.id} type="button" data-zoom={z.id} className="graph-zoom-btn" title={z.title} aria-label={z.title}
+              aria-pressed={z.id === "semantic" ? z.on : undefined} onClick={z.act}
+              style={{
+                width: "28px",
+                height: "28px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: z.on ? "var(--accent-soft)" : "var(--surface-elevated)",
+                border: `1px solid ${z.on ? "var(--accent)" : "var(--border-default)"}`,
+                borderRadius: "var(--radius-sm)",
+                cursor: "pointer",
+                color: z.on ? "var(--accent-hover)" : "var(--text-secondary)",
+                fontSize: "0.8125rem",
+              }}>
+              {z.glyph}
+            </button>
+          ))}
+        </div>
+      )}
 
-      {/* Key: a button, and the legend under it while open */}
-      {!simpleMap && <button
-        type="button"
-        onClick={toggleKey}
-        className="graph-zoom-btn"
-        aria-expanded={keyOpen}
-        title={keyOpen ? "Hide the key" : "Show what the colours and lines mean"}
-        style={{
-          position: "absolute",
-          top: "0.75rem",
-          left: "0.75rem",
-          height: "28px",
-          padding: "0 0.6rem",
-          gap: "0.35rem",
-          background: keyOpen ? "var(--accent-soft)" : "var(--surface-elevated)",
-          border: `1px solid ${keyOpen ? "var(--accent)" : "var(--border-default)"}`,
-          borderRadius: "var(--radius-sm)",
-          color: keyOpen ? "var(--accent-hover)" : "var(--text-secondary)",
-          fontSize: "0.75rem",
-        }}
-      >
-        <span aria-hidden="true">{keyOpen ? "▾" : "▸"}</span>
-        Key
-      </button>}
+      {/* Key: a button top left (in the simple layout, under Options), and
+          the key under it while open. */}
+      {!simpleMap && !outlineShowing && allNodes.length > 0 && (
+        <button type="button" data-map-key onClick={toggleKey} className="graph-zoom-btn" aria-expanded={keyOpen}
+          title={keyOpen ? "Hide the key" : "Show what the colours and lines mean"}
+          style={{
+            position: "absolute",
+            top: "0.75rem",
+            left: "0.75rem",
+            height: "28px",
+            padding: "0 0.6rem",
+            display: "flex",
+            alignItems: "center",
+            gap: "0.35rem",
+            background: keyOpen ? "var(--accent-soft)" : "var(--surface-elevated)",
+            border: `1px solid ${keyOpen ? "var(--accent)" : "var(--border-default)"}`,
+            borderRadius: "var(--radius-sm)",
+            color: keyOpen ? "var(--accent-hover)" : "var(--text-secondary)",
+            fontSize: "0.75rem",
+            cursor: "pointer",
+            zIndex: 3,
+          }}>
+          <span aria-hidden="true">{keyOpen ? "▾" : "▸"}</span>
+          Key
+        </button>
+      )}
+      {keyOpen && !outlineShowing && allNodes.length > 0 && (
+        <div
+          data-map-legend
+          style={{
+            position: "absolute",
+            left: "0.75rem",
+            top: simpleMap ? "0.75rem" : "calc(0.75rem + 34px)",
+            maxWidth: "min(16rem, calc(100% - 1.5rem))",
+            display: "flex",
+            flexDirection: "column",
+            gap: "0.3rem",
+            fontSize: "12px",
+            color: "var(--text-2)",
+            background: "var(--panel)",
+            border: "1px solid var(--border-subtle)",
+            padding: "0.4rem 0.55rem",
+            borderRadius: "var(--radius-sm)",
+            zIndex: 2,
+            pointerEvents: "none",
+          }}
+        >
+          {legendWords.map((word) => (
+            <span key={word} style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
+              <span aria-hidden="true" style={{ width: 4, height: 12, borderRadius: 2, flex: "none", background: stateLook(word).color }} />
+              {word}
+            </span>
+          ))}
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
+            <span aria-hidden="true" style={{ width: 14, height: 0, flex: "none", borderTop: "2px dashed var(--open)" }} />
+            A challenge
+          </span>
+          {legendStep && (
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
+              <span aria-hidden="true" style={{
+                width: 14, height: 14, borderRadius: "50%", boxSizing: "border-box", flex: "none",
+                border: "2px solid var(--open)", background: "var(--open-soft)",
+              }} />
+              Amber "so": someone says this step doesn't follow
+            </span>
+          )}
+        </div>
+      )}
+
       {/* The selected claim is a concession or was conceded: said up here too,
           where no connection card can cover it. */}
       {(() => {
@@ -2511,7 +1822,7 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
             style={{
               position: "absolute",
               top: "0.75rem",
-              left: "calc(0.75rem + 72px)",
+              left: simpleMap ? "0.75rem" : "calc(0.75rem + 72px)",
               height: "28px",
               display: "flex",
               alignItems: "center",
@@ -2529,82 +1840,6 @@ const DebateGraph: React.FC<DebateGraphProps> = ({ component, className, style, 
           </span>
         );
       })()}
-      {keyOpen && (
-      <div
-        style={{
-          position: "absolute",
-          top: "calc(0.75rem + 32px)",
-          left: "0.75rem",
-          maxWidth: "min(28rem, calc(100% - 1.5rem))",
-          display: "flex",
-          flexWrap: "wrap",
-          gap: "0.5rem",
-          fontSize: "0.6875rem",
-          color: "var(--text-muted)",
-          background: "var(--panel)",
-          padding: "0.375rem 0.5rem",
-          borderRadius: "var(--radius-sm)",
-          border: "1px solid var(--border-subtle)",
-        }}
-      >
-        <span style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
-          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--settled)", display: "inline-block" }} />
-          True
-        </span>
-        <span style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
-          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--open)", display: "inline-block" }} />
-          False
-        </span>
-        <span style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
-          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--text-3)", display: "inline-block" }} />
-          Undetermined
-        </span>
-        <span style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
-          <span style={{ width: 12, height: 0, borderTop: "2px dashed var(--challenge)", display: "inline-block" }} />
-          Challenge
-        </span>
-        <span style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
-          <span style={{ width: 12, height: 0, borderTop: "2px solid var(--concede)", display: "inline-block" }} />
-          Concession
-        </span>
-        <span style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
-          <span style={{ width: 12, height: 0, borderTop: `2px solid ${EDGE_COLORS.NORMAL}`, display: "inline-block" }} />
-          Subdebate
-        </span>
-        <span style={{ flexBasis: "100%" }}>
-          A subdebate's bars: <span style={{ color: "var(--accent-hover)" }}>blue</span> is the side for the topic,{" "}
-          <span style={{ color: "var(--challenge)" }}>orange</span> the side against it. Each bar is that side's own claims:{" "}
-          <span style={{ color: "var(--settled)" }}>defended</span>, <span style={{ color: "var(--open)" }}>being challenged</span> (solid where nobody has
-          replied, pale where a reply was challenged again), <span style={{ color: "var(--concede)" }}>conceded</span>, grey never
-          challenged. Numbers are for–against. The pill on top says where it stands: won, once its own claim is conceded;
-          otherwise open, with how many challenges nobody has answered yet.
-        </span>
-        {uniqueAuthors.length > 0 && (
-          <span
-            style={{
-              width: 1,
-              alignSelf: "stretch",
-              background: "var(--border-subtle)",
-              margin: "0 0.125rem",
-            }}
-          />
-        )}
-        {uniqueAuthors.map((author) => (
-          <span key={author} style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
-            <span
-              style={{
-                width: 8,
-                height: 8,
-                borderRadius: "50%",
-                background: colorForAuthor(author),
-                display: "inline-block",
-              }}
-            />
-            {author}
-          </span>
-        ))}
-      </div>
-      )}
     </div>
   );
 };

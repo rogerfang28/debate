@@ -56,6 +56,18 @@ std::string BaseFromEmail(const std::string& email);
 // kMaxLength). `taken` as in Check.
 std::string MakeUnique(const std::string& base, const std::function<bool(const std::string&)>& taken);
 
+// A display name, the name shown for someone (their username is their
+// handle): 1 to kMaxDisplayLength characters once trimmed, no control
+// characters or line breaks, and not one of the site's own words ("Deleted
+// account", the reserved prefixes). Why not, as a sentence; "" when fine.
+// Not unique: the caller also refuses another account's username, so
+// nobody can show as someone else's handle or as a quoted person.
+inline constexpr int kMaxDisplayLength = 40;
+std::string DisplayNameError(const std::string& name);
+
+// `s` without spaces, tabs and line breaks at either end.
+std::string Trim(const std::string& s);
+
 // ASCII lower case, for comparing names.
 std::string Lower(const std::string& s);
 

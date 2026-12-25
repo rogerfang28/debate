@@ -74,6 +74,11 @@ public:
     std::vector<uint8_t> getDebateProtobuf(const int& debateId);
     user::User getUserProtobuf(const int& user_id);
     std::vector<uint8_t> getUserProtobufBinary(const int& user_id);
+    // The name to show for someone: their display name, else their
+    // username; "Deleted account" for a closed one; "" for nobody.
+    std::string getShownName(const int& user_id);
+    // Only the display name they set ("" for none).
+    std::string getOwnDisplayName(const int& user_id);
 
     void updateUserProtobufBinary(const int& user_id, const std::vector<uint8_t>& protobufData);
     void updateUserProtobuf(const int& user_id, const user::User& userProto);

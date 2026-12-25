@@ -2321,6 +2321,7 @@ class Page final : public ::google::protobuf::Message
     kPageIdFieldNumber = 1,
     kTitleFieldNumber = 2,
     kUrlPathFieldNumber = 4,
+    kThemeFieldNumber = 5,
   };
   // repeated .ui.Component components = 3 [json_name = "components"];
   int components_size() const;
@@ -2384,12 +2385,27 @@ class Page final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_url_path();
 
   public:
+  // string theme = 5 [json_name = "theme"];
+  void clear_theme() ;
+  const ::std::string& theme() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_theme(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_theme();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_theme();
+  void set_allocated_theme(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_theme() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_theme(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_theme();
+
+  public:
   // @@protoc_insertion_point(class_scope:ui.Page)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<2, 4,
-                                   1, 36,
+  static const ::google::protobuf::internal::TcParseTable<3, 5,
+                                   1, 41,
                                    2>
       _table_;
 
@@ -2414,6 +2430,7 @@ class Page final : public ::google::protobuf::Message
     ::google::protobuf::internal::ArenaStringPtr page_id_;
     ::google::protobuf::internal::ArenaStringPtr title_;
     ::google::protobuf::internal::ArenaStringPtr url_path_;
+    ::google::protobuf::internal::ArenaStringPtr theme_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -2687,6 +2704,71 @@ inline void Page::set_allocated_url_path(::std::string* PROTOBUF_NULLABLE value)
     _impl_.url_path_.Set("", GetArena());
   }
   // @@protoc_insertion_point(field_set_allocated:ui.Page.url_path)
+}
+
+// string theme = 5 [json_name = "theme"];
+inline void Page::clear_theme() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.theme_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline const ::std::string& Page::theme() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:ui.Page.theme)
+  return _internal_theme();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Page::set_theme(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  _impl_.theme_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:ui.Page.theme)
+}
+inline ::std::string* PROTOBUF_NONNULL Page::mutable_theme()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::std::string* _s = _internal_mutable_theme();
+  // @@protoc_insertion_point(field_mutable:ui.Page.theme)
+  return _s;
+}
+inline const ::std::string& Page::_internal_theme() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.theme_.Get();
+}
+inline void Page::_internal_set_theme(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.theme_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Page::_internal_mutable_theme() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.theme_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Page::release_theme() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:ui.Page.theme)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000010U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  auto* released = _impl_.theme_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.theme_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Page::set_allocated_theme(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  }
+  _impl_.theme_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.theme_.IsDefault()) {
+    _impl_.theme_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:ui.Page.theme)
 }
 
 // -------------------------------------------------------------------

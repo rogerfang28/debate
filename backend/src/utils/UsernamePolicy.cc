@@ -20,6 +20,32 @@ bool startsWithNoCase(const std::string& s, const std::string& prefix) {
 
 }  // namespace
 
+std::string Trim(const std::string& s) {
+    const size_t first = s.find_first_not_of(" \t\r\n");
+    if (first == std::string::npos) return "";
+    const size_t last = s.find_last_not_of(" \t\r\n");
+    return s.substr(first, last - first + 1);
+}
+
+std::string DisplayNameError(const std::string& raw) {
+    const std::string name = Trim(raw);
+    if (name.empty()) return "Type a name to show.";
+    int characters = 0;
+    for (const unsigned char c : name) {
+        if ((c & 0xC0) != 0x80) ++characters;  // count UTF-8 characters, not bytes
+        if (c < 0x20 || c == 0x7F) return "A display name can't have line breaks or tabs.";
+    }
+    if (characters > kMaxDisplayLength) {
+        return "A display name can be at most " + std::to_string(kMaxDisplayLength) + " characters.";
+    }
+    const std::string lower = Lower(name);
+    if (lower == Lower(kDeletedDisplayName) || lower.rfind(kVisitorPrefix, 0) == 0 ||
+        lower.rfind(kDeletedPrefix, 0) == 0) {
+        return "That name is used by the site itself. Pick another.";
+    }
+    return "";
+}
+
 std::string Lower(const std::string& s) {
     std::string out(s);
     for (char& c : out) {

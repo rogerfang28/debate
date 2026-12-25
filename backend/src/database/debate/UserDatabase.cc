@@ -13,7 +13,18 @@ bool UserDatabase::ensureTable() {
             USER_DATA BLOB
         );
     )";
-    return db_.execute(sql);
+    if (!db_.execute(sql)) return false;
+    // The display name, added after the table was made: a column of its own
+    // so a page can look up many names cheaply (NULL or '' = none set).
+    bool hasDisplayName = false;
+    if (sqlite3_stmt* info = db_.prepare("PRAGMA table_info(USERS);")) {
+        while (sqlite3_step(info) == SQLITE_ROW) {
+            const unsigned char* column = sqlite3_column_text(info, 1);
+            if (column && std::string(reinterpret_cast<const char*>(column)) == "DISPLAY_NAME") hasDisplayName = true;
+        }
+        sqlite3_finalize(info);
+    }
+    return hasDisplayName || db_.execute("ALTER TABLE USERS ADD COLUMN DISPLAY_NAME TEXT;");
 }
 
 int UserDatabase::createUser(const std::string& username, std::vector<uint8_t> data) {
@@ -217,7 +228,8 @@ std::vector<std::pair<int, std::string>> UserDatabase::listUsers() {
 int UserDatabase::findIdIgnoringCase(const std::string& username, int exceptUserId) {
     int userId = -1;
     sqlite3_stmt* stmt = db_.prepare(
-        "SELECT ID FROM USERS WHERE USERNAME = ? COLLATE NOCASE AND ID != ? ORDER BY ID LIMIT 1;");
+        "SELECT ID FROM USERS WHERE (USERNAME = ?1 COLLATE NOCASE OR DISPLAY_NAME = ?1 COLLATE NOCASE) "
+        "AND ID != ?2 ORDER BY ID LIMIT 1;");
     if (!stmt) {
         return userId;
     }
@@ -247,4 +259,52 @@ int UserDatabase::getUserId(const std::string& username) {
 
     sqlite3_finalize(stmt);
     return userId;
+}
+std::string UserDatabase::getDisplayName(int id) {
+    std::string shown;
+    sqlite3_stmt* stmt = db_.prepare(
+        "SELECT CASE WHEN DISPLAY_NAME IS NULL OR DISPLAY_NAME = '' THEN USERNAME ELSE DISPLAY_NAME END "
+        "FROM USERS WHERE ID = ?;");
+    if (!stmt) return shown;
+    sqlite3_bind_int(stmt, 1, id);
+    if (sqlite3_step(stmt) == SQLITE_ROW) {
+        const unsigned char* text = sqlite3_column_text(stmt, 0);
+        if (text) shown = reinterpret_cast<const char*>(text);
+    }
+    sqlite3_finalize(stmt);
+    return shown;
+}
+
+std::string UserDatabase::getOwnDisplayName(int id) {
+    std::string own;
+    sqlite3_stmt* stmt = db_.prepare("SELECT DISPLAY_NAME FROM USERS WHERE ID = ?;");
+    if (!stmt) return own;
+    sqlite3_bind_int(stmt, 1, id);
+    if (sqlite3_step(stmt) == SQLITE_ROW) {
+        const unsigned char* text = sqlite3_column_text(stmt, 0);
+        if (text) own = reinterpret_cast<const char*>(text);
+    }
+    sqlite3_finalize(stmt);
+    return own;
+}
+
+bool UserDatabase::setDisplayName(int id, const std::string& name) {
+    sqlite3_stmt* stmt = db_.prepare("UPDATE USERS SET DISPLAY_NAME = ? WHERE ID = ?;");
+    if (!stmt) return false;
+    if (name.empty()) sqlite3_bind_null(stmt, 1);
+    else sqlite3_bind_text(stmt, 1, name.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int(stmt, 2, id);
+    const bool ok = sqlite3_step(stmt) == SQLITE_DONE;
+    sqlite3_finalize(stmt);
+    return ok;
+}
+
+int UserDatabase::getUserIdIgnoringCase(const std::string& name) {
+    int id = -1;
+    sqlite3_stmt* stmt = db_.prepare("SELECT ID FROM USERS WHERE lower(USERNAME) = lower(?) ORDER BY ID LIMIT 1;");
+    if (!stmt) return id;
+    sqlite3_bind_text(stmt, 1, name.c_str(), -1, SQLITE_TRANSIENT);
+    if (sqlite3_step(stmt) == SQLITE_ROW) id = sqlite3_column_int(stmt, 0);
+    sqlite3_finalize(stmt);
+    return id;
 }

@@ -7,8 +7,6 @@
 //                         their members still find them under their own debates.
 //   DEBATE_DUELS=on       offer 1v1 matches ("Make it a 1v1 match"). Off, the
 //                         button is gone and the moderator is never asked for one.
-//   DEBATE_LAYOUT_SWITCH=on   show the "Compare layouts" before/after bar on the
-//                         debates with the simple layout (BriefLayout.h).
 
 #include <cstdlib>
 #include <string>
@@ -28,7 +26,5 @@ inline bool Hidden(int debateId) {
 }
 
 inline bool DuelsOn() { return On("DEBATE_DUELS"); }
-
-inline bool LayoutSwitchOn() { return On("DEBATE_LAYOUT_SWITCH"); }
 
 }  // namespace site_switches

@@ -17,6 +17,12 @@ const GoogleLoginComponent: React.FC<BaseComponentProps> = ({ component }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const initializedRef = useRef(false);
 
+  // Which button Google's answer is for: the sign-in modal's, or Settings'
+  // Connect Google. Only one of them is ever on screen.
+  useEffect(() => {
+    (window as any).googleCredentialTarget = component.id;
+  }, [component.id]);
+
   useEffect(() => {
     if (initializedRef.current) return;
 

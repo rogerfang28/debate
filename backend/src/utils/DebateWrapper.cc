@@ -1,4 +1,6 @@
 #include "DebateWrapper.h"
+#include "UsernamePolicy.h"
+#include "DebateLock.h"
 #include <iostream>
 #include <map>
 #include <algorithm>
@@ -263,6 +265,11 @@ void DebateWrapper::deleteDebate(const int& debateId, const int& user_id) {
         // creator can't erase one they are losing, or have lost.
         if (debateProto.has_duel() && debateProto.duel().phase() != debate::DuelState::WAITING) {
             Log::warn("[DebateWrapper] Match " + std::to_string(debateId) + " has started; not deleted.");
+            return;
+        }
+        // An open debate likewise, once anyone else has added to it.
+        if (debate_lock::OthersAdded(databaseWrapper.moves.getMovesForDebate(debateId), user_id)) {
+            Log::warn("[DebateWrapper] Debate " + std::to_string(debateId) + " has others' moves in it; not deleted.");
             return;
         }
 
@@ -654,4 +661,13 @@ bool DebateWrapper::briefFor(const int& debate_id, std::string* fingerprint, std
 void DebateWrapper::saveBrief(const int& debate_id, const std::string& fingerprint,
                               const std::string& text) {
     databaseWrapper.briefs.save(debate_id, fingerprint, text);
+}
+
+std::string DebateWrapper::getShownName(const int& user_id) {
+    if (user_id <= 0) return "";
+    return username_policy::DisplayName(databaseWrapper.users.getDisplayName(user_id));
+}
+
+std::string DebateWrapper::getOwnDisplayName(const int& user_id) {
+    return user_id > 0 ? databaseWrapper.users.getOwnDisplayName(user_id) : std::string();
 }

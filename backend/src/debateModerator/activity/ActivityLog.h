@@ -3,7 +3,9 @@
 #include <cstdint>
 #include <mutex>
 #include <string>
+#include <unordered_map>
 #include <unordered_set>
+#include <vector>
 
 #include "debate_event.pb.h"
 #include "moderator_to_vr.pb.h"
@@ -71,6 +73,24 @@ public:
     // the recent list: "all", "members" or "visitors".
     moderator_to_vr::ActivityReport report(int64_t nowMs, const std::string& filter);
 
+    // Feedback from the form (FEEDBACK table, kept until dealt with). The
+    // text and email are trimmed and checked here. Returns "" once stored,
+    // else what to tell the sender: nothing written, too long, an email
+    // that isn't one, or too many sent (kFeedbackPerHour from one account
+    // -- a visitor is one browser -- or kFeedbackPerDay from the whole
+    // site, so a flood can't fill the disk).
+    std::string addFeedback(int userId, const std::string& username, bool member, const std::string& page,
+                            const std::string& theme, int width, const std::string& text,
+                            const std::string& email, int64_t nowMs = 0);
+    // The admin's "Mark done" (and back).
+    bool toggleFeedbackDone(int id);
+
+    static constexpr int kFeedbackMaxChars = 2000;
+    static constexpr int kFeedbackMaxEmail = 200;
+    static constexpr int kFeedbackPerHour = 5;
+    static constexpr int kFeedbackPerDay = 300;
+    static constexpr int kFeedbackShown = 100;
+
     static constexpr int kRecentRows = 100;
     static constexpr int kDays = 14;
     static constexpr int kTopDebates = 8;
@@ -83,4 +103,7 @@ private:
     std::mutex seenMutex_;
     int64_t seenDay_ = -1;
     std::unordered_set<int> seenToday_;
+    // When each account last sent feedback, the last hour's worth.
+    std::mutex feedbackMutex_;
+    std::unordered_map<int, std::vector<int64_t>> feedbackTimes_;
 };

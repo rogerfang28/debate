@@ -216,7 +216,10 @@ TEST_F(ActivityTest, RenameAndClosedAccounts) {
     EXPECT_EQ(rowsOf("open_debate")[0].username, "bob") << "the name at the time";
 
     ASSERT_TRUE(moderator_->deleteAccount(bob_));
-    const std::string closed = moderator_->getDebateWrapper().getUserProtobuf(bob_).username();
+    // The account keeps its handle on its public record; the admin's log
+    // keeps none of its names.
+    const std::string closed = "deleted-" + std::to_string(bob_);
+    EXPECT_EQ(moderator_->getDebateWrapper().getUserProtobuf(bob_).username(), "bobby");
     ASSERT_EQ(rowsOf("delete_account").size(), 1u);
     for (const Row& r : rows()) {
         if (r.userId != bob_) continue;
@@ -430,4 +433,82 @@ TEST_F(ActivityTest, SummaryDaysAndMostOpened) {
     const moderator_to_vr::ActivityReport visitorsOnly = log().report(now, "visitors");
     EXPECT_EQ(visitorsOnly.recent_size(), 5);
     for (const auto& e : visitorsOnly.recent()) EXPECT_FALSE(e.member()) << e.username();
+}
+
+// ---- Feedback ----------------------------------------------------------------
+
+TEST_F(ActivityTest, FeedbackFromAVisitorAndAMemberReachesTheAdmin) {
+    // A visitor on a debate: the form opens over the page, and Send stores
+    // it with where they were, their theme and width, and says thanks.
+    int root = 0;
+    const int debateId = bobsDebate(&root);
+    enter(visitor_, debateId);
+    send(as(visitor_, debate_event::FEEDBACK_OPEN));
+    EXPECT_TRUE(userOf(visitor_).feedback_open());
+    EXPECT_EQ(userOf(visitor_).engagement().current_action(), user_engagement::ACTION_DEBATING) << "page unchanged";
+    auto sendIt = as(visitor_, debate_event::FEEDBACK_SEND);
+    sendIt.mutable_send_feedback()->set_text("  The map is <b>confusing</b> on my phone  ");
+    sendIt.mutable_send_feedback()->set_width(375);
+    send(sendIt);
+    EXPECT_EQ(userOf(visitor_).feedback_notice(), "sent");
+    EXPECT_TRUE(userOf(visitor_).feedback_open()) << "the thank-you shows in place";
+
+    // A member, with an email for a reply, from the hub.
+    auto bobSends = as(bob_, debate_event::FEEDBACK_SEND);
+    bobSends.mutable_send_feedback()->set_text("Please add search by topic");
+    bobSends.mutable_send_feedback()->set_email("bob@example.com");
+    send(bobSends);
+
+    auto report = send(as(admin_, debate_event::ACTIVITY_OPEN)).activity();
+    ASSERT_EQ(report.feedback_size(), 2);
+    const auto& newest = report.feedback(0);
+    EXPECT_EQ(newest.username(), "bob");
+    EXPECT_TRUE(newest.member());
+    EXPECT_EQ(newest.email(), "bob@example.com");
+    EXPECT_EQ(newest.page(), "/");
+    const auto& first = report.feedback(1);
+    EXPECT_FALSE(first.member());
+    EXPECT_EQ(first.text(), "The map is <b>confusing</b> on my phone") << "trimmed, kept as typed";
+    EXPECT_EQ(first.page(), "/debate/" + std::to_string(debateId));
+    EXPECT_EQ(first.width(), 375);
+    EXPECT_EQ(first.theme(), "dark");
+    EXPECT_FALSE(first.done());
+
+    // Close clears the form; Mark done is the admin's only.
+    send(as(visitor_, debate_event::FEEDBACK_CLOSE));
+    EXPECT_FALSE(userOf(visitor_).feedback_open());
+    EXPECT_TRUE(userOf(visitor_).feedback_notice().empty());
+    auto bobMarks = as(bob_, debate_event::FEEDBACK_DONE);
+    bobMarks.mutable_explore_option()->set_value(std::to_string(first.id()));
+    send(bobMarks);
+    auto adminMarks = as(admin_, debate_event::FEEDBACK_DONE);
+    adminMarks.mutable_explore_option()->set_value(std::to_string(first.id()));
+    report = send(adminMarks).activity();
+    ASSERT_EQ(report.feedback_size(), 2);
+    EXPECT_TRUE(report.feedback(1).done()) << "only the admin's press counted";
+}
+
+TEST_F(ActivityTest, FeedbackIsCheckedAndLimited) {
+    EXPECT_EQ(log().addFeedback(bob_, "bob", true, "/", "dark", 0, "   ", ""), "Write something first.");
+    EXPECT_NE(log().addFeedback(bob_, "bob", true, "/", "dark", 0, std::string(2001, 'x'), ""), "");
+    EXPECT_EQ(log().addFeedback(bob_, "bob", true, "/", "dark", 0, std::string(2000, 'x'), ""), "");
+    EXPECT_NE(log().addFeedback(bob_, "bob", true, "/", "dark", 0, "hi", "not an email"), "");
+
+    // A failed send keeps what was typed, so it can be fixed and sent again.
+    auto bad = as(visitor_, debate_event::FEEDBACK_SEND);
+    bad.mutable_send_feedback()->set_text("hello");
+    bad.mutable_send_feedback()->set_email("nope");
+    send(bad);
+    EXPECT_NE(userOf(visitor_).feedback_notice(), "sent");
+    EXPECT_EQ(userOf(visitor_).feedback_draft(), "hello");
+    EXPECT_EQ(userOf(visitor_).feedback_email_draft(), "nope");
+
+    // Five an hour from one account (bob has sent one above), then a wait.
+    const int64_t now = ActivityLog::NowMs();
+    for (int i = 0; i < ActivityLog::kFeedbackPerHour - 1; ++i) {
+        EXPECT_EQ(log().addFeedback(bob_, "bob", true, "/", "dark", 0, "note " + std::to_string(i), "", now), "");
+    }
+    EXPECT_NE(log().addFeedback(bob_, "bob", true, "/", "dark", 0, "one too many", "", now), "");
+    EXPECT_EQ(log().addFeedback(bob_, "bob", true, "/", "dark", 0, "an hour later", "", now + kHour + 1), "");
+    EXPECT_EQ(log().addFeedback(admin_, "admin", true, "/", "dark", 0, "someone else", "", now), "");
 }

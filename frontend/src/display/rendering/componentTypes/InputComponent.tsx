@@ -58,10 +58,14 @@ const InputComponent: React.FC<InputComponentProps> = ({ component, className, s
         </label>
       )}
       <input
+        // A new value from the server (a search cleared, a field reset)
+        // replaces what is in the box; the same value leaves typing alone.
+        // (The server sends it as the defaultValue attribute, spread below.)
+        key={(component.attributes || {})["defaultValue"] || (component.value as string) || (component.attributes || {})["data-value"] || ""}
         id={component.id}
         type={inputType}
         name={component.name}
-        defaultValue={component.value as string || ""}
+        defaultValue={(component.value as string) || (component.attributes || {})["data-value"] || ""}
         placeholder={component.placeholder || ""}
         className={layoutClasses(className)}
         style={style}

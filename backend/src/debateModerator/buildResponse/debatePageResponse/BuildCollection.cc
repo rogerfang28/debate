@@ -5,6 +5,7 @@
 #include "../../../utils/Ordered.h"
 #include "debate.pb.h"
 
+#include <algorithm>
 #include <map>
 #include <set>
 #include <string>
@@ -31,8 +32,9 @@ const char* storedName(debate::ClaimStatus s) {
 // written back.
 void applyComputedStatuses(int debate_id,
                            debate::Collection& collection,
-                           DebateWrapper& debateWrapper) {
-    const std::vector<debate::Move> moves = debateWrapper.getMovesForDebate(debate_id);
+                           DebateWrapper& debateWrapper,
+                           const CollectionFilter* filter) {
+    const std::vector<debate::Move> moves = BuildCollection::MovesFor(debate_id, debateWrapper, filter);
 
     // By id, so the engine sees the same input in the same order every time
     // (the collection's maps iterate in an unspecified order).
@@ -65,6 +67,18 @@ void applyComputedStatuses(int debate_id,
         }
     }
 
+    // A 1v1 match says itself what each player holds: nothing is inferred.
+    if (filter != nullptr && filter->replaceStatuses) {
+        for (auto& entry : *collection.mutable_claims_by_id()) {
+            debate::Claim& claim = entry.second;
+            claim.mutable_user_statuses()->clear();
+            const auto it = filter->statuses.find(claim.id());
+            if (it == filter->statuses.end()) continue;
+            for (const auto& [name, status] : it->second) (*claim.mutable_user_statuses())[name] = status;
+        }
+        return;
+    }
+
     const StatusEngine::LegacyResult computed =
         StatusEngine::computeLegacyStatuses(claims, relations, moves, usernames);
 
@@ -88,10 +102,41 @@ void applyComputedStatuses(int debate_id,
 
 }  // namespace
 
+bool CollectionFilter::Keeps(const debate::Move& move) const {
+	for (const int id : move.created_claim_ids()) {
+		if (hiddenClaims.count(id)) return false;
+	}
+	for (const int id : move.created_relation_ids()) {
+		if (hiddenRelations.count(id)) return false;
+	}
+	if (move.target_type() == debate::TARGET_CLAIM && hiddenClaims.count(move.target_id())) return false;
+	if (move.target_type() != debate::TARGET_CLAIM && hiddenRelations.count(move.target_id())) return false;
+	return true;
+}
+
+std::vector<debate::Move> BuildCollection::MovesFor(int debate_id, DebateWrapper& debateWrapper,
+                                                    const CollectionFilter* filter) {
+	std::vector<debate::Move> moves = debateWrapper.getMovesForDebate(debate_id);
+	if (filter == nullptr) return moves;
+	std::vector<debate::Move> kept;
+	kept.reserve(moves.size() + filter->extraMoves.size());
+	int lastSeq = 0;
+	for (const auto& m : moves) {
+		lastSeq = std::max(lastSeq, m.seq());
+		if (filter->Keeps(m)) kept.push_back(m);
+	}
+	for (debate::Move m : filter->extraMoves) {
+		m.set_seq(++lastSeq);
+		kept.push_back(m);
+	}
+	return kept;
+}
+
 debate::Collection BuildCollection::BuildForDebateAndUsers(
 	const int& debate_id,
 	const std::vector<int>& users_involved_ids,
-	DebateWrapper& debateWrapper
+	DebateWrapper& debateWrapper,
+	CollectionFilter* filter
 ) {
 	debate::Collection collection;
 
@@ -102,7 +147,8 @@ debate::Collection BuildCollection::BuildForDebateAndUsers(
 	const std::vector<std::vector<uint8_t>> statementBlobs = debateWrapper.getStatementsForDebateAndCreators(debate_id, users_involved_ids);
 	for (const auto& statementBlob : statementBlobs) {
 		debate::Claim claim;
-		if (claim.ParseFromArray(statementBlob.data(), static_cast<int>(statementBlob.size()))) {
+		if (claim.ParseFromArray(statementBlob.data(), static_cast<int>(statementBlob.size())) &&
+		    (filter == nullptr || filter->hiddenClaims.count(claim.id()) == 0)) {
 			(*collection.mutable_claims_by_id())[claim.id()] = claim;
 		}
 	}
@@ -113,7 +159,31 @@ debate::Collection BuildCollection::BuildForDebateAndUsers(
 		debateWrapper.getLinksForDebateAndCreators(debate_id, users_involved_ids);
 	for (const auto& rel : RelationBuilder::fromLinkRows(
 	         linkRows, debate_id, debateWrapper.getRelationTargets(debate_id))) {
+		if (filter != nullptr) {
+			bool hidden = rel.to_case() == debate::Relationship::kToClaimId && filter->hiddenClaims.count(rel.to_claim_id());
+			for (const int from : rel.from_claim_ids()) hidden = hidden || filter->hiddenClaims.count(from) > 0;
+			if (hidden) {
+				filter->hiddenRelations.insert(rel.id());
+				continue;
+			}
+		}
 		(*collection.mutable_links_by_id())[rel.id()] = rel;
+	}
+	// A relation aimed at a hidden one (a step challenge on it) goes too.
+	if (filter != nullptr) {
+		for (bool more = true; more;) {
+			more = false;
+			for (auto it = collection.mutable_links_by_id()->begin(); it != collection.mutable_links_by_id()->end();) {
+				const debate::Relationship& rel = it->second;
+				if (rel.to_case() == debate::Relationship::kToRelationId && filter->hiddenRelations.count(rel.to_relation_id())) {
+					filter->hiddenRelations.insert(rel.id());
+					it = collection.mutable_links_by_id()->erase(it);
+					more = true;
+				} else {
+					++it;
+				}
+			}
+		}
 	}
 
 	Log::debug("[BuildCollection] Final collection for debate " + std::to_string(debate_id)
@@ -137,7 +207,7 @@ debate::Collection BuildCollection::BuildForDebateAndUsers(
     
 	// Status is derived from the move log, not read from the database. This
 	// rewrites the per-user statuses on the collection returned below.
-	applyComputedStatuses(debate_id, collection, debateWrapper);
+	applyComputedStatuses(debate_id, collection, debateWrapper, filter);
 
 	return collection;
 }

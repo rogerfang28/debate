@@ -12,6 +12,9 @@
 #include "../../../utils/ClaimVoice.h"
 #include "../../../utils/AnonymousUser.h"
 #include "../../../utils/UsernamePolicy.h"
+#include "../../../utils/SiteSwitches.h"
+#include "../../../utils/DebateLock.h"
+#include "../../../utils/ConnectionsDebateBuilder.h"
 #include "user.pb.h"
 #include "../debatePageResponse/BuildCollection.h"
 #include <algorithm>
@@ -162,6 +165,100 @@ void fillTallies(moderator_to_vr::DebateTopic* topic, const debate::Collection& 
     }
 }
 
+// A relation's one source claim and its target, in either shape (debate.proto
+// Relationship: the legacy Link, or the from-set with a claim or relation).
+int fromOf(const debate::Relationship& r) {
+    if (r.from_claim_ids_size() > 0) return r.from_claim_ids(0);
+    return r.has_link() ? r.link().connect_from() : 0;
+}
+int toClaimOf(const debate::Relationship& r) {
+    if (r.to_case() == debate::Relationship::kToClaimId) return r.to_claim_id();
+    if (r.to_case() == debate::Relationship::kToRelationId) return 0;
+    return r.has_link() ? r.link().connect_to() : 0;
+}
+int toRelationOf(const debate::Relationship& r) {
+    return r.to_case() == debate::Relationship::kToRelationId ? r.to_relation_id() : 0;
+}
+bool opposes(const debate::Relationship& r) {
+    return r.role() == debate::OPPOSES;
+}
+
+// The debate's first step challenge ("true, but it doesn't follow"), the
+// step's two claims and the first reply to it, in their own words. One on
+// the main claim's own step first; unset when there is none.
+void fillStepExample(moderator_to_vr::DebateTopic* topic, const debate::Collection& collection,
+                     int rootClaimId, const std::function<std::string(int)>& nameOf) {
+    const auto& claims = collection.claims_by_id();
+    const auto& links = collection.links_by_id();
+    auto fill = [&](moderator_to_vr::ExampleClaim* out, int id) {
+        auto it = claims.find(id);
+        if (it == claims.end()) return false;
+        out->set_claim_id(id);
+        out->set_text(it->second.sentence());
+        out->set_who(nameOf(ClaimVoiceId(it->second)));
+        if (it->second.sources_size() > 0) {
+            out->set_quote(it->second.sources(0).excerpt());
+            out->set_url(it->second.sources(0).url());
+        }
+        return true;
+    };
+    // The challenges to a claim, oldest first.
+    auto challengesTo = [&](int claimId) {
+        std::vector<int> out;
+        for (const int id : ordered::SortedClaimIds(collection)) {
+            for (const auto& entry : links) {
+                const debate::Relationship& r = entry.second;
+                if (opposes(r) && toClaimOf(r) == claimId && fromOf(r) == id) out.push_back(id);
+            }
+        }
+        return out;
+    };
+    int best = 0;
+    int bestScore = -1;
+    for (const auto& entry : links) {
+        const debate::Relationship& r = entry.second;
+        if (!opposes(r) || toRelationOf(r) == 0) continue;
+        auto step = links.find(toRelationOf(r));
+        if (step == links.end()) continue;
+        const int score = (toClaimOf(step->second) == rootClaimId ? 2 : 0) + (fromOf(r) > 0 ? 1 : 0);
+        if (score > bestScore || (score == bestScore && fromOf(r) < fromOf(links.at(best)))) {
+            best = entry.first;
+            bestScore = score;
+        }
+    }
+    if (bestScore < 0) return;
+    const debate::Relationship& challenge = links.at(best);
+    const debate::Relationship& step = links.at(toRelationOf(challenge));
+    moderator_to_vr::StepExample example;
+    if (!fill(example.mutable_premise(), fromOf(step)) || !fill(example.mutable_conclusion(), toClaimOf(step)) ||
+        !fill(example.mutable_challenge(), fromOf(challenge))) {
+        return;
+    }
+    example.set_premise_challenged(!challengesTo(fromOf(step)).empty());
+    const std::vector<int> replies = challengesTo(fromOf(challenge));
+    if (!replies.empty()) {
+        fill(example.mutable_reply(), replies.front());
+    } else {
+        // Nobody answered the challenge itself: the first answer to a reason
+        // given for it, oldest reason first.
+        for (const int reason : ordered::SortedClaimIds(collection)) {
+            bool supports = false;
+            for (const auto& entry : links) {
+                const debate::Relationship& r = entry.second;
+                if (!opposes(r) && fromOf(r) == reason && toClaimOf(r) == fromOf(challenge)) supports = true;
+            }
+            if (!supports) continue;
+            const std::vector<int> answers = challengesTo(reason);
+            if (answers.empty()) continue;
+            fill(example.mutable_reply(), answers.front());
+            fill(example.mutable_reason(), reason);
+            example.set_reply_to_reason(true);
+            break;
+        }
+    }
+    *topic->mutable_step_example() = example;
+}
+
 // The profile open on the viewer's home page, summed over every card.
 class ProfileBuilder {
 public:
@@ -170,6 +267,12 @@ public:
         account_ = debateWrapper.getUserProtobuf(target_);
         profile_.set_user_id(target_);
         profile_.set_username(account_.username());
+        profile_.set_display_name(debateWrapper.getShownName(target_));
+        if (target_ == viewerId) {
+            // Your own Settings: the email on the account, never anyone else's.
+            profile_.set_email(account_.email());
+            profile_.set_google_connected(!account_.google_sub().empty());
+        }
         profile_.set_joined_at(account_.joined_at());
         profile_.set_own(viewerId == target_);
     }
@@ -191,15 +294,53 @@ public:
             if (member == target_) part = true;
         }
         const std::string& name = account_.username();
+        int waiting = 0;
         for (const auto& owed : topic.owed()) {
             if (!name.empty() && owed.who() == name) {
                 part = true;
+                ++waiting;
                 profile_.set_open_challenges(profile_.open_challenges() + 1);
+                moderator_to_vr::ProfileWaiting* w = profile_.add_waiting();
+                w->set_debate_id(topic.id());
+                w->set_claim_id(owed.claim_id());
+                w->set_text(owed.text());
             }
         }
         if (part) {
             profile_.add_debate_ids(topic.id());
             profile_.set_debates(profile_.debates() + 1);
+            moderator_to_vr::ProfileRole* role = profile_.add_roles();
+            role->set_debate_id(topic.id());
+            role->set_role(!name.empty() && topic.root_holder() == name ? "main"
+                           : topic.creator_id() == target_              ? "started"
+                                                                        : "part");
+            role->set_waiting(waiting);
+        }
+    }
+
+    // One 1v1 match, settled to now. Only its two players have it.
+    void addMatch(const debate::Debate& d, const debate::DuelState& match,
+                  const std::function<std::string(int)>& nameOf) {
+        if (target_ <= 0) return;
+        const bool defending = match.defender_id() == target_;
+        if (!defending && match.attacker_id() != target_) return;
+        moderator_to_vr::ProfileMatch* m = profile_.add_matches();
+        m->set_debate_id(d.id());
+        m->set_claim(d.topic());
+        m->set_defending(defending);
+        m->set_opponent(nameOf(defending ? match.attacker_id() : match.defender_id()));
+        m->set_phase(match.phase());
+        m->set_ending(match.ending());
+        m->set_ended_by_them(match.ended_by() == target_);
+        m->set_turn_number(match.turn_number());
+        if (match.phase() == debate::DuelState::WAITING) {
+            m->set_line("Waiting for an opponent to join.");
+        } else if (match.phase() == debate::DuelState::OVER) {
+            m->set_line("Ended: " + duel::EndingLine(match, nameOf(match.ended_by())));
+        } else {
+            const int limit = match.settings().turn_limit();
+            m->set_line("In progress: turn " + std::to_string(match.turn_number() + 1) +
+                        (limit > 0 ? " of " + std::to_string(limit) : std::string()) + ".");
         }
     }
 
@@ -213,12 +354,19 @@ public:
             kind = "visitor";
         } else if (username_policy::IsDeletedName(name)) {
             kind = "deleted";
+        } else if (account_.closed_at() > 0) {
+            // Closed by its owner: its handle and record stay, read-only.
+            kind = "closed";
+            profile_.set_closed_at(account_.closed_at());
+        } else if (name == ConnectionsDebateBuilder::AuthorName()) {
+            // The account the AI's drafted claims are posted under.
+            kind = "site";
         } else if (account_.password_hash().empty() && account_.google_sub().empty() && voiced_ > 0) {
             // Never signs in; claims are entered in their name from sources.
             kind = "voice";
         }
         profile_.set_kind(kind);
-        if (kind != "member" && kind != "voice") {
+        if (kind != "member" && kind != "voice" && kind != "site" && kind != "closed") {
             // Nothing about a visitor or a closed account is shown.
             moderator_to_vr::Profile bare;
             bare.set_user_id(target_);
@@ -233,6 +381,88 @@ private:
     int voiced_ = 0;
     user::User account_;
     moderator_to_vr::Profile profile_;
+};
+
+// Explore's People list: everyone in a debate anyone can open (not a hidden
+// one), and the players of 1v1 matches somebody has joined. Built only while
+// a reader has People open.
+class PeopleBuilder {
+public:
+    PeopleBuilder(bool on, const std::string& query) : on_(on), query_(query) {}
+
+    void add(const moderator_to_vr::DebateTopic& topic) {
+        if (!on_ || site_switches::Hidden(topic.id())) return;
+        std::set<int> here;
+        for (const auto& t : topic.tallies()) {
+            here.insert(t.user_id());
+            voiced_[t.user_id()] += t.voiced();
+        }
+        for (const int member : topic.member_ids()) here.insert(member);
+        for (const int id : here) {
+            if (id > 0) ++debates_[id];
+        }
+        for (const auto& owed : topic.owed()) ++openByName_[owed.who()];
+    }
+
+    void addMatch(const debate::DuelState& match) {
+        if (!on_ || match.phase() == debate::DuelState::WAITING) return;
+        for (const int id : {match.defender_id(), match.attacker_id()}) {
+            if (id > 0) ++matches_[id];
+        }
+    }
+
+    void finish(moderator_to_vr::ModeratorToVRMessage& res, DebateWrapper& dw) {
+        if (!on_) return;
+        std::set<int> ids;
+        for (const auto& d : debates_) ids.insert(d.first);
+        for (const auto& m : matches_) ids.insert(m.first);
+        std::vector<moderator_to_vr::Person> found;
+        for (const int id : ids) {
+            const user::User u = dw.getUserProtobuf(id);
+            const std::string& name = u.username();
+            if (name.empty() || anonymous_user::IsAnonymousUsername(name) || username_policy::IsDeletedName(name)) {
+                continue;
+            }
+            const std::string shown = dw.getShownName(id);
+            // Part of their handle or of the name they show.
+            if (!query_.empty() && lower(name).find(query_) == std::string::npos &&
+                lower(shown).find(query_) == std::string::npos) {
+                continue;
+            }
+            moderator_to_vr::Person p;
+            p.set_user_id(id);
+            p.set_username(name);
+            p.set_display_name(shown);
+            p.set_kind(u.closed_at() > 0 ? "closed"
+                       : u.username() == ConnectionsDebateBuilder::AuthorName() ? "site"
+                       : u.password_hash().empty() && u.google_sub().empty() && voiced_[id] > 0 ? "voice" : "member");
+            p.set_debates(debates_[id]);
+            p.set_matches(matches_[id]);
+            const auto open = openByName_.find(name);
+            p.set_open_challenges(open == openByName_.end() ? 0 : open->second);
+            found.push_back(p);
+        }
+        // Members before quoted voices, then the most debates, then by name.
+        std::sort(found.begin(), found.end(), [](const auto& a, const auto& b) {
+            // Members (open or closed) before quoted people and the AI's account.
+            const bool aMember = a.kind() == "member" || a.kind() == "closed";
+            const bool bMember = b.kind() == "member" || b.kind() == "closed";
+            if (aMember != bMember) return aMember;
+            if (a.debates() + a.matches() != b.debates() + b.matches()) {
+                return a.debates() + a.matches() > b.debates() + b.matches();
+            }
+            return lower(a.display_name()) < lower(b.display_name());
+        });
+        res.set_people_total(static_cast<int>(found.size()));
+        constexpr size_t kShown = 60;
+        for (size_t i = 0; i < found.size() && i < kShown; ++i) *res.add_people() = found[i];
+    }
+
+private:
+    bool on_;
+    std::string query_;
+    std::map<int, int> debates_, matches_, voiced_;
+    std::map<std::string, int> openByName_;
 };
 
 }  // namespace
@@ -274,6 +504,10 @@ void HomePageResponseGenerator::BuildHomePageResponse(
     int built = 0;
     ProfileBuilder profile(user_id, responseMessage.user().engagement().home_view().profile_user_id(),
                            debateWrapper);
+    const user_engagement::HomeView& homeView = responseMessage.user().engagement().home_view();
+    PeopleBuilder peopleList(homeView.explore_people() && homeView.home_tab() == "explore" &&
+                             homeView.profile_user_id() == 0,
+                         lower(homeView.people_query()));
 
     // Names are looked up once per page, not once per claim per debate.
     std::map<int, std::string> usernames;
@@ -285,6 +519,15 @@ void HomePageResponseGenerator::BuildHomePageResponse(
         usernames[id] = name;
         return name;
     };
+    // The names a reader sees (display names): only for words on the page.
+    // Counting and matching go by username, which is unique.
+    std::map<int, std::string> shownNames;
+    auto shownOf = [&](int id) -> std::string {
+        if (id <= 0) return std::string();
+        auto it = shownNames.find(id);
+        if (it != shownNames.end()) return it->second;
+        return shownNames[id] = debateWrapper.getShownName(id);
+    };
 
     for (const int& debateId : debateIds) {
         if (cardCache != nullptr) {
@@ -295,6 +538,7 @@ void HomePageResponseGenerator::BuildHomePageResponse(
                 search(topic);
                 topic->clear_claim_texts();
                 profile.add(*topic);
+                peopleList.add(*topic);
                 topic->clear_tallies();
                 continue;
             }
@@ -320,6 +564,8 @@ void HomePageResponseGenerator::BuildHomePageResponse(
             const int64_t nowSeconds = std::chrono::duration_cast<std::chrono::seconds>(
                 std::chrono::system_clock::now().time_since_epoch()).count();
             duel::Settle(&match, nowSeconds);
+            profile.addMatch(debateProto, match, shownOf);
+            peopleList.addMatch(match);
             topicProto->set_root_text(debateProto.topic());
             topicProto->set_root_holder(nameOf(match.defender_id()));
             topicProto->add_member_ids(match.defender_id());
@@ -330,9 +576,9 @@ void HomePageResponseGenerator::BuildHomePageResponse(
                 topicProto->set_duel_line("Waiting for an opponent to join.");
                 topicProto->set_duel_waiting(true);
             } else if (match.phase() == debate::DuelState::OVER) {
-                topicProto->set_duel_line("Over: " + duel::EndingLine(match, nameOf(match.ended_by())));
+                topicProto->set_duel_line("Over: " + duel::EndingLine(match, shownOf(match.ended_by())));
             } else {
-                topicProto->set_duel_line((yours ? std::string("Your turn") : nameOf(match.turn_user_id()) + "'s turn") +
+                topicProto->set_duel_line((yours ? std::string("Your turn") : shownOf(match.turn_user_id()) + "'s turn") +
                                           ", " + duel::TimeLeft(match.deadline() - nowSeconds) + " left.");
             }
             topicProto->set_last_moved_at(match.turns_size() > 0 ? match.turns(match.turns_size() - 1).at() : nowSeconds);
@@ -405,8 +651,10 @@ void HomePageResponseGenerator::BuildHomePageResponse(
             topicProto->add_claim_texts(collection.claims_by_id().at(claimId).sentence());
         }
         const std::vector<debate::Move> moves = debateWrapper.getMovesForDebate(debateId);
-        fillFromMoveLog(topicProto, moves, facts, nameOf);
+        topicProto->set_others_added(debate_lock::OthersAdded(moves, debateProto.creator_id()));
+        fillFromMoveLog(topicProto, moves, facts, shownOf);
         fillTallies(topicProto, collection, facts, moves);
+        fillStepExample(topicProto, collection, facts.rootClaimId, shownOf);
 
         if (cardCache != nullptr) {
             (*cardCache)[debateId] = *topicProto;
@@ -414,11 +662,13 @@ void HomePageResponseGenerator::BuildHomePageResponse(
         search(topicProto);
         topicProto->clear_claim_texts();
         profile.add(*topicProto);
+        peopleList.add(*topicProto);
         topicProto->clear_tallies();
     }
 
     *responseMessage.mutable_debate_list() = debateListProto;
     profile.finish(responseMessage);
+    peopleList.finish(responseMessage, debateWrapper);
 
     const long long ms = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::steady_clock::now() - started).count();

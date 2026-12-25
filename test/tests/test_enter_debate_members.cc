@@ -259,6 +259,9 @@ TEST(SharedDebateLinkTest, OpeningABriefIsUnderstoodFromAnyPage) {
 TEST(SharedDebateLinkTest, PagesSayWhereTheyLive) {
     EXPECT_EQ(PagePath("home", 0), "/");
     EXPECT_EQ(PagePath("debate", 89), "/debate/89");
+    EXPECT_EQ(ProfilePath(6, "roger.f_2-x", "member"), "/user/@roger.f_2-x");
+    EXPECT_EQ(ProfilePath(145, "IPCC", "voice"), "/person/145") << "a quoted person has no handle";
+    EXPECT_EQ(ProfilePath(9, "Fauci's attorney", "member"), "/person/9") << "an old name that can't sit in an address";
     EXPECT_EQ(PagePath("debate", 0), "") << "no debate, no address";
     EXPECT_EQ(PagePath("error", 5), "");
 }

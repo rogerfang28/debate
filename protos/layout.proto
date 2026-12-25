@@ -10,6 +10,9 @@ message Page {
   // home, "/debate/<id>" inside a debate, empty where there is none. The
   // frontend keeps the bar in step, so a copied address opens the same debate.
   string url_path = 4;
+  // The reader's colour theme, as kept on their record; empty when they never
+  // picked one (the browser's own choice then stands). See utils/Themes.h.
+  string theme = 5;
 }
 
 message Component {

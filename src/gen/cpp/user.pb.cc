@@ -44,12 +44,26 @@ inline constexpr User::Impl_::Impl_(
         pending_action_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
+        theme_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        feedback_notice_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        feedback_draft_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        feedback_email_draft_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
         engagement_{nullptr},
         current_scope_{nullptr},
         collection_spec_{nullptr},
         user_id_{0},
         sign_in_open_{false},
-        joined_at_{::int64_t{0}} {}
+        feedback_open_{false},
+        joined_at_{::int64_t{0}},
+        closed_at_{::int64_t{0}} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR User::User(::_pbi::ConstantInitialized)
@@ -80,7 +94,7 @@ const ::uint32_t
         protodesc_cold) = {
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::user::User, _impl_._has_bits_),
-        14, // hasbit index offset
+        20, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::user::User, _impl_.user_id_),
         PROTOBUF_FIELD_OFFSET(::user::User, _impl_.username_),
         PROTOBUF_FIELD_OFFSET(::user::User, _impl_.engagement_),
@@ -92,17 +106,29 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::user::User, _impl_.sign_in_open_),
         PROTOBUF_FIELD_OFFSET(::user::User, _impl_.pending_action_),
         PROTOBUF_FIELD_OFFSET(::user::User, _impl_.joined_at_),
-        8,
+        PROTOBUF_FIELD_OFFSET(::user::User, _impl_.theme_),
+        PROTOBUF_FIELD_OFFSET(::user::User, _impl_.closed_at_),
+        PROTOBUF_FIELD_OFFSET(::user::User, _impl_.feedback_open_),
+        PROTOBUF_FIELD_OFFSET(::user::User, _impl_.feedback_notice_),
+        PROTOBUF_FIELD_OFFSET(::user::User, _impl_.feedback_draft_),
+        PROTOBUF_FIELD_OFFSET(::user::User, _impl_.feedback_email_draft_),
+        12,
         0,
-        5,
-        6,
-        7,
+        9,
+        10,
+        11,
         1,
         2,
         3,
-        9,
+        13,
         4,
-        10,
+        15,
+        5,
+        16,
+        14,
+        6,
+        7,
+        8,
 };
 
 static const ::_pbi::MigrationSchema
@@ -115,19 +141,19 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
 const char descriptor_table_protodef_user_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
     "\n\nuser.proto\022\004user\032\025user_engagement.prot"
-    "o\032\013scope.proto\032\020collection.proto\"\272\003\n\004Use"
-    "r\022\027\n\007user_id\030\001 \001(\005R\006userId\022\032\n\010username\030\002"
-    " \001(\tR\010username\022\?\n\nengagement\030\003 \001(\0132\037.use"
-    "r_engagement.UserEngagementR\nengagement\022"
-    "2\n\rcurrent_scope\030\004 \001(\0132\r.debate.ScopeR\014c"
-    "urrentScope\022H\n\017collection_spec\030\005 \001(\0132\037.d"
-    "ebate.CollectionSpecificationR\016collectio"
-    "nSpec\022\035\n\ngoogle_sub\030\006 \001(\tR\tgoogleSub\022\024\n\005"
-    "email\030\007 \001(\tR\005email\022#\n\rpassword_hash\030\010 \001("
-    "\tR\014passwordHash\022 \n\014sign_in_open\030\t \001(\010R\ns"
-    "ignInOpen\022%\n\016pending_action\030\n \001(\014R\rpendi"
-    "ngAction\022\033\n\tjoined_at\030\013 \001(\003R\010joinedAtb\006p"
-    "roto3"
+    "o\032\013scope.proto\032\020collection.proto\"\301\003\n\004Use"
+    "r\022\017\n\007user_id\030\001 \001(\005\022\020\n\010username\030\002 \001(\t\0223\n\n"
+    "engagement\030\003 \001(\0132\037.user_engagement.UserE"
+    "ngagement\022$\n\rcurrent_scope\030\004 \001(\0132\r.debat"
+    "e.Scope\0228\n\017collection_spec\030\005 \001(\0132\037.debat"
+    "e.CollectionSpecification\022\022\n\ngoogle_sub\030"
+    "\006 \001(\t\022\r\n\005email\030\007 \001(\t\022\025\n\rpassword_hash\030\010 "
+    "\001(\t\022\024\n\014sign_in_open\030\t \001(\010\022\026\n\016pending_act"
+    "ion\030\n \001(\014\022\021\n\tjoined_at\030\013 \001(\003\022\r\n\005theme\030\014 "
+    "\001(\t\022\021\n\tclosed_at\030\r \001(\003\022\025\n\rfeedback_open\030"
+    "\016 \001(\010\022\027\n\017feedback_notice\030\017 \001(\t\022\026\n\016feedba"
+    "ck_draft\030\020 \001(\t\022\034\n\024feedback_email_draft\030\021"
+    " \001(\tb\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_user_2eproto_deps[3] = {
@@ -139,7 +165,7 @@ static ::absl::once_flag descriptor_table_user_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_user_2eproto = {
     false,
     false,
-    525,
+    532,
     descriptor_table_protodef_user_2eproto,
     "user.proto",
     &descriptor_table_user_2eproto_once,
@@ -167,19 +193,19 @@ void User::clear_engagement() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.engagement_ != nullptr) _impl_.engagement_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000020U);
+                  0x00000200U);
 }
 void User::clear_current_scope() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.current_scope_ != nullptr) _impl_.current_scope_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000040U);
+                  0x00000400U);
 }
 void User::clear_collection_spec() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (_impl_.collection_spec_ != nullptr) _impl_.collection_spec_->Clear();
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000080U);
+                  0x00000800U);
 }
 User::User(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
@@ -200,7 +226,11 @@ PROTOBUF_NDEBUG_INLINE User::Impl_::Impl_(
         google_sub_(arena, from.google_sub_),
         email_(arena, from.email_),
         password_hash_(arena, from.password_hash_),
-        pending_action_(arena, from.pending_action_) {}
+        pending_action_(arena, from.pending_action_),
+        theme_(arena, from.theme_),
+        feedback_notice_(arena, from.feedback_notice_),
+        feedback_draft_(arena, from.feedback_draft_),
+        feedback_email_draft_(arena, from.feedback_email_draft_) {}
 
 User::User(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
@@ -216,22 +246,22 @@ User::User(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   ::uint32_t cached_has_bits = _impl_._has_bits_[0];
-  _impl_.engagement_ = (CheckHasBit(cached_has_bits, 0x00000020U))
+  _impl_.engagement_ = (CheckHasBit(cached_has_bits, 0x00000200U))
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.engagement_)
                 : nullptr;
-  _impl_.current_scope_ = (CheckHasBit(cached_has_bits, 0x00000040U))
+  _impl_.current_scope_ = (CheckHasBit(cached_has_bits, 0x00000400U))
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.current_scope_)
                 : nullptr;
-  _impl_.collection_spec_ = (CheckHasBit(cached_has_bits, 0x00000080U))
+  _impl_.collection_spec_ = (CheckHasBit(cached_has_bits, 0x00000800U))
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.collection_spec_)
                 : nullptr;
   ::memcpy(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, user_id_),
            reinterpret_cast<const char*>(&from._impl_) +
                offsetof(Impl_, user_id_),
-           offsetof(Impl_, joined_at_) -
+           offsetof(Impl_, closed_at_) -
                offsetof(Impl_, user_id_) +
-               sizeof(Impl_::joined_at_));
+               sizeof(Impl_::closed_at_));
 
   // @@protoc_insertion_point(copy_constructor:user.User)
 }
@@ -243,16 +273,20 @@ PROTOBUF_NDEBUG_INLINE User::Impl_::Impl_(
         google_sub_(arena),
         email_(arena),
         password_hash_(arena),
-        pending_action_(arena) {}
+        pending_action_(arena),
+        theme_(arena),
+        feedback_notice_(arena),
+        feedback_draft_(arena),
+        feedback_email_draft_(arena) {}
 
 inline void User::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
   ::memset(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, engagement_),
            0,
-           offsetof(Impl_, joined_at_) -
+           offsetof(Impl_, closed_at_) -
                offsetof(Impl_, engagement_) +
-               sizeof(Impl_::joined_at_));
+               sizeof(Impl_::closed_at_));
 }
 User::~User() {
   // @@protoc_insertion_point(destructor:user.User)
@@ -270,6 +304,10 @@ inline void User::SharedDtor(MessageLite& self) {
   this_._impl_.email_.Destroy();
   this_._impl_.password_hash_.Destroy();
   this_._impl_.pending_action_.Destroy();
+  this_._impl_.theme_.Destroy();
+  this_._impl_.feedback_notice_.Destroy();
+  this_._impl_.feedback_draft_.Destroy();
+  this_._impl_.feedback_email_draft_.Destroy();
   delete this_._impl_.engagement_;
   delete this_._impl_.current_scope_;
   delete this_._impl_.collection_spec_;
@@ -319,16 +357,16 @@ User::GetClassData() const {
   return User_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 11, 3, 62, 2>
+const ::_pbi::TcParseTable<5, 17, 3, 124, 2>
 User::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(User, _impl_._has_bits_),
     0, // no _extensions_
-    11, 120,  // max_field_number, fast_idx_mask
+    17, 248,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294965248,  // skipmap
+    4294836224,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    11,  // num_field_entries
+    17,  // num_field_entries
     3,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     User_class_data_.base(),
@@ -339,50 +377,84 @@ User::_table_ = {
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
     {::_pbi::TcParser::MiniParse, {}},
-    // int32 user_id = 1 [json_name = "userId"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(User, _impl_.user_id_), 8>(),
-     {8, 8, 0,
+    // int32 user_id = 1;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(User, _impl_.user_id_), 12>(),
+     {8, 12, 0,
       PROTOBUF_FIELD_OFFSET(User, _impl_.user_id_)}},
-    // string username = 2 [json_name = "username"];
+    // string username = 2;
     {::_pbi::TcParser::FastUS1,
      {18, 0, 0,
       PROTOBUF_FIELD_OFFSET(User, _impl_.username_)}},
-    // .user_engagement.UserEngagement engagement = 3 [json_name = "engagement"];
+    // .user_engagement.UserEngagement engagement = 3;
     {::_pbi::TcParser::FastMtS1,
-     {26, 5, 0,
+     {26, 9, 0,
       PROTOBUF_FIELD_OFFSET(User, _impl_.engagement_)}},
-    // .debate.Scope current_scope = 4 [json_name = "currentScope"];
+    // .debate.Scope current_scope = 4;
     {::_pbi::TcParser::FastMtS1,
-     {34, 6, 1,
+     {34, 10, 1,
       PROTOBUF_FIELD_OFFSET(User, _impl_.current_scope_)}},
-    // .debate.CollectionSpecification collection_spec = 5 [json_name = "collectionSpec"];
+    // .debate.CollectionSpecification collection_spec = 5;
     {::_pbi::TcParser::FastMtS1,
-     {42, 7, 2,
+     {42, 11, 2,
       PROTOBUF_FIELD_OFFSET(User, _impl_.collection_spec_)}},
-    // string google_sub = 6 [json_name = "googleSub"];
+    // string google_sub = 6;
     {::_pbi::TcParser::FastUS1,
      {50, 1, 0,
       PROTOBUF_FIELD_OFFSET(User, _impl_.google_sub_)}},
-    // string email = 7 [json_name = "email"];
+    // string email = 7;
     {::_pbi::TcParser::FastUS1,
      {58, 2, 0,
       PROTOBUF_FIELD_OFFSET(User, _impl_.email_)}},
-    // string password_hash = 8 [json_name = "passwordHash"];
+    // string password_hash = 8;
     {::_pbi::TcParser::FastUS1,
      {66, 3, 0,
       PROTOBUF_FIELD_OFFSET(User, _impl_.password_hash_)}},
-    // bool sign_in_open = 9 [json_name = "signInOpen"];
-    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(User, _impl_.sign_in_open_), 9>(),
-     {72, 9, 0,
+    // bool sign_in_open = 9;
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(User, _impl_.sign_in_open_), 13>(),
+     {72, 13, 0,
       PROTOBUF_FIELD_OFFSET(User, _impl_.sign_in_open_)}},
-    // bytes pending_action = 10 [json_name = "pendingAction"];
+    // bytes pending_action = 10;
     {::_pbi::TcParser::FastBS1,
      {82, 4, 0,
       PROTOBUF_FIELD_OFFSET(User, _impl_.pending_action_)}},
-    // int64 joined_at = 11 [json_name = "joinedAt"];
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(User, _impl_.joined_at_), 10>(),
-     {88, 10, 0,
+    // int64 joined_at = 11;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(User, _impl_.joined_at_), 15>(),
+     {88, 15, 0,
       PROTOBUF_FIELD_OFFSET(User, _impl_.joined_at_)}},
+    // string theme = 12;
+    {::_pbi::TcParser::FastUS1,
+     {98, 5, 0,
+      PROTOBUF_FIELD_OFFSET(User, _impl_.theme_)}},
+    // int64 closed_at = 13;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(User, _impl_.closed_at_), 16>(),
+     {104, 16, 0,
+      PROTOBUF_FIELD_OFFSET(User, _impl_.closed_at_)}},
+    // bool feedback_open = 14;
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(User, _impl_.feedback_open_), 14>(),
+     {112, 14, 0,
+      PROTOBUF_FIELD_OFFSET(User, _impl_.feedback_open_)}},
+    // string feedback_notice = 15;
+    {::_pbi::TcParser::FastUS1,
+     {122, 6, 0,
+      PROTOBUF_FIELD_OFFSET(User, _impl_.feedback_notice_)}},
+    // string feedback_draft = 16;
+    {::_pbi::TcParser::FastUS2,
+     {386, 7, 0,
+      PROTOBUF_FIELD_OFFSET(User, _impl_.feedback_draft_)}},
+    // string feedback_email_draft = 17;
+    {::_pbi::TcParser::FastUS2,
+     {394, 8, 0,
+      PROTOBUF_FIELD_OFFSET(User, _impl_.feedback_email_draft_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
@@ -390,28 +462,40 @@ User::_table_ = {
   }}, {{
     65535, 65535
   }}, {{
-    // int32 user_id = 1 [json_name = "userId"];
-    {PROTOBUF_FIELD_OFFSET(User, _impl_.user_id_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // string username = 2 [json_name = "username"];
+    // int32 user_id = 1;
+    {PROTOBUF_FIELD_OFFSET(User, _impl_.user_id_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // string username = 2;
     {PROTOBUF_FIELD_OFFSET(User, _impl_.username_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // .user_engagement.UserEngagement engagement = 3 [json_name = "engagement"];
-    {PROTOBUF_FIELD_OFFSET(User, _impl_.engagement_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate.Scope current_scope = 4 [json_name = "currentScope"];
-    {PROTOBUF_FIELD_OFFSET(User, _impl_.current_scope_), _Internal::kHasBitsOffset + 6, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .debate.CollectionSpecification collection_spec = 5 [json_name = "collectionSpec"];
-    {PROTOBUF_FIELD_OFFSET(User, _impl_.collection_spec_), _Internal::kHasBitsOffset + 7, 2, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
-    // string google_sub = 6 [json_name = "googleSub"];
+    // .user_engagement.UserEngagement engagement = 3;
+    {PROTOBUF_FIELD_OFFSET(User, _impl_.engagement_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .debate.Scope current_scope = 4;
+    {PROTOBUF_FIELD_OFFSET(User, _impl_.current_scope_), _Internal::kHasBitsOffset + 10, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .debate.CollectionSpecification collection_spec = 5;
+    {PROTOBUF_FIELD_OFFSET(User, _impl_.collection_spec_), _Internal::kHasBitsOffset + 11, 2, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // string google_sub = 6;
     {PROTOBUF_FIELD_OFFSET(User, _impl_.google_sub_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string email = 7 [json_name = "email"];
+    // string email = 7;
     {PROTOBUF_FIELD_OFFSET(User, _impl_.email_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string password_hash = 8 [json_name = "passwordHash"];
+    // string password_hash = 8;
     {PROTOBUF_FIELD_OFFSET(User, _impl_.password_hash_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // bool sign_in_open = 9 [json_name = "signInOpen"];
-    {PROTOBUF_FIELD_OFFSET(User, _impl_.sign_in_open_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
-    // bytes pending_action = 10 [json_name = "pendingAction"];
+    // bool sign_in_open = 9;
+    {PROTOBUF_FIELD_OFFSET(User, _impl_.sign_in_open_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bytes pending_action = 10;
     {PROTOBUF_FIELD_OFFSET(User, _impl_.pending_action_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
-    // int64 joined_at = 11 [json_name = "joinedAt"];
-    {PROTOBUF_FIELD_OFFSET(User, _impl_.joined_at_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
+    // int64 joined_at = 11;
+    {PROTOBUF_FIELD_OFFSET(User, _impl_.joined_at_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
+    // string theme = 12;
+    {PROTOBUF_FIELD_OFFSET(User, _impl_.theme_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // int64 closed_at = 13;
+    {PROTOBUF_FIELD_OFFSET(User, _impl_.closed_at_), _Internal::kHasBitsOffset + 16, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
+    // bool feedback_open = 14;
+    {PROTOBUF_FIELD_OFFSET(User, _impl_.feedback_open_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // string feedback_notice = 15;
+    {PROTOBUF_FIELD_OFFSET(User, _impl_.feedback_notice_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // string feedback_draft = 16;
+    {PROTOBUF_FIELD_OFFSET(User, _impl_.feedback_draft_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // string feedback_email_draft = 17;
+    {PROTOBUF_FIELD_OFFSET(User, _impl_.feedback_email_draft_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::user_engagement::UserEngagement>()},
@@ -419,12 +503,16 @@ User::_table_ = {
       {::_pbi::TcParser::GetTable<::debate::CollectionSpecification>()},
   }},
   {{
-    "\11\0\10\0\0\0\12\5\15\0\0\0\0\0\0\0"
+    "\11\0\10\0\0\0\12\5\15\0\0\0\5\0\0\17\16\24\0\0\0\0\0\0"
     "user.User"
     "username"
     "google_sub"
     "email"
     "password_hash"
+    "theme"
+    "feedback_notice"
+    "feedback_draft"
+    "feedback_email_draft"
   }},
 };
 PROTOBUF_NOINLINE void User::Clear() {
@@ -452,23 +540,38 @@ PROTOBUF_NOINLINE void User::Clear() {
       _impl_.pending_action_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      _impl_.theme_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      _impl_.feedback_notice_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      _impl_.feedback_draft_.ClearNonDefaultToEmpty();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000f00U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      _impl_.feedback_email_draft_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       ABSL_DCHECK(_impl_.engagement_ != nullptr);
       _impl_.engagement_->Clear();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       ABSL_DCHECK(_impl_.current_scope_ != nullptr);
       _impl_.current_scope_->Clear();
     }
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       ABSL_DCHECK(_impl_.collection_spec_ != nullptr);
       _impl_.collection_spec_->Clear();
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00000700U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000f000U)) {
     ::memset(&_impl_.user_id_, 0, static_cast<::size_t>(
         reinterpret_cast<char*>(&_impl_.joined_at_) -
         reinterpret_cast<char*>(&_impl_.user_id_)) + sizeof(_impl_.joined_at_));
   }
+  _impl_.closed_at_ = ::int64_t{0};
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -492,8 +595,8 @@ PROTOBUF_NOINLINE void User::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 user_id = 1 [json_name = "userId"];
-  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+  // int32 user_id = 1;
+  if (CheckHasBit(cached_has_bits, 0x00001000U)) {
     if (this_._internal_user_id() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
@@ -501,7 +604,7 @@ PROTOBUF_NOINLINE void User::Clear() {
     }
   }
 
-  // string username = 2 [json_name = "username"];
+  // string username = 2;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_username().empty()) {
       const ::std::string& _s = this_._internal_username();
@@ -511,28 +614,28 @@ PROTOBUF_NOINLINE void User::Clear() {
     }
   }
 
-  // .user_engagement.UserEngagement engagement = 3 [json_name = "engagement"];
-  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+  // .user_engagement.UserEngagement engagement = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         3, *this_._impl_.engagement_, this_._impl_.engagement_->GetCachedSize(), target,
         stream);
   }
 
-  // .debate.Scope current_scope = 4 [json_name = "currentScope"];
-  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+  // .debate.Scope current_scope = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         4, *this_._impl_.current_scope_, this_._impl_.current_scope_->GetCachedSize(), target,
         stream);
   }
 
-  // .debate.CollectionSpecification collection_spec = 5 [json_name = "collectionSpec"];
-  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+  // .debate.CollectionSpecification collection_spec = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000800U)) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         5, *this_._impl_.collection_spec_, this_._impl_.collection_spec_->GetCachedSize(), target,
         stream);
   }
 
-  // string google_sub = 6 [json_name = "googleSub"];
+  // string google_sub = 6;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     if (!this_._internal_google_sub().empty()) {
       const ::std::string& _s = this_._internal_google_sub();
@@ -542,7 +645,7 @@ PROTOBUF_NOINLINE void User::Clear() {
     }
   }
 
-  // string email = 7 [json_name = "email"];
+  // string email = 7;
   if (CheckHasBit(cached_has_bits, 0x00000004U)) {
     if (!this_._internal_email().empty()) {
       const ::std::string& _s = this_._internal_email();
@@ -552,7 +655,7 @@ PROTOBUF_NOINLINE void User::Clear() {
     }
   }
 
-  // string password_hash = 8 [json_name = "passwordHash"];
+  // string password_hash = 8;
   if (CheckHasBit(cached_has_bits, 0x00000008U)) {
     if (!this_._internal_password_hash().empty()) {
       const ::std::string& _s = this_._internal_password_hash();
@@ -562,8 +665,8 @@ PROTOBUF_NOINLINE void User::Clear() {
     }
   }
 
-  // bool sign_in_open = 9 [json_name = "signInOpen"];
-  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+  // bool sign_in_open = 9;
+  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
     if (this_._internal_sign_in_open() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteBoolToArray(
@@ -571,7 +674,7 @@ PROTOBUF_NOINLINE void User::Clear() {
     }
   }
 
-  // bytes pending_action = 10 [json_name = "pendingAction"];
+  // bytes pending_action = 10;
   if (CheckHasBit(cached_has_bits, 0x00000010U)) {
     if (!this_._internal_pending_action().empty()) {
       const ::std::string& _s = this_._internal_pending_action();
@@ -579,12 +682,70 @@ PROTOBUF_NOINLINE void User::Clear() {
     }
   }
 
-  // int64 joined_at = 11 [json_name = "joinedAt"];
-  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+  // int64 joined_at = 11;
+  if (CheckHasBit(cached_has_bits, 0x00008000U)) {
     if (this_._internal_joined_at() != 0) {
       target =
           ::google::protobuf::internal::WireFormatLite::WriteInt64ToArrayWithField<11>(
               stream, this_._internal_joined_at(), target);
+    }
+  }
+
+  // string theme = 12;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (!this_._internal_theme().empty()) {
+      const ::std::string& _s = this_._internal_theme();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "user.User.theme");
+      target = stream->WriteStringMaybeAliased(12, _s, target);
+    }
+  }
+
+  // int64 closed_at = 13;
+  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    if (this_._internal_closed_at() != 0) {
+      target =
+          ::google::protobuf::internal::WireFormatLite::WriteInt64ToArrayWithField<13>(
+              stream, this_._internal_closed_at(), target);
+    }
+  }
+
+  // bool feedback_open = 14;
+  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    if (this_._internal_feedback_open() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          14, this_._internal_feedback_open(), target);
+    }
+  }
+
+  // string feedback_notice = 15;
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (!this_._internal_feedback_notice().empty()) {
+      const ::std::string& _s = this_._internal_feedback_notice();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "user.User.feedback_notice");
+      target = stream->WriteStringMaybeAliased(15, _s, target);
+    }
+  }
+
+  // string feedback_draft = 16;
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (!this_._internal_feedback_draft().empty()) {
+      const ::std::string& _s = this_._internal_feedback_draft();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "user.User.feedback_draft");
+      target = stream->WriteStringMaybeAliased(16, _s, target);
+    }
+  }
+
+  // string feedback_email_draft = 17;
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (!this_._internal_feedback_email_draft().empty()) {
+      const ::std::string& _s = this_._internal_feedback_email_draft();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "user.User.feedback_email_draft");
+      target = stream->WriteStringMaybeAliased(17, _s, target);
     }
   }
 
@@ -614,76 +775,119 @@ PROTOBUF_NOINLINE void User::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
-    // string username = 2 [json_name = "username"];
+    // string username = 2;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_username().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_username());
       }
     }
-    // string google_sub = 6 [json_name = "googleSub"];
+    // string google_sub = 6;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_google_sub().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_google_sub());
       }
     }
-    // string email = 7 [json_name = "email"];
+    // string email = 7;
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (!this_._internal_email().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_email());
       }
     }
-    // string password_hash = 8 [json_name = "passwordHash"];
+    // string password_hash = 8;
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (!this_._internal_password_hash().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_password_hash());
       }
     }
-    // bytes pending_action = 10 [json_name = "pendingAction"];
+    // bytes pending_action = 10;
     if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       if (!this_._internal_pending_action().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
                                         this_._internal_pending_action());
       }
     }
-    // .user_engagement.UserEngagement engagement = 3 [json_name = "engagement"];
+    // string theme = 12;
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (!this_._internal_theme().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_theme());
+      }
+    }
+    // string feedback_notice = 15;
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      if (!this_._internal_feedback_notice().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_feedback_notice());
+      }
+    }
+    // string feedback_draft = 16;
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (!this_._internal_feedback_draft().empty()) {
+        total_size += 2 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_feedback_draft());
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    // string feedback_email_draft = 17;
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      if (!this_._internal_feedback_email_draft().empty()) {
+        total_size += 2 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_feedback_email_draft());
+      }
+    }
+    // .user_engagement.UserEngagement engagement = 3;
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.engagement_);
     }
-    // .debate.Scope current_scope = 4 [json_name = "currentScope"];
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    // .debate.Scope current_scope = 4;
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.current_scope_);
     }
-    // .debate.CollectionSpecification collection_spec = 5 [json_name = "collectionSpec"];
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    // .debate.CollectionSpecification collection_spec = 5;
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.collection_spec_);
     }
-  }
-  if (BatchCheckHasBit(cached_has_bits, 0x00000700U)) {
-    // int32 user_id = 1 [json_name = "userId"];
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    // int32 user_id = 1;
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       if (this_._internal_user_id() != 0) {
         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
             this_._internal_user_id());
       }
     }
-    // bool sign_in_open = 9 [json_name = "signInOpen"];
-    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    // bool sign_in_open = 9;
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       if (this_._internal_sign_in_open() != 0) {
         total_size += 2;
       }
     }
-    // int64 joined_at = 11 [json_name = "joinedAt"];
-    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    // bool feedback_open = 14;
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+      if (this_._internal_feedback_open() != 0) {
+        total_size += 2;
+      }
+    }
+    // int64 joined_at = 11;
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
       if (this_._internal_joined_at() != 0) {
         total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
             this_._internal_joined_at());
+      }
+    }
+  }
+   {
+    // int64 closed_at = 13;
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+      if (this_._internal_closed_at() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int64SizePlusOne(
+            this_._internal_closed_at());
       }
     }
   }
@@ -753,6 +957,44 @@ void User::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (!from._internal_theme().empty()) {
+        _this->_internal_set_theme(from._internal_theme());
+      } else {
+        if (_this->_impl_.theme_.IsDefault()) {
+          _this->_internal_set_theme("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      if (!from._internal_feedback_notice().empty()) {
+        _this->_internal_set_feedback_notice(from._internal_feedback_notice());
+      } else {
+        if (_this->_impl_.feedback_notice_.IsDefault()) {
+          _this->_internal_set_feedback_notice("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (!from._internal_feedback_draft().empty()) {
+        _this->_internal_set_feedback_draft(from._internal_feedback_draft());
+      } else {
+        if (_this->_impl_.feedback_draft_.IsDefault()) {
+          _this->_internal_set_feedback_draft("");
+        }
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      if (!from._internal_feedback_email_draft().empty()) {
+        _this->_internal_set_feedback_email_draft(from._internal_feedback_email_draft());
+      } else {
+        if (_this->_impl_.feedback_email_draft_.IsDefault()) {
+          _this->_internal_set_feedback_email_draft("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       ABSL_DCHECK(from._impl_.engagement_ != nullptr);
       if (_this->_impl_.engagement_ == nullptr) {
         _this->_impl_.engagement_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.engagement_);
@@ -760,7 +1002,7 @@ void User::MergeImpl(::google::protobuf::MessageLite& to_msg,
         _this->_impl_.engagement_->MergeFrom(*from._impl_.engagement_);
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       ABSL_DCHECK(from._impl_.current_scope_ != nullptr);
       if (_this->_impl_.current_scope_ == nullptr) {
         _this->_impl_.current_scope_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.current_scope_);
@@ -768,7 +1010,7 @@ void User::MergeImpl(::google::protobuf::MessageLite& to_msg,
         _this->_impl_.current_scope_->MergeFrom(*from._impl_.current_scope_);
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
       ABSL_DCHECK(from._impl_.collection_spec_ != nullptr);
       if (_this->_impl_.collection_spec_ == nullptr) {
         _this->_impl_.collection_spec_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.collection_spec_);
@@ -776,22 +1018,30 @@ void User::MergeImpl(::google::protobuf::MessageLite& to_msg,
         _this->_impl_.collection_spec_->MergeFrom(*from._impl_.collection_spec_);
       }
     }
-  }
-  if (BatchCheckHasBit(cached_has_bits, 0x00000700U)) {
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
       if (from._internal_user_id() != 0) {
         _this->_impl_.user_id_ = from._impl_.user_id_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
       if (from._internal_sign_in_open() != 0) {
         _this->_impl_.sign_in_open_ = from._impl_.sign_in_open_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+      if (from._internal_feedback_open() != 0) {
+        _this->_impl_.feedback_open_ = from._impl_.feedback_open_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
       if (from._internal_joined_at() != 0) {
         _this->_impl_.joined_at_ = from._impl_.joined_at_;
       }
+    }
+  }
+  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    if (from._internal_closed_at() != 0) {
+      _this->_impl_.closed_at_ = from._impl_.closed_at_;
     }
   }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
@@ -818,9 +1068,13 @@ void User::InternalSwap(User* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.email_, &other->_impl_.email_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.password_hash_, &other->_impl_.password_hash_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.pending_action_, &other->_impl_.pending_action_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.theme_, &other->_impl_.theme_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.feedback_notice_, &other->_impl_.feedback_notice_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.feedback_draft_, &other->_impl_.feedback_draft_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.feedback_email_draft_, &other->_impl_.feedback_email_draft_, arena);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(User, _impl_.joined_at_)
-      + sizeof(User::_impl_.joined_at_)
+      PROTOBUF_FIELD_OFFSET(User, _impl_.closed_at_)
+      + sizeof(User::_impl_.closed_at_)
       - PROTOBUF_FIELD_OFFSET(User, _impl_.engagement_)>(
           reinterpret_cast<char*>(&_impl_.engagement_),
           reinterpret_cast<char*>(&other->_impl_.engagement_));

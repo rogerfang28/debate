@@ -2482,7 +2482,8 @@ ui::Component FullDebatePageGenerator::GenerateMapSection(const rendering_info::
         const int holderId = node->voice_id() > 0 ? node->voice_id() : node->creator_id();
         gNode->set_creator_id(holderId);
         if (userDb != nullptr) {
-            std::string creatorUsername = userDb->getUsername(holderId);
+            // The name readers see (display name, else username).
+            std::string creatorUsername = userDb->getDisplayName(holderId);
             gNode->set_creator_username(creatorUsername.empty() ? ("User " + std::to_string(holderId)) : creatorUsername);
         }
         gNode->set_is_root(claimId == rootClaimId);
@@ -2522,6 +2523,16 @@ ui::Component FullDebatePageGenerator::GenerateMapSection(const rendering_info::
         ComponentGenerator::addAttribute(&graphComp, "data-subdebate-scores", json + "}");
     }
 
+    // A 1v1 match: the viewer's own moves not sent yet, drawn dashed. Only a
+    // match sets any.
+    if (fullDebateInfo.pending_claim_ids_size() > 0) {
+        std::string json = "[";
+        for (const int id : fullDebateInfo.pending_claim_ids()) {
+            json += (json.size() > 1 ? ",\"" : "\"") + std::to_string(id) + "\"";
+        }
+        ComponentGenerator::addAttribute(&graphComp, "data-pending", json + "]");
+    }
+
     // Claims given up by their author, for the node's "conceded" tag: a JSON
     // object of claim id -> who conceded it. One per claim; the first wins.
     {
@@ -2535,7 +2546,7 @@ ui::Component FullDebatePageGenerator::GenerateMapSection(const rendering_info::
         for (int i = 0; i < fullDebateInfo.conceded_relation_ids_size() && i < fullDebateInfo.conceder_ids_size(); ++i) {
             auto it = claimOfRelation.find(fullDebateInfo.conceded_relation_ids(i));
             if (it == claimOfRelation.end() || nodeById.count(it->second) == 0 || concededBy.count(it->second)) continue;
-            const std::string name = userDb != nullptr ? userDb->getUsername(fullDebateInfo.conceder_ids(i)) : "";
+            const std::string name = userDb != nullptr ? userDb->getDisplayName(fullDebateInfo.conceder_ids(i)) : "";
             concededBy[it->second] = name.empty() ? "its author" : name;
         }
         if (!concededBy.empty()) {

@@ -105,6 +105,40 @@ message HomeView {
   // "visitors".
   bool activity_open = 13;
   string activity_filter = 14;
+  // The New debate page's choices so far (drawn while create_open). Kept
+  // between presses so pressing a choice doesn't lose what was typed.
+  // Cleared by creating a debate or a match.
+  CreateDraft create_draft = 15;
+  // Explore shows People rather than Debates, searched by people_query
+  // (case-insensitive, part of a name).
+  bool explore_people = 16;
+  string people_query = 17;
+  // The open profile's tab: "" (Debates) | "matches" | "waiting" |
+  // "settings" (your own only). Cleared with the profile.
+  string profile_tab = 18;
+}
+
+// What the New debate page holds before Create. The typed text is what the
+// boxes held at the last press; the rest is the choices pressed.
+message CreateDraft {
+  bool match = 1;              // a 1v1 match, not an open debate
+  bool quoting = 2;            // open debate: "I'm quoting someone"
+  string claim = 3;
+  string title = 4;
+  string voice = 5;            // the person quoted
+  string source_url = 6;       // where they said it
+  // "quick" | "standard" (also "") | "relaxed" | "custom"
+  string preset = 7;
+  // The match's rules (utils/Duel.h). Zero is each rule's default.
+  debate.DuelSettings settings = 8;
+  // Open debate: "Generate from a source" (the AI builds it from a pasted
+  // passage) rather than "Write it myself".
+  bool generate = 9;
+  string generate_topic = 10;  // what the generated debate is about
+  // Reached from a person's profile ("Challenge X to a 1v1"): who they meant
+  // to play. Shown only; the opponent still joins with the invite link.
+  int32 opponent_id = 11;
+  string opponent_name = 12;
 }
 
 // What Preview found in the import text. Nothing is written to make it.
@@ -234,6 +268,10 @@ message DebatingInfo {
   // the claim panel can say WHY a claim is true or false for them, and warn
   // when two things they hold contradict each other.
   repeated int32 viewer_held_claim_ids = 26;
+  // Claims the viewer entered that someone else has since answered or taken
+  // a position on (utils/DebateLock.h): no Delete button on them. Filled
+  // per response, not stored.
+  repeated int32 viewer_locked_claim_ids = 39;
   // Every concession in the debate, from the move log, oldest first: the
   // challenge relation given way to, and who gave way (a voice, when one was
   // conceded for). Aligned BY INDEX. Filled per response (not stored), so
@@ -283,11 +321,15 @@ message DebatingInfo {
   // debate_event.CreateDebate.debate_name); empty otherwise. A heading only.
   string debate_name = 34;
 
-  // In a 1v1 match: which answer form is open, for which turn, and why the
-  // last press was refused (shown until the next press).
+  // In a 1v1 match: which form is open ("claim:12", "edit:3", "stop", ...),
+  // for which duel::Version, and why the last press was refused (shown until
+  // the next press).
   string duel_pick = 35;
   int32 duel_pick_turn = 36;
   string duel_notice = 37;
+  // "<debate>:<turn>" once End turn was refused in that turn: from then on
+  // the page keeps saying what is still in the way, until it isn't.
+  string duel_tried = 38;
 }
 
 message ClaimInfo {

@@ -10,7 +10,7 @@ import type { User } from "./user_pb";
 import { file_user } from "./user_pb";
 import type { Collection } from "./collection_pb";
 import { file_collection } from "./collection_pb";
-import type { DuelState } from "./debate_pb";
+import type { DuelState, DuelState_Ending, DuelState_Phase } from "./debate_pb";
 import { file_debate } from "./debate_pb";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -18,7 +18,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file moderator_to_vr.proto.
  */
 export const file_moderator_to_vr: GenFile = /*@__PURE__*/
-  fileDesc("ChVtb2RlcmF0b3JfdG9fdnIucHJvdG8SD21vZGVyYXRvcl90b192ciKRAgoUTW9kZXJhdG9yVG9WUk1lc3NhZ2USGAoEdXNlchgBIAEoCzIKLnVzZXIuVXNlchImCgpjb2xsZWN0aW9uGAIgASgLMhIuZGViYXRlLkNvbGxlY3Rpb24SMAoLZGViYXRlX2xpc3QYAyABKAsyGy5tb2RlcmF0b3JfdG9fdnIuRGViYXRlTGlzdBIpCgdwcm9maWxlGAQgASgLMhgubW9kZXJhdG9yX3RvX3ZyLlByb2ZpbGUSMQoIYWN0aXZpdHkYBSABKAsyHy5tb2RlcmF0b3JfdG9fdnIuQWN0aXZpdHlSZXBvcnQSJwoEZHVlbBgGIAEoCzIZLm1vZGVyYXRvcl90b192ci5EdWVsUGFnZSKLAQoIRHVlbFBhZ2USEQoJZGViYXRlX2lkGAEgASgFEiAKBXN0YXRlGAIgASgLMhEuZGViYXRlLkR1ZWxTdGF0ZRIVCg1kZWZlbmRlcl9uYW1lGAMgASgJEhUKDWF0dGFja2VyX25hbWUYBCABKAkSDwoHaW52aXRlZBgFIAEoCBILCgNub3cYBiABKAMitwIKDkFjdGl2aXR5UmVwb3J0EhcKD2dlbmVyYXRlZF9hdF9tcxgBIAEoAxIyCghsYXN0X2RheRgCIAEoCzIgLm1vZGVyYXRvcl90b192ci5BY3Rpdml0eVN1bW1hcnkSMwoJbGFzdF93ZWVrGAMgASgLMiAubW9kZXJhdG9yX3RvX3ZyLkFjdGl2aXR5U3VtbWFyeRIqCgRkYXlzGAQgAygLMhwubW9kZXJhdG9yX3RvX3ZyLkFjdGl2aXR5RGF5EjcKC3RvcF9kZWJhdGVzGAUgAygLMiIubW9kZXJhdG9yX3RvX3ZyLkFjdGl2aXR5VG9wRGViYXRlEi4KBnJlY2VudBgGIAMoCzIeLm1vZGVyYXRvcl90b192ci5BY3Rpdml0eUVudHJ5Eg4KBmZpbHRlchgHIAEoCSK5AQoPQWN0aXZpdHlTdW1tYXJ5EhAKCHZpc2l0b3JzGAEgASgFEg8KB21lbWJlcnMYAiABKAUSEAoIc2lnbl9pbnMYAyABKAUSFAoMbmV3X2FjY291bnRzGAQgASgFEg8KB2FjdGlvbnMYBSABKAUSDgoGYWdyZWVzGAYgASgFEhIKCmNoYWxsZW5nZXMYByABKAUSDgoGY2xhaW1zGAggASgFEhYKDmRlYmF0ZXNfb3BlbmVkGAkgASgFIncKC0FjdGl2aXR5RGF5EgwKBGRhdGUYASABKAkSEAoIdmlzaXRvcnMYAiABKAUSDwoHbWVtYmVycxgDIAEoBRIQCghzaWduX2lucxgEIAEoBRIUCgxuZXdfYWNjb3VudHMYBSABKAUSDwoHYWN0aW9ucxgGIAEoBSJUChFBY3Rpdml0eVRvcERlYmF0ZRIRCglkZWJhdGVfaWQYASABKAUSDQoFdGl0bGUYAiABKAkSDQoFb3BlbnMYAyABKAUSDgoGcGVvcGxlGAQgASgFIr4BCg1BY3Rpdml0eUVudHJ5Eg0KBWF0X21zGAEgASgDEg8KB3VzZXJfaWQYAiABKAUSEAoIdXNlcm5hbWUYAyABKAkSDgoGbWVtYmVyGAQgASgIEgwKBGtpbmQYBSABKAkSEQoJZGViYXRlX2lkGAYgASgFEhQKDGRlYmF0ZV90aXRsZRgHIAEoCRIQCghjbGFpbV9pZBgIIAEoBRISCgpjbGFpbV90ZXh0GAkgASgJEg4KBmRldGFpbBgKIAEoCSLlAQoHUHJvZmlsZRIPCgd1c2VyX2lkGAEgASgFEhAKCHVzZXJuYW1lGAIgASgJEgwKBGtpbmQYAyABKAkSEQoJam9pbmVkX2F0GAQgASgDEg8KB2RlYmF0ZXMYBSABKAUSDgoGY2xhaW1zGAYgASgFEhIKCmNoYWxsZW5nZXMYByABKAUSEgoKYWdyZWVtZW50cxgIIAEoBRITCgtjb25jZXNzaW9ucxgJIAEoBRIXCg9vcGVuX2NoYWxsZW5nZXMYCiABKAUSEgoKZGViYXRlX2lkcxgLIAMoBRILCgNvd24YDCABKAgiewoLUGVyc29uVGFsbHkSDwoHdXNlcl9pZBgBIAEoBRIOCgZjbGFpbXMYAiABKAUSEgoKY2hhbGxlbmdlcxgDIAEoBRISCgphZ3JlZW1lbnRzGAQgASgFEhMKC2NvbmNlc3Npb25zGAUgASgFEg4KBnZvaWNlZBgGIAEoBSKZBQoLRGViYXRlVG9waWMSCgoCaWQYASABKAUSDQoFdG9waWMYAiABKAkSEgoKY3JlYXRvcl9pZBgDIAEoBRIUCgxpc19jaGFsbGVuZ2UYBCABKAgSHQoVY2xhaW1faXRzX2NoYWxsZW5naW5nGAUgASgJEhEKCXJvb3RfdGV4dBgGIAEoCRITCgtyb290X2hvbGRlchgHIAEoCRISCgp1bnJlc29sdmVkGAggASgIEhIKCmhpbmdlX3RleHQYCSABKAkSEwoLY2xhaW1fY291bnQYCiABKAUSFAoMc3RhbmNlX2NvdW50GAsgASgFEhwKFG9wZW5fY2hhbGxlbmdlX2NvdW50GAwgASgFEhAKCGludm9sdmVkGA0gAygJEhUKDWxhc3RfbW92ZWRfYXQYDiABKAMSFAoMcGVvcGxlX2NvdW50GA8gASgFEioKBW93aW5nGBAgAygLMhsubW9kZXJhdG9yX3RvX3ZyLk93aW5nUGFydHkSKAoEb3dlZBgRIAMoCzIaLm1vZGVyYXRvcl90b192ci5Pd2VkUmVwbHkSEgoKbWVtYmVyX2lkcxgSIAMoBRIxCgxyZWNlbnRfbW92ZXMYEyADKAsyGy5tb2RlcmF0b3JfdG9fdnIuUmVjZW50TW92ZRITCgtjbGFpbV90ZXh0cxgUIAMoCRIUCgxzZWFyY2hfbWF0Y2gYFSABKAgSFgoObWF0Y2hlZF9jbGFpbXMYFiADKAkSLQoHdGFsbGllcxgXIAMoCzIcLm1vZGVyYXRvcl90b192ci5QZXJzb25UYWxseRIRCglkdWVsX2xpbmUYGCABKAkSFgoOZHVlbF95b3VyX3R1cm4YGSABKAgSFAoMZHVlbF93YWl0aW5nGBogASgIIigKCk93aW5nUGFydHkSCwoDd2hvGAEgASgJEg0KBWNvdW50GAIgASgFIjgKCU93ZWRSZXBseRILCgN3aG8YASABKAkSEAoIY2xhaW1faWQYAiABKAUSDAoEdGV4dBgDIAEoCSJACgpSZWNlbnRNb3ZlEgsKA3dobxgBIAEoCRIMCgR2ZXJiGAIgASgJEgoKAmF0GAMgASgDEgsKA3NlcRgEIAEoBSI6CgpEZWJhdGVMaXN0EiwKBnRvcGljcxgBIAMoCzIcLm1vZGVyYXRvcl90b192ci5EZWJhdGVUb3BpY2IGcHJvdG8z", [file_user, file_collection, file_debate]);
+  fileDesc("ChVtb2RlcmF0b3JfdG9fdnIucHJvdG8SD21vZGVyYXRvcl90b192ciLQAgoUTW9kZXJhdG9yVG9WUk1lc3NhZ2USGAoEdXNlchgBIAEoCzIKLnVzZXIuVXNlchImCgpjb2xsZWN0aW9uGAIgASgLMhIuZGViYXRlLkNvbGxlY3Rpb24SMAoLZGViYXRlX2xpc3QYAyABKAsyGy5tb2RlcmF0b3JfdG9fdnIuRGViYXRlTGlzdBIpCgdwcm9maWxlGAQgASgLMhgubW9kZXJhdG9yX3RvX3ZyLlByb2ZpbGUSMQoIYWN0aXZpdHkYBSABKAsyHy5tb2RlcmF0b3JfdG9fdnIuQWN0aXZpdHlSZXBvcnQSJwoEZHVlbBgGIAEoCzIZLm1vZGVyYXRvcl90b192ci5EdWVsUGFnZRInCgZwZW9wbGUYByADKAsyFy5tb2RlcmF0b3JfdG9fdnIuUGVyc29uEhQKDHBlb3BsZV90b3RhbBgIIAEoBSKKAQoGUGVyc29uEg8KB3VzZXJfaWQYASABKAUSEAoIdXNlcm5hbWUYAiABKAkSDAoEa2luZBgDIAEoCRIPCgdkZWJhdGVzGAQgASgFEg8KB21hdGNoZXMYBSABKAUSFwoPb3Blbl9jaGFsbGVuZ2VzGAYgASgFEhQKDGRpc3BsYXlfbmFtZRgHIAEoCSKLAQoIRHVlbFBhZ2USEQoJZGViYXRlX2lkGAEgASgFEiAKBXN0YXRlGAIgASgLMhEuZGViYXRlLkR1ZWxTdGF0ZRIVCg1kZWZlbmRlcl9uYW1lGAMgASgJEhUKDWF0dGFja2VyX25hbWUYBCABKAkSDwoHaW52aXRlZBgFIAEoCBILCgNub3cYBiABKAMi6AIKDkFjdGl2aXR5UmVwb3J0EhcKD2dlbmVyYXRlZF9hdF9tcxgBIAEoAxIyCghsYXN0X2RheRgCIAEoCzIgLm1vZGVyYXRvcl90b192ci5BY3Rpdml0eVN1bW1hcnkSMwoJbGFzdF93ZWVrGAMgASgLMiAubW9kZXJhdG9yX3RvX3ZyLkFjdGl2aXR5U3VtbWFyeRIqCgRkYXlzGAQgAygLMhwubW9kZXJhdG9yX3RvX3ZyLkFjdGl2aXR5RGF5EjcKC3RvcF9kZWJhdGVzGAUgAygLMiIubW9kZXJhdG9yX3RvX3ZyLkFjdGl2aXR5VG9wRGViYXRlEi4KBnJlY2VudBgGIAMoCzIeLm1vZGVyYXRvcl90b192ci5BY3Rpdml0eUVudHJ5Eg4KBmZpbHRlchgHIAEoCRIvCghmZWVkYmFjaxgIIAMoCzIdLm1vZGVyYXRvcl90b192ci5GZWVkYmFja0l0ZW0iswEKDEZlZWRiYWNrSXRlbRIKCgJpZBgBIAEoBRINCgVhdF9tcxgCIAEoAxIPCgd1c2VyX2lkGAMgASgFEhAKCHVzZXJuYW1lGAQgASgJEg4KBm1lbWJlchgFIAEoCBIMCgRwYWdlGAYgASgJEg0KBXRoZW1lGAcgASgJEg0KBXdpZHRoGAggASgFEgwKBHRleHQYCSABKAkSDQoFZW1haWwYCiABKAkSDAoEZG9uZRgLIAEoCCK5AQoPQWN0aXZpdHlTdW1tYXJ5EhAKCHZpc2l0b3JzGAEgASgFEg8KB21lbWJlcnMYAiABKAUSEAoIc2lnbl9pbnMYAyABKAUSFAoMbmV3X2FjY291bnRzGAQgASgFEg8KB2FjdGlvbnMYBSABKAUSDgoGYWdyZWVzGAYgASgFEhIKCmNoYWxsZW5nZXMYByABKAUSDgoGY2xhaW1zGAggASgFEhYKDmRlYmF0ZXNfb3BlbmVkGAkgASgFIncKC0FjdGl2aXR5RGF5EgwKBGRhdGUYASABKAkSEAoIdmlzaXRvcnMYAiABKAUSDwoHbWVtYmVycxgDIAEoBRIQCghzaWduX2lucxgEIAEoBRIUCgxuZXdfYWNjb3VudHMYBSABKAUSDwoHYWN0aW9ucxgGIAEoBSJUChFBY3Rpdml0eVRvcERlYmF0ZRIRCglkZWJhdGVfaWQYASABKAUSDQoFdGl0bGUYAiABKAkSDQoFb3BlbnMYAyABKAUSDgoGcGVvcGxlGAQgASgFIr4BCg1BY3Rpdml0eUVudHJ5Eg0KBWF0X21zGAEgASgDEg8KB3VzZXJfaWQYAiABKAUSEAoIdXNlcm5hbWUYAyABKAkSDgoGbWVtYmVyGAQgASgIEgwKBGtpbmQYBSABKAkSEQoJZGViYXRlX2lkGAYgASgFEhQKDGRlYmF0ZV90aXRsZRgHIAEoCRIQCghjbGFpbV9pZBgIIAEoBRISCgpjbGFpbV90ZXh0GAkgASgJEg4KBmRldGFpbBgKIAEoCSLGAwoHUHJvZmlsZRIPCgd1c2VyX2lkGAEgASgFEhAKCHVzZXJuYW1lGAIgASgJEgwKBGtpbmQYAyABKAkSEQoJam9pbmVkX2F0GAQgASgDEg8KB2RlYmF0ZXMYBSABKAUSDgoGY2xhaW1zGAYgASgFEhIKCmNoYWxsZW5nZXMYByABKAUSEgoKYWdyZWVtZW50cxgIIAEoBRITCgtjb25jZXNzaW9ucxgJIAEoBRIXCg9vcGVuX2NoYWxsZW5nZXMYCiABKAUSEgoKZGViYXRlX2lkcxgLIAMoBRILCgNvd24YDCABKAgSKwoFcm9sZXMYDSADKAsyHC5tb2RlcmF0b3JfdG9fdnIuUHJvZmlsZVJvbGUSMAoHd2FpdGluZxgOIAMoCzIfLm1vZGVyYXRvcl90b192ci5Qcm9maWxlV2FpdGluZxIuCgdtYXRjaGVzGA8gAygLMh0ubW9kZXJhdG9yX3RvX3ZyLlByb2ZpbGVNYXRjaBIUCgxkaXNwbGF5X25hbWUYECABKAkSDQoFZW1haWwYESABKAkSGAoQZ29vZ2xlX2Nvbm5lY3RlZBgSIAEoCBIRCgljbG9zZWRfYXQYEyABKAMiPwoLUHJvZmlsZVJvbGUSEQoJZGViYXRlX2lkGAEgASgFEgwKBHJvbGUYAiABKAkSDwoHd2FpdGluZxgDIAEoBSJDCg5Qcm9maWxlV2FpdGluZxIRCglkZWJhdGVfaWQYASABKAUSEAoIY2xhaW1faWQYAiABKAUSDAoEdGV4dBgDIAEoCSLhAQoMUHJvZmlsZU1hdGNoEhEKCWRlYmF0ZV9pZBgBIAEoBRINCgVjbGFpbRgCIAEoCRIRCglkZWZlbmRpbmcYAyABKAgSEAoIb3Bwb25lbnQYBCABKAkSJgoFcGhhc2UYBSABKA4yFy5kZWJhdGUuRHVlbFN0YXRlLlBoYXNlEigKBmVuZGluZxgGIAEoDjIYLmRlYmF0ZS5EdWVsU3RhdGUuRW5kaW5nEhUKDWVuZGVkX2J5X3RoZW0YByABKAgSEwoLdHVybl9udW1iZXIYCCABKAUSDAoEbGluZRgJIAEoCSJ7CgtQZXJzb25UYWxseRIPCgd1c2VyX2lkGAEgASgFEg4KBmNsYWltcxgCIAEoBRISCgpjaGFsbGVuZ2VzGAMgASgFEhIKCmFncmVlbWVudHMYBCABKAUSEwoLY29uY2Vzc2lvbnMYBSABKAUSDgoGdm9pY2VkGAYgASgFIuMFCgtEZWJhdGVUb3BpYxIKCgJpZBgBIAEoBRINCgV0b3BpYxgCIAEoCRISCgpjcmVhdG9yX2lkGAMgASgFEhQKDGlzX2NoYWxsZW5nZRgEIAEoCBIdChVjbGFpbV9pdHNfY2hhbGxlbmdpbmcYBSABKAkSEQoJcm9vdF90ZXh0GAYgASgJEhMKC3Jvb3RfaG9sZGVyGAcgASgJEhIKCnVucmVzb2x2ZWQYCCABKAgSEgoKaGluZ2VfdGV4dBgJIAEoCRITCgtjbGFpbV9jb3VudBgKIAEoBRIUCgxzdGFuY2VfY291bnQYCyABKAUSHAoUb3Blbl9jaGFsbGVuZ2VfY291bnQYDCABKAUSEAoIaW52b2x2ZWQYDSADKAkSFQoNbGFzdF9tb3ZlZF9hdBgOIAEoAxIUCgxwZW9wbGVfY291bnQYDyABKAUSKgoFb3dpbmcYECADKAsyGy5tb2RlcmF0b3JfdG9fdnIuT3dpbmdQYXJ0eRIoCgRvd2VkGBEgAygLMhoubW9kZXJhdG9yX3RvX3ZyLk93ZWRSZXBseRISCgptZW1iZXJfaWRzGBIgAygFEjEKDHJlY2VudF9tb3ZlcxgTIAMoCzIbLm1vZGVyYXRvcl90b192ci5SZWNlbnRNb3ZlEhMKC2NsYWltX3RleHRzGBQgAygJEhQKDHNlYXJjaF9tYXRjaBgVIAEoCBIWCg5tYXRjaGVkX2NsYWltcxgWIAMoCRItCgd0YWxsaWVzGBcgAygLMhwubW9kZXJhdG9yX3RvX3ZyLlBlcnNvblRhbGx5EhEKCWR1ZWxfbGluZRgYIAEoCRIWCg5kdWVsX3lvdXJfdHVybhgZIAEoCBIUCgxkdWVsX3dhaXRpbmcYGiABKAgSMgoMc3RlcF9leGFtcGxlGBsgASgLMhwubW9kZXJhdG9yX3RvX3ZyLlN0ZXBFeGFtcGxlEhQKDG90aGVyc19hZGRlZBgcIAEoCCJXCgxFeGFtcGxlQ2xhaW0SEAoIY2xhaW1faWQYASABKAUSDAoEdGV4dBgCIAEoCRILCgN3aG8YAyABKAkSDQoFcXVvdGUYBCABKAkSCwoDdXJsGAUgASgJIrQCCgtTdGVwRXhhbXBsZRIuCgdwcmVtaXNlGAEgASgLMh0ubW9kZXJhdG9yX3RvX3ZyLkV4YW1wbGVDbGFpbRIxCgpjb25jbHVzaW9uGAIgASgLMh0ubW9kZXJhdG9yX3RvX3ZyLkV4YW1wbGVDbGFpbRIwCgljaGFsbGVuZ2UYAyABKAsyHS5tb2RlcmF0b3JfdG9fdnIuRXhhbXBsZUNsYWltEhoKEnByZW1pc2VfY2hhbGxlbmdlZBgEIAEoCBIsCgVyZXBseRgFIAEoCzIdLm1vZGVyYXRvcl90b192ci5FeGFtcGxlQ2xhaW0SFwoPcmVwbHlfdG9fcmVhc29uGAYgASgIEi0KBnJlYXNvbhgHIAEoCzIdLm1vZGVyYXRvcl90b192ci5FeGFtcGxlQ2xhaW0iKAoKT3dpbmdQYXJ0eRILCgN3aG8YASABKAkSDQoFY291bnQYAiABKAUiOAoJT3dlZFJlcGx5EgsKA3dobxgBIAEoCRIQCghjbGFpbV9pZBgCIAEoBRIMCgR0ZXh0GAMgASgJIkAKClJlY2VudE1vdmUSCwoDd2hvGAEgASgJEgwKBHZlcmIYAiABKAkSCgoCYXQYAyABKAMSCwoDc2VxGAQgASgFIjoKCkRlYmF0ZUxpc3QSLAoGdG9waWNzGAEgAygLMhwubW9kZXJhdG9yX3RvX3ZyLkRlYmF0ZVRvcGljYgZwcm90bzM", [file_user, file_collection, file_debate]);
 
 /**
  * @generated from message moderator_to_vr.ModeratorToVRMessage
@@ -63,6 +63,21 @@ export type ModeratorToVRMessage = Message<"moderator_to_vr.ModeratorToVRMessage
    * @generated from field: moderator_to_vr.DuelPage duel = 6;
    */
   duel?: DuelPage;
+
+  /**
+   * Explore's People list (engagement.home_view.explore_people), matched
+   * against home_view.people_query, most debates first.
+   *
+   * @generated from field: repeated moderator_to_vr.Person people = 7;
+   */
+  people: Person[];
+
+  /**
+   * How many people matched before the list was cut short.
+   *
+   * @generated from field: int32 people_total = 8;
+   */
+  peopleTotal: number;
 };
 
 /**
@@ -71,6 +86,64 @@ export type ModeratorToVRMessage = Message<"moderator_to_vr.ModeratorToVRMessage
  */
 export const ModeratorToVRMessageSchema: GenMessage<ModeratorToVRMessage> = /*@__PURE__*/
   messageDesc(file_moderator_to_vr, 0);
+
+/**
+ * One person on Explore's People list: someone in a debate anyone can open,
+ * or a 1v1 player. Every number is a count from the debates' own cards.
+ *
+ * @generated from message moderator_to_vr.Person
+ */
+export type Person = Message<"moderator_to_vr.Person"> & {
+  /**
+   * @generated from field: int32 user_id = 1;
+   */
+  userId: number;
+
+  /**
+   * @generated from field: string username = 2;
+   */
+  username: string;
+
+  /**
+   * "member" | "voice" | "site" | "closed" (as Profile.kind)
+   *
+   * @generated from field: string kind = 3;
+   */
+  kind: string;
+
+  /**
+   * @generated from field: int32 debates = 4;
+   */
+  debates: number;
+
+  /**
+   * 1v1 matches someone has joined
+   *
+   * @generated from field: int32 matches = 5;
+   */
+  matches: number;
+
+  /**
+   * waiting on them now
+   *
+   * @generated from field: int32 open_challenges = 6;
+   */
+  openChallenges: number;
+
+  /**
+   * as Profile.display_name
+   *
+   * @generated from field: string display_name = 7;
+   */
+  displayName: string;
+};
+
+/**
+ * Describes the message moderator_to_vr.Person.
+ * Use `create(PersonSchema)` to create a new message.
+ */
+export const PersonSchema: GenMessage<Person> = /*@__PURE__*/
+  messageDesc(file_moderator_to_vr, 1);
 
 /**
  * @generated from message moderator_to_vr.DuelPage
@@ -116,7 +189,7 @@ export type DuelPage = Message<"moderator_to_vr.DuelPage"> & {
  * Use `create(DuelPageSchema)` to create a new message.
  */
 export const DuelPageSchema: GenMessage<DuelPage> = /*@__PURE__*/
-  messageDesc(file_moderator_to_vr, 1);
+  messageDesc(file_moderator_to_vr, 2);
 
 /**
  * What the activity log shows an admin: who visited, signed in and acted,
@@ -172,6 +245,13 @@ export type ActivityReport = Message<"moderator_to_vr.ActivityReport"> & {
    * @generated from field: string filter = 7;
    */
   filter: string;
+
+  /**
+   * newest first
+   *
+   * @generated from field: repeated moderator_to_vr.FeedbackItem feedback = 8;
+   */
+  feedback: FeedbackItem[];
 };
 
 /**
@@ -179,7 +259,82 @@ export type ActivityReport = Message<"moderator_to_vr.ActivityReport"> & {
  * Use `create(ActivityReportSchema)` to create a new message.
  */
 export const ActivityReportSchema: GenMessage<ActivityReport> = /*@__PURE__*/
-  messageDesc(file_moderator_to_vr, 2);
+  messageDesc(file_moderator_to_vr, 3);
+
+/**
+ * One piece of feedback, for the admin. Shown as plain text, never HTML.
+ *
+ * @generated from message moderator_to_vr.FeedbackItem
+ */
+export type FeedbackItem = Message<"moderator_to_vr.FeedbackItem"> & {
+  /**
+   * @generated from field: int32 id = 1;
+   */
+  id: number;
+
+  /**
+   * @generated from field: int64 at_ms = 2;
+   */
+  atMs: bigint;
+
+  /**
+   * @generated from field: int32 user_id = 3;
+   */
+  userId: number;
+
+  /**
+   * as it was then
+   *
+   * @generated from field: string username = 4;
+   */
+  username: string;
+
+  /**
+   * false: a visitor
+   *
+   * @generated from field: bool member = 5;
+   */
+  member: boolean;
+
+  /**
+   * where they were: "/debate/116", "/about"...
+   *
+   * @generated from field: string page = 6;
+   */
+  page: string;
+
+  /**
+   * @generated from field: string theme = 7;
+   */
+  theme: string;
+
+  /**
+   * @generated from field: int32 width = 8;
+   */
+  width: number;
+
+  /**
+   * @generated from field: string text = 9;
+   */
+  text: string;
+
+  /**
+   * @generated from field: string email = 10;
+   */
+  email: string;
+
+  /**
+   * @generated from field: bool done = 11;
+   */
+  done: boolean;
+};
+
+/**
+ * Describes the message moderator_to_vr.FeedbackItem.
+ * Use `create(FeedbackItemSchema)` to create a new message.
+ */
+export const FeedbackItemSchema: GenMessage<FeedbackItem> = /*@__PURE__*/
+  messageDesc(file_moderator_to_vr, 4);
 
 /**
  * @generated from message moderator_to_vr.ActivitySummary
@@ -246,7 +401,7 @@ export type ActivitySummary = Message<"moderator_to_vr.ActivitySummary"> & {
  * Use `create(ActivitySummarySchema)` to create a new message.
  */
 export const ActivitySummarySchema: GenMessage<ActivitySummary> = /*@__PURE__*/
-  messageDesc(file_moderator_to_vr, 3);
+  messageDesc(file_moderator_to_vr, 5);
 
 /**
  * @generated from message moderator_to_vr.ActivityDay
@@ -290,7 +445,7 @@ export type ActivityDay = Message<"moderator_to_vr.ActivityDay"> & {
  * Use `create(ActivityDaySchema)` to create a new message.
  */
 export const ActivityDaySchema: GenMessage<ActivityDay> = /*@__PURE__*/
-  messageDesc(file_moderator_to_vr, 4);
+  messageDesc(file_moderator_to_vr, 6);
 
 /**
  * @generated from message moderator_to_vr.ActivityTopDebate
@@ -324,7 +479,7 @@ export type ActivityTopDebate = Message<"moderator_to_vr.ActivityTopDebate"> & {
  * Use `create(ActivityTopDebateSchema)` to create a new message.
  */
 export const ActivityTopDebateSchema: GenMessage<ActivityTopDebate> = /*@__PURE__*/
-  messageDesc(file_moderator_to_vr, 5);
+  messageDesc(file_moderator_to_vr, 7);
 
 /**
  * @generated from message moderator_to_vr.ActivityEntry
@@ -394,7 +549,7 @@ export type ActivityEntry = Message<"moderator_to_vr.ActivityEntry"> & {
  * Use `create(ActivityEntrySchema)` to create a new message.
  */
 export const ActivityEntrySchema: GenMessage<ActivityEntry> = /*@__PURE__*/
-  messageDesc(file_moderator_to_vr, 6);
+  messageDesc(file_moderator_to_vr, 8);
 
 /**
  * A person's public profile: who they are and what they have done, summed
@@ -414,8 +569,10 @@ export type Profile = Message<"moderator_to_vr.Profile"> & {
   username: string;
 
   /**
-   * "member" | "voice" (passwordless, quoted from sources) | "visitor" |
-   * "deleted" | "missing". Only members and voices have a profile page.
+   * "member" | "voice" (passwordless, quoted from sources) | "site" (the
+   * AI's account) | "closed" (closed by its owner, kept read-only) |
+   * "visitor" | "deleted" (closed before Dec 2026, renamed) | "missing".
+   * Visitors, deleted and missing accounts have no profile page.
    *
    * @generated from field: string kind = 3;
    */
@@ -473,6 +630,56 @@ export type Profile = Message<"moderator_to_vr.Profile"> & {
    * @generated from field: bool own = 12;
    */
   own: boolean;
+
+  /**
+   * Their part in each debate (debate_ids, same order is not promised).
+   *
+   * @generated from field: repeated moderator_to_vr.ProfileRole roles = 13;
+   */
+  roles: ProfileRole[];
+
+  /**
+   * The open challenges waiting on them, with the debate each is in.
+   *
+   * @generated from field: repeated moderator_to_vr.ProfileWaiting waiting = 14;
+   */
+  waiting: ProfileWaiting[];
+
+  /**
+   * Their 1v1 matches.
+   *
+   * @generated from field: repeated moderator_to_vr.ProfileMatch matches = 15;
+   */
+  matches: ProfileMatch[];
+
+  /**
+   * The name shown for them (USERS.DISPLAY_NAME; the username, their
+   * handle, when they set none).
+   *
+   * @generated from field: string display_name = 16;
+   */
+  displayName: string;
+
+  /**
+   * Your own profile only: the email on the account, and whether a Google
+   * account is linked (Settings: "Email: not connected" / Connect Google).
+   *
+   * @generated from field: string email = 17;
+   */
+  email: string;
+
+  /**
+   * @generated from field: bool google_connected = 18;
+   */
+  googleConnected: boolean;
+
+  /**
+   * Kind "closed": when its owner closed it (User.closed_at). Its handle
+   * and record stay; nobody can sign in to it.
+   *
+   * @generated from field: int64 closed_at = 19;
+   */
+  closedAt: bigint;
 };
 
 /**
@@ -480,7 +687,127 @@ export type Profile = Message<"moderator_to_vr.Profile"> & {
  * Use `create(ProfileSchema)` to create a new message.
  */
 export const ProfileSchema: GenMessage<Profile> = /*@__PURE__*/
-  messageDesc(file_moderator_to_vr, 7);
+  messageDesc(file_moderator_to_vr, 9);
+
+/**
+ * @generated from message moderator_to_vr.ProfileRole
+ */
+export type ProfileRole = Message<"moderator_to_vr.ProfileRole"> & {
+  /**
+   * @generated from field: int32 debate_id = 1;
+   */
+  debateId: number;
+
+  /**
+   * "main" (they hold the main claim) | "started" (they made the debate)
+   * | "part" (anything else).
+   *
+   * @generated from field: string role = 2;
+   */
+  role: string;
+
+  /**
+   * open challenges waiting on them in it
+   *
+   * @generated from field: int32 waiting = 3;
+   */
+  waiting: number;
+};
+
+/**
+ * Describes the message moderator_to_vr.ProfileRole.
+ * Use `create(ProfileRoleSchema)` to create a new message.
+ */
+export const ProfileRoleSchema: GenMessage<ProfileRole> = /*@__PURE__*/
+  messageDesc(file_moderator_to_vr, 10);
+
+/**
+ * @generated from message moderator_to_vr.ProfileWaiting
+ */
+export type ProfileWaiting = Message<"moderator_to_vr.ProfileWaiting"> & {
+  /**
+   * @generated from field: int32 debate_id = 1;
+   */
+  debateId: number;
+
+  /**
+   * @generated from field: int32 claim_id = 2;
+   */
+  claimId: number;
+
+  /**
+   * @generated from field: string text = 3;
+   */
+  text: string;
+};
+
+/**
+ * Describes the message moderator_to_vr.ProfileWaiting.
+ * Use `create(ProfileWaitingSchema)` to create a new message.
+ */
+export const ProfileWaitingSchema: GenMessage<ProfileWaiting> = /*@__PURE__*/
+  messageDesc(file_moderator_to_vr, 11);
+
+/**
+ * @generated from message moderator_to_vr.ProfileMatch
+ */
+export type ProfileMatch = Message<"moderator_to_vr.ProfileMatch"> & {
+  /**
+   * @generated from field: int32 debate_id = 1;
+   */
+  debateId: number;
+
+  /**
+   * @generated from field: string claim = 2;
+   */
+  claim: string;
+
+  /**
+   * @generated from field: bool defending = 3;
+   */
+  defending: boolean;
+
+  /**
+   * empty while nobody has joined
+   *
+   * @generated from field: string opponent = 4;
+   */
+  opponent: string;
+
+  /**
+   * @generated from field: debate.DuelState.Phase phase = 5;
+   */
+  phase: DuelState_Phase;
+
+  /**
+   * @generated from field: debate.DuelState.Ending ending = 6;
+   */
+  ending: DuelState_Ending;
+
+  /**
+   * @generated from field: bool ended_by_them = 7;
+   */
+  endedByThem: boolean;
+
+  /**
+   * @generated from field: int32 turn_number = 8;
+   */
+  turnNumber: number;
+
+  /**
+   * How it stands or ended, in words (utils/Duel.h EndingLine).
+   *
+   * @generated from field: string line = 9;
+   */
+  line: string;
+};
+
+/**
+ * Describes the message moderator_to_vr.ProfileMatch.
+ * Use `create(ProfileMatchSchema)` to create a new message.
+ */
+export const ProfileMatchSchema: GenMessage<ProfileMatch> = /*@__PURE__*/
+  messageDesc(file_moderator_to_vr, 12);
 
 /**
  * One person's part in one debate, for their profile. Claims and challenges
@@ -531,7 +858,7 @@ export type PersonTally = Message<"moderator_to_vr.PersonTally"> & {
  * Use `create(PersonTallySchema)` to create a new message.
  */
 export const PersonTallySchema: GenMessage<PersonTally> = /*@__PURE__*/
-  messageDesc(file_moderator_to_vr, 8);
+  messageDesc(file_moderator_to_vr, 13);
 
 /**
  * @generated from message moderator_to_vr.DebateTopic
@@ -706,6 +1033,23 @@ export type DebateTopic = Message<"moderator_to_vr.DebateTopic"> & {
    * @generated from field: bool duel_waiting = 26;
    */
   duelWaiting: boolean;
+
+  /**
+   * The debate's first "true, but it doesn't follow": a step challenge, the
+   * claims on either side of the step and the first reply to it. Their own
+   * words, for the about page. Unset when the debate has none.
+   *
+   * @generated from field: moderator_to_vr.StepExample step_example = 27;
+   */
+  stepExample?: StepExample;
+
+  /**
+   * Someone other than its creator has made a move in it (DebateLock.h):
+   * its creator can no longer delete it.
+   *
+   * @generated from field: bool others_added = 28;
+   */
+  othersAdded: boolean;
 };
 
 /**
@@ -713,7 +1057,107 @@ export type DebateTopic = Message<"moderator_to_vr.DebateTopic"> & {
  * Use `create(DebateTopicSchema)` to create a new message.
  */
 export const DebateTopicSchema: GenMessage<DebateTopic> = /*@__PURE__*/
-  messageDesc(file_moderator_to_vr, 9);
+  messageDesc(file_moderator_to_vr, 14);
+
+/**
+ * One claim as a reader meets it: the site's sentence, whose it is, and the
+ * words from its first source, verbatim.
+ *
+ * @generated from message moderator_to_vr.ExampleClaim
+ */
+export type ExampleClaim = Message<"moderator_to_vr.ExampleClaim"> & {
+  /**
+   * @generated from field: int32 claim_id = 1;
+   */
+  claimId: number;
+
+  /**
+   * @generated from field: string text = 2;
+   */
+  text: string;
+
+  /**
+   * @generated from field: string who = 3;
+   */
+  who: string;
+
+  /**
+   * @generated from field: string quote = 4;
+   */
+  quote: string;
+
+  /**
+   * @generated from field: string url = 5;
+   */
+  url: string;
+};
+
+/**
+ * Describes the message moderator_to_vr.ExampleClaim.
+ * Use `create(ExampleClaimSchema)` to create a new message.
+ */
+export const ExampleClaimSchema: GenMessage<ExampleClaim> = /*@__PURE__*/
+  messageDesc(file_moderator_to_vr, 15);
+
+/**
+ * @generated from message moderator_to_vr.StepExample
+ */
+export type StepExample = Message<"moderator_to_vr.StepExample"> & {
+  /**
+   * the fact the step starts from
+   *
+   * @generated from field: moderator_to_vr.ExampleClaim premise = 1;
+   */
+  premise?: ExampleClaim;
+
+  /**
+   * what is said to follow from it
+   *
+   * @generated from field: moderator_to_vr.ExampleClaim conclusion = 2;
+   */
+  conclusion?: ExampleClaim;
+
+  /**
+   * the challenge to the step
+   *
+   * @generated from field: moderator_to_vr.ExampleClaim challenge = 3;
+   */
+  challenge?: ExampleClaim;
+
+  /**
+   * Somebody challenged the premise itself.
+   *
+   * @generated from field: bool premise_challenged = 4;
+   */
+  premiseChallenged: boolean;
+
+  /**
+   * The first challenge to the step challenge, if any; else the first
+   * challenge to a reason given for it (reply_to_reason).
+   *
+   * @generated from field: moderator_to_vr.ExampleClaim reply = 5;
+   */
+  reply?: ExampleClaim;
+
+  /**
+   * @generated from field: bool reply_to_reason = 6;
+   */
+  replyToReason: boolean;
+
+  /**
+   * When reply_to_reason: the reason it answers.
+   *
+   * @generated from field: moderator_to_vr.ExampleClaim reason = 7;
+   */
+  reason?: ExampleClaim;
+};
+
+/**
+ * Describes the message moderator_to_vr.StepExample.
+ * Use `create(StepExampleSchema)` to create a new message.
+ */
+export const StepExampleSchema: GenMessage<StepExample> = /*@__PURE__*/
+  messageDesc(file_moderator_to_vr, 16);
 
 /**
  * @generated from message moderator_to_vr.OwingParty
@@ -735,7 +1179,7 @@ export type OwingParty = Message<"moderator_to_vr.OwingParty"> & {
  * Use `create(OwingPartySchema)` to create a new message.
  */
 export const OwingPartySchema: GenMessage<OwingParty> = /*@__PURE__*/
-  messageDesc(file_moderator_to_vr, 10);
+  messageDesc(file_moderator_to_vr, 17);
 
 /**
  * @generated from message moderator_to_vr.OwedReply
@@ -762,7 +1206,7 @@ export type OwedReply = Message<"moderator_to_vr.OwedReply"> & {
  * Use `create(OwedReplySchema)` to create a new message.
  */
 export const OwedReplySchema: GenMessage<OwedReply> = /*@__PURE__*/
-  messageDesc(file_moderator_to_vr, 11);
+  messageDesc(file_moderator_to_vr, 18);
 
 /**
  * @generated from message moderator_to_vr.RecentMove
@@ -800,7 +1244,7 @@ export type RecentMove = Message<"moderator_to_vr.RecentMove"> & {
  * Use `create(RecentMoveSchema)` to create a new message.
  */
 export const RecentMoveSchema: GenMessage<RecentMove> = /*@__PURE__*/
-  messageDesc(file_moderator_to_vr, 12);
+  messageDesc(file_moderator_to_vr, 19);
 
 /**
  * @generated from message moderator_to_vr.DebateList
@@ -817,5 +1261,5 @@ export type DebateList = Message<"moderator_to_vr.DebateList"> & {
  * Use `create(DebateListSchema)` to create a new message.
  */
 export const DebateListSchema: GenMessage<DebateList> = /*@__PURE__*/
-  messageDesc(file_moderator_to_vr, 13);
+  messageDesc(file_moderator_to_vr, 20);
 

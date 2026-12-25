@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file debate.proto.
  */
 export const file_debate: GenFile = /*@__PURE__*/
-  fileDesc("CgxkZWJhdGUucHJvdG8SBmRlYmF0ZSJuCgZTb3VyY2USCwoDdXJsGAEgASgJEg8KB2V4Y2VycHQYAiABKAkSEQoJcHVibGlzaGVkGAMgASgJEhIKCmZpcnN0X2hhbmQYBCABKAgSEQoJaW1hZ2VfdXJsGAUgASgJEgwKBGtpbmQYBiABKAkihAQKBUNsYWltEgoKAmlkGAEgASgFEhAKCHNlbnRlbmNlGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhIKCmNyZWF0b3JfaWQYCCABKAUSEQoJZGViYXRlX2lkGAkgASgFEi4KCmNyZWF0ZWRfYXQYDiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhAKCHZvaWNlX2lkGA8gASgFEh8KB3NvdXJjZXMYECADKAsyDi5kZWJhdGUuU291cmNlEhIKCnZvaWNlX2NhbXAYESABKAkSEgoKY29uY2x1c2lvbhgSIAEoCRISCgpsaXN0X2xhYmVsGBMgASgJEhQKDHByaW50ZWRfc2l6ZRgUIAEoCRInCgdoaXN0b3J5GAogAygLMhIuZGViYXRlLkNsYWltU3RhdGVCAhgBEicKBnN0YXR1cxgLIAEoDjITLmRlYmF0ZS5DbGFpbVN0YXR1c0ICGAESFAoIbGlua19pZHMYDCADKAVCAhgBEjoKDXVzZXJfc3RhdHVzZXMYDSADKAsyHy5kZWJhdGUuQ2xhaW0uVXNlclN0YXR1c2VzRW50cnlCAhgBGkgKEVVzZXJTdGF0dXNlc0VudHJ5EgsKA2tleRgBIAEoCRIiCgV2YWx1ZRgCIAEoDjITLmRlYmF0ZS5DbGFpbVN0YXR1czoCOAEiWQoKQ2xhaW1TdGF0ZRItCgl0aW1lc3RhbXAYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhwKBWNsYWltGAEgASgLMg0uZGViYXRlLkNsYWltIrsDCgxSZWxhdGlvbnNoaXASJwoEbGluaxgBIAEoCzIZLmRlYmF0ZS5SZWxhdGlvbnNoaXAuTGluaxIKCgJpZBgCIAEoBRIRCglkZWJhdGVfaWQYAyABKAUSFgoOZnJvbV9jbGFpbV9pZHMYBCADKAUSFQoLdG9fY2xhaW1faWQYBSABKAVIABIYCg50b19yZWxhdGlvbl9pZBgGIAEoBUgAEiIKBHJvbGUYByABKA4yFC5kZWJhdGUuUmVsYXRpb25Sb2xlEg0KBWJhc2lzGAggASgJEhIKCmNyZWF0b3JfaWQYCSABKAUSLgoKY3JlYXRlZF9hdBgKIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAanAEKBExpbmsSCgoCaWQYASABKAUSFAoMY29ubmVjdF9mcm9tGAIgASgFEhIKCmNvbm5lY3RfdG8YAyABKAUSEgoKY29ubmVjdGlvbhgEIAEoCRISCgpjcmVhdG9yX2lkGAUgASgFEiMKCWxpbmtfdHlwZRgGIAEoDjIQLmRlYmF0ZS5MaW5rVHlwZRIRCglkZWJhdGVfaWQYByABKAVCBAoCdG8imgIKBE1vdmUSCgoCaWQYASABKAUSEQoJZGViYXRlX2lkGAIgASgFEgsKA3NlcRgDIAEoBRIQCghhY3Rvcl9pZBgEIAEoBRIeCgR0eXBlGAUgASgOMhAuZGViYXRlLk1vdmVUeXBlEicKC3RhcmdldF90eXBlGAYgASgOMhIuZGViYXRlLlRhcmdldFR5cGUSEQoJdGFyZ2V0X2lkGAcgASgFEhkKEWNyZWF0ZWRfY2xhaW1faWRzGAggAygFEhwKFGNyZWF0ZWRfcmVsYXRpb25faWRzGAkgAygFEg8KB3BheWxvYWQYCiABKAkSLgoKY3JlYXRlZF9hdBgLIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAihwEKEkNvbXB1dGVkQ2xhaW1TdGF0ZRIQCghjbGFpbV9pZBgBIAEoBRIeCgZzdGF0dXMYAiABKA4yDi5kZWJhdGUuU3RhdHVzEhgKEHN1cHBvcnRpbmdfY291bnQYAyABKAUSFgoOb3Bwb3NpbmdfY291bnQYBCABKAUSDQoFbGFiZWwYBSABKAkiUgoVQ29tcHV0ZWRSZWxhdGlvblN0YXRlEhMKC3JlbGF0aW9uX2lkGAEgASgFEiQKBXN0YXRlGAIgASgOMhUuZGViYXRlLlJlbGF0aW9uU3RhdGUikwIKCER1ZWxUdXJuEhAKCGFjdG9yX2lkGAEgASgFEiMKBGtpbmQYAiABKA4yFS5kZWJhdGUuRHVlbFR1cm4uS2luZBIKCgJhdBgDIAEoAxIQCghjbGFpbV9pZBgEIAEoBRITCgtyZWxhdGlvbl9pZBgFIAEoBRIXCg90YXJnZXRfY2xhaW1faWQYBiABKAUSDwoHb25fc3RlcBgHIAEoCCJzCgRLaW5kEhkKFURVRUxfVFVSTl9VTlNQRUNJRklFRBAAEhMKD0NIQUxMRU5HRV9DTEFJTRABEhIKDkNIQUxMRU5HRV9TVEVQEAISCwoHQ09OQ0VERRADEgsKB05PX01PUkUQBBINCglOT19BTlNXRVIQBSLfAwoJRHVlbFN0YXRlEhMKC2RlZmVuZGVyX2lkGAEgASgFEhMKC2F0dGFja2VyX2lkGAIgASgFEhMKC2ludml0ZV9jb2RlGAMgASgJEiYKBXBoYXNlGAQgASgOMhcuZGViYXRlLkR1ZWxTdGF0ZS5QaGFzZRIUCgx0dXJuX3VzZXJfaWQYBSABKAUSEAoIZGVhZGxpbmUYBiABKAMSFQoNb3Blbl9jbGFpbV9pZBgHIAEoBRIVCg1tYWluX2NsYWltX2lkGAggASgFEigKBmVuZGluZxgJIAEoDjIYLmRlYmF0ZS5EdWVsU3RhdGUuRW5kaW5nEhAKCGVuZGVkX2J5GAogASgFEhAKCGVuZGVkX2F0GAsgASgDEh8KBXR1cm5zGAwgAygLMhAuZGViYXRlLkR1ZWxUdXJuIkYKBVBoYXNlEhoKFkRVRUxfUEhBU0VfVU5TUEVDSUZJRUQQABILCgdXQUlUSU5HEAESCgoGQUNUSVZFEAISCAoET1ZFUhADIl4KBkVuZGluZxINCglOT1RfRU5ERUQQABIXChNNQUlOX0NMQUlNX0NPTkNFREVEEAESGAoUTk9fRlVSVEhFUl9DSEFMTEVOR0UQAhISCg5ESURfTk9UX0FOU1dFUhADIpkCCgZEZWJhdGUSCgoCaWQYASABKAUSFQoNcm9vdF9jbGFpbV9pZBgCIAEoBRINCgV0b3BpYxgDIAEoCRITCgtkZWJhdGVyX2lkcxgEIAMoBRISCgpjcmVhdG9yX2lkGAUgASgFEigKCHNldHRpbmdzGAYgASgLMhYuZGViYXRlLkRlYmF0ZVNldHRpbmdzEi4KCmNyZWF0ZWRfYXQYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KBGR1ZWwYCiABKAsyES5kZWJhdGUuRHVlbFN0YXRlEhgKDGlzX2NoYWxsZW5nZRgHIAEoCEICGAESHwoTcGFyZW50X2NoYWxsZW5nZV9pZBgIIAEoBUICGAEiUgoPR2V0U3RhdGVSZXF1ZXN0EhEKCWRlYmF0ZV9pZBgBIAEoBRIOCgZhdF9zZXEYAiABKAUSHAoUbGVuc19leGNsdWRlZF9jbGFpbXMYAyADKAUigQIKC0RlYmF0ZVN0YXRlEh4KBmRlYmF0ZRgBIAEoCzIOLmRlYmF0ZS5EZWJhdGUSHQoGY2xhaW1zGAIgAygLMg0uZGViYXRlLkNsYWltEicKCXJlbGF0aW9ucxgDIAMoCzIULmRlYmF0ZS5SZWxhdGlvbnNoaXASMAoMY2xhaW1fc3RhdGVzGAQgAygLMhouZGViYXRlLkNvbXB1dGVkQ2xhaW1TdGF0ZRI2Cg9yZWxhdGlvbl9zdGF0ZXMYBSADKAsyHS5kZWJhdGUuQ29tcHV0ZWRSZWxhdGlvblN0YXRlEg4KBmF0X3NlcRgGIAEoBRIQCghoZWFkX3NlcRgHIAEoBSpACgtDbGFpbVN0YXR1cxIQCgxVTkRFVEVSTUlORUQQABIOCgpUUlVFX0NMQUlNEAESDwoLRkFMU0VfQ0xBSU0QAio3CghMaW5rVHlwZRIKCgZOT1JNQUwQABIQCgxQQVJFTlRfQ0hJTEQQARINCglDSEFMTEVOR0UQAio/CgxSZWxhdGlvblJvbGUSFAoQUk9MRV9VTlNQRUNJRklFRBAAEgwKCFNVUFBPUlRTEAESCwoHT1BQT1NFUxACKucBCghNb3ZlVHlwZRIZChVNT1ZFX1RZUEVfVU5TUEVDSUZJRUQQABIKCgZBU1NFUlQQARIKCgZPUFBPU0UQAhILCgdDT05DRURFEAMSCgoGQUNDRVBUEAQSCAoEUkVTVBAFEhAKDEZMQUdfVU5LTk9XThAGEgsKB1JFUExBQ0UQBxIKCgZESVNPV04QCBIKCgZSRU9QRU4QCRILCgdUSU1FT1VUEAoSCwoHUkVUUkFDVBALEgoKBlJFREFDVBAMEg4KCkNPTlRSQURJQ1QQDRIMCghVTkFDQ0VQVBAOEgoKBlJFSkVDVBAPKlAKClRhcmdldFR5cGUSGwoXVEFSR0VUX1RZUEVfVU5TUEVDSUZJRUQQABIQCgxUQVJHRVRfQ0xBSU0QARITCg9UQVJHRVRfUkVMQVRJT04QAirDAQoGU3RhdHVzEhYKElNUQVRVU19VTlNQRUNJRklFRBAAEgwKCFNUQU5ESU5HEAESDAoIQUNDRVBURUQQAhIICgRPUEVOEAMSDwoLVU5TVVBQT1JURUQQBBINCglDT0xMQVBTRUQQBRINCglDT05URVNURUQQBhIOCgpVTlJFU09MVkVEEAcSDQoJQUJBTkRPTkVEEAgSDgoKU1VQRVJTRURFRBAJEgwKCENJUkNVTEFSEAoSDwoLTUlTRElSRUNURUQQCypOCg1SZWxhdGlvblN0YXRlEh4KGlJFTEFUSU9OX1NUQVRFX1VOU1BFQ0lGSUVEEAASCAoETElWRRABEgkKBUlORVJUEAISCAoEREVBRBADYgZwcm90bzM", [file_google_protobuf_timestamp, file_debate_settings]);
+  fileDesc("CgxkZWJhdGUucHJvdG8SBmRlYmF0ZSJuCgZTb3VyY2USCwoDdXJsGAEgASgJEg8KB2V4Y2VycHQYAiABKAkSEQoJcHVibGlzaGVkGAMgASgJEhIKCmZpcnN0X2hhbmQYBCABKAgSEQoJaW1hZ2VfdXJsGAUgASgJEgwKBGtpbmQYBiABKAkihAQKBUNsYWltEgoKAmlkGAEgASgFEhAKCHNlbnRlbmNlGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhIKCmNyZWF0b3JfaWQYCCABKAUSEQoJZGViYXRlX2lkGAkgASgFEi4KCmNyZWF0ZWRfYXQYDiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhAKCHZvaWNlX2lkGA8gASgFEh8KB3NvdXJjZXMYECADKAsyDi5kZWJhdGUuU291cmNlEhIKCnZvaWNlX2NhbXAYESABKAkSEgoKY29uY2x1c2lvbhgSIAEoCRISCgpsaXN0X2xhYmVsGBMgASgJEhQKDHByaW50ZWRfc2l6ZRgUIAEoCRInCgdoaXN0b3J5GAogAygLMhIuZGViYXRlLkNsYWltU3RhdGVCAhgBEicKBnN0YXR1cxgLIAEoDjITLmRlYmF0ZS5DbGFpbVN0YXR1c0ICGAESFAoIbGlua19pZHMYDCADKAVCAhgBEjoKDXVzZXJfc3RhdHVzZXMYDSADKAsyHy5kZWJhdGUuQ2xhaW0uVXNlclN0YXR1c2VzRW50cnlCAhgBGkgKEVVzZXJTdGF0dXNlc0VudHJ5EgsKA2tleRgBIAEoCRIiCgV2YWx1ZRgCIAEoDjITLmRlYmF0ZS5DbGFpbVN0YXR1czoCOAEiWQoKQ2xhaW1TdGF0ZRItCgl0aW1lc3RhbXAYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhwKBWNsYWltGAEgASgLMg0uZGViYXRlLkNsYWltIrsDCgxSZWxhdGlvbnNoaXASJwoEbGluaxgBIAEoCzIZLmRlYmF0ZS5SZWxhdGlvbnNoaXAuTGluaxIKCgJpZBgCIAEoBRIRCglkZWJhdGVfaWQYAyABKAUSFgoOZnJvbV9jbGFpbV9pZHMYBCADKAUSFQoLdG9fY2xhaW1faWQYBSABKAVIABIYCg50b19yZWxhdGlvbl9pZBgGIAEoBUgAEiIKBHJvbGUYByABKA4yFC5kZWJhdGUuUmVsYXRpb25Sb2xlEg0KBWJhc2lzGAggASgJEhIKCmNyZWF0b3JfaWQYCSABKAUSLgoKY3JlYXRlZF9hdBgKIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAanAEKBExpbmsSCgoCaWQYASABKAUSFAoMY29ubmVjdF9mcm9tGAIgASgFEhIKCmNvbm5lY3RfdG8YAyABKAUSEgoKY29ubmVjdGlvbhgEIAEoCRISCgpjcmVhdG9yX2lkGAUgASgFEiMKCWxpbmtfdHlwZRgGIAEoDjIQLmRlYmF0ZS5MaW5rVHlwZRIRCglkZWJhdGVfaWQYByABKAVCBAoCdG8imgIKBE1vdmUSCgoCaWQYASABKAUSEQoJZGViYXRlX2lkGAIgASgFEgsKA3NlcRgDIAEoBRIQCghhY3Rvcl9pZBgEIAEoBRIeCgR0eXBlGAUgASgOMhAuZGViYXRlLk1vdmVUeXBlEicKC3RhcmdldF90eXBlGAYgASgOMhIuZGViYXRlLlRhcmdldFR5cGUSEQoJdGFyZ2V0X2lkGAcgASgFEhkKEWNyZWF0ZWRfY2xhaW1faWRzGAggAygFEhwKFGNyZWF0ZWRfcmVsYXRpb25faWRzGAkgAygFEg8KB3BheWxvYWQYCiABKAkSLgoKY3JlYXRlZF9hdBgLIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAihwEKEkNvbXB1dGVkQ2xhaW1TdGF0ZRIQCghjbGFpbV9pZBgBIAEoBRIeCgZzdGF0dXMYAiABKA4yDi5kZWJhdGUuU3RhdHVzEhgKEHN1cHBvcnRpbmdfY291bnQYAyABKAUSFgoOb3Bwb3NpbmdfY291bnQYBCABKAUSDQoFbGFiZWwYBSABKAkiUgoVQ29tcHV0ZWRSZWxhdGlvblN0YXRlEhMKC3JlbGF0aW9uX2lkGAEgASgFEiQKBXN0YXRlGAIgASgOMhUuZGViYXRlLlJlbGF0aW9uU3RhdGUi+wIKCER1ZWxUdXJuEhAKCGFjdG9yX2lkGAEgASgFEiMKBGtpbmQYAiABKA4yFS5kZWJhdGUuRHVlbFR1cm4uS2luZBIKCgJhdBgDIAEoAxIQCghjbGFpbV9pZBgEIAEoBRITCgtyZWxhdGlvbl9pZBgFIAEoBRIXCg90YXJnZXRfY2xhaW1faWQYBiABKAUSDwoHb25fc3RlcBgHIAEoCBITCgt0dXJuX251bWJlchgIIAEoBSLFAQoES2luZBIZChVEVUVMX1RVUk5fVU5TUEVDSUZJRUQQABITCg9DSEFMTEVOR0VfQ0xBSU0QARISCg5DSEFMTEVOR0VfU1RFUBACEgsKB0NPTkNFREUQAxILCgdOT19NT1JFEAQSDQoJTk9fQU5TV0VSEAUSCwoHU1VQUE9SVBAGEggKBFBBU1MQBxILCgdHSVZFX1VQEAgSCQoFQUdSRUUQCRISCg5DT05DRURFX0RFQkFURRAKEg0KCVRJTUVEX09VVBALItABCg1EdWVsRHJhZnRNb3ZlEgoKAmlkGAEgASgFEiMKBGtpbmQYAiABKA4yFS5kZWJhdGUuRHVlbFR1cm4uS2luZBIXCg90YXJnZXRfY2xhaW1faWQYAyABKAUSDQoFY2xhaW0YBCABKAkSEwoLZGVzY3JpcHRpb24YBSABKAkSEgoKc291cmNlX3VybBgGIAEoCRIWCg5zb3VyY2VfZXhjZXJwdBgHIAEoCRIQCghjbGFpbV9pZBgIIAEoBRITCgtyZWxhdGlvbl9pZBgJIAEoBSKfAQoMRHVlbFNldHRpbmdzEhQKDHR1cm5fc2Vjb25kcxgBIAEoAxIWCg50aW1lb3V0X3Bhc3NlcxgCIAEoCBIYChBhbnN3ZXJzX29wdGlvbmFsGAMgASgIEhsKE2NoYWxsZW5nZXNfcGVyX3R1cm4YBCABKAUSEgoKdHVybl9saW1pdBgFIAEoBRIWCg5kZWZlbmRlcl9maXJzdBgGIAEoCCKuBQoJRHVlbFN0YXRlEhMKC2RlZmVuZGVyX2lkGAEgASgFEhMKC2F0dGFja2VyX2lkGAIgASgFEhMKC2ludml0ZV9jb2RlGAMgASgJEiYKBXBoYXNlGAQgASgOMhcuZGViYXRlLkR1ZWxTdGF0ZS5QaGFzZRIUCgx0dXJuX3VzZXJfaWQYBSABKAUSEAoIZGVhZGxpbmUYBiABKAMSFQoNb3Blbl9jbGFpbV9pZBgHIAEoBRIVCg1tYWluX2NsYWltX2lkGAggASgFEigKBmVuZGluZxgJIAEoDjIYLmRlYmF0ZS5EdWVsU3RhdGUuRW5kaW5nEhAKCGVuZGVkX2J5GAogASgFEhAKCGVuZGVkX2F0GAsgASgDEh8KBXR1cm5zGAwgAygLMhAuZGViYXRlLkR1ZWxUdXJuEhMKC3R1cm5fbnVtYmVyGA0gASgFEiQKBWRyYWZ0GA4gAygLMhUuZGViYXRlLkR1ZWxEcmFmdE1vdmUSEwoLZHJhZnRfZWRpdHMYDyABKAUSFQoNbmV4dF9kcmFmdF9pZBgQIAEoBRIYChB1bnNlbnRfY2xhaW1faWRzGBEgAygFEiYKCHNldHRpbmdzGBIgASgLMhQuZGViYXRlLkR1ZWxTZXR0aW5ncyJGCgVQaGFzZRIaChZEVUVMX1BIQVNFX1VOU1BFQ0lGSUVEEAASCwoHV0FJVElORxABEgoKBkFDVElWRRACEggKBE9WRVIQAyKDAQoGRW5kaW5nEg0KCU5PVF9FTkRFRBAAEhcKE01BSU5fQ0xBSU1fQ09OQ0VERUQQARIYChROT19GVVJUSEVSX0NIQUxMRU5HRRACEhIKDkRJRF9OT1RfQU5TV0VSEAMSEwoPREVCQVRFX0NPTkNFREVEEAQSDgoKVFVSTl9MSU1JVBAFIpkCCgZEZWJhdGUSCgoCaWQYASABKAUSFQoNcm9vdF9jbGFpbV9pZBgCIAEoBRINCgV0b3BpYxgDIAEoCRITCgtkZWJhdGVyX2lkcxgEIAMoBRISCgpjcmVhdG9yX2lkGAUgASgFEigKCHNldHRpbmdzGAYgASgLMhYuZGViYXRlLkRlYmF0ZVNldHRpbmdzEi4KCmNyZWF0ZWRfYXQYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KBGR1ZWwYCiABKAsyES5kZWJhdGUuRHVlbFN0YXRlEhgKDGlzX2NoYWxsZW5nZRgHIAEoCEICGAESHwoTcGFyZW50X2NoYWxsZW5nZV9pZBgIIAEoBUICGAEiUgoPR2V0U3RhdGVSZXF1ZXN0EhEKCWRlYmF0ZV9pZBgBIAEoBRIOCgZhdF9zZXEYAiABKAUSHAoUbGVuc19leGNsdWRlZF9jbGFpbXMYAyADKAUigQIKC0RlYmF0ZVN0YXRlEh4KBmRlYmF0ZRgBIAEoCzIOLmRlYmF0ZS5EZWJhdGUSHQoGY2xhaW1zGAIgAygLMg0uZGViYXRlLkNsYWltEicKCXJlbGF0aW9ucxgDIAMoCzIULmRlYmF0ZS5SZWxhdGlvbnNoaXASMAoMY2xhaW1fc3RhdGVzGAQgAygLMhouZGViYXRlLkNvbXB1dGVkQ2xhaW1TdGF0ZRI2Cg9yZWxhdGlvbl9zdGF0ZXMYBSADKAsyHS5kZWJhdGUuQ29tcHV0ZWRSZWxhdGlvblN0YXRlEg4KBmF0X3NlcRgGIAEoBRIQCghoZWFkX3NlcRgHIAEoBSpACgtDbGFpbVN0YXR1cxIQCgxVTkRFVEVSTUlORUQQABIOCgpUUlVFX0NMQUlNEAESDwoLRkFMU0VfQ0xBSU0QAio3CghMaW5rVHlwZRIKCgZOT1JNQUwQABIQCgxQQVJFTlRfQ0hJTEQQARINCglDSEFMTEVOR0UQAio/CgxSZWxhdGlvblJvbGUSFAoQUk9MRV9VTlNQRUNJRklFRBAAEgwKCFNVUFBPUlRTEAESCwoHT1BQT1NFUxACKucBCghNb3ZlVHlwZRIZChVNT1ZFX1RZUEVfVU5TUEVDSUZJRUQQABIKCgZBU1NFUlQQARIKCgZPUFBPU0UQAhILCgdDT05DRURFEAMSCgoGQUNDRVBUEAQSCAoEUkVTVBAFEhAKDEZMQUdfVU5LTk9XThAGEgsKB1JFUExBQ0UQBxIKCgZESVNPV04QCBIKCgZSRU9QRU4QCRILCgdUSU1FT1VUEAoSCwoHUkVUUkFDVBALEgoKBlJFREFDVBAMEg4KCkNPTlRSQURJQ1QQDRIMCghVTkFDQ0VQVBAOEgoKBlJFSkVDVBAPKlAKClRhcmdldFR5cGUSGwoXVEFSR0VUX1RZUEVfVU5TUEVDSUZJRUQQABIQCgxUQVJHRVRfQ0xBSU0QARITCg9UQVJHRVRfUkVMQVRJT04QAirDAQoGU3RhdHVzEhYKElNUQVRVU19VTlNQRUNJRklFRBAAEgwKCFNUQU5ESU5HEAESDAoIQUNDRVBURUQQAhIICgRPUEVOEAMSDwoLVU5TVVBQT1JURUQQBBINCglDT0xMQVBTRUQQBRINCglDT05URVNURUQQBhIOCgpVTlJFU09MVkVEEAcSDQoJQUJBTkRPTkVEEAgSDgoKU1VQRVJTRURFRBAJEgwKCENJUkNVTEFSEAoSDwoLTUlTRElSRUNURUQQCypOCg1SZWxhdGlvblN0YXRlEh4KGlJFTEFUSU9OX1NUQVRFX1VOU1BFQ0lGSUVEEAASCAoETElWRRABEgkKBUlORVJUEAISCAoEREVBRBADYgZwcm90bzM", [file_google_protobuf_timestamp, file_debate_settings]);
 
 /**
  * Where a claim was TAKEN FROM: an article, a transcript, a filing. A
@@ -120,7 +120,7 @@ export type Claim = Message<"debate.Claim"> & {
 
   /**
    * WHOSE claim this is, when that is not the person who typed it in.
-   *
+   * 
    * A reader entering an article says "the reporter claims X". The reader
    * does not hold X; the reporter does. So the claim's truth is seeded for
    * the voice, not the entrant, and the voice's own tree is what the
@@ -432,7 +432,7 @@ export type Move = Message<"debate.Move"> & {
   /**
    * Free-form structural detail. Does NOT carry claim text — text lives in
    * the Claim row.
-   *
+   * 
    * NOTE: that only makes replay faithful once claims are genuinely
    * immutable. Today editClaimText still overwrites the row in place, so
    * replaying at an older seq shows the CURRENT text, not the text as it
@@ -565,6 +565,14 @@ export type DuelTurn = Message<"debate.DuelTurn"> & {
    * @generated from field: bool on_step = 7;
    */
   onStep: boolean;
+
+  /**
+   * The turn this was part of (1, 2, ...). 0 in a match from before turns
+   * held several moves: there, every move was a turn of its own.
+   *
+   * @generated from field: int32 turn_number = 8;
+   */
+  turnNumber: number;
 };
 
 /**
@@ -617,6 +625,48 @@ export enum DuelTurn_Kind {
    * @generated from enum value: NO_ANSWER = 5;
    */
   NO_ANSWER = 5,
+
+  /**
+   * a reason under target_claim_id, the actor's own claim
+   *
+   * @generated from enum value: SUPPORT = 6;
+   */
+  SUPPORT = 6,
+
+  /**
+   * a turn ended with nothing to do and nothing done
+   *
+   * @generated from enum value: PASS = 7;
+   */
+  PASS = 7,
+
+  /**
+   * the actor gave up claim_id, one of their own (never the main claim)
+   *
+   * @generated from enum value: GIVE_UP = 8;
+   */
+  GIVE_UP = 8,
+
+  /**
+   * the actor agreed claim_id, the opponent's, is true (its step still open)
+   *
+   * @generated from enum value: AGREE = 9;
+   */
+  AGREE = 9,
+
+  /**
+   * the actor gave up the whole match
+   *
+   * @generated from enum value: CONCEDE_DEBATE = 10;
+   */
+  CONCEDE_DEBATE = 10,
+
+  /**
+   * the clock ran out on actor_id and the turn passed (settings)
+   *
+   * @generated from enum value: TIMED_OUT = 11;
+   */
+  TIMED_OUT = 11,
 }
 
 /**
@@ -626,8 +676,143 @@ export const DuelTurn_KindSchema: GenEnum<DuelTurn_Kind> = /*@__PURE__*/
   enumDesc(file_debate, 7, 0);
 
 /**
- * A 1v1 match: one defender, one attacker, one open challenge at a time, and
- * a clock on whoever has to move. The rules are utils/Duel.h.
+ * One move in the turn being written: the player's own, unseen by anyone
+ * else until they end the turn. Targets are published claims only.
+ *
+ * @generated from message debate.DuelDraftMove
+ */
+export type DuelDraftMove = Message<"debate.DuelDraftMove"> & {
+  /**
+   * unique within the match
+   *
+   * @generated from field: int32 id = 1;
+   */
+  id: number;
+
+  /**
+   * CHALLENGE_CLAIM | CHALLENGE_STEP | SUPPORT | CONCEDE | GIVE_UP | AGREE
+   *
+   * @generated from field: debate.DuelTurn.Kind kind = 2;
+   */
+  kind: DuelTurn_Kind;
+
+  /**
+   * CHALLENGE_*: the opponent's claim challenged. SUPPORT: the player's own
+   * claim the reason is for. CONCEDE: the opponent's challenge given way to.
+   * GIVE_UP: the player's own claim given up. AGREE: the opponent's claim
+   * agreed with.
+   *
+   * @generated from field: int32 target_claim_id = 3;
+   */
+  targetClaimId: number;
+
+  /**
+   * @generated from field: string claim = 4;
+   */
+  claim: string;
+
+  /**
+   * @generated from field: string description = 5;
+   */
+  description: string;
+
+  /**
+   * @generated from field: string source_url = 6;
+   */
+  sourceUrl: string;
+
+  /**
+   * @generated from field: string source_excerpt = 7;
+   */
+  sourceExcerpt: string;
+
+  /**
+   * The claim the move wrote (a challenge or reason is written the ordinary
+   * way at once, and only its writer sees it until the turn ends), and the
+   * relation it was added with. 0 for a concession, which is made at the end
+   * of the turn.
+   *
+   * @generated from field: int32 claim_id = 8;
+   */
+  claimId: number;
+
+  /**
+   * @generated from field: int32 relation_id = 9;
+   */
+  relationId: number;
+};
+
+/**
+ * Describes the message debate.DuelDraftMove.
+ * Use `create(DuelDraftMoveSchema)` to create a new message.
+ */
+export const DuelDraftMoveSchema: GenMessage<DuelDraftMove> = /*@__PURE__*/
+  messageDesc(file_debate, 8);
+
+/**
+ * How a 1v1 match is played, chosen by its creator before anyone accepts and
+ * fixed once someone does. Every field's zero is the rule matches had before
+ * settings existed, so an old match reads the same.
+ *
+ * @generated from message debate.DuelSettings
+ */
+export type DuelSettings = Message<"debate.DuelSettings"> & {
+  /**
+   * Seconds per turn. 0: the default (48 hours). -1: no limit.
+   *
+   * @generated from field: int64 turn_seconds = 1;
+   */
+  turnSeconds: bigint;
+
+  /**
+   * When time runs out: false, the match ends ("didn't answer"); true, the
+   * turn passes to the other player and its unsent moves are dropped.
+   *
+   * @generated from field: bool timeout_passes = 2;
+   */
+  timeoutPasses: boolean;
+
+  /**
+   * false: you can't end your turn while a challenge against you is
+   * unanswered. true: you can; it stays unanswered, for all to see.
+   *
+   * @generated from field: bool answers_optional = 3;
+   */
+  answersOptional: boolean;
+
+  /**
+   * New challenges a turn. 0: the default (3). -1: no limit.
+   *
+   * @generated from field: int32 challenges_per_turn = 4;
+   */
+  challengesPerTurn: number;
+
+  /**
+   * 0: no limit. Otherwise the match ends after this many turns, with no
+   * winner named.
+   *
+   * @generated from field: int32 turn_limit = 5;
+   */
+  turnLimit: number;
+
+  /**
+   * false: the attacker takes the first turn; true: the defender does.
+   *
+   * @generated from field: bool defender_first = 6;
+   */
+  defenderFirst: boolean;
+};
+
+/**
+ * Describes the message debate.DuelSettings.
+ * Use `create(DuelSettingsSchema)` to create a new message.
+ */
+export const DuelSettingsSchema: GenMessage<DuelSettings> = /*@__PURE__*/
+  messageDesc(file_debate, 9);
+
+/**
+ * A 1v1 match: one defender, one attacker, turns of several moves each, and
+ * a clock on whoever is taking their turn. The rules are utils/Duel.h.
  *
  * @generated from message debate.DuelState
  */
@@ -665,8 +850,8 @@ export type DuelState = Message<"debate.DuelState"> & {
   deadline: bigint;
 
   /**
-   * The challenge to answer: its claim. 0 when there is none, which only
-   * happens on the attacker's turn (they must challenge the main claim).
+   * Matches from before turns held several moves: the one challenge to
+   * answer. No longer set; what a player owes is worked out from `turns`.
    *
    * @generated from field: int32 open_claim_id = 7;
    */
@@ -698,6 +883,45 @@ export type DuelState = Message<"debate.DuelState"> & {
    * @generated from field: repeated debate.DuelTurn turns = 12;
    */
   turns: DuelTurn[];
+
+  /**
+   * Turns ended so far.
+   *
+   * @generated from field: int32 turn_number = 13;
+   */
+  turnNumber: number;
+
+  /**
+   * The turn being written by turn_user_id. Only they are ever sent it.
+   *
+   * @generated from field: repeated debate.DuelDraftMove draft = 14;
+   */
+  draft: DuelDraftMove[];
+
+  /**
+   * Changes made to drafts, ever: with turns, says which page a press is from.
+   *
+   * @generated from field: int32 draft_edits = 15;
+   */
+  draftEdits: number;
+
+  /**
+   * @generated from field: int32 next_draft_id = 16;
+   */
+  nextDraftId: number;
+
+  /**
+   * Claims written in a turn and never sent: taken out, or still in the turn
+   * when the match ended. Nobody sees them.
+   *
+   * @generated from field: repeated int32 unsent_claim_ids = 17;
+   */
+  unsentClaimIds: number[];
+
+  /**
+   * @generated from field: debate.DuelSettings settings = 18;
+   */
+  settings?: DuelSettings;
 };
 
 /**
@@ -705,7 +929,7 @@ export type DuelState = Message<"debate.DuelState"> & {
  * Use `create(DuelStateSchema)` to create a new message.
  */
 export const DuelStateSchema: GenMessage<DuelState> = /*@__PURE__*/
-  messageDesc(file_debate, 8);
+  messageDesc(file_debate, 10);
 
 /**
  * @generated from enum debate.DuelState.Phase
@@ -738,7 +962,7 @@ export enum DuelState_Phase {
  * Describes the enum debate.DuelState.Phase.
  */
 export const DuelState_PhaseSchema: GenEnum<DuelState_Phase> = /*@__PURE__*/
-  enumDesc(file_debate, 8, 0);
+  enumDesc(file_debate, 10, 0);
 
 /**
  * @generated from enum debate.DuelState.Ending
@@ -765,13 +989,27 @@ export enum DuelState_Ending {
    * @generated from enum value: DID_NOT_ANSWER = 3;
    */
   DID_NOT_ANSWER = 3,
+
+  /**
+   * the attacker gave up the match
+   *
+   * @generated from enum value: DEBATE_CONCEDED = 4;
+   */
+  DEBATE_CONCEDED = 4,
+
+  /**
+   * the turns ran out; no winner is named
+   *
+   * @generated from enum value: TURN_LIMIT = 5;
+   */
+  TURN_LIMIT = 5,
 }
 
 /**
  * Describes the enum debate.DuelState.Ending.
  */
 export const DuelState_EndingSchema: GenEnum<DuelState_Ending> = /*@__PURE__*/
-  enumDesc(file_debate, 8, 1);
+  enumDesc(file_debate, 10, 1);
 
 /**
  * @generated from message debate.Debate
@@ -845,7 +1083,7 @@ export type Debate = Message<"debate.Debate"> & {
  * Use `create(DebateSchema)` to create a new message.
  */
 export const DebateSchema: GenMessage<Debate> = /*@__PURE__*/
-  messageDesc(file_debate, 9);
+  messageDesc(file_debate, 11);
 
 /**
  * @generated from message debate.GetStateRequest
@@ -879,7 +1117,7 @@ export type GetStateRequest = Message<"debate.GetStateRequest"> & {
  * Use `create(GetStateRequestSchema)` to create a new message.
  */
 export const GetStateRequestSchema: GenMessage<GetStateRequest> = /*@__PURE__*/
-  messageDesc(file_debate, 10);
+  messageDesc(file_debate, 12);
 
 /**
  * @generated from message debate.DebateState
@@ -929,7 +1167,7 @@ export type DebateState = Message<"debate.DebateState"> & {
  * Use `create(DebateStateSchema)` to create a new message.
  */
 export const DebateStateSchema: GenMessage<DebateState> = /*@__PURE__*/
-  messageDesc(file_debate, 11);
+  messageDesc(file_debate, 13);
 
 /**
  * LEGACY. Superseded by `Status`.

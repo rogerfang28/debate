@@ -9,6 +9,9 @@
 #include <set>
 #include <vector>
 #include "./BuildCollection.h"
+#include "../../event-handlers/DuelHandler/DuelHandler.h"
+#include "../../../utils/DebateLock.h"
+#include <ctime>
 
 void DebatePageResponseGenerator::BuildDebatePageResponse(
     moderator_to_vr::ModeratorToVRMessage& responseMessage,
@@ -31,11 +34,21 @@ void DebatePageResponseGenerator::BuildDebatePageResponse(
     debatingInfo.mutable_parent_claim()->set_id(parentClaim.id());
     debatingInfo.mutable_parent_claim()->set_creator_id(parentClaim.creator_id());
 
+    // A 1v1 match leaves out what this reader may not see yet (utils/Duel.h).
+    CollectionFilter matchFilter;
+    const bool inMatch = DuelHandler::FilterFor(debatingInfo.debate_id(), user_id,
+                                                static_cast<int64_t>(std::time(nullptr)), debateWrapper, &matchFilter);
+    const CollectionFilter* filter = inMatch ? &matchFilter : nullptr;
+
     // find  the links under current claim proof
     std::vector<int> link_ids = debateWrapper.findLinksUnder(currentClaimId);
     for (int link_id : link_ids) {
         Log::debug("[DebatePageResponseGenerator] Processing link ID: " + std::to_string(link_id));
         debate::Relationship::Link link = debateWrapper.getLinkById(link_id).link();
+        if (filter != nullptr &&
+            (filter->hiddenClaims.count(link.connect_from()) || filter->hiddenClaims.count(link.connect_to()))) {
+            continue;
+        }
         user_engagement::LinkInfo* linkInfo = debatingInfo.add_links();
         linkInfo->set_id(link_id);
         linkInfo->set_connect_from(link.connect_from());
@@ -51,7 +64,8 @@ void DebatePageResponseGenerator::BuildDebatePageResponse(
     // find all the users in the debate
     std::vector<int> user_ids = debateWrapper.findUsersInDebate(debatingInfo.debate_id());
     debate::CollectionSpecification collectionSpec = userProto.collection_spec();
-    *collection = BuildCollection::BuildForDebateAndUsers(collectionSpec.debate_id(), user_ids, debateWrapper);
+    *collection = BuildCollection::BuildForDebateAndUsers(collectionSpec.debate_id(), user_ids, debateWrapper,
+                                                          inMatch ? &matchFilter : nullptr);
     // user_ids for now is still all users
 
     // The debate's own name, when it differs from its main claim.
@@ -71,7 +85,7 @@ void DebatePageResponseGenerator::BuildDebatePageResponse(
     // order: an ASSERT (a claim or challenge they made) or an ACCEPT adds it,
     // an UNACCEPT, CONCEDE or RETRACT takes it away. Only for the claim
     // panel's explanation; statuses themselves come from the status engine.
-    std::vector<debate::Move> moves = debateWrapper.getMovesForDebate(collectionSpec.debate_id());
+    std::vector<debate::Move> moves = BuildCollection::MovesFor(collectionSpec.debate_id(), debateWrapper, filter);
     std::sort(moves.begin(), moves.end(),
               [](const debate::Move& a, const debate::Move& b) { return a.seq() < b.seq(); });
     std::set<int> held;
@@ -103,6 +117,15 @@ void DebatePageResponseGenerator::BuildDebatePageResponse(
     auto* out = responseMessage.mutable_user()->mutable_engagement()->mutable_debating_info();
     out->clear_viewer_held_claim_ids();
     for (int id : held) out->add_viewer_held_claim_ids(id);
+    // The viewer's own claims they can no longer delete: someone else has
+    // answered them or taken a position on them.
+    out->clear_viewer_locked_claim_ids();
+    for (const auto& entry : collection->claims_by_id()) {
+        if (viewer <= 0 || entry.second.creator_id() != viewer) continue;
+        if (debate_lock::OthersTouchedClaim(*collection, moves, entry.first, viewer)) {
+            out->add_viewer_locked_claim_ids(entry.first);
+        }
+    }
 
     // Readers' votes: each person's latest own mark on a claim, in log order.
     // ACCEPT is agree, REJECT is disagree, UNACCEPT clears either. Claims

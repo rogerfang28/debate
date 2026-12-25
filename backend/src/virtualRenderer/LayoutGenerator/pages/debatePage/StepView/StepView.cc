@@ -1,3 +1,4 @@
+#include "../../../../../utils/Spacing.h"
 #include <algorithm>
 #include <cctype>
 #include <set>
@@ -14,7 +15,6 @@
 #include "../../../../../utils/BriefLayout.h"
 #include "../../../../../utils/PartState.h"
 #include "../../../../../utils/ClaimState.h"
-#include "../LayoutSwitch.h"
 #include "../../../../../utils/SiteSwitches.h"
 #include "StepView.h"
 #include "../../../ComponentGenerator.h"
@@ -122,7 +122,7 @@ static StatusExplanation ExplainStatusForViewer(
     auto whoOf = [&](int id) {
         auto it = claims.find(id);
         if (it == claims.end()) return std::string("someone");
-        const std::string name = username_policy::DisplayName(userDb.getUsername(ClaimVoiceId(it->second)));
+        const std::string name = username_policy::DisplayName(userDb.getDisplayName(ClaimVoiceId(it->second)));
         return name.empty() ? std::string("someone") : name;
     };
 
@@ -137,6 +137,15 @@ static StatusExplanation ExplainStatusForViewer(
     }
 
     const debate::ClaimStatus status = statusOf(claimId);
+    // A 1v1 match infers nothing: each player holds their own claims until
+    // they give them up, and the other's that they agreed with.
+    if (fullDebateInfo.in_match()) {
+        const bool mine = self->second.creator_id() == viewerUserId;
+        if (status == debate::ClaimStatus::FALSE_CLAIM) out.why = "You gave it up.";
+        else if (status == debate::ClaimStatus::TRUE_CLAIM) out.why = mine ? "It's your claim." : "You agreed it's true.";
+        else out.why = "You haven't agreed with it.";
+        return out;
+    }
     const bool youHold = holds(claimId);
     if (status == debate::ClaimStatus::FALSE_CLAIM) {
         for (int c : challengers) {
@@ -199,7 +208,7 @@ static ui::Component BuildPeopleField(const std::string& idPrefix, const std::st
         idPrefix + idSuffix + "Row", "", "", "", "", "", "", "");
     (*row.mutable_css())["display"] = "flex";
     (*row.mutable_css())["flex-direction"] = "column";
-    (*row.mutable_css())["gap"] = "0.15rem";
+    (*row.mutable_css())["gap"] = spacing::Step(1);
     ComponentGenerator::addChild(&row, ComponentGenerator::createText(
         idPrefix + idSuffix + "Label", label, "text-xs", "text-gray-500", "font-semibold uppercase tracking-wide", ""));
 
@@ -261,13 +270,21 @@ static int ConcedableLinkId(int claimId, const rendering_info::FullDebateViewInf
         if (!link.is_challenge() || link.from_claim_id() != claimId) continue;
         // A subdebate against a topic attacks nothing anyone holds.
         if (bases::Groups(link.connection())) return -1;
+        // Already given up by this viewer (in a match, maybe not sent yet).
+        for (int i = 0; i < fullDebateInfo.conceded_relation_ids_size() && i < fullDebateInfo.conceder_ids_size(); ++i) {
+            if (fullDebateInfo.conceded_relation_ids(i) == link.link_id() && fullDebateInfo.conceder_ids(i) == viewerUserId) {
+                return -1;
+            }
+        }
         auto challengedIt = collectionProto.claims_by_id().find(link.to_claim_id());
         if (challengedIt == collectionProto.claims_by_id().end() || viewerUserId <= 0) return -1;
         const debate::Claim& challenged = challengedIt->second;
         const bool enteredForVoice = challenged.voice_id() > 0 && challenged.voice_id() != viewerUserId &&
                                      challenged.creator_id() == viewerUserId;
-        const bool holds = StepViewMapClaimStatusForUser(challenged, viewerUserId, viewerUsername) ==
-                           debate::ClaimStatus::TRUE_CLAIM;
+        // In a 1v1 match each player answers for the claims they made.
+        const bool holds = fullDebateInfo.in_match()
+            ? challenged.creator_id() == viewerUserId
+            : StepViewMapClaimStatusForUser(challenged, viewerUserId, viewerUsername) == debate::ClaimStatus::TRUE_CLAIM;
         return holds || enteredForVoice ? link.link_id() : -1;
     }
     return -1;
@@ -276,7 +293,8 @@ static int ConcedableLinkId(int claimId, const rendering_info::FullDebateViewInf
 // The concede form: what the conceder says in giving way, and where, all
 // optional. Words make a concession box under the challenge; none concedes
 // without one.
-static ui::Component BuildConcedeModal(int linkId, const std::string& givingUp, const std::string& conceder) {
+static ui::Component BuildConcedeModal(int linkId, const std::string& givingUp, const std::string& conceder,
+                                       bool inMatch = false) {
     ui::Component overlay = ComponentGenerator::createContainer(
         "concedeModalOverlay", "fixed inset-0 flex items-center justify-center", "bg-black/50", "", "", "", "", "z-50");
     ui::Component content = ComponentGenerator::createContainer(
@@ -292,6 +310,11 @@ static ui::Component BuildConcedeModal(int linkId, const std::string& givingUp, 
     };
     text("concedeModalTitle", "Concede", "text-2xl", "text-white", "font-bold", "mb-2");
     text("concedeModalGivingUp", conceder + " gives up: “" + givingUp + "”", "text-sm", "text-gray-300", "", "mb-6");
+    // A 1v1 match's concession is a move of the turn, with no words of its own.
+    if (inMatch) {
+        text("concedeHint", "It is made when you end your turn. Until then you can take it back.",
+             "text-xs", "text-gray-400", "", "mb-4");
+    } else {
     text("concedeSentenceLabel", "What was said in conceding (optional)", "text-sm", "text-white", "font-semibold", "mb-2");
     input("concedeSentenceInput", "e.g. The moderators were right: a disallowed mod was in my game.", "concedeSentence", "mb-2");
     input("concedeDescriptionInput", "Context: when, and anything it leaves out (optional)", "concedeDescription", "mb-6");
@@ -301,6 +324,7 @@ static ui::Component BuildConcedeModal(int linkId, const std::string& givingUp, 
     input("concedeSourceExcerptInput", "The words on the page, as written", "concedeSourceExcerpt", "mb-6");
     text("concedeHint", "With words, they appear as a Concession box under the challenge, open to replies like any claim.",
          "text-xs", "text-gray-400", "", "mb-4");
+    }
     ui::Component actions = ComponentGenerator::createContainer("concedeModalActions", "flex gap-3 justify-end", "", "", "", "", "", "");
     ComponentGenerator::addChild(&actions, ComponentGenerator::createButton(
         "closeConcedeButton", "Cancel", "", "bg-gray-600", "hover:bg-gray-700", "text-white", "px-6 py-2", "rounded", "transition-colors"));
@@ -319,7 +343,8 @@ static ui::Component BuildSelectedClaimPanel(
     VRUserDatabase& userDb,
     int viewerUserId,
     const std::string& viewerUsername,
-    bool simple = false
+    bool simple = false,
+    const user::User* viewerUser = nullptr
 ) {
     ui::Component panel = ComponentGenerator::createContainer(
         "selectedClaimPanel",
@@ -333,7 +358,7 @@ static ui::Component BuildSelectedClaimPanel(
     );
     (*panel.mutable_css())["display"] = "flex";
     (*panel.mutable_css())["flex-direction"] = "column";
-    (*panel.mutable_css())["gap"] = "0.5rem";
+    (*panel.mutable_css())["gap"] = spacing::Step(2);
 
     auto claimIt = collectionProto.claims_by_id().find(claimId);
     if (claimId <= 0 || claimIt == collectionProto.claims_by_id().end()) {
@@ -358,7 +383,7 @@ static ui::Component BuildSelectedClaimPanel(
     ComponentGenerator::addAttribute(&more, "data-fold-title", "More about this claim");
     (*more.mutable_css())["display"] = "flex";
     (*more.mutable_css())["flex-direction"] = "column";
-    (*more.mutable_css())["gap"] = "0.5rem";
+    (*more.mutable_css())["gap"] = spacing::Step(2);
     ui::Component* into = &panel;
 
     // `href`: the value is a link (a source's page), opened in a new tab.
@@ -377,7 +402,7 @@ static ui::Component BuildSelectedClaimPanel(
         );
         (*row.mutable_css())["display"] = "flex";
         (*row.mutable_css())["flex-direction"] = "column";
-        (*row.mutable_css())["gap"] = "0.15rem";
+        (*row.mutable_css())["gap"] = spacing::Step(1);
 
         ui::Component labelText = ComponentGenerator::createText(
             "selectedClaim" + idSuffix + "Label",
@@ -447,17 +472,42 @@ static ui::Component BuildSelectedClaimPanel(
                 (*image.mutable_css())["object-fit"] = "contain";
                 (*image.mutable_css())["border"] = "1px solid var(--line)";
                 (*image.mutable_css())["border-radius"] = "6px";
-                (*image.mutable_css())["margin"] = "0.25rem 0 0.5rem";
+                (*image.mutable_css())["margin"] = spacing::Pad(1, 0, 2, 0);
                 (*image.mutable_css())["cursor"] = "zoom-in";
                 ComponentGenerator::addChild(into, image);
             }
         }
     };
 
-    addField("Sentence", simple ? "Claim:" : "Selected Claim:", claim.sentence(), false);
+    // A 1v1 match: the viewer's own move, not sent yet.
+    const bool pending = std::find(fullDebateInfo.pending_claim_ids().begin(), fullDebateInfo.pending_claim_ids().end(),
+                                   claimId) != fullDebateInfo.pending_claim_ids().end();
+    const bool editing = pending && viewerUser != nullptr &&
+        viewerUser->engagement().debating_info().current_debate_action().action_type() ==
+            user_engagement::DebatingInfo_CurrentDebateAction_ActionType_EDITING_CLAIM;
+    if (editing) {
+        addField("Sentence", "Change your move:", "", false);
+        // Starts with the move's words (InputComponent reads data-value).
+        ui::Component editInput = ComponentGenerator::createInput(
+            "editClaimInput", "", "editClaim", "bg-gray-700", "text-white", "border-gray-600", "p-2", "rounded", "w-full");
+        ComponentGenerator::addAttribute(&editInput, "data-value", claim.sentence());
+        ComponentGenerator::addChild(into, editInput);
+        ui::Component editRow = ComponentGenerator::createContainer("selectedClaimEditRow", "flex gap-2", "", "", "", "", "", "");
+        ComponentGenerator::addChild(&editRow, ComponentGenerator::createButton(
+            "saveClaimButton", "Save", "", "bg-blue-600", "hover:bg-blue-700", "text-white", "px-3 py-1.5", "rounded", "text-sm"));
+        ComponentGenerator::addChild(&editRow, ComponentGenerator::createButton(
+            "cancelEditClaimButton", "Cancel", "", "bg-gray-700", "hover:bg-gray-600", "text-white", "px-3 py-1.5", "rounded", "text-sm"));
+        ComponentGenerator::addChild(into, editRow);
+    } else {
+        addField("Sentence", simple ? "Claim:" : "Selected Claim:", claim.sentence(), false);
+    }
+    if (pending) {
+        addField("Pending", "Not sent yet:", "Only you can see this until you end your turn.", false, std::string(),
+                 "var(--text-2)");
+    }
     if (simple) {
         const int voice = ClaimVoiceId(claim);
-        const std::string name = userDb.getUsername(voice);
+        const std::string name = username_policy::DisplayName(userDb.getDisplayName(voice));
         ComponentGenerator::addChild(&panel, BuildPeopleField("selectedClaim", "SaidBy", "Said by:",
             {{name.empty() ? "User " + std::to_string(voice) : name, name.empty() ? 0 : voice}}));
         // A challenge to a step says which step, so it isn't read as a challenge
@@ -499,14 +549,14 @@ static ui::Component BuildSelectedClaimPanel(
                 auto& css = *box.mutable_css();
                 css["display"] = "flex";
                 css["flex-direction"] = "column";
-                css["gap"] = "6px";
+                css["gap"] = spacing::Step(1);
                 css["background"] = "var(--panel-2, var(--panel))";
                 css["border-radius"] = "var(--radius)";
                 css["border-top"] = "1px solid var(--line)";
                 css["border-right"] = "1px solid var(--line)";
                 css["border-bottom"] = "1px solid var(--line)";
                 css["border-left"] = "3px solid var(--line-strong)";
-                css["padding"] = "10px 12px";
+                css["padding"] = spacing::Pad(2, 3);
                 auto line = [&](const std::string& id, const std::string& words, const std::string& color,
                                 const std::string& size, bool caption) {
                     ui::Component t = ComponentGenerator::createText(id, words, "", "", "", "");
@@ -576,7 +626,10 @@ static ui::Component BuildSelectedClaimPanel(
         // By name: user_statuses is a protobuf map, unspecified in order.
         for (const auto* entry : ordered::Entries(claim.user_statuses())) {
             if (entry->second != debate::ClaimStatus::TRUE_CLAIM || entry->first == holder) continue;
-            agreed.emplace_back(entry->first, userDb.getUserId(entry->first));
+            const int agreeing = userDb.getUserId(entry->first);
+            // Stored by username; shown by the name they show.
+            agreed.emplace_back(agreeing > 0 ? username_policy::DisplayName(userDb.getDisplayName(agreeing)) : entry->first,
+                                agreeing);
         }
         if (!agreed.empty()) {
             ComponentGenerator::addChild(into, BuildPeopleField("selectedClaim", "AgreedBy", "Agreed by:", agreed));
@@ -585,7 +638,7 @@ static ui::Component BuildSelectedClaimPanel(
     // A name, or "User <id>" for an account that is gone; linked when it is
     // someone's.
     auto person = [&](int userId) -> std::pair<std::string, int> {
-        const std::string name = userDb.getUsername(userId);
+        const std::string name = username_policy::DisplayName(userDb.getDisplayName(userId));
         if (name.empty()) return {"User " + std::to_string(userId), 0};
         return {name, userId};
     };
@@ -669,11 +722,12 @@ static ui::Component BuildSelectedClaimPanel(
         "",
         ""
     );
-    (*buttonRow.mutable_css())["margin-top"] = "0.5rem";
+    (*buttonRow.mutable_css())["margin-top"] = spacing::Step(2);
 
     // Readers' votes: how many signed-in people marked it agree or disagree.
-    // Counts only, never names; everyone sees them, visitors included.
-    if (!isGroup) {
+    // Counts only, never names; everyone sees them, visitors included. A 1v1
+    // match has no votes: only its two players act in it.
+    if (!isGroup && !fullDebateInfo.in_match()) {
         int agree = 0;
         int disagree = 0;
         for (int i = 0; i < fullDebateInfo.vote_claim_ids_size(); ++i) {
@@ -698,7 +752,8 @@ static ui::Component BuildSelectedClaimPanel(
     // none of the buttons that change it: a visitor can read, and signs in
     // (top right) to take part. The server still refuses a visitor's
     // press, so hiding the buttons is presentation, not the guard.
-    if (anonymous_user::IsReadOnlyViewer(viewerUsername) || anonymous_user::IsAnonymousUsername(viewerUsername)) {
+    if (anonymous_user::IsReadOnlyViewer(viewerUsername) || anonymous_user::IsAnonymousUsername(viewerUsername) ||
+        fullDebateInfo.match_locked()) {
         ComponentGenerator::addChild(&panel, buttonRow);
         return panel;
     }
@@ -711,8 +766,10 @@ static ui::Component BuildSelectedClaimPanel(
     //     to defend too. The original holder has no special standing.
     //   - the viewer does not hold it: they Challenge it, or Agree with it.
     //   - the viewer ENTERED it: they may Delete it, whoever holds it.
-    const bool viewerHolds = viewerStatus == debate::ClaimStatus::TRUE_CLAIM;
     const bool viewerEntered = viewerUserId > 0 && claim.creator_id() == viewerUserId;
+    // In a 1v1 match each player holds the claims they made, whatever the
+    // statuses say: reasons go under your own, challenges at the other's.
+    const bool viewerHolds = fullDebateInfo.in_match() ? viewerEntered : viewerStatus == debate::ClaimStatus::TRUE_CLAIM;
     const bool viewerIsVoice = viewerUserId > 0 && ClaimVoiceId(claim) == viewerUserId;
     // Agreed with it by their own act (the move log), whatever its status is
     // for them now.
@@ -726,6 +783,17 @@ static ui::Component BuildSelectedClaimPanel(
 
     const int concedeChallengeLinkId =
         ConcedableLinkId(claimId, fullDebateInfo, collectionProto, viewerUserId, viewerUsername);
+
+    // In a 1v1 match: a sent claim other than the main one, still standing,
+    // can be given up by its maker ("Give up") or agreed by the other player
+    // ("Agree": it is true). Neither ends the match.
+    auto listed = [&](const google::protobuf::RepeatedField<int32_t>& ids) {
+        return std::find(ids.begin(), ids.end(), claimId) != ids.end();
+    };
+    const bool matchPart = fullDebateInfo.in_match() && !pending &&
+                           claimId != fullDebateInfo.full_debate_tree().root_claim_id() &&
+                           !listed(fullDebateInfo.match_given_ids());
+    const bool matchAgreed = fullDebateInfo.in_match() && listed(fullDebateInfo.match_agreed_ids());
 
     if (isGroup) {
         // Nothing to agree with: anyone can add to either side of the topic.
@@ -753,8 +821,14 @@ static ui::Component BuildSelectedClaimPanel(
         );
         ComponentGenerator::addChild(&buttonRow, addChildButton);
 
+        if (matchPart) {
+            ComponentGenerator::addChild(&buttonRow, ComponentGenerator::createButton(
+                "unendorseClaimButton_" + std::to_string(claimId), "Give up", "", "bg-gray-600", "hover:bg-gray-700",
+                "text-white", "px-3 py-1.5", "rounded", "text-sm"));
+        }
+
         // A holder who did not make the claim can stop holding it.
-        if (!viewerIsVoice) {
+        if (!viewerIsVoice && !fullDebateInfo.in_match()) {
             ui::Component withdrawButton = ComponentGenerator::createButton(
                 "unendorseClaimButton_" + std::to_string(claimId),
                 "Withdraw agreement",
@@ -782,9 +856,17 @@ static ui::Component BuildSelectedClaimPanel(
             "rounded",
             "text-sm"
         );
-        ComponentGenerator::addChild(&buttonRow, challengeButton);
+        // Once agreed in a match, only its step can be challenged.
+        if (!matchAgreed) ComponentGenerator::addChild(&buttonRow, challengeButton);
 
-        if (viewerAgreed) {
+        // A 1v1 match has no Disagree; Agree says it is true.
+        if (fullDebateInfo.in_match()) {
+            if (matchPart && !matchAgreed) {
+                ComponentGenerator::addChild(&buttonRow, ComponentGenerator::createButton(
+                    "endorseClaimButton_" + std::to_string(claimId), "Agree", "", "bg-green-600", "hover:bg-green-700",
+                    "text-white", "px-3 py-1.5", "rounded", "text-sm"));
+            }
+        } else if (viewerAgreed) {
             // They agreed, but something else they hold makes it false for
             // them (see the Conflict line): Agree would do nothing, Withdraw
             // is the way out.
@@ -807,7 +889,8 @@ static ui::Component BuildSelectedClaimPanel(
             ComponentGenerator::addChild(&buttonRow, agreeButton);
         }
         // Disagreeing needs no argument; challenging is for giving one.
-        if (viewerRejected) {
+        if (fullDebateInfo.in_match()) {
+        } else if (viewerRejected) {
             ComponentGenerator::addChild(&buttonRow, ComponentGenerator::createButton(
                 "unendorseClaimButton_" + std::to_string(claimId),
                 "Withdraw disagreement", "", "bg-gray-600", "hover:bg-gray-700",
@@ -820,10 +903,21 @@ static ui::Component BuildSelectedClaimPanel(
         }
     }
 
-    if (viewerEntered) {
+    // In a 1v1 match only a move not sent yet can be changed or taken out.
+    if (pending && !editing) {
+        ComponentGenerator::addChild(&buttonRow, ComponentGenerator::createButton(
+            "editClaimButton", "Edit", "", "bg-gray-700", "hover:bg-gray-600", "text-white", "px-3 py-1.5", "rounded",
+            "text-sm"));
+    }
+    // Not once someone else has answered it or taken a position on it: their
+    // reply is part of the argument (utils/DebateLock.h; the server checks too).
+    const bool othersTouched =
+        std::find(fullDebateInfo.viewer_locked_claim_ids().begin(), fullDebateInfo.viewer_locked_claim_ids().end(),
+                  claimId) != fullDebateInfo.viewer_locked_claim_ids().end();
+    if (viewerEntered && !othersTouched && (!fullDebateInfo.in_match() || pending)) {
         ui::Component deleteButton = ComponentGenerator::createButton(
             "deleteStatementButton",
-            "Delete",
+            fullDebateInfo.in_match() ? "Take out" : "Delete",
             "",
             "bg-red-600",
             "hover:bg-red-700",
@@ -847,6 +941,19 @@ static ui::Component BuildSelectedClaimPanel(
             "rounded",
             "text-sm"
         );
+        // A 1v1 match: conceding is a move of the turn, except giving up the
+        // main claim, which ends the match at once.
+        if (fullDebateInfo.in_match()) {
+            bool onMain = false;
+            for (const auto& link : fullDebateInfo.full_debate_tree().links()) {
+                if (link.link_id() == concedeChallengeLinkId) {
+                    onMain = link.to_claim_id() == fullDebateInfo.full_debate_tree().root_claim_id();
+                }
+            }
+            ComponentGenerator::addAttribute(&concedeButton, "data-confirm-text",
+                onMain ? "This gives up the main claim and ends the match at once. It can't be undone."
+                       : "It is made when you end your turn. Until then you can take it back.");
+        }
         ComponentGenerator::addChild(&buttonRow, concedeButton);
     }
     ComponentGenerator::addChild(&panel, buttonRow);
@@ -874,7 +981,8 @@ static ui::Component BuildSelectedRelationPanel(
     const debate::Collection& collectionProto,
     VRUserDatabase& userDb,
     int viewerUserId,
-    const std::string& viewerUsername
+    const std::string& viewerUsername,
+    bool locked = false
 ) {
     ui::Component panel = ComponentGenerator::createContainer(
         "selectedClaimPanel",
@@ -888,7 +996,7 @@ static ui::Component BuildSelectedRelationPanel(
     );
     (*panel.mutable_css())["display"] = "flex";
     (*panel.mutable_css())["flex-direction"] = "column";
-    (*panel.mutable_css())["gap"] = "0.5rem";
+    (*panel.mutable_css())["gap"] = spacing::Step(2);
 
     auto relIt = collectionProto.links_by_id().find(relationId);
     if (relIt == collectionProto.links_by_id().end()) {
@@ -909,7 +1017,7 @@ static ui::Component BuildSelectedRelationPanel(
             "selectedRelation" + idSuffix + "Row", "", "", "", "", "", "", "");
         (*row.mutable_css())["display"] = "flex";
         (*row.mutable_css())["flex-direction"] = "column";
-        (*row.mutable_css())["gap"] = "0.15rem";
+        (*row.mutable_css())["gap"] = spacing::Step(1);
         ComponentGenerator::addChild(&row, ComponentGenerator::createText(
             "selectedRelation" + idSuffix + "Label", label, "text-xs", "text-gray-500",
             "font-semibold uppercase tracking-wide", ""));
@@ -964,7 +1072,7 @@ static ui::Component BuildSelectedRelationPanel(
              : "Standing", false);
 
     {
-        const std::string creatorUsername = userDb.getUsername(rel.creator_id());
+        const std::string creatorUsername = username_policy::DisplayName(userDb.getDisplayName(rel.creator_id()));
         ComponentGenerator::addChild(&panel, BuildPeopleField("selectedClaim", "Creator", "Created by:",
             {creatorUsername.empty() ? std::make_pair("User " + std::to_string(rel.creator_id()), 0)
                                      : std::make_pair(creatorUsername, rel.creator_id())}));
@@ -976,8 +1084,9 @@ static ui::Component BuildSelectedRelationPanel(
 
     ui::Component buttonRow = ComponentGenerator::createContainer(
         "selectedRelationButtonRow", "flex gap-2", "", "", "", "", "", "");
-    (*buttonRow.mutable_css())["margin-top"] = "0.5rem";
-    if (!anonymous_user::IsReadOnlyViewer(viewerUsername) && !anonymous_user::IsAnonymousUsername(viewerUsername)) {
+    (*buttonRow.mutable_css())["margin-top"] = spacing::Step(2);
+    if (!anonymous_user::IsReadOnlyViewer(viewerUsername) && !anonymous_user::IsAnonymousUsername(viewerUsername) &&
+        !locked) {
         // The claim panel's Challenge button, for an argument: one click opens
         // the challenge modal with this argument as the target.
         ComponentGenerator::addChild(&buttonRow, ComponentGenerator::createButton(
@@ -1014,7 +1123,7 @@ static ui::Component BuildDebateStatusPanel(
     );
     (*panel.mutable_css())["display"] = "flex";
     (*panel.mutable_css())["flex-direction"] = "column";
-    (*panel.mutable_css())["gap"] = "0.4rem";
+    (*panel.mutable_css())["gap"] = spacing::Step(2);
     // A folding section of the inspector, titled by the client from this.
     ComponentGenerator::addAttribute(&panel, "data-section", "Who has not replied yet");
 
@@ -1030,6 +1139,7 @@ static ui::Component BuildDebateStatusPanel(
     }
 
     // The viewer first, then everyone else by name.
+    ShownNames shown(userDb);
     std::vector<std::string> order;
     if (waiting.count(viewerUsername)) order.push_back(viewerUsername);
     for (const std::string& name : ordered::SortedNames(waiting)) {
@@ -1039,7 +1149,7 @@ static ui::Component BuildDebateStatusPanel(
     for (const std::string& holder : order) {
         const auto& list = waiting.at(holder);
         const bool isViewer = holder == viewerUsername;
-        const std::string who = isViewer ? "You" : holder;
+        const std::string who = isViewer ? "You" : shown.ofName(holder);
         ui::Component line = ComponentGenerator::createText(
             "debateStatusPerson_" + holder,
             who + ": " + std::to_string(list.size()) + (list.size() == 1 ? " reply waiting" : " replies waiting") +
@@ -1051,14 +1161,14 @@ static ui::Component BuildDebateStatusPanel(
         );
         // Red: this person has a reply waiting on them (theme.html .owe).
         (*line.mutable_css())["color"] = "var(--open)";
-        (*line.mutable_css())["margin-top"] = "0.35rem";
+        (*line.mutable_css())["margin-top"] = spacing::Step(1);
         ComponentGenerator::addChild(&panel, line);
 
         for (int challengeId : list) {
             std::string words;
             auto it = collectionProto.claims_by_id().find(challengeId);
             if (it != collectionProto.claims_by_id().end()) {
-                const std::string by = userDb.getUsername(ClaimVoiceId(it->second));
+                const std::string by = username_policy::DisplayName(userDb.getDisplayName(ClaimVoiceId(it->second)));
                 words = (by.empty() ? std::string() : by + ": ") + it->second.sentence() +
                         DebateBrief::WaitingNote(facts, holder, challengeId);
             }
@@ -1072,7 +1182,7 @@ static ui::Component BuildDebateStatusPanel(
             );
             (*item.mutable_css())["overflow-wrap"] = "break-word";
             (*item.mutable_css())["padding"] = "2px 0 2px 14px";
-            (*item.mutable_css())["margin-left"] = "3px";
+            (*item.mutable_css())["margin-left"] = spacing::Step(1);
             (*item.mutable_css())["border-left"] = "2px solid var(--line)";
             ComponentGenerator::addChild(&panel, item);
         }
@@ -1155,10 +1265,10 @@ static ui::Component BuildTreeNode(
         ComponentGenerator::addAttribute(&childrenContainer, "data-tree-children", "true");
         (*childrenContainer.mutable_css())["display"] = "flex";
         (*childrenContainer.mutable_css())["flex-direction"] = "column";
-        (*childrenContainer.mutable_css())["margin-left"] = "1.25rem";
+        (*childrenContainer.mutable_css())["margin-left"] = spacing::Step(4);
         (*childrenContainer.mutable_css())["border-left"] = "1px solid #4b5563";
-        (*childrenContainer.mutable_css())["padding-left"] = "0.75rem";
-        (*childrenContainer.mutable_css())["gap"] = "0.25rem";
+        (*childrenContainer.mutable_css())["padding-left"] = spacing::Step(3);
+        (*childrenContainer.mutable_css())["gap"] = spacing::Step(1);
 
         for (int childId : children) {
             if (visited.count(childId)) continue;
@@ -1272,9 +1382,9 @@ ui::Component StepView::BuildChatPanel(const user::User& viewerUser, int selecte
         );
         (*transcript.mutable_css())["display"] = "flex";
         (*transcript.mutable_css())["flex-direction"] = "column";
-        (*transcript.mutable_css())["gap"] = "0.4rem";
+        (*transcript.mutable_css())["gap"] = spacing::Step(2);
         // No height cap here: the docked panel's body is the one scroller.
-        (*transcript.mutable_css())["margin-bottom"] = "0.5rem";
+        (*transcript.mutable_css())["margin-bottom"] = spacing::Step(2);
 
         const int total = chat.messages_size();
         const int first = total > 20 ? total - 20 : 0;
@@ -1322,7 +1432,7 @@ ui::Component StepView::BuildChatPanel(const user::User& viewerUser, int selecte
     );
     (*buttons.mutable_css())["display"] = "flex";
     (*buttons.mutable_css())["flex-wrap"] = "wrap";
-    (*buttons.mutable_css())["gap"] = "0.5rem";
+    (*buttons.mutable_css())["gap"] = spacing::Step(2);
     ComponentGenerator::addChild(&buttons, ComponentGenerator::createButton(
         "askChatButton", "Ask", "", "bg-indigo-600", "hover:bg-indigo-700",
         "text-white", "px-3 py-1.5", "rounded", "text-sm"));
@@ -1389,24 +1499,28 @@ ui::Component StepView::BuildDebateTabs(bool briefActive) {
     ui::Component tabs = ComponentGenerator::createContainer("debateTabs", "", "", "", "", "", "", "");
     (*tabs.mutable_css())["display"] = "flex";
     (*tabs.mutable_css())["flex-direction"] = "row";
-    (*tabs.mutable_css())["gap"] = "4px";
+    (*tabs.mutable_css())["gap"] = spacing::Step(1);
     (*tabs.mutable_css())["align-items"] = "center";
     ComponentGenerator::addChild(&tabs, BuildTab("debateTabButton", "Debate", !briefActive));
     ComponentGenerator::addChild(&tabs, BuildTab("briefTabButton", "Brief", briefActive));
     return tabs;
 }
 
-// One tab, the theme's (theme.html .tab): quiet words, and the lit one on
-// the raised surface. The header's Home | Explore tabs are the same.
+// One tab, as the mockups' nav (2026-12-22): quiet words, the lit one in
+// the main colour and heavier. The header's Hub | Explore | About tabs and the
+// Debate | Brief tabs are the same.
 ui::Component StepView::BuildTab(const std::string& id, const std::string& label, bool lit) {
     ui::Component b = ComponentGenerator::createButton(id, label, "", "", "", "", "", "", "");
-    (*b.mutable_css())["background"] = lit ? "var(--panel-2)" : "transparent";
+    (*b.mutable_css())["background"] = "transparent";
     (*b.mutable_css())["color"] = lit ? "var(--text)" : "var(--text-2)";
     (*b.mutable_css())["border"] = "none";
     (*b.mutable_css())["border-radius"] = "var(--radius-sm)";
-    (*b.mutable_css())["padding"] = "6px 12px";
-    (*b.mutable_css())["font-size"] = "14px";
+    (*b.mutable_css())["padding"] = "6px 10px";  // the top bar stays as it is: not on the scale
+    (*b.mutable_css())["font-size"] = "15px";
+    // The same weight lit or not, so no tab moves when another is picked;
+    // the lit one is drawn heavier with a hairline shadow instead.
     (*b.mutable_css())["font-weight"] = "500";
+    if (lit) (*b.mutable_css())["text-shadow"] = "0.45px 0 0 currentColor";
     return b;
 }
 
@@ -1469,7 +1583,7 @@ static ui::Component BuildTutorialPanel(const user::User& viewerUser, bool& show
     tutorialCss(&panel, {
         {"display", "flex"},
         {"flex-direction", "column"},
-        {"gap", "0.75rem"},
+        {"gap", spacing::Step(3)},
         {"background", "linear-gradient(135deg, #0c1f3d 0%, #14294f 55%, #0b1a33 100%)"},
         // Each side separately, NOT `border` plus a `border-left` override.
         // These rules travel in a protobuf map, whose iteration order is
@@ -1483,7 +1597,7 @@ static ui::Component BuildTutorialPanel(const user::User& viewerUser, bool& show
         // follow rather than one more bordered box among the four on screen.
         {"border-left", "5px solid #38bdf8"},
         {"border-radius", "0.75rem"},
-        {"padding", "1rem 1.25rem"},
+        {"padding", spacing::Pad(4, 4)},
         {"box-shadow", "0 0 0 1px rgba(56,189,248,0.15), 0 10px 28px rgba(2,132,199,0.28)"},
         // Scrollable inside itself once .tutorial-guide-sticky caps its height.
         // The shorthand, never overflow-y: these rules ride in a protobuf map
@@ -1513,7 +1627,7 @@ static ui::Component BuildTutorialPanel(const user::User& viewerUser, bool& show
         "tutorialHeaderRow", "w-full", "", "", "", "", "", "");
     tutorialCss(&headerRow, {
         {"display", "flex"}, {"flex-direction", "row"},
-        {"align-items", "center"}, {"gap", "0.75rem"},
+        {"align-items", "center"}, {"gap", spacing::Step(3)},
     });
 
     ComponentGenerator::addChild(&headerRow, tutorialText(
@@ -1524,7 +1638,7 @@ static ui::Component BuildTutorialPanel(const user::User& viewerUser, bool& show
          {"font-size", "0.7rem"},
          {"font-weight", "800"},
          {"letter-spacing", "0.08em"},
-         {"padding", "0.2rem 0.65rem"},
+         {"padding", spacing::Pad(1, 3)},
          {"border-radius", "9999px"},
          {"white-space", "nowrap"},
          {"margin", "0"},
@@ -1593,7 +1707,7 @@ static ui::Component BuildTutorialPanel(const user::User& viewerUser, bool& show
                 {"background", "rgba(250, 204, 21, 0.10)"},
                 {"border-left", "3px solid #facc15"},
                 {"border-radius", "0.375rem"},
-                {"padding", "0.5rem 0.75rem"},
+                {"padding", spacing::Pad(2, 3)},
             });
             ComponentGenerator::addChild(&lookAt, tutorialText(
                 "tutorialLookAt", "Look at " + step.look_at(),
@@ -1715,13 +1829,10 @@ ui::Page StepView::GenerateStepViewPage(
 	(*topBar.mutable_css())["justify-content"] = "space-between";
 	(*topBar.mutable_css())["align-items"] = "center";
 	(*topBar.mutable_css())["flex-wrap"] = "wrap";
-	(*topBar.mutable_css())["gap"] = "0.5rem";
+	(*topBar.mutable_css())["gap"] = spacing::Step(2);
 	// The tabs sit directly under the site header (LayoutGenerator adds it
 	// above everything, with the way home and the account on it).
 	ComponentGenerator::addChild(&topBar, BuildDebateTabs(false));
-	if (brief_layout::SwitchedOn(layoutDebateId) && site_switches::LayoutSwitchOn()) {
-		ComponentGenerator::addChild(&topBar, layout_switch::Build("mapLayoutSwitch", simple));
-	}
 	ComponentGenerator::addChild(&container, topBar);
 
 	// Above the argument rather than beside it: the guide box is what the
@@ -1867,10 +1978,11 @@ ui::Page StepView::GenerateStepViewPage(
 		collectionProto.links_by_id().count(selectedLinkId) > 0;
 	ui::Component selectedClaimPanel = showRelation
 		? BuildSelectedRelationPanel(
-			selectedLinkId, collectionProto, userDb, fullDebateInfo.viewer_user_id(), fullDebateInfo.viewer_username())
+			selectedLinkId, collectionProto, userDb, fullDebateInfo.viewer_user_id(), fullDebateInfo.viewer_username(),
+			fullDebateInfo.match_locked())
 		: BuildSelectedClaimPanel(
 			currentClaimId, fullDebateInfo, collectionProto, userDb, fullDebateInfo.viewer_user_id(), fullDebateInfo.viewer_username(),
-			simple);
+			simple, &viewerUser);
 	// The selected claim first (the client pins it), then the sections.
 	ComponentGenerator::addChild(&leftColumn, selectedClaimPanel);
 	// Folded to start with in the simple layout, under the selected claim.
@@ -1920,8 +2032,8 @@ ui::Page StepView::GenerateStepViewPage(
 			ui::Component& paragraph = paragraphs[i];
 			ComponentGenerator::addAttribute(&paragraph, "data-tree-root", "true");
 			if (i > 0) {
-				(*paragraph.mutable_css())["margin-top"] = "0.75rem";
-				(*paragraph.mutable_css())["padding-top"] = "0.75rem";
+				(*paragraph.mutable_css())["margin-top"] = spacing::Step(3);
+				(*paragraph.mutable_css())["padding-top"] = spacing::Step(3);
 				(*paragraph.mutable_css())["border-top"] = "1px dashed var(--line-strong)";
 			}
 			ComponentGenerator::addChild(&treeWrapper, paragraph);
@@ -1969,21 +2081,35 @@ ui::Page StepView::GenerateStepViewPage(
 		// Where the record runs one way and the reply that does the work, by
 		// OneSided.h: the same lists the Brief shows.
 		auto nameOf = [&](int id) -> std::string { return id > 0 ? userDb.getUsername(id) : std::string(); };
-		const auto parts = onesided::FindParts(collectionProto, onesided::ConcessionsOf(fullDebateInfo), nameOf);
+		auto parts = onesided::FindParts(collectionProto, onesided::ConcessionsOf(fullDebateInfo), nameOf);
+		{
+			ShownNames shownParts(userDb);
+			onesided::ShowNames(parts, [&](const std::string& n) { return shownParts.ofName(n); });
+		}
 		const std::string oneSidedJson = onesided::Json(parts, onesided::ListsOf(parts, tree));
 		// The simple layout's cards: each claim's short label, and for the top
 		// of a part its state word (PartState.h) and size as printed. Labels are
 		// written by hand (debate.Claim.list_label); none means the sentence.
 		std::string simpleJson;
+		auto quote = [](const std::string& text) {
+			std::string out = "\"";
+			for (char ch : text) {
+				if (ch == '"' || ch == '\\') out += '\\';
+				if (static_cast<unsigned char>(ch) >= 0x20) out += ch;
+			}
+			return out + "\"";
+		};
+		// Every debate's map shows each claim's state as its card's coloured
+		// edge (Roger, Dec 24: the map redesign), so the words go to every map.
+		std::string allStatesJson;
+		{
+			const std::map<int, std::string> words = claim_state::WordsFor(fullDebateInfo, nameOf);
+			for (const auto& [id, word] : words) {
+				allStatesJson += (allStatesJson.empty() ? "" : ",") + quote(std::to_string(id)) + ":" + quote(word);
+			}
+			allStatesJson = "{" + allStatesJson + "}";
+		}
 		if (simple) {
-			auto quote = [](const std::string& text) {
-				std::string out = "\"";
-				for (char ch : text) {
-					if (ch == '"' || ch == '\\') out += '\\';
-					if (static_cast<unsigned char>(ch) >= 0x20) out += ch;
-				}
-				return out + "\"";
-			};
 			std::string labels, partsJson, statesJson;
 			// STATUS TRIAL: one word per claim; the top of a part keeps its part's.
 			std::map<int, std::string> states = claim_state::WordsFor(fullDebateInfo, nameOf);
@@ -2008,6 +2134,7 @@ ui::Page StepView::GenerateStepViewPage(
 				ComponentGenerator::addAttribute(c, "data-unfold", unfold);
 				if (!focusJson.empty()) ComponentGenerator::addAttribute(c, "data-focus", focusJson);
 				if (!simpleJson.empty()) ComponentGenerator::addAttribute(c, "data-simple", simpleJson);
+				ComponentGenerator::addAttribute(c, "data-states", allStatesJson);
 				return true;
 			}
 			for (auto& child : *c->mutable_children()) {
@@ -2038,7 +2165,7 @@ ui::Page StepView::GenerateStepViewPage(
 	// Claim Parser placeholder — underneath the step view content.
 	// Temporarily disabled.
 	// ui::Component claimParser = ComponentGenerator::createClaimParser("stepViewClaimParser", "");
-	// (*claimParser.mutable_css())["margin-top"] = "1rem";
+	// (*claimParser.mutable_css())["margin-top"] = spacing::Step(4);
 	// ComponentGenerator::addChild(&container, claimParser);
 
 	// Add Child / Challenge modals (from the Selected Claim panel's buttons)
@@ -2056,8 +2183,9 @@ ui::Page StepView::GenerateStepViewPage(
 			auto it = collectionProto.claims_by_id().find(link.to_claim_id());
 			if (it == collectionProto.claims_by_id().end()) break;
 			const std::string conceder = it->second.voice_id() > 0 && it->second.voice_id() != fullDebateInfo.viewer_user_id()
-				? userDb.getUsername(it->second.voice_id()) : std::string("You");
-			ComponentGenerator::addChild(&container, BuildConcedeModal(linkId, it->second.sentence(), conceder));
+				? username_policy::DisplayName(userDb.getDisplayName(it->second.voice_id())) : std::string("You");
+			ComponentGenerator::addChild(&container, BuildConcedeModal(linkId, it->second.sentence(), conceder,
+			                                                           fullDebateInfo.in_match()));
 			break;
 		}
 	}

@@ -123,7 +123,89 @@ bool ActivityDatabase::ensureTable() {
            db_.execute("CREATE INDEX IF NOT EXISTS IDX_ACTIVITY_AT ON ACTIVITY(AT_MS);") &&
            db_.execute("CREATE INDEX IF NOT EXISTS IDX_ACTIVITY_KIND_AT ON ACTIVITY(KIND, AT_MS);") &&
            db_.execute("CREATE INDEX IF NOT EXISTS IDX_ACTIVITY_USER_AT ON ACTIVITY(USER_ID, AT_MS);") &&
-           db_.execute("CREATE INDEX IF NOT EXISTS IDX_MOVES_CREATED_AT ON MOVES(CREATED_AT);");
+           db_.execute("CREATE INDEX IF NOT EXISTS IDX_MOVES_CREATED_AT ON MOVES(CREATED_AT);") &&
+           db_.execute(R"(
+        CREATE TABLE IF NOT EXISTS FEEDBACK (
+            ID        INTEGER PRIMARY KEY AUTOINCREMENT,
+            AT_MS     INTEGER NOT NULL,
+            USER_ID   INTEGER NOT NULL DEFAULT 0,
+            USERNAME  TEXT NOT NULL DEFAULT '',
+            IS_MEMBER INTEGER NOT NULL DEFAULT 0,
+            PAGE      TEXT NOT NULL DEFAULT '',
+            THEME     TEXT NOT NULL DEFAULT '',
+            WIDTH     INTEGER NOT NULL DEFAULT 0,
+            TEXT      TEXT NOT NULL,
+            EMAIL     TEXT NOT NULL DEFAULT '',
+            DONE      INTEGER NOT NULL DEFAULT 0
+        );
+    )");
+}
+
+bool ActivityDatabase::insertFeedback(const Feedback& f) {
+    sqlite3_stmt* stmt = db_.prepare(
+        "INSERT INTO FEEDBACK (AT_MS, USER_ID, USERNAME, IS_MEMBER, PAGE, THEME, WIDTH, TEXT, EMAIL) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);");
+    if (stmt == nullptr) {
+        Log::warn("[ActivityDatabase] Could not prepare the feedback insert");
+        return false;
+    }
+    sqlite3_bind_int64(stmt, 1, f.atMs);
+    sqlite3_bind_int(stmt, 2, f.userId);
+    sqlite3_bind_text(stmt, 3, f.username.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int(stmt, 4, f.member ? 1 : 0);
+    sqlite3_bind_text(stmt, 5, f.page.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 6, f.theme.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int(stmt, 7, f.width);
+    sqlite3_bind_text(stmt, 8, f.text.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 9, f.email.c_str(), -1, SQLITE_TRANSIENT);
+    const bool ok = sqlite3_step(stmt) == SQLITE_DONE;
+    sqlite3_finalize(stmt);
+    if (!ok) Log::warn("[ActivityDatabase] Could not store feedback from user " + std::to_string(f.userId));
+    return ok;
+}
+
+std::vector<ActivityDatabase::Feedback> ActivityDatabase::feedback(int limit) {
+    std::vector<Feedback> out;
+    sqlite3_stmt* stmt = db_.prepare(
+        "SELECT ID, AT_MS, USER_ID, USERNAME, IS_MEMBER, PAGE, THEME, WIDTH, TEXT, EMAIL, DONE "
+        "FROM FEEDBACK ORDER BY ID DESC LIMIT ?;");
+    if (stmt == nullptr) return out;
+    sqlite3_bind_int(stmt, 1, limit);
+    while (sqlite3_step(stmt) == SQLITE_ROW) {
+        Feedback f;
+        f.id = sqlite3_column_int(stmt, 0);
+        f.atMs = sqlite3_column_int64(stmt, 1);
+        f.userId = sqlite3_column_int(stmt, 2);
+        f.username = columnText(stmt, 3);
+        f.member = sqlite3_column_int(stmt, 4) != 0;
+        f.page = columnText(stmt, 5);
+        f.theme = columnText(stmt, 6);
+        f.width = sqlite3_column_int(stmt, 7);
+        f.text = columnText(stmt, 8);
+        f.email = columnText(stmt, 9);
+        f.done = sqlite3_column_int(stmt, 10) != 0;
+        out.push_back(std::move(f));
+    }
+    sqlite3_finalize(stmt);
+    return out;
+}
+
+bool ActivityDatabase::toggleFeedbackDone(int id) {
+    sqlite3_stmt* stmt = db_.prepare("UPDATE FEEDBACK SET DONE = 1 - DONE WHERE ID = ?;");
+    if (stmt == nullptr) return false;
+    sqlite3_bind_int(stmt, 1, id);
+    const bool ok = sqlite3_step(stmt) == SQLITE_DONE && sqlite3_changes(db_.handle()) > 0;
+    sqlite3_finalize(stmt);
+    return ok;
+}
+
+int ActivityDatabase::feedbackSince(int64_t sinceMs) {
+    sqlite3_stmt* stmt = db_.prepare("SELECT COUNT(*) FROM FEEDBACK WHERE AT_MS >= ?;");
+    if (stmt == nullptr) return 0;
+    sqlite3_bind_int64(stmt, 1, sinceMs);
+    const int n = sqlite3_step(stmt) == SQLITE_ROW ? sqlite3_column_int(stmt, 0) : 0;
+    sqlite3_finalize(stmt);
+    return n;
 }
 
 bool ActivityDatabase::insert(const Row& row) {

@@ -27,6 +27,12 @@ using Builder = ConnectionsDebateBuilder;
 // ---------------------------------------------------------------------------
 // Phase-1 parsing: any list marker, and the model's numbers are not trusted.
 // ---------------------------------------------------------------------------
+// The New debate page tells the reader generated claims are posted as
+// "Article" (HomePageGenerator ConnectionsAuthor); change both together.
+TEST(ConnectionsAuthor, IsTheNameTheNewDebatePageGives) {
+    EXPECT_EQ(ConnectionsDebateBuilder::AuthorName(), "Article");
+}
+
 TEST(ParseClaims, StripsEveryKindOfListMarker) {
     const auto claims = Builder::ParseClaims(
         "1. Alpha\n2) Beta\n3: Gamma\n[4] Delta\n#5 Epsilon\n- Zeta\n* Eta\n\"Theta\"\n");

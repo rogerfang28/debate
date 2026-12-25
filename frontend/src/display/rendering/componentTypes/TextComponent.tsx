@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ComponentType } from "../../../../../src/gen/ts/layout_pb.ts";
 import handleEvent from "../../events/handleEvent";
 
@@ -49,7 +49,8 @@ const TextComponent: React.FC<BaseComponentProps> = ({ component, className, sty
   const strong = heading || has(cls, "font-(?:bold|semibold)");
 
   let color: string | undefined = style?.color as string | undefined;
-  if (color === undefined && !has(cls, COLOR_CLASS) && scale !== "caption") {
+  // "own-style": the stylesheet colours it (index.css .hub-*, .about-*).
+  if (color === undefined && !has(cls, COLOR_CLASS) && !has(cls, "own-style") && scale !== "caption") {
     color = strong ? "var(--text)" : "var(--text-2)";
   }
 
@@ -77,7 +78,23 @@ const TextComponent: React.FC<BaseComponentProps> = ({ component, className, sty
   // A path on this site to hand to somebody (a match's invite). The server
   // knows only the path; the full address is this page's.
   const copyPath: string | undefined = ((component as any).attributes || {})["data-copy-path"];
+  // With data-copy-label, only a button with those words (a profile's
+  // "Copy profile link"); the address itself is not shown.
+  const copyLabel: string | undefined = ((component as any).attributes || {})["data-copy-label"];
+  if (copyPath && copyLabel) return <CopyButton id={component.id} path={copyPath} label={copyLabel} className={cls} />;
   if (copyPath) return <CopyLink id={component.id} path={copyPath} />;
+
+  // The words of a box on the page as they are typed (data-mirror: the
+  // box's id), with the server's text while the box is empty. Nothing is
+  // sent: the next press carries the box as always.
+  const mirror: string | undefined = ((component as any).attributes || {})["data-mirror"];
+  if (mirror) {
+    return (
+      <Mirror id={component.id} of={mirror} empty={text}
+        className={cls ? `${scale} ${cls}` : scale}
+        style={{ ...style, ...(color !== undefined ? { color } : {}) }} />
+    );
+  }
 
   const Tag = heading ? "h2" : "p";
   return (
@@ -88,6 +105,44 @@ const TextComponent: React.FC<BaseComponentProps> = ({ component, className, sty
     >
       {withClaimLinks(text, ((component as any).attributes || {})["data-claim-links"])}
     </Tag>
+  );
+};
+
+const Mirror: React.FC<{ id?: string; of: string; empty: string; className: string; style: React.CSSProperties }> =
+  ({ id, of, empty, className, style }) => {
+  const read = () => {
+    const box = document.getElementById(of) as HTMLInputElement | HTMLTextAreaElement | null;
+    return box ? box.value.trim() : "";
+  };
+  const [value, setValue] = useState("");
+  useEffect(() => {
+    setValue(read());
+    const on = (e: Event) => {
+      if ((e.target as HTMLElement | null)?.id === of) setValue(read());
+    };
+    document.addEventListener("input", on);
+    return () => document.removeEventListener("input", on);
+  });
+  return (
+    <p id={id} className={value ? className : `${className} is-empty`} style={style}>
+      {value || empty}
+    </p>
+  );
+};
+
+const CopyButton: React.FC<{ id?: string; path: string; label: string; className: string }> = ({ id, path, label, className }) => {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.origin + path);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // No clipboard here: the address bar has the same link.
+    }
+  };
+  return (
+    <button id={id} type="button" className={`btn ${className}`} onClick={copy}>{copied ? "Copied" : label}</button>
   );
 };
 
