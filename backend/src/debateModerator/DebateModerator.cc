@@ -648,11 +648,12 @@ void DebateModerator::handleDebateEvent(const int& user_id, debate_event::Debate
             MoveUserHandler::EnterDebate(event.enter_debate().debate_id(), user_id, debateWrapper);
             break;
         case debate_event::OPEN_DEBATE_BRIEF:
-            // A card on the home shelf: into the debate, onto its Brief tab.
+            // A card on the home shelf, or a /debate/<id> link: into the
+            // debate, on its Debate tab (the map), like every other way in;
+            // the Brief is one press away (Roger, Dec 25: newcomers missed
+            // the map). The name is kept from when it opened the Brief.
             Log::info("[DebateModerator] Event Type: OPEN_DEBATE_BRIEF");
-            if (MoveUserHandler::EnterDebate(event.enter_debate().debate_id(), user_id, debateWrapper)) {
-                BriefHandler::Open(user_id, debateWrapper);
-            }
+            MoveUserHandler::EnterDebate(event.enter_debate().debate_id(), user_id, debateWrapper);
             break;
         case debate_event::FEEDBACK_OPEN:
         case debate_event::FEEDBACK_CLOSE: {

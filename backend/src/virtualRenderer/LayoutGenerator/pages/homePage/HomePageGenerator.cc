@@ -1287,7 +1287,7 @@ std::string activityVerb(const moderator_to_vr::ActivityEntry& e) {
     if (k == "sign_up") return "created an account" + (d.empty() ? std::string() : " with " + d);
     if (k == "sign_out") return "signed out";
     if (k == "open_debate") {
-        return d == "brief" ? "opened a debate on its Brief" : d == "answer" ? "opened a challenge to answer"
+        return d == "brief" ? "opened a debate on its Brief" : d == "card" ? "opened a debate" : d == "answer" ? "opened a challenge to answer"
                                                                              : "opened a debate";
     }
     if (k == "brief") return "opened the Brief";
@@ -2133,14 +2133,19 @@ void addCreatePage(ui::Component* page, const rendering_info::HomePageRenderingI
         ComponentGenerator::addChild(&list, sumRow("limit", "Turn limit",
             x.turn_limit() == 0 ? "None" : std::to_string(x.turn_limit()) + " turns"));
         ComponentGenerator::addChild(&list, sumRow("first", "Goes first", x.defender_first() ? "Defender" : "Attacker"));
-    } else {
+    } else if (site_switches::DuelsOn()) {
+        // Set against the 1v1 choice: what an open debate is instead.
         ComponentGenerator::addChild(&list, sumRow("kind", "Kind", "Open debate"));
         if (generating) ComponentGenerator::addChild(&list, sumRow("from", "Built from", "The text you paste"));
         ComponentGenerator::addChild(&list, sumRow("who", "Who can take part", "Anyone signed in"));
         ComponentGenerator::addChild(&list, sumRow("clock", "Turns and clock", "None"));
         ComponentGenerator::addChild(&list, sumRow("winner", "Winner", "Never named"));
+    } else if (generating) {
+        // With 1v1 off there is only the open debate: no settings to list,
+        // none that can be changed (Roger, Dec 25).
+        ComponentGenerator::addChild(&list, sumRow("from", "Built from", "The text you paste"));
     }
-    ComponentGenerator::addChild(&sum, list);
+    if (list.children_size() > 0) ComponentGenerator::addChild(&sum, list);
     if (match) {
         ui::Component invite = classed("createInvite", "create-invite");
         ComponentGenerator::addChild(&invite, words("createInviteTitle", "Invite link", "create-invite-title"));

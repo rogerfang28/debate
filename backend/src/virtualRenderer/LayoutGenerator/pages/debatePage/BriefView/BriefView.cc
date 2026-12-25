@@ -538,6 +538,11 @@ ui::Page BriefView::GenerateBriefPage(
         conclusionBox("briefConclusion", focused ? focus.top : facts.rootClaimId, &column);
         // A claim with nothing under it is drawn inside its parent's page.
         if (focused && focus.highlight > 0) conclusionBox("briefPickedConclusion", focus.highlight, &column, true);
+        // The map is the Debate tab up top, which a newcomer misses: the
+        // same press, said plainly, where they finish reading the summary.
+        ui::Component toMap = smallButton("briefOpenMapButton", "See the whole argument as a map \xE2\x86\x92");
+        css(&toMap, {{"font-size", "13px"}, {"padding", spacing::Pad(1, 3)}});
+        ComponentGenerator::addChild(&column, toMap);
     }
 
     // ---- The parts (simple layout) ---------------------------------------------

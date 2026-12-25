@@ -113,8 +113,10 @@ void ActivityLog::recordEvent(const debate_event::DebateEvent& event, int userId
             case debate_event::ENTER_DEBATE:
             case debate_event::OPEN_DEBATE_BRIEF:
                 if (event.enter_debate().debate_id() != debateId) return;
+                // From a card or a link (opens the Debate tab since Dec 25;
+                // older rows say "brief", when it opened the Brief).
                 record("open_debate", userId, u.username(), debateId, 0,
-                       type == debate_event::OPEN_DEBATE_BRIEF ? "brief" : "");
+                       type == debate_event::OPEN_DEBATE_BRIEF ? "card" : "");
                 break;
             case debate_event::OPEN_DEBATE_CLAIM:
                 if (event.open_debate_claim().debate_id() != debateId) return;

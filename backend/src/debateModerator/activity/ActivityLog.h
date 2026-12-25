@@ -33,7 +33,7 @@
 //   sign_in         to an existing account (detail: password / Google)
 //   sign_up         a new account (detail: password / Google)
 //   sign_out
-//   open_debate     a debate opened (detail: "brief" from a card that opens
+//   open_debate     a debate opened (detail: "card" from a card or a link; "brief" on older rows, when a card opened
 //                   it on its Brief, "answer" from a challenge waiting on you)
 //   brief           the Brief tab opened inside a debate
 //   chat            a question to the AI chat (detail: the quick prompt's
