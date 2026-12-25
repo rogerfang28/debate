@@ -12,6 +12,20 @@
 
 namespace {
 
+// What the person sees when a model call failed. LlmClient's own message
+// names the model server's address, port and model, and a non-200 reply
+// carries its raw body: that goes to the server log only (Roger, Dec 25:
+// the chat showed "could not reach the model at 100.x.x.x:8090").
+std::string ForReader(const std::string& error) {
+    if (error.rfind("LlmClient:", 0) != 0) return error;
+    Log::warn("[AiJobs] " + error);
+    if (error.find("no response within") != std::string::npos) {
+        return "The AI took too long to answer. Try again in a minute.";
+    }
+    return "The AI is offline right now. Try again later.";
+}
+
+
 struct Job {
     bool running = false;
     bool finished = false;
@@ -77,7 +91,7 @@ void finish(const JobKey& key, const std::string& text, const std::string& inter
     job.finished = true;
     job.text = text;
     job.intermediate = intermediate;
-    job.error = error;
+    job.error = ForReader(error);
 }
 
 } // namespace
